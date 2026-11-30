@@ -22,6 +22,17 @@ claimset lab plan … --choice "measure|RMSSE|good-practice|study-planning/predi
 | [qualitative.md](qualitative.md) | qualitative studies: interviews, documents, observation | draft, v0.2 |
 | reviews.md | literature and systematic reviews | wanted |
 
+## Studies
+
+Some defaults are tested by research of their own, kept as claimset lab records on the `claimset/<study>` branches
+of this repository, with their code in `claimset-code/`. Published on EntryLib:
+
+- `prediction-good-practice`: [Evaluating forecasts and classifiers: which measures, scoring rules and tests to use](https://entrylib.org/p/2026.000008)
+- `measure-rankings`: [Which forecast does each error measure reward?](https://entrylib.org/p/2026.000009)
+- `smape-target`: [What does sMAPE reward? An analytical and simulation study](https://entrylib.org/p/2026.000013)
+
+`prediction-simulations` is in progress.
+
 ## What a guide holds
 
 - **A principle** first: the reason the defaults follow from, stated so that it applies beyond the cases listed.
