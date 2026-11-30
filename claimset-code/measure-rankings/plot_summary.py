@@ -9,7 +9,9 @@ the outcomes behind the counts comes from `settings.py`, which drew them.
 The forecast a measure ranks first is always one of the candidates fixed before any test set was drawn (the quantiles at
 levels 0.01 to 0.99, the mean, and the minimisers of the expected MAPE and sMAPE), never one estimated from a test set.
 
-- Continuous distributions: a horizontal violin of the quantile levels of the chosen candidates over the 1000 test sets.
+- Continuous distributions: a horizontal violin of the quantile levels of the chosen candidates over the 1000 test sets,
+  beside a column of the outcomes themselves: each distribution's density and boxplot on its group's value scale, drawn
+  from a sample of the distribution (settings.py, a fixed seed), not from the run.
 - Counts: a histogram of the values chosen (blue) over the distribution of the outcomes (grey), each relative to its
   own largest bar; the candidates of a count distribution are whole numbers, and the mean.
 - An orange "+" marks the measure's preferred candidate (lowest expected score), a ring the mean, a dashed line the
@@ -91,53 +93,127 @@ def style(ax, n, top):
         ax.set_title(f"n = {n:,}", fontsize=9, color=INK, pad=18)
 
 
+#: The outcomes column's value scale, per group: the outliers' group on a broken axis, its bulk then its spikes.
+RANGES = {"Symmetric": (60, 140, [60, 80, 100, 120, 140]), "Skewed": (0, 350, [0, 100, 200, 300])}
+SEGS = [(60, 140, 0.0, 0.72), (250, 350, 0.8, 1.0)]          # value range -> place on the axis
+SEED, DRAWS = 1, 1_000_000                                     # the sample the outcomes column is drawn from
+
+
+def broken(v):
+    """A value's place on the outliers' broken axis (NaN where the axis is broken)."""
+    v = np.asarray(v, float)
+    out = np.full(v.shape, np.nan)
+    for a, b, x0, x1 in SEGS:
+        k = (v >= a) & (v <= b)
+        out[k] = x0 + (v[k] - a) / (b - a) * (x1 - x0)
+    return out
+
+
+def density(y, lo, hi):
+    """The density of y over (lo, hi): a fine histogram, lightly smoothed (a mixture keeps its separate parts)."""
+    h, e = np.histogram(y, bins=500, range=(lo, hi), density=True)
+    k = np.exp(-0.5 * (np.arange(-6, 7) / 2.0) ** 2)
+    return (e[:-1] + e[1:]) / 2, np.convolve(h, k / k.sum(), mode="same")
+
+
+def outcomes(sax, names, gname):
+    """The outcomes column of one group: each distribution's density with a boxplot (quartiles and median, whiskers at
+    the 5th and 95th percentiles), on the group's value scale; in the outliers' group, the outcomes beyond the
+    whiskers as ticks, on a broken axis. Drawn from DRAWS outcomes of each distribution (settings.py), seed SEED."""
+    rng = np.random.default_rng(SEED)
+    samples = {name: f(rng, DRAWS) for name, f in settings.continuous()}
+    br = gname == "With outliers"
+    fx = broken if br else (lambda v: np.asarray(v, float))
+    sax.set_facecolor(SURFACE)
+    for yy, nm in enumerate(names, start=1):
+        y = samples[nm]
+        q = np.quantile(y, [0.05, 0.25, 0.5, 0.75, 0.95])
+        gx, gd = density(y, *(SEGS[0][:2] if br else RANGES[gname][:2]))
+        hw = 0.42 * gd / gd.max()
+        sax.fill_between(fx(gx), yy - hw, yy + hw, color=BACK, lw=0)
+        if br:
+            far = y[:4000][(y[:4000] < q[0]) | (y[:4000] > q[4])]       # the outcomes beyond the whiskers, as ticks
+            far = far[((far >= 60) & (far <= 140)) | ((far >= 250) & (far <= 350))]
+            sax.scatter(fx(far), np.full(far.shape, yy), marker="|", s=40, color=INK, lw=0.6, alpha=0.5, zorder=2)
+        q, b = fx(q), 0.13
+        sax.add_patch(Rectangle((q[1], yy - b), q[3] - q[1], 2 * b, facecolor=SURFACE, edgecolor=INK, lw=0.8, zorder=3))
+        sax.plot([q[2], q[2]], [yy - b, yy + b], color=INK, lw=1.4, zorder=4)
+        for a_, z in ((q[0], q[1]), (q[3], q[4])):
+            sax.plot([a_, z], [yy, yy], color=INK, lw=0.8, zorder=2)
+        for c in (q[0], q[4]):
+            sax.plot([c, c], [yy - b / 2, yy + b / 2], color=INK, lw=0.8, zorder=2)
+    if br:
+        sax.set_xlim(-0.02, 1.02)
+        tv = [60, 80, 100, 120, 140, 300]
+        sax.set_xticks(fx(tv), [str(t) for t in tv])
+        for yb in (0.4, len(names) + 0.6):                     # the break
+            sax.text(0.76, yb, "//", fontsize=9, color=MUTED, ha="center", va="center", clip_on=False)
+    else:
+        sax.set_xlim(*RANGES[gname][:2])
+        sax.set_xticks(RANGES[gname][2])
+    sax.grid(axis="x", color=GRID, lw=0.6)
+    sax.tick_params(colors=MUTED, labelsize=7, top=True, labeltop=True)
+    sax.tick_params(axis="y", length=0, pad=14)
+    for s in sax.spines.values():
+        s.set_visible(False)
+    sax.set_yticks(range(1, len(names) + 1), names, fontsize=8, color=INK)
+    sax.set_ylim(len(names) + 0.6, 0.4)
+
+
 def continuous(one, ch, m, out):
-    rows, y, heads = [], 0, []
-    for g, names in CONTINUOUS:
-        heads.append((y, g))
-        y += 1
-        for nm in names:
-            rows.append((y, nm))
-            y += 1
-        y += 0.4
-    fig, axes = plt.subplots(1, len(SIZES), figsize=(12, 0.34 * y + 1.9), sharey=True, facecolor=SURFACE)
-    for ax, n in zip(axes, SIZES):
-        style(ax, n, True)
-        ax.axvline(0.5, color=MEDIAN, ls="--", lw=1.1, zorder=0)
-        for yy, nm in rows:
-            x = np.repeat([q for _, q, _, _ in ch[(nm, m, n)]],
-                          [int(round(s * t)) for _, _, s, t in ch[(nm, m, n)]])
-            if np.ptp(x) > 1e-9:
-                v = ax.violinplot([x], positions=[yy], orientation="horizontal", widths=0.85, showextrema=False)
-                for b in v["bodies"]:
-                    b.set_facecolor(FILL)
-                    b.set_edgecolor(EDGE)
-                    b.set_alpha(0.45)
-                    b.set_linewidth(0.6)
-            else:
-                ax.plot([x[0]], [yy], marker="|", color=FILL, ms=10, mew=3)
-            ax.scatter([one[("quantile", nm, "RMSE")]], [yy], s=150, facecolor="none", edgecolor=INK, lw=1.1, zorder=5)
-            ax.scatter([one[("quantile", nm, m)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4)
-        ax.set_xlim(0, 1)
-        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
-    axes[0].set_yticks([yy for yy, _ in rows], [nm for _, nm in rows], fontsize=8, color=INK)
-    for yy, g in heads:
-        axes[0].text(-0.045, yy, g, fontsize=8.5, fontweight="bold", color=INK, va="center", ha="right",
-                     transform=axes[0].get_yaxis_transform())
-    axes[0].set_ylim(y - 0.2, -0.8)
-    fig.supxlabel(f"quantile level of the forecast {m} ranks first in a test set (the share of outcomes at or below it)",
-                  fontsize=8, color=INK)
-    h = [Patch(facecolor=FILL, edgecolor=EDGE, alpha=0.45),
+    nrows = [len(n) for _, n in CONTINUOUS]
+    fig, axes = plt.subplots(len(CONTINUOUS), 1 + len(SIZES), figsize=(14, 0.36 * sum(nrows) + 3.6), facecolor=SURFACE,
+                             gridspec_kw={"height_ratios": nrows, "hspace": 0.38, "wspace": 0.22, "left": 0.155,
+                                          "right": 0.985, "top": 0.82, "bottom": 0.07})
+    for gi, (gname, names) in enumerate(CONTINUOUS):
+        outcomes(axes[gi, 0], names, gname)
+        if gi == 0:
+            axes[gi, 0].set_title("the outcomes y", fontsize=9, color=INK, pad=18)
+        for k, n in enumerate(SIZES):
+            ax = axes[gi, k + 1]
+            style(ax, n, gi == 0)
+            ax.axvline(0.5, color=MEDIAN, ls="--", lw=1.1, zorder=0)
+            for yy, nm in enumerate(names, start=1):
+                x = np.repeat([q for _, q, _, _ in ch[(nm, m, n)]],
+                              [int(round(s * t)) for _, _, s, t in ch[(nm, m, n)]])
+                if np.ptp(x) > 1e-9:
+                    v = ax.violinplot([x], positions=[yy], orientation="horizontal", widths=0.85, showextrema=False)
+                    for bd in v["bodies"]:
+                        bd.set_facecolor(FILL)
+                        bd.set_edgecolor(EDGE)
+                        bd.set_alpha(0.45)
+                        bd.set_linewidth(0.6)
+                else:
+                    ax.plot([x[0]], [yy], marker="|", color=FILL, ms=10, mew=3)
+                ax.scatter([one[("quantile", nm, "RMSE")]], [yy], s=150, facecolor="none", edgecolor=INK, lw=1.1,
+                           zorder=5)
+                ax.scatter([one[("quantile", nm, m)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4)
+            ax.set_xlim(0, 1)
+            ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+            ax.set_yticks([])
+            ax.set_ylim(len(names) + 0.6, 0.4)
+    for gi, (gname, _) in enumerate(CONTINUOUS):
+        p = axes[gi, 0].get_position()
+        fig.text(0.01, p.y1 + 0.03, gname, fontsize=8.5, fontweight="bold", color=INK, ha="left", va="bottom")
+    fig.text(0.09, 0.025, "value of y (each group on its own scale)", fontsize=8, color=INK, ha="left")
+    fig.text(0.62, 0.025, f"quantile level of the forecast {m} ranks first in a test set (the share of outcomes at or "
+             "below it)", fontsize=8, color=INK, ha="center")
+    h = [Patch(facecolor=BACK, edgecolor=INK, lw=0.6), Patch(facecolor=FILL, edgecolor=EDGE, alpha=0.45),
          plt.Line2D([], [], color=TARGET, marker="+", ls="", ms=10, mew=2.4),
          plt.Line2D([], [], color=INK, marker="o", mfc="none", ls="", ms=9),
          plt.Line2D([], [], color=MEDIAN, ls="--", lw=1.1)]
-    fig.legend(h, [f"the forecasts {m} ranks first over the 1000 test sets",
+    fig.legend(h, ["the distribution of the outcomes y (box: quartiles and median; whiskers: 5th and 95th percentiles; "
+                   "ticks: outcomes beyond them)", f"the forecasts {m} ranks first over the 1000 test sets",
                    f"{m}'s preferred forecast (lowest expected {m})", "the mean", "the median"],
                loc="upper left", bbox_to_anchor=(0.01, 0.955), ncol=3, fontsize=7.5, frameon=False)
     fig.suptitle(f"{m}: the forecast it ranks first over 1000 test sets of n outcomes, on each positive continuous "
                  "distribution", fontsize=10, color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 0.988, 0.92), w_pad=3)
-    frame(fig, [axes], [axes[0].get_yticklabels() + axes[0].texts])
+    frame(fig, [list(axes[gi]) for gi in range(len(CONTINUOUS))],
+          [axes[gi, 0].get_yticklabels() for gi in range(len(CONTINUOUS))])
+    for gi in range(len(CONTINUOUS)):                          # between the outcomes and the forecasts: a stronger line
+        a, b = axes[gi, 0].get_position(), axes[gi, 1].get_position()
+        x = (a.x1 + b.x0) / 2
+        fig.add_artist(plt.Line2D([x, x], [a.y0, a.y1], color=INK, lw=2.2, transform=fig.transFigure))
     fig.savefig(out, dpi=150)
     plt.close(fig)
 
