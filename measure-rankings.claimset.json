@@ -67,7 +67,7 @@
       "funding": [],
       "competing_interests": "Ivan Svetunkov runs EntryLib and wrote the review (entrylib:2026.000008) whose recommendations this study tests."
     },
-    "based_on": "entrylib:2026.000009@v3",
+    "based_on": "entrylib:2026.000009@v4",
     "sections": [
       {
         "title": "What each measure rewards",
@@ -101,7 +101,7 @@
         ]
       }
     ],
-    "correction_reason": "Each claim has a name and the paper its sections; the figures of run RN1 are given one per outcome distribution, each with the table rows it shows, so that every claim shows those of the distributions it rests on; written to specification v0.45. No statement, value or result changes."
+    "correction_reason": "Seven figures summarise the study, one per measure: the forecast it ranks first over 1000 test sets of 6, 18, 100 and 1000 outcomes, on the continuous distributions (RMSE, MAE, MAPE, sMAPE) and on the counts (RMSE, MAE, sMAPE), drawn from the results run RN1 recorded; each is linked to its measure's preferred candidates (table T2), so that each claim shows the figures of the measures it is about. The 28 figures of single distributions are now linked to the spread of the choices (tables T1 and T3) and show with the claims about short test sets. No statement, value or result changes."
   },
   "contributors": [
     {
@@ -142595,6 +142595,13 @@
         "A1",
         "A3",
         "A4",
+        "A33",
+        "A34",
+        "A35",
+        "A36",
+        "A37",
+        "A38",
+        "A39",
         "A5",
         "A6",
         "A7",
@@ -142827,21 +142834,217 @@
       }
     },
     {
+      "id": "A33",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_RMSE.png",
+      "version": "sha256:bb911708fe80690f57c305d32947d643eaeb6b73a9a4abfa4cc8cd9a309ffe0f",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r1",
+        "E1.T2.r5",
+        "E1.T2.r9",
+        "E1.T2.r13",
+        "E1.T2.r17",
+        "E1.T2.r21",
+        "E1.T2.r25",
+        "E1.T2.r29",
+        "E1.T2.r33",
+        "E1.T2.r37",
+        "E1.T2.r41",
+        "E1.T2.r45",
+        "E1.T2.r49",
+        "E1.T2.r53",
+        "E1.T2.r57",
+        "E1.T2.r61",
+        "E1.T2.r65",
+        "E1.T2.r69",
+        "E1.T2.r73"
+      ],
+      "description": "RMSE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A34",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_MAE.png",
+      "version": "sha256:4259e8b647bce90e53fb42afef4121c802498171ca592d61bd8b5bb067552abe",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r2",
+        "E1.T2.r6",
+        "E1.T2.r10",
+        "E1.T2.r14",
+        "E1.T2.r18",
+        "E1.T2.r22",
+        "E1.T2.r26",
+        "E1.T2.r30",
+        "E1.T2.r34",
+        "E1.T2.r38",
+        "E1.T2.r42",
+        "E1.T2.r46",
+        "E1.T2.r50",
+        "E1.T2.r54",
+        "E1.T2.r58",
+        "E1.T2.r62",
+        "E1.T2.r66",
+        "E1.T2.r70",
+        "E1.T2.r74"
+      ],
+      "description": "MAE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A35",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_MAPE.png",
+      "version": "sha256:8d64c3388a5050eba12256e27e5661ffdec324944daa03900ba927040a821b60",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r3",
+        "E1.T2.r7",
+        "E1.T2.r11",
+        "E1.T2.r15",
+        "E1.T2.r19",
+        "E1.T2.r23",
+        "E1.T2.r27",
+        "E1.T2.r31",
+        "E1.T2.r35",
+        "E1.T2.r39",
+        "E1.T2.r43",
+        "E1.T2.r47",
+        "E1.T2.r51",
+        "E1.T2.r55",
+        "E1.T2.r59",
+        "E1.T2.r63",
+        "E1.T2.r67",
+        "E1.T2.r71",
+        "E1.T2.r75"
+      ],
+      "description": "MAPE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A36",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_sMAPE.png",
+      "version": "sha256:21f1a01b9e688a3b27a2cccef7203922c76942a15d1177fb5293253edc00e3a1",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r4",
+        "E1.T2.r8",
+        "E1.T2.r12",
+        "E1.T2.r16",
+        "E1.T2.r20",
+        "E1.T2.r24",
+        "E1.T2.r28",
+        "E1.T2.r32",
+        "E1.T2.r36",
+        "E1.T2.r40",
+        "E1.T2.r44",
+        "E1.T2.r48",
+        "E1.T2.r52",
+        "E1.T2.r56",
+        "E1.T2.r60",
+        "E1.T2.r64",
+        "E1.T2.r68",
+        "E1.T2.r72",
+        "E1.T2.r76"
+      ],
+      "description": "sMAPE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A37",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_counts_RMSE.png",
+      "version": "sha256:25f013d07b0e49c48417484498f930aef879ef641e48d5523b66a760c1eaf5c3",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r77",
+        "E1.T2.r80",
+        "E1.T2.r83",
+        "E1.T2.r86",
+        "E1.T2.r89",
+        "E1.T2.r92",
+        "E1.T2.r95",
+        "E1.T2.r98",
+        "E1.T2.r101"
+      ],
+      "description": "RMSE on the 9 count distributions: how often it ranks each value first (blue), over the distribution of the outcomes (grey), over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A38",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_counts_MAE.png",
+      "version": "sha256:31643825259637e1d1a665313fb4b089e9854f35dbceadd80d22fff3880ced4a",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r78",
+        "E1.T2.r81",
+        "E1.T2.r84",
+        "E1.T2.r87",
+        "E1.T2.r90",
+        "E1.T2.r93",
+        "E1.T2.r96",
+        "E1.T2.r99",
+        "E1.T2.r102"
+      ],
+      "description": "MAE on the 9 count distributions: how often it ranks each value first (blue), over the distribution of the outcomes (grey), over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
+      "id": "A39",
+      "kind": "figure",
+      "function": "data_plot",
+      "uri": "files/figures/summary_counts_sMAPE.png",
+      "version": "sha256:3268dd126371d6703be9d3eca47b3e4437c3734fbf81050b202256145252feab",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "shows": [
+        "E1.T2.r79",
+        "E1.T2.r82",
+        "E1.T2.r85",
+        "E1.T2.r88",
+        "E1.T2.r91",
+        "E1.T2.r94",
+        "E1.T2.r97",
+        "E1.T2.r100",
+        "E1.T2.r103"
+      ],
+      "description": "sMAPE on the 9 count distributions: how often it ranks each value first (blue), over the distribution of the outcomes (grey), over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+    },
+    {
       "id": "A5",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_sd_1.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_sd_1.png",
       "version": "sha256:11cfa3e4dee51b1c0d1f4e883f2eb2cbfdc85db46e3f2f0e39a4fdc87bcf35be",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r1",
-        "E1.T2.r1",
-        "E1.T2.r2",
-        "E1.T2.r3",
-        "E1.T2.r4",
         "E1.T3.r1",
         "E1.T3.r2",
         "E1.T3.r3",
@@ -143129,18 +143332,13 @@
       "id": "A6",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_sd_5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_sd_5.png",
       "version": "sha256:52a56fb5ab38ba9c161e8a76b5a8c86d2c82839c2ee3fdae4ff70cc9921571fc",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r2",
-        "E1.T2.r5",
-        "E1.T2.r6",
-        "E1.T2.r7",
-        "E1.T2.r8",
         "E1.T3.r281",
         "E1.T3.r282",
         "E1.T3.r283",
@@ -143428,18 +143626,13 @@
       "id": "A7",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_sd_10.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_sd_10.png",
       "version": "sha256:f913b23170b49f1ff2db6ba8646969ba0b8c8136477c668ba7d760d692479990",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r3",
-        "E1.T2.r9",
-        "E1.T2.r10",
-        "E1.T2.r11",
-        "E1.T2.r12",
         "E1.T3.r561",
         "E1.T3.r562",
         "E1.T3.r563",
@@ -143727,18 +143920,13 @@
       "id": "A8",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_sd_15.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_sd_15.png",
       "version": "sha256:cfb43219a0df813a38f879ffb92d4044fc309131b0075c5c56320bf41433f5a4",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r4",
-        "E1.T2.r13",
-        "E1.T2.r14",
-        "E1.T2.r15",
-        "E1.T2.r16",
         "E1.T3.r841",
         "E1.T3.r842",
         "E1.T3.r843",
@@ -144026,18 +144214,13 @@
       "id": "A9",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Laplace_sd_1.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Laplace_sd_1.png",
       "version": "sha256:8f2221218fdb5674def736cc7f1537c3d0228005006875f7eab34eac7bf4a1af",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r5",
-        "E1.T2.r17",
-        "E1.T2.r18",
-        "E1.T2.r19",
-        "E1.T2.r20",
         "E1.T3.r1121",
         "E1.T3.r1122",
         "E1.T3.r1123",
@@ -144325,18 +144508,13 @@
       "id": "A10",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Laplace_sd_2.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Laplace_sd_2.5.png",
       "version": "sha256:d246a8d6d5de4028ff29335797bbf3880e343258422eec868862cba1167861ad",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r6",
-        "E1.T2.r21",
-        "E1.T2.r22",
-        "E1.T2.r23",
-        "E1.T2.r24",
         "E1.T3.r1401",
         "E1.T3.r1402",
         "E1.T3.r1403",
@@ -144624,18 +144802,13 @@
       "id": "A11",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Laplace_sd_5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Laplace_sd_5.png",
       "version": "sha256:650db1270baf7909d06c558d29283873e3faaddd85cb6037f0bd6e0d3e5ede34",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r7",
-        "E1.T2.r25",
-        "E1.T2.r26",
-        "E1.T2.r27",
-        "E1.T2.r28",
         "E1.T3.r1681",
         "E1.T3.r1682",
         "E1.T3.r1683",
@@ -144923,18 +145096,13 @@
       "id": "A12",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Laplace_sd_7.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Laplace_sd_7.5.png",
       "version": "sha256:c4a33e8db109a7c5938cb3e9d722870d48509803c2f7f2a63178d1f0ff1d568c",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r8",
-        "E1.T2.r29",
-        "E1.T2.r30",
-        "E1.T2.r31",
-        "E1.T2.r32",
         "E1.T3.r1961",
         "E1.T3.r1962",
         "E1.T3.r1963",
@@ -145222,18 +145390,13 @@
       "id": "A13",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-lognormal_s_0.1.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-lognormal_s_0.1.png",
       "version": "sha256:9e20ed41beaf834fdb337208004fa5b974db9c2f12dc179b4f10013b0a07ac0b",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r9",
-        "E1.T2.r33",
-        "E1.T2.r34",
-        "E1.T2.r35",
-        "E1.T2.r36",
         "E1.T3.r2241",
         "E1.T3.r2242",
         "E1.T3.r2243",
@@ -145521,18 +145684,13 @@
       "id": "A14",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-lognormal_s_0.25.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-lognormal_s_0.25.png",
       "version": "sha256:4cada16c6512aa4d35bd133c49e3805c7a10bc015f6ad84249843fd6fbbc0d98",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r10",
-        "E1.T2.r37",
-        "E1.T2.r38",
-        "E1.T2.r39",
-        "E1.T2.r40",
         "E1.T3.r2521",
         "E1.T3.r2522",
         "E1.T3.r2523",
@@ -145820,18 +145978,13 @@
       "id": "A15",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-lognormal_s_0.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-lognormal_s_0.5.png",
       "version": "sha256:d89dd21fd39ef6b5489c4f8465c614a5f6cdcd9a4a7d3a0f78fdbf89bf219905",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r11",
-        "E1.T2.r41",
-        "E1.T2.r42",
-        "E1.T2.r43",
-        "E1.T2.r44",
         "E1.T3.r2801",
         "E1.T3.r2802",
         "E1.T3.r2803",
@@ -146119,18 +146272,13 @@
       "id": "A16",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-lognormal_s_1.0.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-lognormal_s_1.0.png",
       "version": "sha256:bc537780b48418c421cdb52818c3140089d373d209dbc559a3425de8b193b040",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r12",
-        "E1.T2.r45",
-        "E1.T2.r46",
-        "E1.T2.r47",
-        "E1.T2.r48",
         "E1.T3.r3081",
         "E1.T3.r3082",
         "E1.T3.r3083",
@@ -146418,18 +146566,13 @@
       "id": "A17",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-log-Laplace_b_0.25.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-log-Laplace_b_0.25.png",
       "version": "sha256:86358401115ba2b52957bb19cf84cf5ea27d17607d1f1159ea855c932e0af520",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r13",
-        "E1.T2.r49",
-        "E1.T2.r50",
-        "E1.T2.r51",
-        "E1.T2.r52",
         "E1.T3.r3361",
         "E1.T3.r3362",
         "E1.T3.r3363",
@@ -146717,18 +146860,13 @@
       "id": "A18",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-log-Laplace_b_0.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-log-Laplace_b_0.5.png",
       "version": "sha256:877e1ee598770ff3259954b0068603c565c49000999dc56318aac3a5af32bea9",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r14",
-        "E1.T2.r53",
-        "E1.T2.r54",
-        "E1.T2.r55",
-        "E1.T2.r56",
         "E1.T3.r3641",
         "E1.T3.r3642",
         "E1.T3.r3643",
@@ -147016,18 +147154,13 @@
       "id": "A19",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-gamma_shape_2.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-gamma_shape_2.png",
       "version": "sha256:3576d2a4b61f4899b7298f2d016e20990d834635732d8b6fc78464763a65aeac",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r15",
-        "E1.T2.r57",
-        "E1.T2.r58",
-        "E1.T2.r59",
-        "E1.T2.r60",
         "E1.T3.r3921",
         "E1.T3.r3922",
         "E1.T3.r3923",
@@ -147315,18 +147448,13 @@
       "id": "A20",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-gamma_shape_5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-gamma_shape_5.png",
       "version": "sha256:0a6147d1d0d785488bb501eb6477068e94942ac256385b81493aee988d2a9db9",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r16",
-        "E1.T2.r61",
-        "E1.T2.r62",
-        "E1.T2.r63",
-        "E1.T2.r64",
         "E1.T3.r4201",
         "E1.T3.r4202",
         "E1.T3.r4203",
@@ -147614,18 +147742,13 @@
       "id": "A21",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-gamma_shape_20.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-gamma_shape_20.png",
       "version": "sha256:2a20efa29f438c22eeeb27dc2a8d2903f0ef4333f91ead8cc2d82d3d365b8b0c",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r17",
-        "E1.T2.r65",
-        "E1.T2.r66",
-        "E1.T2.r67",
-        "E1.T2.r68",
         "E1.T3.r4481",
         "E1.T3.r4482",
         "E1.T3.r4483",
@@ -147913,18 +148036,13 @@
       "id": "A22",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_with_symmetric_outliers.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_with_symmetric_outliers.png",
       "version": "sha256:b47240a7010d95af53176c2bfff1506e608f9d8f5357dc15a428ef403c29f1b3",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r18",
-        "E1.T2.r69",
-        "E1.T2.r70",
-        "E1.T2.r71",
-        "E1.T2.r72",
         "E1.T3.r4761",
         "E1.T3.r4762",
         "E1.T3.r4763",
@@ -148212,18 +148330,13 @@
       "id": "A23",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-normal_with_upward_spikes.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-normal_with_upward_spikes.png",
       "version": "sha256:46a52f7ab0c8badf0d68cf74fac097ef24adba1bab799a030e3cc55a5f997183",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
       },
       "shows": [
-        "E1.T1.r19",
-        "E1.T2.r73",
-        "E1.T2.r74",
-        "E1.T2.r75",
-        "E1.T2.r76",
         "E1.T3.r5041",
         "E1.T3.r5042",
         "E1.T3.r5043",
@@ -148511,7 +148624,7 @@
       "id": "A24",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Poisson_lambda_1.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Poisson_lambda_1.5.png",
       "version": "sha256:a2a793734eede01c126d0fb4180ac85188f4a01d68861dcbcf8ce7d8fa5c11a8",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -148519,9 +148632,6 @@
       },
       "shows": [
         "E1.T1.r20",
-        "E1.T2.r77",
-        "E1.T2.r78",
-        "E1.T2.r79",
         "E1.T3.r5321",
         "E1.T3.r5322",
         "E1.T3.r5323",
@@ -148739,7 +148849,7 @@
       "id": "A25",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Poisson_lambda_3.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Poisson_lambda_3.5.png",
       "version": "sha256:0c19cd859873f4ed5df51005212db8a4014cdff13fda9912cb3f9b7102af2218",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -148747,9 +148857,6 @@
       },
       "shows": [
         "E1.T1.r21",
-        "E1.T2.r80",
-        "E1.T2.r81",
-        "E1.T2.r82",
         "E1.T3.r5531",
         "E1.T3.r5532",
         "E1.T3.r5533",
@@ -148967,7 +149074,7 @@
       "id": "A26",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-Poisson_lambda_10.0.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-Poisson_lambda_10.0.png",
       "version": "sha256:aa180ab7c1cda415f985369df040c4a8e8247991f2845605ab4bc2c0e70e59dc",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -148975,9 +149082,6 @@
       },
       "shows": [
         "E1.T1.r22",
-        "E1.T2.r83",
-        "E1.T2.r84",
-        "E1.T2.r85",
         "E1.T3.r5741",
         "E1.T3.r5742",
         "E1.T3.r5743",
@@ -149195,7 +149299,7 @@
       "id": "A27",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_negative_binomial_mean_0.3.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_negative_binomial_mean_0.3.png",
       "version": "sha256:69b41c8f090ca12eb7a0c0aa8c672ee99857153a1a12f03c8d6dfda56125e54a",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -149203,9 +149307,6 @@
       },
       "shows": [
         "E1.T1.r23",
-        "E1.T2.r86",
-        "E1.T2.r87",
-        "E1.T2.r88",
         "E1.T3.r5951",
         "E1.T3.r5952",
         "E1.T3.r5953",
@@ -149423,7 +149524,7 @@
       "id": "A28",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_negative_binomial_mean_0.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_negative_binomial_mean_0.5.png",
       "version": "sha256:6be4c52b9860040451f850587fc7d3bc7789aecd4cac5f60f9881950d47f433d",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -149431,9 +149532,6 @@
       },
       "shows": [
         "E1.T1.r24",
-        "E1.T2.r89",
-        "E1.T2.r90",
-        "E1.T2.r91",
         "E1.T3.r6161",
         "E1.T3.r6162",
         "E1.T3.r6163",
@@ -149651,7 +149749,7 @@
       "id": "A29",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_negative_binomial_mean_0.6.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_negative_binomial_mean_0.6.png",
       "version": "sha256:af7934e909509cd9d0f02df2629f4387147fa74d5739f4711d3f9f3de1c9aa92",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -149659,9 +149757,6 @@
       },
       "shows": [
         "E1.T1.r25",
-        "E1.T2.r92",
-        "E1.T2.r93",
-        "E1.T2.r94",
         "E1.T3.r6371",
         "E1.T3.r6372",
         "E1.T3.r6373",
@@ -149879,7 +149974,7 @@
       "id": "A30",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_Poisson_lambda_0.3.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_Poisson_lambda_0.3.png",
       "version": "sha256:d55e1d88d5e3435737e8c33c984af72ccf67aa8583d29e2a0d04fbc7437ef8af",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -149887,9 +149982,6 @@
       },
       "shows": [
         "E1.T1.r26",
-        "E1.T2.r95",
-        "E1.T2.r96",
-        "E1.T2.r97",
         "E1.T3.r6581",
         "E1.T3.r6582",
         "E1.T3.r6583",
@@ -150107,7 +150199,7 @@
       "id": "A31",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_Poisson_lambda_0.5.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_Poisson_lambda_0.5.png",
       "version": "sha256:ffa3b0c3eba91e5f4cef9ac638b6e7414eef6db2c2bef7f5c1e03d1afd058799",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -150115,9 +150207,6 @@
       },
       "shows": [
         "E1.T1.r27",
-        "E1.T2.r98",
-        "E1.T2.r99",
-        "E1.T2.r100",
         "E1.T3.r6791",
         "E1.T3.r6792",
         "E1.T3.r6793",
@@ -150335,7 +150424,7 @@
       "id": "A32",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/RN1-intermittent_Poisson_lambda_0.65.png",
+      "uri": "https://entrylib.org/p/2026.000009/v4/files/files/figures/RN1-intermittent_Poisson_lambda_0.65.png",
       "version": "sha256:487765e98518126bc52fff9ceb073ad73697b0a3e0716c0c00e241dbfe0cb839",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -150343,9 +150432,6 @@
       },
       "shows": [
         "E1.T1.r28",
-        "E1.T2.r101",
-        "E1.T2.r102",
-        "E1.T2.r103",
         "E1.T3.r7001",
         "E1.T3.r7002",
         "E1.T3.r7003",
