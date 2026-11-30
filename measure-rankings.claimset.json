@@ -67,7 +67,7 @@
       "funding": [],
       "competing_interests": "Ivan Svetunkov runs EntryLib and wrote the review (entrylib:2026.000008) whose recommendations this study tests."
     },
-    "based_on": "entrylib:2026.000009@v4",
+    "based_on": "entrylib:2026.000009@v5",
     "sections": [
       {
         "title": "What each measure rewards",
@@ -101,7 +101,7 @@
         ]
       }
     ],
-    "correction_reason": "Seven figures summarise the study, one per measure: the forecast it ranks first over 1000 test sets of 6, 18, 100 and 1000 outcomes, on the continuous distributions (RMSE, MAE, MAPE, sMAPE) and on the counts (RMSE, MAE, sMAPE), drawn from the results run RN1 recorded; each is linked to its measure's preferred candidates (table T2), so that each claim shows the figures of the measures it is about. The 28 figures of single distributions are now linked to the spread of the choices (tables T1 and T3) and show with the claims about short test sets. No statement, value or result changes."
+    "correction_reason": "The four summary figures of the continuous distributions show the outcomes beside the choices: each distribution's density and boxplot on its group's value scale. Claim C5 cites the mean of the outcomes with upward spikes from table T1 (row r19) in place of RMSE's preferred candidate (table T2, row r73), which gives the same mean, so that it shows the sMAPE figure alone. No statement, value or result changes."
   },
   "contributors": [
     {
@@ -660,7 +660,7 @@
             "E1.T2.r68",
             "E1.T2.r72",
             "E1.T2.r76",
-            "E1.T2.r73"
+            "E1.T1.r19"
           ]
         }
       ],
@@ -142838,7 +142838,7 @@
       "kind": "figure",
       "function": "data_plot",
       "uri": "files/figures/summary_RMSE.png",
-      "version": "sha256:bb911708fe80690f57c305d32947d643eaeb6b73a9a4abfa4cc8cd9a309ffe0f",
+      "version": "sha256:84dac15932cfbd04ea8fd3e72e6ffafb9ea9436c2cd2276f8991f10f2c46f428",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
@@ -142864,14 +142864,14 @@
         "E1.T2.r69",
         "E1.T2.r73"
       ],
-      "description": "RMSE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+      "description": "RMSE on the 19 positive continuous distributions: beside the outcomes y (each distribution's density and boxplot, on its group's value scale), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. The choices are drawn from run RN1's recorded results, the outcomes from a sample of each distribution, by claimset-code/measure-rankings/plot_summary.py (commit f44642d)."
     },
     {
       "id": "A34",
       "kind": "figure",
       "function": "data_plot",
       "uri": "files/figures/summary_MAE.png",
-      "version": "sha256:4259e8b647bce90e53fb42afef4121c802498171ca592d61bd8b5bb067552abe",
+      "version": "sha256:1831f8292f8bc1ecdae5a9d6f33c0db36c7c9376941359ff3f7df29482ea6698",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
@@ -142897,14 +142897,14 @@
         "E1.T2.r70",
         "E1.T2.r74"
       ],
-      "description": "MAE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+      "description": "MAE on the 19 positive continuous distributions: beside the outcomes y (each distribution's density and boxplot, on its group's value scale), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. The choices are drawn from run RN1's recorded results, the outcomes from a sample of each distribution, by claimset-code/measure-rankings/plot_summary.py (commit f44642d)."
     },
     {
       "id": "A35",
       "kind": "figure",
       "function": "data_plot",
       "uri": "files/figures/summary_MAPE.png",
-      "version": "sha256:8d64c3388a5050eba12256e27e5661ffdec324944daa03900ba927040a821b60",
+      "version": "sha256:1ee0147f67efefd8cb383c476b2b7d0319d88ca184de7cc12eb97926ced5d87b",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
@@ -142930,14 +142930,14 @@
         "E1.T2.r71",
         "E1.T2.r75"
       ],
-      "description": "MAPE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+      "description": "MAPE on the 19 positive continuous distributions: beside the outcomes y (each distribution's density and boxplot, on its group's value scale), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. The choices are drawn from run RN1's recorded results, the outcomes from a sample of each distribution, by claimset-code/measure-rankings/plot_summary.py (commit f44642d)."
     },
     {
       "id": "A36",
       "kind": "figure",
       "function": "data_plot",
       "uri": "files/figures/summary_sMAPE.png",
-      "version": "sha256:21f1a01b9e688a3b27a2cccef7203922c76942a15d1177fb5293253edc00e3a1",
+      "version": "sha256:b5035d8752843ffb882c5111cfe17bb2ec5776405ba19595b151e167fef3cfdc",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
@@ -142963,13 +142963,13 @@
         "E1.T2.r72",
         "E1.T2.r76"
       ],
-      "description": "sMAPE on the 19 positive continuous distributions: the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, beside its preferred candidate (+), the mean and the median. Drawn from run RN1's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 557cef5)."
+      "description": "sMAPE on the 19 positive continuous distributions: beside the outcomes y (each distribution's density and boxplot, on its group's value scale), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. The choices are drawn from run RN1's recorded results, the outcomes from a sample of each distribution, by claimset-code/measure-rankings/plot_summary.py (commit f44642d)."
     },
     {
       "id": "A37",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/summary_counts_RMSE.png",
+      "uri": "https://entrylib.org/p/2026.000009/v5/files/files/figures/summary_counts_RMSE.png",
       "version": "sha256:25f013d07b0e49c48417484498f930aef879ef641e48d5523b66a760c1eaf5c3",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -142992,7 +142992,7 @@
       "id": "A38",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/summary_counts_MAE.png",
+      "uri": "https://entrylib.org/p/2026.000009/v5/files/files/figures/summary_counts_MAE.png",
       "version": "sha256:31643825259637e1d1a665313fb4b089e9854f35dbceadd80d22fff3880ced4a",
       "licence": "CC-BY-4.0",
       "availability": {
@@ -143015,7 +143015,7 @@
       "id": "A39",
       "kind": "figure",
       "function": "data_plot",
-      "uri": "files/figures/summary_counts_sMAPE.png",
+      "uri": "https://entrylib.org/p/2026.000009/v5/files/files/figures/summary_counts_sMAPE.png",
       "version": "sha256:3268dd126371d6703be9d3eca47b3e4437c3734fbf81050b202256145252feab",
       "licence": "CC-BY-4.0",
       "availability": {
