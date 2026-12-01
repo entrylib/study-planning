@@ -716,7 +716,7 @@
           "reference": "B6"
         }
       ],
-      "name": "sMAPE rewards the median, or a forecast close to it"
+      "name": "sMAPE rewards the weighted median"
     },
     {
       "id": "C6",
