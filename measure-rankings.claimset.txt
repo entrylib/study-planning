@@ -50,11 +50,12 @@ C4 "MAPE rewards a forecast below the median" [descriptive; principal; support: 
   supports B1, at Section 5 (Discussion); the beta-median in Section 1.3 (arXiv:0912.0902 numbering): Gneiting (2011) shows that MAPE is consistent for the median of order -1, which supports severe underforecasts compared with the mean or the median.
   supports B2: Kolassa (2020) shows that which point forecast has the lowest expected error depends on the error measure, so a measure rewards the forecast of the functional it is consistent for.
 C5 "sMAPE rewards the median, or a forecast close to it" [descriptive; principal; support: simulation E1 (E1.T2.r4, E1.T2.r8, E1.T2.r12, E1.T2.r16, E1.T2.r20, E1.T2.r24, E1.T2.r28, E1.T2.r32, E1.T2.r36, E1.T2.r40, E1.T2.r44, E1.T2.r48, E1.T2.r52, E1.T2.r56, E1.T2.r60, E1.T2.r64, E1.T2.r68, E1.T2.r72, E1.T2.r76, E1.T1.r19); uses C1; strength high (author); planning exploratory]
-  The [[D7:preferred candidate]] of [[D4:sMAPE]] is the median on lognormal and log-Laplace outcomes, and on the other positive continuous distributions studied it lies close to the median, at quantile levels from 0.494 to 0.52, and never at the mean.
+  The [[D7:preferred candidate]] of [[D4:sMAPE]] is the median on lognormal and log-Laplace outcomes, and on the other positive continuous distributions studied it lies close to the median, at quantile levels from 0.494 to 0.52, and never at the mean, as expected of the weighted median of the outcomes that minimises expected sMAPE ([[B6:Svetunkov, 2026]]).
   scope: data_type: fixed candidate point forecasts | conditions: positive continuous outcomes
   disputes_evidence claimset entrylib:2026.000008@v2#C6: C6 says sMAPE should not be the measure for point forecasts; its warrant W6 reasons that because sMAPE penalises a forecast below an outcome more than one above it (C33), it rewards forecasts that are too high. In expectation over the outcome's distribution it does not: it rewards the median or a forecast close to it.
   qualifies B3: Goodwin and Lawton (1999) show that, for the same outcome, sMAPE penalises a forecast below the outcome more heavily than a forecast above it.
   qualifies B4, at Section 2.2 (Measures based on percentage errors): Hyndman and Koehler (2006) state that sMAPE has a heavier penalty when forecasts are low than when they are high.
+  supports B6: Svetunkov (2026), C4: the forecast with the lowest expected sMAPE is a weighted median of the actuals, which is why the preferred candidate lies at or close to the median.
 == 2. Counts and intermittent counts
 C6 "sMAPE on counts: zero, or the median of the non-zero outcomes" [descriptive; principal; support: simulation E1 (E1.T2.r79, E1.T2.r82, E1.T2.r85, E1.T2.r88, E1.T2.r91, E1.T2.r94, E1.T2.r97, E1.T2.r100, E1.T2.r103, E1.T1.r20); uses C1; strength high (author); planning exploratory]
   On counts, the [[D7:preferred candidate]] of [[D4:sMAPE]] is zero when more than half the outcomes are zero. In the three count distributions studied with fewer than half zeros (Poisson with means 1.5, 3.5 and 10), it is the median of the non-zero outcomes (2, 3 and 10), which for the mean 1.5 lies above the mean.
@@ -10388,3 +10389,4 @@ B2 10.1016/j.ijforecast.2019.02.017 (doi)
 B3 10.1016/S0169-2070(99)00007-2 (doi)
 B4 10.1016/j.ijforecast.2006.03.001 (doi)
 B5 10.1016/j.ijforecast.2015.12.004 (doi)
+B6 entrylib:2026.000013@v5#C4 (claimset)

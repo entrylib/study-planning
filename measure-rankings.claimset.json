@@ -632,7 +632,7 @@
     },
     {
       "id": "C5",
-      "statement": "The [[D7:preferred candidate]] of [[D4:sMAPE]] is the median on lognormal and log-Laplace outcomes, and on the other positive continuous distributions studied it lies close to the median, at quantile levels from 0.494 to 0.52, and never at the mean.",
+      "statement": "The [[D7:preferred candidate]] of [[D4:sMAPE]] is the median on lognormal and log-Laplace outcomes, and on the other positive continuous distributions studied it lies close to the median, at quantile levels from 0.494 to 0.52, and never at the mean, as expected of the weighted median of the outcomes that minimises expected sMAPE ([[B6:Svetunkov, 2026]]).",
       "type": "descriptive",
       "role": "principal",
       "novelty": "no_prior_found",
@@ -709,6 +709,11 @@
           "reference": "B4",
           "locator": "Section 2.2 (Measures based on percentage errors)",
           "note": "Hyndman and Koehler (2006) state that sMAPE has a heavier penalty when forecasts are low than when they are high."
+        },
+        {
+          "type": "supports",
+          "note": "Svetunkov (2026), C4: the forecast with the lowest expected sMAPE is a weighted median of the actuals, which is why the preferred candidate lies at or close to the median.",
+          "reference": "B6"
         }
       ],
       "name": "sMAPE rewards the median, or a forecast close to it"
@@ -150671,6 +150676,11 @@
       "id": "B5",
       "target": "10.1016/j.ijforecast.2015.12.004",
       "id_type": "doi"
+    },
+    {
+      "id": "B6",
+      "target": "entrylib:2026.000013@v5#C4",
+      "id_type": "claimset"
     }
   ],
   "open_questions": [
