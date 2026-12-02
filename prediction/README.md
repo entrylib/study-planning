@@ -7,7 +7,7 @@ by entry; no study needs every entry.
 | Guide | What it covers | Status |
 |---|---|---|
 | [design-forecasting.md](design-forecasting.md) | time series: the decision, the split, rolling origin, horizons, benchmarks, data sets, tuning, seeds, reporting | draft, v0.1 |
-| [evaluation.md](evaluation.md) | what each kind of prediction is scored by; aggregation over series; comparing many methods | draft, v0.7 |
+| [evaluation.md](evaluation.md) | what each kind of prediction is scored by; aggregation over series; comparing many methods | draft, v0.8 |
 | design-cross-sectional.md | regression and classification: cross-validation, grouping, stratification, leakage | wanted |
 
 ## Routes

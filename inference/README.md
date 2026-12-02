@@ -6,8 +6,8 @@ entry.
 
 | Guide | What it covers | Status |
 |---|---|---|
-| [design.md](design.md) | before the data: the estimand, preregistration, simulation studies | draft, v0.3 |
-| [analysis.md](analysis.md) | the significance level, effect sizes, claims of no difference, multiple tests, reporting | draft, v0.4 |
+| [design.md](design.md) | before the data: the estimand, preregistration, simulation studies | draft, v0.4 |
+| [analysis.md](analysis.md) | the significance level, effect sizes, claims of no difference, multiple tests, reporting | draft, v0.5 |
 
 ## Routes
 
