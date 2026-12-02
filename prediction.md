@@ -1,6 +1,6 @@
 # Prediction: forecasting, regression and classification
 
-Version 0.4 (draft, to be reviewed by someone who works in the field) · 2026-11-13
+Version 0.5 (draft, to be reviewed by someone who works in the field) · 2026-12-02
 
 For any study that evaluates predictions: point forecasts, quantiles, intervals or whole predictive distributions, of
 time series, of a regression's outcome, or of a class.
@@ -24,11 +24,18 @@ method predict?** The measures follow from the answer.
   scaled by the in-sample one-step naive RMSE, as in the M5 competition; [M5 guide 2020](https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf); [Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013)), or the RMSE relative to a
   benchmark method (see [aggregation](#aggregation)).
 - **Why:** squared error is consistent for the mean ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)).
-- **Avoid:** MAE and MASE as the main measure: they are consistent for the median and reward median forecasts
-  ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)). MAPE: it is consistent for the median of order −1, which lies below the median for positive outcomes, so
-  it rewards forecasts that are too low ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)). sMAPE: for the same outcome it penalises low forecasts more heavily than high ones, so it
-  rewards forecasts that are too high ([Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Goodwin and Lawton 1999](https://doi.org/10.1016/S0169-2070%2899%2900007-2)), and it is undefined when actual and forecast are both zero.
-- **References:** [Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138); [M5 guide 2020](https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf); [Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013); [Goodwin and Lawton 1999](https://doi.org/10.1016/S0169-2070%2899%2900007-2); [Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Hyndman and Khandakar 2008](https://doi.org/10.18637/jss.v027.i03); [Hyndman and Athanasopoulos 2018](https://otexts.com/fpp2/transformations.html).
+- **Avoid:**
+  - MAE and MASE as the main measure: they are consistent for the median and reward median forecasts
+    ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)).
+  - MAPE: it is consistent for the median of order −1, which lies below the median for positive outcomes, so it
+    rewards forecasts that are too low ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)).
+  - sMAPE: for the same outcome it penalises a forecast too low by a given amount, in the outcome's units, more
+    heavily than one too high by the same amount, so for errors of equal size it rewards forecasts that are too high
+    ([Goodwin and Lawton 1999](https://doi.org/10.1016/S0169-2070%2899%2900007-2); [Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001)); over the
+    outcome's distribution it rewards a weighted median of the outcome, which for positive outcomes with one peak lies
+    close to the median ([Svetunkov 2026a](https://entrylib.org/p/2026.000009); [Svetunkov 2026b](https://entrylib.org/p/2026.000013)), and it is
+    undefined when actual and forecast are both zero.
+- **References:** [Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138); [M5 guide 2020](https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf); [Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013); [Goodwin and Lawton 1999](https://doi.org/10.1016/S0169-2070%2899%2900007-2); [Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Svetunkov 2026a](https://entrylib.org/p/2026.000009); [Svetunkov 2026b](https://entrylib.org/p/2026.000013); [Hyndman and Khandakar 2008](https://doi.org/10.18637/jss.v027.i03); [Hyndman and Athanasopoulos 2018](https://otexts.com/fpp2/transformations.html).
 
 ## median-forecasts
 
@@ -36,9 +43,10 @@ method predict?** The measures follow from the answer.
   adjustment), or the study's question is about typical errors with equal weight for over- and under-forecasting.
 - **Default:** absolute-error measures: MAE. Across series on different scales: MASE ([Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001)).
 - **Why:** absolute error is consistent for the median ([Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138)).
-- **Avoid:** with intermittent data (many zeros), the median can be zero, and absolute-error measures then reward a
-  forecast of zero for every period ([Kolassa 2016](https://doi.org/10.1016/j.ijforecast.2015.12.004)); the M5 competition chose a squared-error measure for this reason
-  ([Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013)). Evaluate the mean or the whole distribution as well.
+- **Avoid:**
+  - With intermittent data (many zeros), the median can be zero, and absolute-error measures then reward a forecast
+    of zero for every period ([Kolassa 2016](https://doi.org/10.1016/j.ijforecast.2015.12.004)); the M5 competition chose a squared-error measure for this reason
+    ([Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013)). Evaluate the mean or the whole distribution as well.
 - **References:** [Gneiting 2011](https://doi.org/10.1198/jasa.2011.r10138); [Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Kolassa 2016](https://doi.org/10.1016/j.ijforecast.2015.12.004); [Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013).
 
 ## quantile-forecasts
@@ -76,10 +84,11 @@ method predict?** The measures follow from the answer.
 - **When:** classifiers that give probabilities of classes.
 - **Default:** a proper scoring rule: log loss, or the Brier score. Report calibration (a reliability diagram).
 - **Why:** proper scoring rules reward the true probabilities ([Brier 1950](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2); [Gneiting and Raftery 2007](https://doi.org/10.1198/016214506000001437)).
-- **Avoid:** accuracy, unless the predictions are labels, the costs of errors are equal and the classes balanced. AUC,
-  which measures how well cases are ranked, not whether the probabilities are right; it also weighs the costs of
-  errors differently for different classifiers ([Hand 2009](https://doi.org/10.1007/s10994-009-5119-5)). With rare classes, the precision-recall curve can say more
-  than the ROC curve ([Saito and Rehmsmeier 2015](https://doi.org/10.1371/journal.pone.0118432)).
+- **Avoid:**
+  - Accuracy, unless the predictions are labels, the costs of errors are equal and the classes balanced.
+  - AUC, which measures how well cases are ranked, not whether the probabilities are right; it also weighs the costs
+    of errors differently for different classifiers ([Hand 2009](https://doi.org/10.1007/s10994-009-5119-5)). With rare classes, the precision-recall curve can say
+    more than the ROC curve ([Saito and Rehmsmeier 2015](https://doi.org/10.1371/journal.pone.0118432)).
 - **References:** [Brier 1950](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2); [Gneiting and Raftery 2007](https://doi.org/10.1198/016214506000001437); [Hand 2009](https://doi.org/10.1007/s10994-009-5119-5); [Saito and Rehmsmeier 2015](https://doi.org/10.1371/journal.pone.0118432).
 
 ## same-target
@@ -102,8 +111,9 @@ method predict?** The measures follow from the answer.
 - **Why:** scale-dependent measures should not be compared across data sets on different scales, and scaled errors
   make series comparable ([Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001)). A scaled measure "can be effectively used to compare forecasts across series with
   different scales" ([M5 guide 2020](https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf)). Dividing by a quantity that does not depend on the forecasts keeps the measure's target.
-- **Avoid:** summing or averaging RMSE, MAE, pinball losses or interval scores over series as they are: the series
-  with the largest values dominate the result ([Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Athanasopoulos and Kourentzes 2023](https://doi.org/10.1016/j.ijforecast.2022.08.003)).
+- **Avoid:**
+  - Summing or averaging RMSE, MAE, pinball losses or interval scores over series as they are: the series with the
+    largest values dominate the result ([Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Athanasopoulos and Kourentzes 2023](https://doi.org/10.1016/j.ijforecast.2022.08.003)).
 - **References:** [Hyndman and Koehler 2006](https://doi.org/10.1016/j.ijforecast.2006.03.001); [Athanasopoulos and Kourentzes 2023](https://doi.org/10.1016/j.ijforecast.2022.08.003); [M5 guide 2020](https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf); [Makridakis, Spiliotis and Assimakopoulos 2022a](https://doi.org/10.1016/j.ijforecast.2021.11.013); [Makridakis et al. 2022b](https://doi.org/10.1016/j.ijforecast.2021.10.009); [Makridakis, Spiliotis and Assimakopoulos 2020](https://doi.org/10.1016/j.ijforecast.2019.04.014).
 
 ## many-series
@@ -172,6 +182,10 @@ method predict?** The measures follow from the answer.
 - Saito, T., and Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when
   evaluating binary classifiers on imbalanced datasets. *PLoS ONE*, 10(3), e0118432.
   [doi:10.1371/journal.pone.0118432](https://doi.org/10.1371/journal.pone.0118432)
+- Svetunkov, I. (2026a). Which forecast does each error measure reward? A simulation study of the functionals
+  targeted by RMSE, MAE, MAPE and sMAPE. *EntryLib*. [entrylib:2026.000009](https://entrylib.org/p/2026.000009)
+- Svetunkov, I. (2026b). What does sMAPE reward? An analytical and simulation study. *EntryLib*.
+  [entrylib:2026.000013](https://entrylib.org/p/2026.000013)
 
 ## Versions
 
@@ -188,3 +202,7 @@ method predict?** The measures follow from the answer.
   M4 competition); many series: aggregates of a scaled measure (mean, median and quartiles) summarise accuracy, and
   rank tests tell whether methods that perform similarly differ. The M4 paper was checked by its record and by
   others' accounts of it only: its full text could not be reached.
+- **0.5** (2026-12-02): sMAPE is still to be avoided, said more precisely: it rewards forecasts that are too high for
+  errors of equal size in the outcome's units, while over the outcome's distribution it rewards a weighted median,
+  close to the median for positive outcomes with one peak (Svetunkov 2026a, 2026b). Each entry's *Avoid* is a list,
+  one item per measure or practice.
