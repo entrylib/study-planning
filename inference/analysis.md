@@ -1,6 +1,6 @@
 # Inference: analysis
 
-Version 0.3 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.4 (draft, to be reviewed by someone who works in the field) · 2026-12-02
 
 How a comparison or an effect is tested and reported, for studies that compare conditions, methods or groups, or
 estimate an effect. The routes are in [README.md](README.md).
@@ -40,6 +40,18 @@ for, not the one that turned out convenient.
 - **Why:** without a correction, the chance of a false claim grows with the number of tests; a correction chosen
   after the results are seen can be chosen to fit them ([Nosek et al. 2018](https://doi.org/10.1073/pnas.1708274114)).
 - **References:** [Holm 1979](https://www.jstor.org/stable/4615733); [Benjamini and Hochberg 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x); [Benjamini and Yekutieli 2001](https://doi.org/10.1214/aos/1013699998).
+
+## significance-level
+
+- **When:** a test decides a claim.
+- **Default:** the person who supervises the study chooses the significance level, with its reason, before any data
+  are analysed; the agent asks for it and records it in the plan, and never chooses it itself. It is not changed after
+  the results are seen. Justify the level for the study (the costs of the two kinds of error, the sample size) rather
+  than taking 0.05 by default ([Maier and Lakens 2022](https://doi.org/10.1177/25152459221080396)).
+- **Why:** the default of 0.05 is often not the best choice, and a level can be justified by balancing the errors of
+  both kinds or by lowering it as the sample grows ([Maier and Lakens 2022](https://doi.org/10.1177/25152459221080396)); a level chosen after the results are seen can be chosen to
+  fit them ([Nosek et al. 2018](https://doi.org/10.1073/pnas.1708274114)).
+- **References:** [Maier and Lakens 2022](https://doi.org/10.1177/25152459221080396); [Nosek et al. 2018](https://doi.org/10.1073/pnas.1708274114).
 
 ## reporting
 
@@ -82,6 +94,8 @@ for, not the one that turned out convenient.
 - Lundberg, I., Johnson, R., and Stewart, B. M. (2021). What is your estimand? Defining the target quantity connects
   statistical evidence to theory. *American Sociological Review*, 86(3), 532–565.
   [doi:10.1177/00031224211004187](https://doi.org/10.1177/00031224211004187)
+- Maier, M., and Lakens, D. (2022). Justify your alpha: a primer on two practical approaches. *Advances in Methods and
+  Practices in Psychological Science*, 5(2). [doi:10.1177/25152459221080396](https://doi.org/10.1177/25152459221080396)
 - Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods.
   *Statistics in Medicine*, 38(11), 2074–2102. [doi:10.1002/sim.8086](https://doi.org/10.1002/sim.8086)
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
@@ -99,3 +113,5 @@ for, not the one that turned out convenient.
   CONSORT 2025 replaces CONSORT 2010; Benjamini–Hochberg states its dependence condition; the effect-size, no-difference,
   multiple-tests, preregistration and precedent entries gain the references for what they say.
 - **0.3** (2026-12-02): split from experiments.md: effect sizes, no difference, multiple tests, reporting and precedent; unchanged.
+- **0.4** (2026-12-02): a new entry, significance-level: the person who supervises sets the level, with its
+  reason, before the data are analysed (Maier and Lakens 2022).

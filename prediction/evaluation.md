@@ -1,6 +1,6 @@
 # Prediction: evaluation
 
-Version 0.6 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.7 (draft, to be reviewed by someone who works in the field) · 2026-12-02
 
 What each kind of prediction is scored by: point forecasts, quantiles, intervals, whole predictive distributions and
 class probabilities, of time series, of a regression's outcome or of a class. The routes for each kind of study are in
@@ -125,10 +125,12 @@ method predict?** The measures follow from the answer.
   aggregates are close differ significantly, test their ranks on each series: a Friedman test with Nemenyi post-hoc
   comparisons ([Demšar 2006](https://jmlr.org/papers/v7/demsar06a.html)), or multiple comparisons with the best (MCB), as in the statistical analysis of the M3
   competition ([Koning et al. 2005](https://doi.org/10.1016/j.ijforecast.2004.10.003)). For two methods on one long series, the Diebold–Mariano test ([Diebold and Mariano 1995](https://doi.org/10.1080/07350015.1995.10524599)).
+  Implementations: in R, tsutils (`nemenyi()`) and greybox (`rmcb()`); in Python, greybox (`rmcb()`), scikit-posthocs
+  (`posthoc_nemenyi_friedman()`; [Terpilowski 2019](https://doi.org/10.21105/joss.01169)) and autorank ([Herbold 2020](https://doi.org/10.21105/joss.02173)).
 - **Why:** a mean over many series is sensitive to a few outlying ones ([Demšar 2006](https://jmlr.org/papers/v7/demsar06a.html)), and the median and quartiles show what
   it hides. When methods perform very similarly, their aggregates cannot say whether the difference is more than
   chance; rank-based tests can, and they do not assume the errors are comparable across series ([Demšar 2006](https://jmlr.org/papers/v7/demsar06a.html)).
-- **References:** [Demšar 2006](https://jmlr.org/papers/v7/demsar06a.html); [Koning et al. 2005](https://doi.org/10.1016/j.ijforecast.2004.10.003); [Diebold and Mariano 1995](https://doi.org/10.1080/07350015.1995.10524599).
+- **References:** [Demšar 2006](https://jmlr.org/papers/v7/demsar06a.html); [Koning et al. 2005](https://doi.org/10.1016/j.ijforecast.2004.10.003); [Diebold and Mariano 1995](https://doi.org/10.1080/07350015.1995.10524599); [Terpilowski 2019](https://doi.org/10.21105/joss.01169); [Herbold 2020](https://doi.org/10.21105/joss.02173).
 
 ## precedent
 
@@ -159,6 +161,8 @@ method predict?** The measures follow from the answer.
   Forecasting*, 15(4), 405–408. [doi:10.1016/S0169-2070(99)00007-2](https://doi.org/10.1016/S0169-2070%2899%2900007-2)
 - Hand, D. J. (2009). Measuring classifier performance: a coherent alternative to the area under the ROC curve.
   *Machine Learning*, 77(1), 103–123. [doi:10.1007/s10994-009-5119-5](https://doi.org/10.1007/s10994-009-5119-5)
+- Herbold, S. (2020). Autorank: a Python package for automated ranking of classifiers. *Journal of Open Source
+  Software*, 5(48), 2173. [doi:10.21105/joss.02173](https://doi.org/10.21105/joss.02173)
 - Hyndman, R. J., and Koehler, A. B. (2006). Another look at measures of forecast accuracy. *International Journal
   of Forecasting*, 22(4), 679–688. [doi:10.1016/j.ijforecast.2006.03.001](https://doi.org/10.1016/j.ijforecast.2006.03.001)
 - Hyndman, R. J., and Khandakar, Y. (2008). Automatic time series forecasting: the forecast package for R. *Journal of
@@ -187,6 +191,8 @@ method predict?** The measures follow from the answer.
   targeted by RMSE, MAE, MAPE and sMAPE. *EntryLib*. [entrylib:2026.000009](https://entrylib.org/p/2026.000009)
 - Svetunkov, I. (2026b). What does sMAPE reward? An analytical and simulation study. *EntryLib*.
   [entrylib:2026.000013](https://entrylib.org/p/2026.000013)
+- Terpilowski, M. A. (2019). scikit-posthocs: pairwise multiple comparison tests in Python. *Journal of Open Source
+  Software*, 4(36), 1169. [doi:10.21105/joss.01169](https://doi.org/10.21105/joss.01169)
 
 ## Versions
 
@@ -208,3 +214,5 @@ method predict?** The measures follow from the answer.
   close to the median for positive outcomes with one peak (Svetunkov 2026a, 2026b). Each entry's *Avoid* is a list,
   one item per measure or practice.
 - **0.6** (2026-12-02): moved to prediction/evaluation.md, unchanged; prediction/README.md routes each kind of study to its entries.
+- **0.7** (2026-12-02): many-series names implementations of the rank tests (tsutils, greybox, scikit-posthocs,
+  autorank).
