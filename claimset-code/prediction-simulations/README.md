@@ -1,7 +1,7 @@
 # Code of the study prediction-simulations
 
 Simulations testing what point forecasts RMSE, MAE, MAPE and sMAPE favour, for the claims of the guide
-`prediction.md` (claimset `entrylib:2026.000008`). The study's lab record is on the branch
+`prediction/evaluation.md` (claimset `entrylib:2026.000008`). The study's lab record is on the branch
 `claimset/prediction-simulations`; this code is run from the repository's root under that record
 (`claimset lab run --plan …`).
 
