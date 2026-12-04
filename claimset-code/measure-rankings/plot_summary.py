@@ -65,10 +65,19 @@ def load(run):
             one[(r["variable"].split()[0], c["setting"])] = r["value"]
         elif r["variable"] in ("quantile level of the preferred candidate", "value of the preferred candidate"):
             one[(r["variable"].split()[0], c["setting"], c["measure"])] = r["value"]
+        elif r["variable"] == "outcomes at or below zero":
+            one[("nonpositive", c["setting"])] = r["value"]
     ch = {}
     for r in csv.DictReader(gzip.open(os.path.join(run, "selection_shares.csv.gz"), "rt")):
         ch.setdefault((r["setting"], r["measure"], int(r["test-set size"])), []).append(
             (float(r["value"]), float(r["quantile level"]), float(r["share"]), int(r["test sets"])))
+    drawn = {}                                         # outcomes drawn per setting: test sets times n, over every n
+    for (nm, m, n), rows in ch.items():
+        if m == "RMSE":
+            drawn[nm] = drawn.get(nm, 0) + rows[0][3] * n
+    for nm, k in drawn.items():                        # P(Y <= 0), the quantile level of the forecast 0
+        if ("nonpositive", nm) in one:
+            one[("p0", nm)] = one[("nonpositive", nm)] / k
     return one, ch
 
 
@@ -174,6 +183,7 @@ def outcomes(sax, names, gname):
 
 
 def continuous(one, ch, m, out):
+    zero = False
     nrows = [len(n) for _, n in CONTINUOUS]
     fig, axes = plt.subplots(len(CONTINUOUS), 1 + len(SIZES), figsize=(14, 0.36 * sum(nrows) + 3.6), facecolor=SURFACE,
                              gridspec_kw={"height_ratios": nrows, "hspace": 0.38, "wspace": 0.22, "left": 0.155,
@@ -200,8 +210,12 @@ def continuous(one, ch, m, out):
                     ax.plot([x[0]], [yy], marker="|", color=FILL, ms=10, mew=3)
                 ax.scatter([one[("quantile", nm, "RMSE")]], [yy], s=150, facecolor="none", edgecolor=INK, lw=1.1,
                            zorder=5)
-                if ("quantile", nm, m) in one:                 # no preferred candidate where every score is infinite
+                if ("quantile", nm, m) in one:
                     ax.scatter([one[("quantile", nm, m)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4)
+                elif ("p0", nm) in one:                        # every candidate's score is infinite: the target is
+                    zero = True                                # the forecast 0, at its quantile level P(Y <= 0)
+                    ax.scatter([one[("p0", nm)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4,
+                               clip_on=False)
             ax.set_xlim(0, 1)
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
             ax.set_yticks([])
@@ -218,7 +232,9 @@ def continuous(one, ch, m, out):
          plt.Line2D([], [], color=MEDIAN, ls="--", lw=1.1)]
     fig.legend(h, ["the distribution of the outcomes y (box: quartiles and median; whiskers: 5th and 95th percentiles; "
                    "ticks: outcomes beyond them)", f"the forecasts {m} ranks first over the 1000 test sets",
-                   f"{m}'s preferred forecast (lowest expected {m})", "the mean", "the median"],
+                   f"{m}'s preferred forecast (lowest expected {m})" + (
+                       "; the forecast 0 where every other forecast's is infinite" if zero else ""),
+                   "the mean", "the median"],
                loc="upper left", bbox_to_anchor=(0.01, 0.955), ncol=3, fontsize=7.5, frameon=False)
     fig.suptitle(f"{m}: the forecast it ranks first over 1000 test sets of n outcomes, on each {WHAT}",
                  fontsize=10, color=INK, x=0.01, ha="left")
