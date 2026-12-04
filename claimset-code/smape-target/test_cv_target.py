@@ -42,6 +42,14 @@ class TestUniformOnZeroToTwiceTheMean(unittest.TestCase):
             pos = ct.expected_smape(UNIFORM, cv, f, part="positive")
             self.assertAlmostEqual(full - pos, p0, delta=1e-12)
 
+    def test_no_actual_at_or_below_zero_when_the_support_is_positive(self):
+        for cv in (0.01, 0.1, 0.5):                    # -1/cv below -sqrt(3): the uniform is positive
+            self.assertEqual(ct.p_nonpositive(UNIFORM, cv), 0.0)
+            for f in (50.0, 100.0):
+                full = ct.expected_smape(UNIFORM, cv, f)
+                pos = ct.expected_smape(UNIFORM, cv, f, part="positive")
+                self.assertAlmostEqual(full - pos, 0.0, delta=1e-12)
+
     def test_the_test_set_minimiser_takes_either_sign(self):
         y = np.array([-5.0, -4.0, -3.0, 1.0])
         f, positive = ct._test_set_minimiser(y)

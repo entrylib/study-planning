@@ -67,7 +67,7 @@ SHAPES = (
           lambda g, s: g.standard_normal(s)),
     Shape("Laplace", lambda z: np.exp(-np.abs(z) / B_LAPLACE) / (2 * B_LAPLACE), -28.0, 28.0, (0.0,),
           lambda g, s: g.laplace(0.0, B_LAPLACE, s)),
-    Shape("uniform", lambda z: np.full(np.shape(z), 1.0 / (2 * SQ3)), -SQ3, SQ3, (),
+    Shape("uniform", lambda z: np.where(np.abs(z) <= SQ3, 1.0 / (2 * SQ3), 0.0), -SQ3, SQ3, (),
           lambda g, s: g.uniform(-SQ3, SQ3, s)),
 )
 
@@ -101,8 +101,11 @@ def G(shape, cv, t):
 
 
 def p_nonpositive(shape, cv):
-    """P(Y <= 0) = P(Z <= -1/CV)."""
-    return sum(_gauss(shape.pdf, a, b) for a, b in _pieces(shape, shape.lo, min(shape.hi, -1.0 / cv), ()))
+    """P(Y <= 0) = P(Z <= -1/CV); 0 when -1/CV lies below the support (an empty interval is never reversed)."""
+    hi = min(shape.hi, -1.0 / cv)
+    if hi <= shape.lo:
+        return 0.0
+    return sum(_gauss(shape.pdf, a, b) for a, b in _pieces(shape, shape.lo, hi, ()))
 
 
 def expected_smape(shape, cv, f, mu=MU, part="all"):
