@@ -1,0 +1,5 @@
+At f = 0.5: weight below = 0.1931, weight above = 0.2388
+Population sMAPE target (weighted median): 0.5562
+Direct minimiser of expected sMAPE:      0.5559
+Median of log(y): -0.6931 -> median 0.5; mean of log(y) = -1, i.e. log(y) is skewed left
+Sample minimisers, n = 1000, 2000 samples: mean 0.5559, sd 0.0169, 95% range 0.523 to 0.588
