@@ -1,0 +1,78 @@
+distribution,n,relative efficiency by simulation
+lognormal sigma 0.5,6,0.6094691780740055
+lognormal sigma 0.5,12,0.7124502412929912
+lognormal sigma 0.5,24,0.7731250289251569
+lognormal sigma 0.5,48,0.8438058039200204
+lognormal sigma 0.5,100,0.8719193740848733
+lognormal sigma 0.5,250,0.8879758260964666
+lognormal sigma 0.5,1000,0.8825623402818635
+lognormal sigma 1.0,6,0.5989864793377225
+lognormal sigma 1.0,12,0.6501261800974907
+lognormal sigma 1.0,24,0.6753422046786354
+lognormal sigma 1.0,48,0.6601051004749213
+lognormal sigma 1.0,100,0.6731428468288219
+lognormal sigma 1.0,250,0.652261361668738
+lognormal sigma 1.0,1000,0.668610364396697
+lognormal sigma 2.0,6,0.47431712198422427
+lognormal sigma 2.0,12,0.4438573848039858
+lognormal sigma 2.0,24,0.40777425408668105
+lognormal sigma 2.0,48,0.3481280796207997
+lognormal sigma 2.0,100,0.33079356362827345
+lognormal sigma 2.0,250,0.3370508005270425
+lognormal sigma 2.0,1000,0.3155027062963237
+log-Laplace scale 0.25,6,0.7192389104677442
+log-Laplace scale 0.25,12,0.8157712770852981
+log-Laplace scale 0.25,24,0.9091361735503977
+log-Laplace scale 0.25,48,0.957145950416318
+log-Laplace scale 0.25,100,0.9793680452454038
+log-Laplace scale 0.25,250,0.9931970791214756
+log-Laplace scale 0.25,1000,0.992814221343025
+log-Laplace scale 0.5,6,0.712060856168443
+log-Laplace scale 0.5,12,0.849428039408709
+log-Laplace scale 0.5,24,0.914416658684245
+log-Laplace scale 0.5,48,0.9315801500410061
+log-Laplace scale 0.5,100,0.9406589300618119
+log-Laplace scale 0.5,250,0.9643317534999716
+log-Laplace scale 0.5,1000,0.9698357596390649
+log-Laplace scale 1.0,6,0.695822639165303
+log-Laplace scale 1.0,12,0.7111062470856617
+log-Laplace scale 1.0,24,0.7749286940884068
+log-Laplace scale 1.0,48,0.7936547663265505
+log-Laplace scale 1.0,100,0.8210405339958449
+log-Laplace scale 1.0,250,0.8208143823463174
+log-Laplace scale 1.0,1000,0.8764810220033444
+log-uniform half-width 0.5,6,0.5361224037184886
+log-uniform half-width 0.5,12,0.6438868422458425
+log-uniform half-width 0.5,24,0.729715141210662
+log-uniform half-width 0.5,48,0.7961080470901922
+log-uniform half-width 0.5,100,0.846586967764779
+log-uniform half-width 0.5,250,0.9084870911516875
+log-uniform half-width 0.5,1000,0.9165638707317929
+log-uniform half-width 1.0,6,0.5420761278663238
+log-uniform half-width 1.0,12,0.6588537309266316
+log-uniform half-width 1.0,24,0.717377260434831
+log-uniform half-width 1.0,48,0.7315002421819922
+log-uniform half-width 1.0,100,0.7232846782961598
+log-uniform half-width 1.0,250,0.7286536591544294
+log-uniform half-width 1.0,1000,0.7240441608344047
+log-uniform half-width 2.0,6,0.5435970822771369
+log-uniform half-width 2.0,12,0.48454618334337746
+log-uniform half-width 2.0,24,0.4260163112152097
+log-uniform half-width 2.0,48,0.3717347285092219
+log-uniform half-width 2.0,100,0.33049192135652306
+log-uniform half-width 2.0,250,0.2995494268718967
+log-uniform half-width 2.0,1000,0.2912970306433581
+log generalised normal power 0.5 spread 1.0,6,0.44156580590715755
+log generalised normal power 0.5 spread 1.0,12,0.5383374904657132
+log generalised normal power 0.5 spread 1.0,24,0.6599869253549794
+log generalised normal power 0.5 spread 1.0,48,0.7638351612768174
+log generalised normal power 0.5 spread 1.0,100,1.015003840700475
+log generalised normal power 0.5 spread 1.0,250,1.2174459206570911
+log generalised normal power 0.5 spread 1.0,1000,1.4556284981891716
+normal mixture q 0.5 sd 0.05 and 1.0,6,0.7963121718533082
+normal mixture q 0.5 sd 0.05 and 1.0,12,1.1515554509873625
+normal mixture q 0.5 sd 0.05 and 1.0,24,1.1491995835425057
+normal mixture q 0.5 sd 0.05 and 1.0,48,1.0999347631597054
+normal mixture q 0.5 sd 0.05 and 1.0,100,1.1340516889799825
+normal mixture q 0.5 sd 0.05 and 1.0,250,1.1085539474658086
+normal mixture q 0.5 sd 0.05 and 1.0,1000,1.1129249173378146

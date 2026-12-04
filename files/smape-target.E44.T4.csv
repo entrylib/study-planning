@@ -1,0 +1,74 @@
+distribution,measure,asymptotic variance by formula
+lognormal sigma 0.5,RMSE,0.2840254166877414
+lognormal sigma 0.5,MAE,0.39269908169872414
+lognormal sigma 0.5,MAPE,0.5042356020110977
+lognormal sigma 0.5,sMAPE,0.442201743523418
+lognormal sigma 1.0,RMSE,1.7182818284590438
+lognormal sigma 1.0,MAE,1.5707963267948966
+lognormal sigma 1.0,MAPE,4.269867111336783
+lognormal sigma 1.0,sMAPE,2.3796998592818697
+lognormal sigma 2.0,RMSE,53.59815003314421
+lognormal sigma 2.0,MAE,6.283185307179586
+lognormal sigma 2.0,MAPE,343.05029408743815
+lognormal sigma 2.0,sMAPE,20.444429893973894
+log-Laplace scale 0.25,RMSE,0.17187499818857632
+log-Laplace scale 0.25,MAE,0.0625
+log-Laplace scale 0.25,MAPE,0.13020833313203356
+log-Laplace scale 0.25,sMAPE,0.06269270394034163
+log-Laplace scale 0.5,MAE,0.25
+log-Laplace scale 0.5,sMAPE,0.2560191294784749
+log-Laplace scale 1.0,MAE,1.0
+log-Laplace scale 1.0,sMAPE,1.116894140027178
+log-uniform half-width 0.5,RMSE,0.08197670686932668
+log-uniform half-width 0.5,MAE,0.25
+log-uniform half-width 0.5,MAPE,0.2310585786300049
+log-uniform half-width 0.5,sMAPE,0.2716318679682326
+log-uniform half-width 1.0,RMSE,0.3130352854993317
+log-uniform half-width 1.0,MAE,1.0
+log-uniform half-width 1.0,MAPE,0.7615941559557646
+log-uniform half-width 1.0,sMAPE,1.3879441970703708
+log-uniform half-width 2.0,RMSE,1.0746294414550959
+log-uniform half-width 2.0,MAE,4.0
+log-uniform half-width 2.0,MAPE,1.9280551601516336
+log-uniform half-width 2.0,sMAPE,13.932452942838614
+gamma shape 20,RMSE,0.050000000000000044
+gamma shape 20,MAE,0.07964046953918051
+gamma shape 20,MAPE,0.08855437984730982
+gamma shape 20,sMAPE,0.08162699397316751
+gamma shape 5,RMSE,0.19999999999999907
+gamma shape 5,MAE,0.3322373426041236
+gamma shape 5,MAPE,0.5615828390867859
+gamma shape 5,sMAPE,0.3650778825729422
+gamma shape 1,RMSE,1.0000000000000004
+gamma shape 1,MAE,2.0813689810056086
+gamma shape 1,sMAPE,3.014022290112131
+gamma shape 0.5,RMSE,2.0000000000000013
+gamma shape 0.5,MAE,5.441837217247825
+gamma shape 0.5,sMAPE,9.633548820488999
+inverse Gaussian mean 1.0 shape 1.0,RMSE,1.0
+inverse Gaussian mean 1.0 shape 1.0,MAE,1.2401896587350716
+inverse Gaussian mean 1.0 shape 1.0,MAPE,1.5697133568086157
+inverse Gaussian mean 1.0 shape 1.0,sMAPE,1.761408530372106
+inverse Gaussian mean 1.0 shape 0.2,RMSE,5.000000000000001
+inverse Gaussian mean 1.0 shape 0.2,MAE,3.271146821111669
+inverse Gaussian mean 1.0 shape 0.2,MAPE,3.107628694152892
+inverse Gaussian mean 1.0 shape 0.2,sMAPE,6.424349423764083
+inverse Gaussian mean 1.0 shape 0.05,RMSE,19.999999999999996
+inverse Gaussian mean 1.0 shape 0.05,MAE,4.673934333331381
+inverse Gaussian mean 1.0 shape 0.05,MAPE,3.6059992446603903
+inverse Gaussian mean 1.0 shape 0.05,sMAPE,8.976016396074602
+Weibull shape 2.0,RMSE,0.2732395447351623
+Weibull shape 2.0,MAE,0.5203422452514022
+Weibull shape 2.0,sMAPE,0.5756231304813985
+Weibull shape 1.0,RMSE,1.0000000000000004
+Weibull shape 1.0,MAE,2.0813689810056086
+Weibull shape 1.0,sMAPE,3.014022290112131
+Weibull shape 0.5,RMSE,5.0
+Weibull shape 0.5,MAE,8.325475924022435
+Weibull shape 0.5,sMAPE,24.367638473087478
+log generalised normal power 0.5 spread 1.0,MAE,4.0
+log generalised normal power 0.5 spread 1.0,sMAPE,2.354615860539638
+normal mixture q 0.5 sd 0.05 and 1.0,RMSE,1.3906716056982664
+normal mixture q 0.5 sd 0.05 and 1.0,MAE,0.014247585730565955
+normal mixture q 0.5 sd 0.05 and 1.0,MAPE,13.04809091234602
+normal mixture q 0.5 sd 0.05 and 1.0,sMAPE,0.012627185226943921

@@ -1,0 +1,29 @@
+shape,spread,sMAPE asymptotic variance over sigma^5,sMAPE asymptotic variance over sigma^3,sMAPE asymptotic variance over sigma e^(2 sigma),(ARE - 1)/(sigma^2/2),sigma times ARE
+normal,10.0,0.2329,,,,0.06743
+Laplace,10.0,,0.3983,,,2.51
+normal,20.0,0.2213,,,,
+Laplace,20.0,,0.3653,,,
+normal,50.0,0.218,,,,
+Laplace,50.0,,0.346,,,
+normal,100.0,0.2175,,,,0.0007221
+Laplace,100.0,,0.3396,,,2.944
+normal,200.0,0.2174,,,,
+Laplace,200.0,,0.3365,,,
+uniform,2.0,,,0.1276,,
+uniform,4.0,,,0.08944,,
+uniform,8.0,,,0.08345,,
+uniform,16.0,,,0.08333,,
+normal,0.01,,,,-1.0,
+logistic,0.01,,,,-2.255,
+Student t 6,0.01,,,,-0.9001,
+Laplace,0.01,,,,-0.0002497,
+uniform,0.01,,,,-0.6667,
+generalised normal 0.75,0.01,,,,2.699,
+normal,1000.0,,,,,7.226e-06
+logistic,10.0,,,,,0.0275
+logistic,100.0,,,,,0.0002881
+logistic,1000.0,,,,,2.883e-06
+Student t 6,10.0,,,,,0.09253
+Student t 6,100.0,,,,,0.001024
+Student t 6,1000.0,,,,,1.025e-05
+Laplace,1000.0,,,,,2.994

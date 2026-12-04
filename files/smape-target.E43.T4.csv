@@ -1,0 +1,74 @@
+distribution,measure,asymptotic variance by formula
+lognormal sigma 0.5,RMSE,0.284
+lognormal sigma 0.5,MAE,0.3927
+lognormal sigma 0.5,MAPE,0.5042
+lognormal sigma 0.5,sMAPE,0.4422
+lognormal sigma 1.0,RMSE,1.718
+lognormal sigma 1.0,MAE,1.571
+lognormal sigma 1.0,MAPE,4.27
+lognormal sigma 1.0,sMAPE,2.38
+lognormal sigma 2.0,RMSE,53.6
+lognormal sigma 2.0,MAE,6.283
+lognormal sigma 2.0,MAPE,343.1
+lognormal sigma 2.0,sMAPE,20.44
+log-Laplace scale 0.25,RMSE,0.1719
+log-Laplace scale 0.25,MAE,0.0625
+log-Laplace scale 0.25,MAPE,0.1302
+log-Laplace scale 0.25,sMAPE,0.06269
+log-Laplace scale 0.5,MAE,0.25
+log-Laplace scale 0.5,sMAPE,0.256
+log-Laplace scale 1.0,MAE,1.0
+log-Laplace scale 1.0,sMAPE,1.117
+log-uniform half-width 0.5,RMSE,0.08198
+log-uniform half-width 0.5,MAE,0.25
+log-uniform half-width 0.5,MAPE,0.2311
+log-uniform half-width 0.5,sMAPE,0.2716
+log-uniform half-width 1.0,RMSE,0.313
+log-uniform half-width 1.0,MAE,1.0
+log-uniform half-width 1.0,MAPE,0.7616
+log-uniform half-width 1.0,sMAPE,1.388
+log-uniform half-width 2.0,RMSE,1.075
+log-uniform half-width 2.0,MAE,4.0
+log-uniform half-width 2.0,MAPE,1.928
+log-uniform half-width 2.0,sMAPE,13.93
+gamma shape 20,RMSE,0.05
+gamma shape 20,MAE,0.07964
+gamma shape 20,MAPE,0.08855
+gamma shape 20,sMAPE,0.08163
+gamma shape 5,RMSE,0.2
+gamma shape 5,MAE,0.3322
+gamma shape 5,MAPE,0.5616
+gamma shape 5,sMAPE,0.3651
+gamma shape 1,RMSE,1.0
+gamma shape 1,MAE,2.081
+gamma shape 1,sMAPE,3.014
+gamma shape 0.5,RMSE,2.0
+gamma shape 0.5,MAE,5.442
+gamma shape 0.5,sMAPE,9.634
+inverse Gaussian mean 1.0 shape 1.0,RMSE,1.0
+inverse Gaussian mean 1.0 shape 1.0,MAE,1.24
+inverse Gaussian mean 1.0 shape 1.0,MAPE,1.57
+inverse Gaussian mean 1.0 shape 1.0,sMAPE,1.761
+inverse Gaussian mean 1.0 shape 0.2,RMSE,5.0
+inverse Gaussian mean 1.0 shape 0.2,MAE,3.271
+inverse Gaussian mean 1.0 shape 0.2,MAPE,3.108
+inverse Gaussian mean 1.0 shape 0.2,sMAPE,6.424
+inverse Gaussian mean 1.0 shape 0.05,RMSE,20.0
+inverse Gaussian mean 1.0 shape 0.05,MAE,4.674
+inverse Gaussian mean 1.0 shape 0.05,MAPE,3.606
+inverse Gaussian mean 1.0 shape 0.05,sMAPE,8.976
+Weibull shape 2.0,RMSE,0.2732
+Weibull shape 2.0,MAE,0.5203
+Weibull shape 2.0,sMAPE,0.5756
+Weibull shape 1.0,RMSE,1.0
+Weibull shape 1.0,MAE,2.081
+Weibull shape 1.0,sMAPE,3.014
+Weibull shape 0.5,RMSE,5.0
+Weibull shape 0.5,MAE,8.325
+Weibull shape 0.5,sMAPE,24.37
+log generalised normal power 0.5 spread 1.0,MAE,4.0
+log generalised normal power 0.5 spread 1.0,sMAPE,2.355
+normal mixture q 0.5 sd 0.05 and 1.0,RMSE,1.391
+normal mixture q 0.5 sd 0.05 and 1.0,MAE,0.01425
+normal mixture q 0.5 sd 0.05 and 1.0,MAPE,13.05
+normal mixture q 0.5 sd 0.05 and 1.0,sMAPE,0.01263

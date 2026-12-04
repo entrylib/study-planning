@@ -1,0 +1,78 @@
+distribution,n,relative efficiency by simulation
+lognormal sigma 0.5,6,0.6095
+lognormal sigma 0.5,12,0.7125
+lognormal sigma 0.5,24,0.7731
+lognormal sigma 0.5,48,0.8438
+lognormal sigma 0.5,100,0.8719
+lognormal sigma 0.5,250,0.888
+lognormal sigma 0.5,1000,0.8826
+lognormal sigma 1.0,6,0.599
+lognormal sigma 1.0,12,0.6501
+lognormal sigma 1.0,24,0.6753
+lognormal sigma 1.0,48,0.6601
+lognormal sigma 1.0,100,0.6731
+lognormal sigma 1.0,250,0.6523
+lognormal sigma 1.0,1000,0.6686
+lognormal sigma 2.0,6,0.4743
+lognormal sigma 2.0,12,0.4439
+lognormal sigma 2.0,24,0.4078
+lognormal sigma 2.0,48,0.3481
+lognormal sigma 2.0,100,0.3308
+lognormal sigma 2.0,250,0.3371
+lognormal sigma 2.0,1000,0.3155
+log-Laplace scale 0.25,6,0.7192
+log-Laplace scale 0.25,12,0.8158
+log-Laplace scale 0.25,24,0.9091
+log-Laplace scale 0.25,48,0.9571
+log-Laplace scale 0.25,100,0.9794
+log-Laplace scale 0.25,250,0.9932
+log-Laplace scale 0.25,1000,0.9928
+log-Laplace scale 0.5,6,0.7121
+log-Laplace scale 0.5,12,0.8494
+log-Laplace scale 0.5,24,0.9144
+log-Laplace scale 0.5,48,0.9316
+log-Laplace scale 0.5,100,0.9407
+log-Laplace scale 0.5,250,0.9643
+log-Laplace scale 0.5,1000,0.9698
+log-Laplace scale 1.0,6,0.6958
+log-Laplace scale 1.0,12,0.7111
+log-Laplace scale 1.0,24,0.7749
+log-Laplace scale 1.0,48,0.7937
+log-Laplace scale 1.0,100,0.821
+log-Laplace scale 1.0,250,0.8208
+log-Laplace scale 1.0,1000,0.8765
+log-uniform half-width 0.5,6,0.5361
+log-uniform half-width 0.5,12,0.6439
+log-uniform half-width 0.5,24,0.7297
+log-uniform half-width 0.5,48,0.7961
+log-uniform half-width 0.5,100,0.8466
+log-uniform half-width 0.5,250,0.9085
+log-uniform half-width 0.5,1000,0.9166
+log-uniform half-width 1.0,6,0.5421
+log-uniform half-width 1.0,12,0.6589
+log-uniform half-width 1.0,24,0.7174
+log-uniform half-width 1.0,48,0.7315
+log-uniform half-width 1.0,100,0.7233
+log-uniform half-width 1.0,250,0.7287
+log-uniform half-width 1.0,1000,0.724
+log-uniform half-width 2.0,6,0.5436
+log-uniform half-width 2.0,12,0.4845
+log-uniform half-width 2.0,24,0.426
+log-uniform half-width 2.0,48,0.3717
+log-uniform half-width 2.0,100,0.3305
+log-uniform half-width 2.0,250,0.2995
+log-uniform half-width 2.0,1000,0.2913
+log generalised normal power 0.5 spread 1.0,6,0.4416
+log generalised normal power 0.5 spread 1.0,12,0.5383
+log generalised normal power 0.5 spread 1.0,24,0.66
+log generalised normal power 0.5 spread 1.0,48,0.7638
+log generalised normal power 0.5 spread 1.0,100,1.015
+log generalised normal power 0.5 spread 1.0,250,1.217
+log generalised normal power 0.5 spread 1.0,1000,1.456
+normal mixture q 0.5 sd 0.05 and 1.0,6,0.7963
+normal mixture q 0.5 sd 0.05 and 1.0,12,1.152
+normal mixture q 0.5 sd 0.05 and 1.0,24,1.149
+normal mixture q 0.5 sd 0.05 and 1.0,48,1.1
+normal mixture q 0.5 sd 0.05 and 1.0,100,1.134
+normal mixture q 0.5 sd 0.05 and 1.0,250,1.109
+normal mixture q 0.5 sd 0.05 and 1.0,1000,1.113
