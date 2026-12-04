@@ -14,7 +14,8 @@ scripts compute exactly and check on simulated test sets.
 - `targets.py` (plan PL1), `efficiency.py` (PL2), `flatness.py` (PL3): the simulations; `plot_*.py`: their figures.
 - `cv_target.py`: the target of actuals $\mu(1 + cZ)$ against the coefficient of variation $c$ for normal, Laplace and
   uniform $Z$ (part `exact`: the roots of the equation against direct minimisation; part `simulate`: test-set minimisers
-  and the figure); `proofs-cv.md`: the proofs of its two results, before they join the proof document.
+  and a first figure); `plot_cv_target.py`: the figure of PL25, redrawn from that run's `cv_target_simulate.csv`;
+  `proofs-cv.md`: the proofs of its two results, before they join the proof document.
 - `test_smape.py`, `test_cv_target.py`: checks against exact results (`python3 -m unittest test_smape test_cv_target`).
 
 Requirements: `pip install -r requirements.txt` (Python 3.10+).
