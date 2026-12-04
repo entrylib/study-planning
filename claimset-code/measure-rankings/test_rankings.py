@@ -105,6 +105,23 @@ class TestSecondSet(unittest.TestCase):
                 self.assertAlmostEqual(x.std(), sd, delta=0.02 * sd, msg=name)
                 self.assertAlmostEqual(float(np.mean(d ** 3) / np.mean(d ** 2) ** 1.5), skew, delta=0.1, msg=name)
 
+    def test_the_third_set_has_its_coefficients_of_variation(self):
+        g = np.random.default_rng(5)
+        names = [name for name, _, _ in settings.third()]
+        self.assertEqual(len(names), 16)
+        for name, s, flags in settings.third():
+            y = s(g, 400_000)
+            cv = float(name.split("CV=")[1].split()[0])
+            self.assertAlmostEqual(y.mean(), 100.0, delta=1.0, msg=name)
+            self.assertAlmostEqual(y.std() / 100.0, cv, delta=0.01 * max(cv, 0.1), msg=name)
+            self.assertAlmostEqual(float(np.median(y)), 100.0, delta=1.0, msg=name)
+            uniform_on_zero = name.startswith("uniform") and float(name.split("a=")[1]) >= 1
+            self.assertEqual(flags["mape_infinite"], not name.startswith("uniform") or uniform_on_zero, name)
+            if name.startswith("uniform"):
+                a = min(settings.UNIFORM_HALF_WIDTHS, key=lambda h: abs(h - float(name.split("a=")[1])))
+                self.assertGreaterEqual(y.min(), 100 * (1 - a) - 1e-9, name)
+                self.assertLessEqual(y.max(), 100 * (1 + a) + 1e-9, name)
+
     def test_infinite_expected_mape_has_no_preferred_candidate(self):
         ref, reference.REF = reference.REF, 100_000
         try:

@@ -135,8 +135,9 @@ def main():
     ap.add_argument("--reps-small", type=int, default=1000)
     ap.add_argument("--reps-large", type=int, default=200)
     ap.add_argument("--only", nargs="*", help="run only the settings whose names start with these")
-    ap.add_argument("--set", choices=("first", "second"), default="first",
-                    help="first: the settings of plan PL1; second: those of the second plan (settings.second())")
+    ap.add_argument("--set", choices=("first", "second", "third"), default="first",
+                    help="first: the settings of plan PL1; second: those of the second plan (settings.second()); "
+                         "third: those of the third plan (settings.third())")
     ap.add_argument("--out", default=".")
     a = ap.parse_args()
     out = os.environ.get("CLAIMSET_RUN_DIR", a.out)
@@ -144,7 +145,8 @@ def main():
         all_settings = [(name, "continuous", s, None, {}) for name, s in settings.continuous()] + \
                        [(name, "count", s, pmf, {}) for name, s, pmf in settings.counts()]
     else:
-        all_settings = [(name, "continuous", s, None, flags) for name, s, flags in settings.second()]
+        chosen = settings.second() if a.set == "second" else settings.third()
+        all_settings = [(name, "continuous", s, None, flags) for name, s, flags in chosen]
     results, shares, cands = [], [], []
     for idx, (name, kind, sampler, pmf, flags) in enumerate(all_settings):
         if a.only and not name.startswith(tuple(a.only)):

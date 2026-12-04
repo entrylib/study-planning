@@ -17,7 +17,10 @@ levels 0.01 to 0.99, the mean, and the minimisers of the expected MAPE and sMAPE
 - An orange "+" marks the measure's preferred candidate (lowest expected score), a ring the mean, a dashed line the
   median. For continuous distributions the mean is placed at its quantile level, that of RMSE's preferred candidate.
 
-Usage: python3 plot_summary.py RUN_DIR OUT_DIR (RUN_DIR holds the run's results.json and selection_shares.csv.gz)."""
+Usage: python3 plot_summary.py RUN_DIR OUT_DIR [--set third] (RUN_DIR holds the run's results.json and
+selection_shares.csv.gz). With --set third, the figures are those of the third plan's settings (settings.third():
+normal, Laplace and uniform outcomes about 100 with a widening coefficient of variation, outcomes of either sign), one
+group per family on its own value scale, and no count figures."""
 import csv
 import gzip
 import json
@@ -97,6 +100,16 @@ def style(ax, n, top):
 RANGES = {"Symmetric": (60, 140, [60, 80, 100, 120, 140]), "Skewed": (0, 350, [0, 100, 200, 300])}
 SEGS = [(60, 140, 0.0, 0.72), (250, 350, 0.8, 1.0)]          # value range -> place on the axis
 SEED, DRAWS = 1, 1_000_000                                     # the sample the outcomes column is drawn from
+SAMPLERS = settings.continuous                                 # (name, sampler) of the settings drawn
+WHAT = "positive continuous distribution"
+THIRD = [
+    ("Normal (CV 0.1 to 1)", ["normal CV=0.1", "normal CV=0.25", "normal CV=0.5", "normal CV=0.75", "normal CV=1"]),
+    ("Laplace (CV 0.1 to 1)", ["Laplace CV=0.1", "Laplace CV=0.25", "Laplace CV=0.5", "Laplace CV=0.75",
+                               "Laplace CV=1"]),
+    ("Uniform (CV 0.05 to 1)", ["uniform CV=0.05 a=0.0866", "uniform CV=0.15 a=0.2598", "uniform CV=0.3 a=0.5196",
+                                "uniform CV=0.45 a=0.7794", "uniform CV=0.577 a=1", "uniform CV=1 a=1.732"]),
+]
+RANGES_THIRD = {g: (-200, 400, [-200, 0, 100, 200, 400]) for g, _ in THIRD}
 
 
 def broken(v):
@@ -121,7 +134,7 @@ def outcomes(sax, names, gname):
     the 5th and 95th percentiles), on the group's value scale; in the outliers' group, the outcomes beyond the
     whiskers as ticks, on a broken axis. Drawn from DRAWS outcomes of each distribution (settings.py), seed SEED."""
     rng = np.random.default_rng(SEED)
-    samples = {name: f(rng, DRAWS) for name, f in settings.continuous()}
+    samples = {name: f(rng, DRAWS) for name, f in SAMPLERS()}
     br = gname == "With outliers"
     fx = broken if br else (lambda v: np.asarray(v, float))
     sax.set_facecolor(SURFACE)
@@ -187,7 +200,8 @@ def continuous(one, ch, m, out):
                     ax.plot([x[0]], [yy], marker="|", color=FILL, ms=10, mew=3)
                 ax.scatter([one[("quantile", nm, "RMSE")]], [yy], s=150, facecolor="none", edgecolor=INK, lw=1.1,
                            zorder=5)
-                ax.scatter([one[("quantile", nm, m)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4)
+                if ("quantile", nm, m) in one:                 # no preferred candidate where every score is infinite
+                    ax.scatter([one[("quantile", nm, m)]], [yy], s=120, marker="+", color=TARGET, lw=2.4, zorder=4)
             ax.set_xlim(0, 1)
             ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
             ax.set_yticks([])
@@ -206,8 +220,8 @@ def continuous(one, ch, m, out):
                    "ticks: outcomes beyond them)", f"the forecasts {m} ranks first over the 1000 test sets",
                    f"{m}'s preferred forecast (lowest expected {m})", "the mean", "the median"],
                loc="upper left", bbox_to_anchor=(0.01, 0.955), ncol=3, fontsize=7.5, frameon=False)
-    fig.suptitle(f"{m}: the forecast it ranks first over 1000 test sets of n outcomes, on each positive continuous "
-                 "distribution", fontsize=10, color=INK, x=0.01, ha="left")
+    fig.suptitle(f"{m}: the forecast it ranks first over 1000 test sets of n outcomes, on each {WHAT}",
+                 fontsize=10, color=INK, x=0.01, ha="left")
     frame(fig, [list(axes[gi]) for gi in range(len(CONTINUOUS))],
           [axes[gi, 0].get_yticklabels() for gi in range(len(CONTINUOUS))])
     for gi in range(len(CONTINUOUS)):                          # between the outcomes and the forecasts: a stronger line
@@ -278,9 +292,16 @@ def counts(one, ch, m, out):
     plt.close(fig)
 
 
-def main(run, out):
+def main(run, out, which="first"):
+    global CONTINUOUS, RANGES, SAMPLERS, WHAT
     os.makedirs(out, exist_ok=True)
     one, ch = load(run)
+    if which == "third":
+        CONTINUOUS, RANGES, WHAT = THIRD, RANGES_THIRD, "symmetric distribution of a widening spread"
+        SAMPLERS = lambda: [(name, f) for name, f, _ in settings.third()]
+        for m in ("RMSE", "MAE", "MAPE", "sMAPE"):
+            continuous(one, ch, m, os.path.join(out, f"summary_third_{m}.png"))
+        return
     for m in ("RMSE", "MAE", "MAPE", "sMAPE"):
         continuous(one, ch, m, os.path.join(out, f"summary_{m}.png"))
     for m in ("RMSE", "MAE", "sMAPE"):                           # MAPE is not defined on outcomes of zero
@@ -288,4 +309,4 @@ def main(run, out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], "third" if sys.argv[3:5] == ["--set", "third"] else "first")

@@ -12,6 +12,9 @@ scripts compute exactly and check on simulated test sets.
 - `measures.py`: the measures, scoring many fixed forecasts on one test set at once.
 - `minimiser.py`: the exact sMAPE minimiser of a test set (always one of its outcomes).
 - `targets.py` (plan PL1), `efficiency.py` (PL2), `flatness.py` (PL3): the simulations; `plot_*.py`: their figures.
-- `test_smape.py`: checks against exact results (`python3 -m unittest test_smape`).
+- `cv_target.py`: the target of actuals $\mu(1 + cZ)$ against the coefficient of variation $c$ for normal, Laplace and
+  uniform $Z$ (part `exact`: the roots of the equation against direct minimisation; part `simulate`: test-set minimisers
+  and the figure); `proofs-cv.md`: the proofs of its two results, before they join the proof document.
+- `test_smape.py`, `test_cv_target.py`: checks against exact results (`python3 -m unittest test_smape test_cv_target`).
 
 Requirements: `pip install -r requirements.txt` (Python 3.10+).

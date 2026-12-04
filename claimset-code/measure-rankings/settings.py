@@ -94,3 +94,32 @@ def second():
     for mu in (0.0, 0.5, 1.0):                                     # standard deviation 1: 50%, 31%, 16% negative
         out.append((f"normal straddling zero mean={mu:g}", lambda g, n, mu=mu: g.normal(mu, 1.0, n), {"mape_infinite": True}))
     return out
+
+
+# ------------------------------------------------------------------ the third set: the coefficient of variation
+
+UNIFORM_HALF_WIDTHS = (0.05 * math.sqrt(3), 0.15 * math.sqrt(3), 0.3 * math.sqrt(3), 0.45 * math.sqrt(3), 1.0,
+                       math.sqrt(3))
+
+
+def third():
+    """(name, sampler(g, n), flags) for the settings of the third plan: symmetric outcomes about a level of 100 whose
+    coefficient of variation (standard deviation / 100) is widened until outcomes of both signs are common.
+    Normal and Laplace with CV 0.1, 0.25, 0.5, 0.75 and 1 (standard deviation 10 to 100); uniform on
+    [100 (1 - a), 100 (1 + a)] with CV a / sqrt(3) = 0.05, 0.15, 0.3, 0.45, 0.577 (a = 1: from 0 to 200) and 1
+    (a = sqrt(3): from -73.2 to 273.2). Outcomes of either sign are kept (the supervisor's decision for this plan).
+    flags["mape_infinite"]: the density is positive at zero (every normal and Laplace, and the uniform with a >= 1),
+    so the expected MAPE of every candidate is infinite."""
+    out = []
+    for cv in (0.1, 0.25, 0.5, 0.75, 1.0):
+        sd = 100.0 * cv
+        out.append((f"normal CV={cv:g}", lambda g, n, sd=sd: g.normal(100.0, sd, n), {"mape_infinite": True}))
+    for cv in (0.1, 0.25, 0.5, 0.75, 1.0):
+        sd = 100.0 * cv
+        out.append((f"Laplace CV={cv:g}", lambda g, n, sd=sd: g.laplace(100.0, sd / math.sqrt(2), n),
+                    {"mape_infinite": True}))
+    for a in UNIFORM_HALF_WIDTHS:
+        cv = a / math.sqrt(3)
+        out.append((f"uniform CV={cv:.3g} a={a:.4g}", lambda g, n, a=a: g.uniform(100.0 * (1 - a), 100.0 * (1 + a), n),
+                    {"mape_infinite": a >= 1.0 - 1e-12}))
+    return out
