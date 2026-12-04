@@ -1,7 +1,6 @@
 {
-  "schema_version": "0.46",
-  "paper": {
-    "id": "entrylib:2026.000009",
+  "schema_version": "0.47",
+  "study": {
     "title": "Which forecast does each error measure reward? A simulation study of the functionals targeted by RMSE, MAE, MAPE and sMAPE",
     "contributions": [
       "C2",
@@ -43,7 +42,7 @@
         "failed": 0
       }
     },
-    "study": "measure-rankings",
+    "lab_study": "measure-rankings",
     "licence": "CC-BY-4.0",
     "highlights": [
       "C2",
@@ -69,7 +68,6 @@
       "funding": [],
       "competing_interests": "Ivan Svetunkov runs EntryLib and wrote the review (entrylib:2026.000008) whose recommendations this study tests."
     },
-    "based_on": "entrylib:2026.000009@v6",
     "sections": [
       {
         "title": "What each measure rewards",
@@ -112,6 +110,11 @@
         ]
       }
     ]
+  },
+  "entry": {
+    "id": "entrylib:2026.000009",
+    "based_on": "entrylib:2026.000009@v6",
+    "correction_reason": "Adds a third set of 16 symmetric outcome distributions whose spread widens until outcomes of both signs are common: sMAPE's preferred forecast rises above the median and the mean (C13), MAPE's falls further below the median where finite (C14), and, proved, MAPE's preferred forecast is 0 wherever outcomes have a density bounded below next to zero (C15). The MAPE definition and limitation L4 are corrected to match, and C4 and C5 are restricted to the distributions of C1."
   },
   "contributors": [
     {
