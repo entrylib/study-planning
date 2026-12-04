@@ -53,7 +53,8 @@ follow the stages of planning (design, then evaluation or analysis), one file ea
 - **Citations** by author and year in the text ("Gneiting 2011", "Hyndman et al. 2002"); the full reference, with its
   DOI or stable URL, only in the guide's *References*. Each reference begins with the name it is cited by, followed
   by the year in parentheses ("M4 repository (2018)."), so that a tool can match a citation to its reference. A
-  paper on EntryLib is cited by its identifier, and by claim where one claim is meant (`entrylib:2026.000001@v2#C4`).
+  claimset published on EntryLib is cited by its identifier, and by claim where one claim is meant
+  (`entrylib:2026.000001@v2#C4`).
 - Only choices with a methodological argument behind them. A setting that does not change conclusions, or a
   convention without a reason, is not a default.
 - A precedent is not a reason. That a competition or a well-known paper used a measure says what it did, not why it
