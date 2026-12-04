@@ -1,0 +1,16 @@
+normal CV=0.1: done
+normal CV=0.25: done
+normal CV=0.5: done
+normal CV=0.75: done
+normal CV=1: done
+Laplace CV=0.1: done
+Laplace CV=0.25: done
+Laplace CV=0.5: done
+Laplace CV=0.75: done
+Laplace CV=1: done
+uniform CV=0.05 a=0.0866: done
+uniform CV=0.15 a=0.2598: done
+uniform CV=0.3 a=0.5196: done
+uniform CV=0.45 a=0.7794: done
+uniform CV=0.577 a=1: done
+uniform CV=1 a=1.732: done
