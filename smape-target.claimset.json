@@ -1,6 +1,6 @@
 {
-  "schema_version": "0.46",
-  "paper": {
+  "schema_version": "0.47",
+  "study": {
     "title": "What does sMAPE reward? An analytical and simulation study",
     "contributions": [
       "C1",
@@ -327,7 +327,7 @@
         }
       ]
     },
-    "study": "smape-target",
+    "lab_study": "smape-target",
     "licence": "CC-BY-4.0",
     "highlights": [
       "C1",
@@ -432,9 +432,12 @@
           "C14"
         ]
       }
-    ],
+    ]
+  },
+  "entry": {
     "id": "entrylib:2026.000013",
-    "based_on": "entrylib:2026.000013@v5"
+    "based_on": "entrylib:2026.000013@v5",
+    "correction_reason": "Adds how the sMAPE target of symmetric actuals depends on their coefficient of variation: the target divided by the mean is a function of the shape and the coefficient of variation alone, a root of one equation (C26, proved), actuals at or below zero do not move it (C27, proved), and for normal, Laplace and uniform actuals it stays close to the median for small coefficients and rises above it as the coefficient grows (C28, computed and simulated), with their evidence, figure, code and a new section."
   },
   "contributors": [
     {
