@@ -11,7 +11,8 @@
       "C8",
       "C4",
       "C7",
-      "C13"
+      "C13",
+      "C15"
     ],
     "autonomy": "human_supervised",
     "contribution_record": "complete",
@@ -20,25 +21,25 @@
       "lab_record": "A2",
       "questions": 1,
       "hypotheses": {
-        "total": 0,
-        "supported": 0,
+        "total": 1,
+        "supported": 1,
         "not_supported": 0,
         "inconclusive": 0,
         "revised": 0,
         "abandoned": 0,
         "open": 0,
-        "from_exploration": 0
+        "from_exploration": 1
       },
       "tests": {
-        "total": 0,
-        "supported": 0,
+        "total": 1,
+        "supported": 1,
         "not_supported": 0,
         "inconclusive": 0
       },
       "runs": {
-        "total": 4,
-        "confirmatory": 2,
-        "exploratory": 2,
+        "total": 6,
+        "confirmatory": 3,
+        "exploratory": 3,
         "failed": 0
       }
     },
@@ -51,7 +52,7 @@
       "C13",
       "C6"
     ],
-    "summary": "Which point forecast does each error measure reward? For 28 outcome distributions, candidate forecasts were fixed in advance from the true distribution (its quantiles, its mean and the minimisers of each measure's expected score) and scored by RMSE, MAE, MAPE and sMAPE. RMSE rewards the mean and MAE the median on every distribution. MAPE rewards a forecast below the median, far below on skewed outcomes. sMAPE rewards the median on lognormal and log-Laplace outcomes and a forecast close to it on the other positive outcomes, not a forecast above the mean; on counts it rewards zero when most outcomes are zero, and otherwise the median of the non-zero outcomes. On 16 symmetric distributions whose spread widens until outcomes of both signs are common, sMAPE's preferred forecast moves above the median and the mean as the coefficient of variation grows, to quantile levels 0.58 to 0.65 at a coefficient of 1, and MAPE's, where finite, falls below the median. In test sets of 6 to 18 outcomes, the forecast a measure ranks first varies so widely that it often lies near another measure's target; the choices settle from about 100 outcomes. The results test the recommendations of entrylib:2026.000008.",
+    "summary": "Which point forecast does each error measure reward? For 28 outcome distributions, candidate forecasts were fixed in advance from the true distribution (its quantiles, its mean and the minimisers of each measure's expected score) and scored by RMSE, MAE, MAPE and sMAPE. RMSE rewards the mean and MAE the median on every distribution. MAPE rewards a forecast below the median, far below on skewed outcomes. sMAPE rewards the median on lognormal and log-Laplace outcomes and a forecast close to it on the other positive outcomes, not a forecast above the mean; on counts it rewards zero when most outcomes are zero, and otherwise the median of the non-zero outcomes. On 16 symmetric distributions whose spread widens until outcomes of both signs are common, sMAPE's preferred forecast moves above the median and the mean as the coefficient of variation grows, to quantile levels 0.58 to 0.65 at a coefficient of 1, and MAPE's, where finite, falls below the median. Where outcomes have a density bounded away from zero next to zero, every forecast but 0 has infinite expected MAPE, so MAPE prefers the forecast 0. In test sets of 6 to 18 outcomes, the forecast a measure ranks first varies so widely that it often lies near another measure's target; the choices settle from about 100 outcomes. The results test the recommendations of entrylib:2026.000008.",
     "classification": {
       "keywords": [
         "forecast evaluation",
@@ -83,7 +84,8 @@
         "title": "A widening spread",
         "claims": [
           "C13",
-          "C14"
+          "C14",
+          "C15"
         ]
       },
       {
@@ -179,6 +181,41 @@
         "supervision",
         "validation"
       ]
+    },
+    {
+      "id": "P3",
+      "type": "agent",
+      "name": "Claude Code",
+      "credit_roles": [
+        "validation"
+      ],
+      "positions": [
+        "contributor"
+      ],
+      "models": [
+        {
+          "model": "M2",
+          "role": "sole"
+        }
+      ],
+      "run_period": {
+        "start": "2026-12-04",
+        "end": "2026-12-04"
+      },
+      "ai_tasks": [
+        {
+          "task": "review",
+          "extent": "full"
+        }
+      ],
+      "system": {
+        "name": "Claude Code"
+      },
+      "label": "proof checking",
+      "record_source": "self_reported",
+      "tools": [
+        "file_access"
+      ]
     }
   ],
   "models": [
@@ -189,6 +226,14 @@
       "version": "5.5",
       "identifier": "claude-opus-5-5",
       "accessed": "2026-11-15"
+    },
+    {
+      "id": "M2",
+      "provider": "Anthropic",
+      "name": "Claude Fable",
+      "version": "5.2",
+      "identifier": "claude-fable-5-2",
+      "accessed": "2026-12-04"
     }
   ],
   "definitions": [
@@ -208,7 +253,7 @@
       "id": "D3",
       "term": "MAPE",
       "kind": "variable",
-      "definition": "Mean absolute percentage error of a point forecast $f$ over a test set: $\\frac{100}{n} \\sum_{t=1}^{n} \\frac{|y_t - f|}{|y_t|}$. One outcome equal to zero makes it infinite for every forecast, so it is not computed on counts; where a distribution has positive density at zero, its expected value is infinite for every forecast, and is reported as infinite."
+      "definition": "Mean absolute percentage error of a point forecast $f$ over a test set: $\\frac{100}{n} \\sum_{t=1}^{n} \\frac{|y_t - f|}{|y_t|}$. One outcome equal to zero makes it infinite for every forecast, so it is not computed on counts; where a distribution has positive density at zero, its expected value is infinite for every forecast but 0, whose expected value is 100 (C15); the candidates' are reported as infinite."
     },
     {
       "id": "D4",
@@ -949,6 +994,87 @@
           "note": "The same pattern as C4, on uniform outcomes of a widening spread."
         }
       ]
+    },
+    {
+      "id": "C15",
+      "name": "Where outcomes reach zero, MAPE's preferred forecast is 0",
+      "statement": "For outcomes $Y$ with $P(Y = 0) = 0$ and a density bounded below by a positive constant on an interval with an endpoint at 0, the forecast 0 has [[D6:expected score]] 100 under [[D3:MAPE]] and every other forecast has an infinite one, so the forecast 0 is the unique forecast with the lowest expected MAPE.",
+      "type": "formal",
+      "role": "principal",
+      "novelty": "no_prior_found",
+      "provenance": "author_stated",
+      "about": {
+        "subject": "the forecast 0",
+        "relation": "is the unique minimiser of",
+        "object": "D6",
+        "comparator": null,
+        "conditions": [
+          "outcomes with a density bounded below next to 0"
+        ]
+      },
+      "support": [
+        {
+          "kind": "formal_proof",
+          "evidence": "E3"
+        },
+        {
+          "kind": "simulation",
+          "evidence": "E2",
+          "results": [
+            "E2.R292",
+            "E2.R390",
+            "E2.R488",
+            "E2.R782",
+            "E2.R880",
+            "E2.R978",
+            "E2.R1524",
+            "E2.R1622",
+            "E2.T1"
+          ],
+          "artefacts": [
+            "A44"
+          ]
+        }
+      ],
+      "scope": {
+        "data_type": "outcome distributions",
+        "conditions": [
+          "outcomes with a density bounded below on an interval with an endpoint at 0"
+        ]
+      },
+      "hypothesis": {
+        "lab_event": "H1",
+        "outcome": "supported"
+      },
+      "planning": "confirmatory",
+      "planned_at": "2026-12-04T17:40:58Z",
+      "planned_at_anchor": "git_remote",
+      "test": {
+        "framework": "formal",
+        "supported": "The proof of the hypothesis as worded here (proofs-mape.md) is complete, and the supervisor and the independent checker each record a check of it with outcome confirmed.",
+        "not_supported": "A counterexample to the hypothesis as worded here, found by the proof, a checker or the supervisor, that a correction of the proof cannot remove.",
+        "verdict": "judged",
+        "runs": 1,
+        "lab_plan": "PL7",
+        "flags": [
+          "code_changed_after_plan"
+        ]
+      },
+      "checks": [
+        {
+          "by": "P3",
+          "outcome": "confirmed",
+          "extent": "full",
+          "notes": "Own derivation, made before reading the proof. Reading of the wording: $Y$ real with $P(Y=0)=0$; there are $c>0$, $a>0$ and $I=(0,a)$ or $(-a,0)$ with $P(Y\\in B)\\ge c\\,|B|$ for Borel $B\\subseteq I$ (a density on $I$ bounded below by $c$); forecasts are finite reals; expected score $M(f)=100\\,\\mathrm E[|Y-f|/|Y|]\\in[0,\\infty]$, well defined since the ratio is defined almost surely and non-negative. (1) $f=0$: $|Y-0|/|Y|=1$ almost surely, so $M(0)=100$. (2) $f\\ne 0$: put $\\varepsilon=\\min(a,|f|/2)$ and $J=\\{y\\in I:|y|<\\varepsilon\\}$. On $J$, $|y-f|\\ge|f|-|y|>|f|/2$, so $\\mathrm E[|Y-f|/|Y|]\\ge\\mathrm E[\\mathbf 1_J(Y)\\,|Y-f|/|Y|]\\ge c\\,(|f|/2)\\int_0^{\\varepsilon}dy/y=\\infty$. (3) $M(0)=100<\\infty=M(f)$ for every $f\\ne0$, so 0 is the unique minimiser. The bound is needed only on some neighbourhood of 0 inside $I$, on one side; nothing is needed of $Y$ elsewhere (no moments, no density off $I$). I found no counterexample. With the definition of TM28 as a limit over an infinitely long test set, the identification with $100\\,\\mathrm E[\\cdot]$ also holds where the expectation is infinite (for independent non-negative terms the sample mean diverges almost surely), so the infinite values are consistent with that definition.\n\nComparison with proofs-mape.md at commit 39c9411: the proof makes the same argument with the same $\\varepsilon$ and $J$; every step is correct and complete, and its Statement 1 to 3 covers H1 as worded. Outcome confirmed, extent full (statement, proof, three remarks).\n\nMinor points, none affecting the result. (a) H1's wording: the interval must have positive length; forecasts are implicitly finite reals; \"density on an interval\" is read as the law restricted to $I$ having a density there, which the proof's Statement 2 makes explicit; $P(Y=0)=0$ is a real condition since no density is assumed off $I$. (b) Proof step 2: the first inequality uses that the law of $Y$ on $J\\subseteq I$ is $p(y)\\,dy$, and the change of variable to $|y|$ is stated in words only; both are right. (c) Remark 1, \"positive and continuous on one side of 0 up to 0\", must be read as a positive one-sided limit at 0: a density such as $p(y)=2y$ on $(0,1)$ is positive and continuous on $(0,1)$ yet not bounded below near 0, and there $M(f)=100\\int_0^1 2\\,|y-f|\\,dy<\\infty$ for every $f$, so the looser reading would be false. (d) Remark 1's figures check against PL6: uniform about 100 with half-width $100a$, $a=\\sqrt3\\cdot\\mathrm{CV}$; $a=1$ gives $[0,200]$ with density $1/200$, $a=\\sqrt3$ gives $[-73.2,273.2]$ with density $1/346.4$; for $a<1$ the support is at least $100(1-a)$ from 0 and every $M(f)$ is finite; normal and Laplace about 100 have a positive continuous density at 0. (e) Remarks 2 and 3 are correct; the proof does not itself derive the limit definition of TM28 but takes $100\\,\\mathrm E[\\cdot]$ as given by the term."
+        },
+        {
+          "by": "P2",
+          "outcome": "confirmed",
+          "extent": "full",
+          "notes": "The supervisor read the proof of H1 (claimset-code/measure-rankings/proofs-mape.md, as at commit 7c70870), with a worked example of it on outcomes uniform on 0 to 200, and confirmed it."
+        }
+      ],
+      "verification": "peer_checked"
     },
     {
       "id": "C6",
@@ -142987,7 +143113,7 @@
     {
       "id": "E2",
       "profile": "simulation",
-      "description": "Run RN3 under plan PL6. The [[D14:selection design]] of E1 on the 16 [[D15:symmetric outcomes of a widening spread]], outcomes of either sign kept: the candidates and their expected scores from one reference sample of 10000000 outcomes (seed 1003 with the setting's index), and 1000 test sets of each of E1's test-set sizes (seed 3 with the setting's index and n), scored by all four measures. Expected MAPE is reported as infinite where the distribution has positive density at zero, and a measure whose every candidate scores infinite has no preferred candidate (T4). `claimset-code/measure-rankings/simulate.py --set third --seed 3 --ref-seed 1003 --reps-small 1000` (numpy 2.5.3). T1 gives each distribution's mean, median and outcomes at or below zero; T2 every local minimum of the expected score; T3 each measure's preferred candidate; T5 the percentiles of the chosen candidates' quantile levels over test sets; the results give their means and the share of test sets choosing the preferred candidate. The figures were drawn by runs RN3 (A41) and RN4 (A42 to A45).",
+      "description": "Run RN3 under plan PL6. The [[D14:selection design]] of E1 on the 16 [[D15:symmetric outcomes of a widening spread]], outcomes of either sign kept: the candidates and their expected scores from one reference sample of 10000000 outcomes (seed 1003 with the setting's index), and 1000 test sets of each of E1's test-set sizes (seed 3 with the setting's index and n), scored by all four measures. Expected MAPE is reported as infinite where the distribution has positive density at zero, and a measure whose every candidate scores infinite has no preferred candidate (T4). `claimset-code/measure-rankings/simulate.py --set third --seed 3 --ref-seed 1003 --reps-small 1000` (numpy 2.5.3). T1 gives each distribution's mean, median and outcomes at or below zero; T2 every local minimum of the expected score; T3 each measure's preferred candidate; T5 the percentiles of the chosen candidates' quantile levels over test sets; the results give their means and the share of test sets choosing the preferred candidate. The figures were drawn by runs RN3 (A41) and RN5 (A42 to A45).",
       "availability": {
         "level": "public"
       },
@@ -168983,7 +169109,7 @@
       "tables": [
         {
           "id": "T1",
-          "description": "Each of the 16 symmetric outcome distributions: its mean and median in the reference sample, and the outcomes at or below zero among its 10000000.",
+          "description": "Each of the 16 symmetric outcome distributions: its mean and median in the reference sample, and the outcomes at or below zero among the 12029000 of its test sets (1000 of each size).",
           "row_labels": [
             "setting"
           ],
@@ -224478,6 +224604,53 @@
       "runs": 1000,
       "seeds": "3 (test sets, with the setting's index and n); 1003 (reference samples, with the setting's index)",
       "outputs": "A1"
+    },
+    {
+      "id": "E3",
+      "profile": "formal",
+      "description": "Proof of C15 (proofs-mape.md), recorded by lab run RN6 under plan PL7.",
+      "foundation": "Kolmogorov probability axioms and real analysis",
+      "steps": [
+        {
+          "id": "S1",
+          "rule": "algebra",
+          "by": [
+            "D3"
+          ],
+          "statement": "For $Y \\ne 0$, $|Y - 0| / |Y| = 1$. With $P(Y = 0) = 0$, the forecast 0 has [[D6:expected score]] 100 under [[D3:MAPE]]."
+        },
+        {
+          "id": "S2",
+          "rule": "inequality",
+          "by": [
+            "D3"
+          ],
+          "statement": "Let $p \\ge \\kappa > 0$ on $(0, \\delta)$ or $(-\\delta, 0)$, and $f \\ne 0$. With $\\varepsilon = \\min(\\delta, |f|/2)$, let $J$ be the points of that interval within $\\varepsilon$ of 0. On $J$, $|y - f| > |f|/2$, so $|y - f| / |y| > |f| / (2|y|)$."
+        },
+        {
+          "id": "S3",
+          "rule": "divergent integral",
+          "by": [
+            "S2"
+          ],
+          "statement": "The term is non-negative, so $$\\mathrm E\\left[\\frac{|Y - f|}{|Y|}\\right] \\ge \\int_J \\frac{|f|}{2|y|}\\,p(y)\\,dy \\ge \\frac{\\kappa |f|}{2} \\int_0^{\\varepsilon} \\frac{dy}{y} = \\infty.$$"
+        },
+        {
+          "id": "S4",
+          "rule": "conclusion",
+          "by": [
+            "S1",
+            "S3"
+          ],
+          "statement": "The forecast 0 scores 100 and every other forecast scores infinity, so the forecast 0 is the unique forecast with the lowest expected MAPE."
+        }
+      ],
+      "artefacts": [
+        "A46"
+      ],
+      "availability": {
+        "level": "public"
+      }
     }
   ],
   "warrants": [],
@@ -224541,10 +224714,11 @@
       "category": "measurement",
       "affects": [
         "C4",
-        "C14"
+        "C14",
+        "C15"
       ],
       "impact": "reduces_precision",
-      "statement": "Normal and Laplace outcomes have a small positive density at zero, so their expected MAPE is, strictly, infinite. At the levels used (7 to 100 standard deviations above zero) no outcome at or below zero was drawn (T1), and the effect on the computed values is negligible. Plan PL6 reports it as infinite there (E2.T4), so C14 reads only the uniforms with finite MAPE.",
+      "statement": "Normal and Laplace outcomes have a small positive density at zero, so, strictly, every forecast but 0 has an infinite expected MAPE on them, and MAPE's preferred forecast is the forecast 0 (C15). At the levels used (7 to 100 standard deviations above zero) no outcome at or below zero was drawn (T1), and the effect on the computed values is negligible. No practical test set comes near that limit while outcomes at or below zero are that rare: on them MAPE behaves as on positive outcomes (C4). On the outcomes of a widening spread, the forecasts it ranks first approach the forecast 0 only where outcomes at or below zero are common (E2.T1, E2.T5; A44). Plan PL6 reports the expected MAPE of every candidate as infinite there (E2.T4), so C14 reads only the uniforms with finite MAPE.",
       "mitigation": "none"
     },
     {
@@ -224620,8 +224794,8 @@
     {
       "id": "A2",
       "kind": "lab_record",
-      "uri": "https://github.com/entrylib/study-planning/blob/343492a0ffa28556a41f8ceceb016ca94676c572/lab/lab.jsonl",
-      "version": "sha256:e03d2097e63f67922c63c72c647a8c9e7e49d2b5bd48f16cd607efe0695dac65",
+      "uri": "https://github.com/entrylib/study-planning/blob/e5381b00275c2bf6f620f1bab8c31abaf099a2e0/lab/lab.jsonl",
+      "version": "sha256:37c0b56371f4054e1bfac0820438d30f0afddf254de7b9ad4cea9f3e86e513df",
       "availability": {
         "level": "public"
       },
@@ -232472,9 +232646,9 @@
         "level": "public"
       },
       "licence": "CC-BY-4.0",
-      "uri": "https://github.com/entrylib/study-planning/tree/311be127c2a3e59890889f781a89f5b6df479ff1/claimset-code/measure-rankings",
-      "version": "311be127c2a3e59890889f781a89f5b6df479ff1",
-      "description": "The simulation code at the commit runs RN3 and RN4 ran: the code of A3 with the third set (`--set third`) and plot_summary.py."
+      "uri": "https://github.com/entrylib/study-planning/tree/7c708700ebb6b7166e6c1ce646bd9c61ca49e98e/claimset-code/measure-rankings",
+      "version": "7c708700ebb6b7166e6c1ce646bd9c61ca49e98e",
+      "description": "The code at the commit run RN5 ran: the code of A3 with the third set (`--set third`), which run RN3 ran unchanged at commit 311be12, and plot_summary.py."
     },
     {
       "id": "A41",
@@ -232519,7 +232693,7 @@
         "E2.T3.r47",
         "E2.T3.r50"
       ],
-      "description": "RMSE on the 16 symmetric outcomes of a widening spread, grouped by family: beside the outcomes y (each distribution's density and boxplot), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. Drawn by run RN4 from run RN3's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 311be12)."
+      "description": "RMSE on the 16 symmetric outcomes of a widening spread, grouped by family: beside the outcomes y (each distribution's density and boxplot), the quantile levels of the candidates it ranks first, as violins, over 1000 test sets of n = 6, 18, 100 and 1000 outcomes, with its preferred candidate (+), the mean and the median. Drawn by run RN5 from run RN3's recorded results by claimset-code/measure-rankings/plot_summary.py (commit 7c70870)."
     },
     {
       "id": "A43",
@@ -232556,7 +232730,7 @@
       "kind": "figure",
       "function": "data_plot",
       "uri": "files/figures/summary_third_MAPE.png",
-      "version": "sha256:9ff5d956e0fdb19b09df65b5c67f689695c28bb7fd5711c64104d1e800d6f276",
+      "version": "sha256:ba74b58005f8ac966dd0af8f9eaf141571199b53c15e54ef8a2e8bfb2a44a3d1",
       "licence": "CC-BY-4.0",
       "availability": {
         "level": "public"
@@ -232567,7 +232741,7 @@
         "E2.T3.r41",
         "E2.T3.r45"
       ],
-      "description": "MAPE on the 16 symmetric outcomes of a widening spread, drawn as A42."
+      "description": "MAPE on the 16 symmetric outcomes of a widening spread, drawn as A42. Where every candidate's expected MAPE is infinite, the + marks the forecast 0 (C15), at its quantile level: the share of the test sets' outcomes at or below zero (T1)."
     },
     {
       "id": "A45",
@@ -232598,6 +232772,17 @@
         "E2.T3.r52"
       ],
       "description": "sMAPE on the 16 symmetric outcomes of a widening spread, drawn as A42."
+    },
+    {
+      "id": "A46",
+      "kind": "proof",
+      "uri": "files/proofs-mape.md",
+      "version": "sha256:a6d36308a84c9940435b49b80db5dffe76b30b2a26157c2215a6757c620871a3",
+      "licence": "CC-BY-4.0",
+      "availability": {
+        "level": "public"
+      },
+      "description": "The proof of C15, in Markdown with LaTeX (claimset-code/measure-rankings/proofs-mape.md at commit 7c70870), checked by the supervisor and by an independent checker."
     }
   ],
   "references": [
