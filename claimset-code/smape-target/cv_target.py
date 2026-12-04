@@ -33,6 +33,7 @@ import argparse
 import csv
 import json
 import math
+import multiprocessing
 import os
 
 import numpy as np
@@ -224,7 +225,7 @@ def exact(out):
     return results
 
 
-def simulate(out, seed, reps, n):
+def simulate(out, seed, reps, n, workers=1):
     results, rows = [], []
     lines = {}
     for shape in SHAPES:
@@ -236,32 +237,30 @@ def simulate(out, seed, reps, n):
             results.append({"variable": "target / mean from the equation", "value": t,
                             "conditions": {"shape": shape.name, "CV": cv, "grid": "figure"}})
             rows.append([shape.name, cv, "equation", t, "", "", "", ""])
-    sims = {}
-    for si, shape in enumerate(SHAPES):
-        sims[shape.name] = []
-        for ci, cv in enumerate(CV_SIM):
-            g = np.random.default_rng([seed, si, ci])
-            y = MU * (1.0 + cv * shape.sample(g, (reps, n)))
-            est = np.empty(reps)
-            positive_chosen = 0
-            for r in range(reps):
-                est[r], pos = _test_set_minimiser(y[r])
-                positive_chosen += pos
-            t = est / MU
-            mean, se = float(t.mean()), float(t.std(ddof=1)) / math.sqrt(reps)
-            lo, hi = mean - Z99 * se, mean + Z99 * se
-            cond = {"shape": shape.name, "CV": cv, "test-set size": n, "test sets": reps}
-            results += [
-                {"variable": "mean target / mean of the test-set minimisers", "value": mean,
-                 "interval": {"level": 0.99, "lower": lo, "upper": hi}, "conditions": cond},
-                {"variable": "standard deviation of target / mean over test sets", "value": float(t.std(ddof=1)),
-                 "conditions": cond},
-                {"variable": "share of test sets whose minimiser is positive", "value": positive_chosen / reps,
-                 "conditions": cond},
-            ]
-            sims[shape.name].append((cv, mean, lo, hi))
-            rows.append([shape.name, cv, "simulation", mean, lo, hi, float(t.std(ddof=1)), positive_chosen / reps])
-            print(f"{shape.name} CV={cv:g}: mean {mean:.6g} [{lo:.6g}, {hi:.6g}]", flush=True)
+    sims = {shape.name: [] for shape in SHAPES}
+    jobs = [(si, ci, seed, reps, n) for si in range(len(SHAPES)) for ci in range(len(CV_SIM))]
+    if workers > 1:
+        with multiprocessing.get_context("fork").Pool(workers) as pool:
+            done = pool.map(_one_setting, jobs, chunksize=1)
+    else:
+        done = [_one_setting(j) for j in jobs]
+    for (si, ci, *_), (est, positive_chosen) in zip(jobs, done):
+        shape, cv = SHAPES[si], CV_SIM[ci]
+        t = est / MU
+        mean, se = float(t.mean()), float(t.std(ddof=1)) / math.sqrt(reps)
+        lo, hi = mean - Z99 * se, mean + Z99 * se
+        cond = {"shape": shape.name, "CV": cv, "test-set size": n, "test sets": reps}
+        results += [
+            {"variable": "mean target / mean of the test-set minimisers", "value": mean,
+             "interval": {"level": 0.99, "lower": lo, "upper": hi}, "conditions": cond},
+            {"variable": "standard deviation of target / mean over test sets", "value": float(t.std(ddof=1)),
+             "conditions": cond},
+            {"variable": "share of test sets whose minimiser is positive", "value": positive_chosen / reps,
+             "conditions": cond},
+        ]
+        sims[shape.name].append((cv, mean, lo, hi))
+        rows.append([shape.name, cv, "simulation", mean, lo, hi, float(t.std(ddof=1)), positive_chosen / reps])
+        print(f"{shape.name} CV={cv:g}: mean {mean:.6g} [{lo:.6g}, {hi:.6g}]", flush=True)
     with open(os.path.join(out, "cv_target_simulate.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["shape", "CV", "source", "target/mean", "99% lower", "99% upper", "sd over test sets",
@@ -269,6 +268,22 @@ def simulate(out, seed, reps, n):
         w.writerows(rows)
     _figure(out, lines, sims, n, reps)
     return results
+
+
+def _one_setting(job):
+    """The test-set minimisers of one (shape, CV) setting. Its generator is seeded by (seed, shape, CV) alone, so the
+    result does not depend on which process computes it or in what order: --workers changes the time, not the numbers."""
+    si, ci, seed, reps, n = job
+    shape, cv = SHAPES[si], CV_SIM[ci]
+    g = np.random.default_rng([seed, si, ci])
+    y = MU * (1.0 + cv * shape.sample(g, (reps, n)))
+    est = np.empty(reps)
+    positive_chosen = 0
+    for r in range(reps):
+        est[r], pos = _test_set_minimiser(y[r])
+        positive_chosen += pos
+    print(f"  done {shape.name} CV={cv:g}", flush=True)
+    return est, positive_chosen
 
 
 def _test_set_minimiser(y):
@@ -327,9 +342,10 @@ def main():
     ap.add_argument("--reps", type=int, default=200)
     ap.add_argument("--n", type=int, default=100_000)
     ap.add_argument("--out", default=".")
+    ap.add_argument("--workers", type=int, default=1, help="processes for the simulation; the numbers do not depend on it")
     a = ap.parse_args()
     out = os.environ.get("CLAIMSET_RUN_DIR", a.out)
-    results = exact(out) if a.part == "exact" else simulate(out, a.seed, a.reps, a.n)
+    results = exact(out) if a.part == "exact" else simulate(out, a.seed, a.reps, a.n, a.workers)
     path = os.environ.get("CLAIMSET_RESULTS") or os.path.join(out, "results.json")
     with open(path, "w") as fh:
         json.dump(results, fh)
