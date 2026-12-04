@@ -5,7 +5,7 @@ new sections once checked. Notation as in `proofs.md`: the sMAPE term of an actu
 $s(y,f) = \frac{|y-f|}{|y|+|f|}$ (with $s = 0$ where $y = f = 0$), between 0 and 1; expected sMAPE is
 $200\,\mathrm E[s(Y,f)]$; the weight of a positive actual at a positive forecast is $w(y,f) = \frac{y}{(y+f)^2}$.
 
-## A2. Actuals at or below zero exert no pull
+## H56. Actuals at or below zero exert no pull
 
 **Statement.** Let $Y$ have any distribution. For every forecast $f > 0$,
 $$\mathrm E[s(Y,f)] = P(Y \le 0) + \mathrm E[s(Y,f)\,\mathbf 1\{Y > 0\}].$$
@@ -20,7 +20,7 @@ minimisers over $f > 0$. When $P(Y > 0) > 0$,
 $\mathrm E[s(Y,f)\,\mathbf 1\{Y > 0\}] = P(Y > 0)\,\mathrm E[s(Y,f) \mid Y > 0]$, a positive multiple of the expected
 term under $Y$ given $Y > 0$, which again has the same minimisers. $\square$
 
-## A1. The target of $Y = \mu(1 + cZ)$ is $\mu$ times a function of the shape and the coefficient of variation
+## H55. The target of $Y = \mu(1 + cZ)$ is $\mu$ times a function of the shape and the coefficient of variation
 
 **Statement.** Let $Y = \mu(1 + cZ)$ with $\mu > 0$ and $c > 0$, where $Z$ has mean 0, standard deviation 1 and a
 density $h$; so $\mu$ is the mean of $Y$ and $c$ its coefficient of variation. For $t > 0$ let
@@ -40,7 +40,7 @@ $s(y, t) < 1$, so $S(t) < 1$ for every $t > 0$, because $P(Y > 0) > 0$. A contin
 tends to 1 at both ends and takes a value below 1 attains its infimum at a point of $(0, \infty)$. The forecast 0 has
 $s(y, 0) = 1$ for every $y \ne 0$, so its expected sMAPE is 200, above the minimum.
 
-(b) By A2, $S(t) = P(Y \le 0) + \mathrm E[s(1 + cZ, t)\,\mathbf 1\{1 + cZ > 0\}]$. For $y > 0$ and $t > 0$,
+(b) By H56, $S(t) = P(Y \le 0) + \mathrm E[s(1 + cZ, t)\,\mathbf 1\{1 + cZ > 0\}]$. For $y > 0$ and $t > 0$,
 $s(y, t) = \frac{|y - t|}{y + t}$ is differentiable in $t$ except at $t = y$, with
 $$\frac{\partial s}{\partial t} = \frac{2y}{(y + t)^2}\ (y < t), \qquad \frac{\partial s}{\partial t} = -\frac{2y}{(y + t)^2}\ (y > t),$$
 since for $y > t$, $s = \frac{y - t}{y + t}$ has derivative $\frac{-(y + t) - (y - t)}{(y + t)^2}$, and for $y < t$ the sign
@@ -53,7 +53,7 @@ with $Y_1 = 1 + cZ$; writing the expectation as an integral over $z > -1/c$ (whe
 $-2G(t)$. At an interior minimiser $t^* > 0$ of the differentiable $S$, $S'(t^*) = 0$, so $G(t^*) = 0$. $\square$
 
 **Remarks.** (i) (b) is C4's weighted-median condition, rescaled to $\mu = 1$ and extended to actuals of either sign
-by A2: actuals at or below zero do not enter $G$. (ii) $G$ can have several roots: every local minimum and every local
+by H56: actuals at or below zero do not enter $G$. (ii) $G$ can have several roots: every local minimum and every local
 maximum of $S$ over $t > 0$ is one, and with two separated groups of actuals (C6) there is a local minimum in each and a
 local maximum between them. (b) says which roots can be the target; (a) that the lowest of them is. (iii) Whether the
 lowest expected sMAPE over all forecasts is attained at a positive one (rather than a negative one) is C11's question;

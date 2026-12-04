@@ -5,18 +5,18 @@ shapes: standard normal, Laplace (scale 1/sqrt(2)) and uniform on (-sqrt(3), sqr
 is also the median.
 
 The claims checked (hypotheses of the record on the branch claimset/smape-target):
-  A1  a positive sMAPE target is mu t, where t is a root of
+  H55  a positive sMAPE target is mu t, where t is a root of
           G(t) = integral over z > -1/CV of h(z) sign(1 + CV z - t) (1 + CV z) / (1 + CV z + t)^2 dz = 0,
       so target / mean depends on h and CV only;
-  A2  for every positive forecast f, E s(Y, f) = P(Y <= 0) + E[s(Y, f); Y > 0], with s(y, f) = |y - f| / (|y| + |f|).
+  H56  for every positive forecast f, E s(Y, f) = P(Y <= 0) + E[s(Y, f); Y > 0], with s(y, f) = |y - f| / (|y| + |f|).
 
 Two parts, each run under its own plan:
 
   exact     (the confirmatory plan) on a grid of CVs for each shape, from the density itself (Gauss-Legendre quadrature,
             never a sample): every root of G; the forecast minimising the expected sMAPE of Y = 100 (1 + CV Z),
             computed from the general term |y - f| / (|y| + |f|) over actuals of both signs and found by a grid and a
-            golden-section search, without G; the relative difference between the two (A1); the largest deviation of
-            E s(Y, f) - E[s(Y, f); Y > 0] from P(Y <= 0) over a grid of positive forecasts (A2); and, as diagnostics,
+            golden-section search, without G; the relative difference between the two (H55); the largest deviation of
+            E s(Y, f) - E[s(Y, f); Y > 0] from P(Y <= 0) over a grid of positive forecasts (H56); and, as diagnostics,
             the lowest expected sMAPE of a negative forecast and of the forecast 0, beside the positive target's, and
             the expected sMAPE at the root minus that at the direct minimiser (negative where the search stopped short).
   simulate  (the estimation plan) target / mean on a fine grid of CVs from the roots of G (the figure's lines), and
@@ -89,7 +89,7 @@ def _pieces(shape, a, b, cuts):
 
 
 def G(shape, cv, t):
-    """The left side of the equation of A1 (in units with mu = 1): positive when the actuals above the forecast t pull
+    """The left side of the equation of H55 (in units with mu = 1): positive when the actuals above the forecast t pull
     harder than those below it."""
     lo, hi = max(shape.lo, -1.0 / cv), shape.hi
     zt = (t - 1.0) / cv
@@ -169,7 +169,7 @@ def direct_minimum(shape, cv, sign=1.0, mu=MU):
 
 def exact(out):
     results, rows = [], []
-    worst = {"A1": 0.0, "A2": 0.0}
+    worst = {"H55": 0.0, "H56": 0.0}
     for shape in SHAPES:
         for cv in CV_EXACT:
             cond = {"shape": shape.name, "CV": cv}
@@ -180,12 +180,12 @@ def exact(out):
             # the root of G with the lowest expected sMAPE (each local minimum of expected sMAPE is a root)
             t_root = min(mins, key=lambda t: expected_smape(shape, cv, MU * t)) if mins else math.nan
             rel = abs(t_root - t_dir) / t_dir if mins else math.inf
-            worst["A1"] = max(worst["A1"], rel)
+            worst["H55"] = max(worst["H55"], rel)
             p0 = p_nonpositive(shape, cv)
             fgrid = MU * np.geomspace(0.01, 1.0 + cv * shape.hi, 25)
             dev = max(abs(expected_smape(shape, cv, f) - expected_smape(shape, cv, f, part="positive") - p0)
                       for f in fgrid)
-            worst["A2"] = max(worst["A2"], dev)
+            worst["H56"] = max(worst["H56"], dev)
             s_root = 200.0 * expected_smape(shape, cv, MU * t_root) if mins else math.nan
             f_neg, s_neg = direct_minimum(shape, cv, sign=-1.0)
             s_zero = 200.0 * expected_smape(shape, cv, 0.0)
@@ -197,7 +197,7 @@ def exact(out):
                 {"variable": "number of roots of the equation", "value": len(rs), "conditions": cond},
                 {"variable": "number of local minima among the roots", "value": len(mins), "conditions": cond},
                 {"variable": "share of actuals at or below zero", "value": p0, "conditions": cond},
-                {"variable": "largest deviation from the identity of A2", "value": dev, "conditions": cond},
+                {"variable": "largest deviation from the identity of H56", "value": dev, "conditions": cond},
                 {"variable": "expected sMAPE at the target", "value": s_dir, "conditions": cond},
                 {"variable": "expected sMAPE at the root minus at the direct minimiser", "value": s_root - s_dir,
                  "conditions": cond},
@@ -209,13 +209,13 @@ def exact(out):
             print(f"{shape.name} CV={cv:g}: root {t_root:.9g}, direct {t_dir:.9g}, rel {rel:.2e}, roots {len(rs)}",
                   flush=True)
     results += [{"variable": "largest relative difference between the root and the direct minimiser",
-                 "value": worst["A1"], "conditions": {}},
-                {"variable": "largest deviation from the identity of A2", "value": worst["A2"],
+                 "value": worst["H55"], "conditions": {}},
+                {"variable": "largest deviation from the identity of H56", "value": worst["H56"],
                  "conditions": {"over": "all settings"}}]
     with open(os.path.join(out, "cv_target_exact.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["shape", "CV", "target/mean (root)", "target/mean (direct)", "relative difference", "roots",
-                    "local minima", "P(Y<=0)", "A2 deviation", "expected sMAPE at target",
+                    "local minima", "P(Y<=0)", "H56 deviation", "expected sMAPE at target",
                     "best negative forecast's expected sMAPE", "expected sMAPE of 0", "roots (t:kind)"])
         w.writerows(rows)
     return results
