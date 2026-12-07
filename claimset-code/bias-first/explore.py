@@ -197,8 +197,8 @@ def check_one_distribution(D):
             h = 1e-5 * D.mu
             fd = (L(D, M, D.mu + h) - L(D, M, D.mu - h)) / (2 * h)
             put("derivative at the mean, Lemma A", d_mu, setting=D.name, measure=M)
-            put("derivative at the mean, Lemma A minus finite difference, relative",
-                abs(d_mu - fd) / max(abs(fd), 1e-12 / D.mu), setting=D.name, measure=M)
+            put("derivative at the mean, Lemma A minus finite difference, relative to L(mean)/mean",
+                abs(d_mu - fd) / (L(D, M, D.mu) / D.mu), setting=D.name, measure=M)
         say(f"  {M}: target/mean {m / D.mu:.6f}; local minima {nmin}; L'(mean) {d_mu:.6g}")
         # H1 and H2: constrained target for each tolerance
         worst_h1 = 0.0
@@ -257,8 +257,9 @@ def check_paths(Ds):
         mus = np.array([D.mu for D in P])
         for M in measures:
             for delta in (0.0, 0.05):
-                obj = lambda f: sum(L(D, M, x) / D.mu for D, x in zip(P, f))  # scaled for the optimiser
-                jac = lambda f: np.array([dL(D, M, x) / D.mu for D, x in zip(P, f)])
+                scale = mus.sum()  # one common constant for the optimiser; it does not change the minimiser
+                obj = lambda f: sum(L(D, M, x) for D, x in zip(P, f)) / scale
+                jac = lambda f: np.array([dL(D, M, x) for D, x in zip(P, f)]) / scale
                 cons = [{"type": "ineq", "fun": lambda f: delta * mus.sum() - (f - mus).sum()},
                         {"type": "ineq", "fun": lambda f: delta * mus.sum() + (f - mus).sum()}]
                 if delta == 0:
@@ -346,11 +347,18 @@ def check_penalised(D):
 
 def main():
     Ds = settings()
+    if "--paths-only" in sys.argv:
+        check_paths(Ds)
+        return write_out()
     for D in Ds:
         check_one_distribution(D)
     check_paths(Ds)
     check_penalised(Ds[0])
     check_penalised(Ds[1])
+    return write_out()
+
+
+def write_out():
     path = os.environ.get("CLAIMSET_RESULTS")
     if path:
         with open(path, "w") as fh:
