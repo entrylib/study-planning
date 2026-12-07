@@ -257,20 +257,23 @@ def check_paths(Ds):
         mus = np.array([D.mu for D in P])
         for M in measures:
             for delta in (0.0, 0.05):
-                scale = mus.sum()  # one common constant for the optimiser; it does not change the minimiser
-                obj = lambda f: sum(L(D, M, x) for D, x in zip(P, f)) / scale
-                jac = lambda f: np.array([dL(D, M, x) for D, x in zip(P, f)]) / scale
-                cons = [{"type": "ineq", "fun": lambda f: delta * mus.sum() - (f - mus).sum()},
-                        {"type": "ineq", "fun": lambda f: delta * mus.sum() + (f - mus).sum()}]
+                # optimise over x_t = f_t / mu_t (the same problem, better scaled); objective divided by a constant
+                scale = sum(L(D, M, D.mu) for D in P)
+                obj = lambda x: sum(L(D, M, D.mu * xi) for D, xi in zip(P, x)) / scale
+                jac = lambda x: np.array([dL(D, M, D.mu * xi) * D.mu for D, xi in zip(P, x)]) / scale
+                rel = lambda x: ((x - 1) * mus).sum() / mus.sum()  # average relative bias of the path
+                cons = [{"type": "ineq", "fun": lambda x: delta - rel(x)},
+                        {"type": "ineq", "fun": lambda x: delta + rel(x)}]
                 if delta == 0:
-                    cons = [{"type": "eq", "fun": lambda f: (f - mus).sum()}]
+                    cons = [{"type": "eq", "fun": rel}]
                 best = None
-                for start in (mus, 0.8 * mus, 1.2 * mus):
-                    r = optimize.minimize(obj, start, jac=jac, constraints=cons, method="SLSQP",
-                                          bounds=[(0.02 * m, 3 * m) for m in mus],
-                                          options={"ftol": 1e-13, "maxiter": 500})
+                for start in (1.0, 0.8, 1.2):
+                    r = optimize.minimize(obj, np.full(len(P), start), jac=jac, constraints=cons, method="SLSQP",
+                                          bounds=[(0.02, 3.0)] * len(P), options={"ftol": 1e-15, "maxiter": 1000})
                     if best is None or r.fun < best.fun:
                         best = r
+                put("path: optimiser success (1 yes, 0 no)", float(best.success), path=name, measure=M, delta=delta)
+                best.x = best.x * mus
                 f = best.x
                 d = np.array([dL(D, M, x) for D, x in zip(P, f)])
                 spread = (d.max() - d.min()) / max(np.abs(d).max(), 1e-12)
