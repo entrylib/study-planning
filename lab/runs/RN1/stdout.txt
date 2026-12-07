@@ -1,0 +1,9 @@
+0.25 12 {'sMAPE alone': 0.974, 't-test filter': 0.975, '5% bias filter': 0.991}
+0.25 48 {'sMAPE alone': 0.971, 't-test filter': 0.971, '5% bias filter': 0.976}
+0.25 1000 {'sMAPE alone': 0.97, 't-test filter': 0.987, '5% bias filter': 0.97}
+0.5 12 {'sMAPE alone': 0.897, 't-test filter': 0.898, '5% bias filter': 0.975}
+0.5 48 {'sMAPE alone': 0.888, 't-test filter': 0.897, '5% bias filter': 0.958}
+0.5 1000 {'sMAPE alone': 0.883, 't-test filter': 0.97, '5% bias filter': 0.953}
+1.0 12 {'sMAPE alone': 0.735, 't-test filter': 0.737, '5% bias filter': 0.902}
+1.0 48 {'sMAPE alone': 0.665, 't-test filter': 0.704, '5% bias filter': 0.944}
+1.0 1000 {'sMAPE alone': 0.615, 't-test filter': 0.921, '5% bias filter': 0.952}
