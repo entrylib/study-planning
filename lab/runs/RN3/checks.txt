@@ -1,0 +1,22 @@
+
+=== H9: forecast paths
+  Weibull + log-logistic | RMSE | delta 0.0: rel. biases [0. 0.]; avg +0.00e+00; L' [-0. -0.] (spread 4.3e-02)
+  Weibull + log-logistic | RMSE | delta 0.05: rel. biases [0. 0.]; avg +0.00e+00; L' [-0. -0.] (spread 4.3e-02)
+  Weibull + log-logistic | MAE | delta 0.0: rel. biases [ 0.05871 -0.04383]; avg +0.00e+00; L' [0.2143278 0.2143278] (spread 1.7e-08); F_t(f_t) = [0.60716 0.60716]; F_t(mu_t) = [0.57587 0.63873]
+  Weibull + log-logistic | MAE | delta 0.05: rel. biases [-0.00216 -0.08572]; avg -5.00e-02; L' [0.1493897 0.1493897] (spread 4.9e-09); F_t(f_t) = [0.57469 0.57469]
+  Weibull + log-logistic | MAPE | delta 0.0: rel. biases [-0.50588  0.37767]; avg -3.36e-17; L' [0.0105363 0.0105363] (spread 1.5e-07); G_t(f_t) = [0.69665 0.93567]
+  Weibull + log-logistic | MAPE | delta 0.05: rel. biases [-0.51702  0.29866]; avg -5.00e-02; L' [0.0101973 0.0101973] (spread 2.8e-09); G_t(f_t) = [0.69032 0.92165]
+  Weibull + log-logistic | sMAPE | delta 0.0: rel. biases [ 0.07881 -0.05884]; avg +0.00e+00; L' [0.0007362 0.0007362] (spread 9.3e-07)
+  Weibull + log-logistic | sMAPE | delta 0.05: rel. biases [ 0.01833 -0.10101]; avg -5.00e-02; L' [0.0005019 0.0005019] (spread 5.5e-07)
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | RMSE | delta 0.0: rel. biases [0. 0. 0. 0.]; avg +0.00e+00; L' [-0. -0. -0.  0.] (spread 6.4e-02)
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | RMSE | delta 0.05: rel. biases [0. 0. 0. 0.]; avg +0.00e+00; L' [-0. -0. -0.  0.] (spread 6.4e-02)
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | MAE | delta 0.0: rel. biases [-0.03516 -0.1081   0.03749  0.12497]; avg +3.46e-17; L' [0.1128499 0.1128499 0.1128499 0.11285  ] (spread 5.4e-07); F_t(f_t) = [0.55642 0.55642 0.55642 0.55642]; F_t(mu_t) = [0.57587 0.63873 0.5     0.5    ]
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | MAE | delta 0.05: rel. biases [-0.09623 -0.14902  0.01419  0.04728]; avg -5.00e-02; L' [0.0428559 0.0428559 0.042856  0.042856 ] (spread 1.8e-06); F_t(f_t) = [0.52143 0.52143 0.52143 0.52143]
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | sMAPE | delta 0.0: rel. biases [-0.06633 -0.1645   0.01059  0.24819]; avg +0.00e+00; L' [9.97e-05 6.67e-05 7.95e-05 7.80e-05] (spread 3.3e-01)
+  Weibull + log-logistic + logistic c=0.3 + logistic c=1 | sMAPE | delta 0.05: rel. biases [-0.08144 -0.17444  0.00524  0.21975]; avg -1.45e-02; L' [ 1.75e-05 -1.15e-05  2.30e-06 -5.20e-06] (spread 1.7e+00)
+  Weibull + logistic c=1 + normal mixture | RMSE | delta 0.0: rel. biases [0. 0. 0.]; avg +0.00e+00; L' [-0.  0. -0.] (spread 2.1e-02)
+  Weibull + logistic c=1 + normal mixture | RMSE | delta 0.05: rel. biases [0. 0. 0.]; avg +0.00e+00; L' [-0.  0. -0.] (spread 2.1e-02)
+  Weibull + logistic c=1 + normal mixture | MAE | delta 0.0: rel. biases [-0.13055  0.00244  0.11541]; avg +0.00e+00; L' [0.0022147 0.0022147 0.0022145] (spread 1.1e-04); F_t(f_t) = [0.50111 0.50111 0.50111]; F_t(mu_t) = [0.57587 0.5     0.5    ]
+  Weibull + logistic c=1 + normal mixture | MAE | delta 0.05: rel. biases [-0.1324  0.      0.    ]; avg -4.12e-02; L' [ 0.  0. -0.] (spread 1.0e+00); F_t(f_t) = [0.5 0.5 0.5]
+  Weibull + logistic c=1 + normal mixture | sMAPE | delta 0.0: rel. biases [-0.07925  0.23148 -0.15994]; avg +0.00e+00; L' [2.97e-05 2.96e-05 2.96e-05] (spread 1.7e-04)
+  Weibull + logistic c=1 + normal mixture | sMAPE | delta 0.05: rel. biases [-0.11246  0.16997  0.07668]; avg +5.00e-02; L' [-0.0001621 -0.0001618 -0.0001634] (spread 9.5e-03)
