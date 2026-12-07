@@ -22,6 +22,11 @@ it. Notation as in the record's terms (TM1 to TM18).
 
 ### Lemma A (derivatives of the expected measures)
 
+Most of this lemma is earlier work: part 4 is the derivative proved in entrylib:2026.000013 (claim C4, its proof E22,
+steps S1 to S3), with the actuals at or below zero contributing nothing by its claim C27; parts 2 and 3 restate what
+underlies its claim C8 (MAE targets a median, MAPE the $(-1)$-median); part 1 is the bias-variance identity. What this
+study adds is the continuity statement, which H2 needs, and part 5 for msMAPE.
+
 Let $f > 0$ and $\mathrm P(y = f) = 0$.
 
 1. $L_{\mathrm{RMSE}}^{\prime}(f) = 2(f - \mu)$, when $\mathrm E[y^2] < \infty$.
@@ -31,21 +36,27 @@ Let $f > 0$ and $\mathrm P(y = f) = 0$.
    function of the $(-1)$-weighted law $\mathrm dG(y) = y^{-1}\mathrm dF(y)/\mathrm E[1/y]$, whose median is the
    $(-1)$-median, MAPE's target (entrylib:2026.000013, C8).
 4. $L_{\mathrm{sMAPE}}^{\prime}(f) = 2\,\mathrm E\big[w(y,f)\,(\mathbf 1\{0<y<f\} - \mathbf 1\{y>f\})\big]$ with
-   $w(y,f) = y/(y+f)^2$ for $y > 0$.
+   $w(y,f) = y/(y+f)^2$ for $y > 0$ (entrylib:2026.000013, C4 and C27).
+5. For actuals $y \ge 0$ and a constant $\nu > 0$, the msMAPE term is $s_\nu(y,f) = |f-y|/(f + \max\{y, \nu\})$
+   (entrylib:2026.000013, C20, after Kolassa 2026, Definition 4), and
+   $$L_{\nu}^{\prime}(f) = \mathrm E\Big[\big(2w(y,f)\,\mathbf 1\{y \ge \nu\} + \tfrac{\nu + y}{(f+\nu)^2}\,\mathbf 1\{y < \nu\}\big)\,
+   (\mathbf 1\{y<f\} - \mathbf 1\{y>f\})\Big].$$
 
 Each derivative is continuous at every $f$ with $\mathrm P(y=f) = 0$.
 
 *Proof.* (1): $\mathrm E[(y-f)^2] = \mathrm{Var}(y) + (f-\mu)^2$. (2) and (3): $|y-f|$ has derivative
 $\mathbf 1\{y<f\} - \mathbf 1\{y>f\}$ in $f$ except at $y = f$; the difference quotients are bounded by 1 (by $1/|y|$ for
 MAPE), which is integrable, so differentiation under the expectation is justified by dominated convergence, and the
-exceptional set $\{y = f\}$ has probability 0. (4): for $y \le 0$ and $f > 0$, $s(y,f) = (f + |y|)/(|y| + f) = 1$, constant
-in $f$. For $0 < y < f$, $s = (f-y)/(f+y)$ with derivative $2y/(y+f)^2$; for $y > f$, $s = (y-f)/(y+f)$ with derivative
-$-2y/(y+f)^2$. Since $y/(y+f)^2 \le 1/(4f)$, the difference quotients near $f$ are bounded by a constant and dominated
-convergence applies again. Continuity: each integrand is continuous in $f$ except where $y = f$, which has probability 0
-under the assumption, and is bounded, so the expectation is continuous by dominated convergence. $\square$
+exceptional set $\{y = f\}$ has probability 0. (4): as in entrylib:2026.000013, E22, S1 to S3; for $y \le 0$ and $f > 0$,
+$s(y,f) = 1$, constant in $f$ (its C27). (5): where $y \ge \nu$, $s_\nu = s$ (its C20 (a)), with the derivative of part 4.
+Where $y < \nu$, $s_\nu = |f - y|/(f + \nu)$: for $f > y$ it is $(f-y)/(f+\nu)$ with derivative $(\nu + y)/(f+\nu)^2$, and for
+$f < y$ it is $(y-f)/(f+\nu)$ with derivative $-(\nu+y)/(f+\nu)^2$. Both are bounded by $2/\nu$, so dominated convergence
+applies. Continuity: each integrand is bounded and continuous in $f$ except where $y = f$, which has probability 0, so the
+expectation is continuous by dominated convergence. $\square$
 
-On a set of counts or any distribution with atoms, $L_{\mathrm{MAE}}$ and $L_{\mathrm{sMAPE}}$ have kinks at the atoms and are
-continuously differentiable between them.
+On a set of counts or any distribution with atoms, $L_{\mathrm{MAE}}$, $L_{\mathrm{sMAPE}}$ and $L_\nu$ have kinks at the
+atoms and are continuously differentiable between them. Unlike sMAPE, msMAPE lets a zero actual pull a positive forecast
+down: its contribution to $L_\nu^{\prime}(f)$ is $\nu/(f+\nu)^2 > 0$.
 
 ### Lemma B (actuals whose log ratio to the mean is heavier below)
 
@@ -66,6 +77,16 @@ At $f = \mu$, $\mathbf 1\{y<\mu\} - \mathbf 1\{y>\mu\} = \mathbf 1\{z<0\} - \mat
   $L_{\mathrm{sMAPE}}^{\prime}(\mu) = (2\mu)^{-1}$ times the expectation with $\omega(z) = \operatorname{sech}^2(z/2)$.
 
 So under the condition of Lemma B, $L_M^{\prime}(\mu) > 0$ for MAE, for sMAPE, and for MAPE when $\mathrm E[1/y] < \infty$.
+
+**msMAPE pulls down at least as hard as sMAPE when $\nu \le \mu/3$.** By Lemma A (5),
+$L_\nu^{\prime}(\mu) - L_{\mathrm{sMAPE}}^{\prime}(\mu) = \mathrm E\big[\mathbf 1\{y < \nu\}\,d(y)\big]$ with
+$d(y) = (\nu+y)/(\mu+\nu)^2 - 2y/(y+\mu)^2$ for $0 \le y < \nu$ (such actuals lie below $\mu$, so the sign factor is $+1$).
+Over the positive common denominator $(\mu+\nu)^2(y+\mu)^2$, the numerator is
+$$(\nu+y)(y+\mu)^2 - 2y(\mu+\nu)^2 = (y - \nu)\,\big(y^2 + 2(\mu+\nu)y - \mu^2\big).$$
+For $0 \le y < \nu$ the first factor is negative. The second is increasing in $y \ge 0$, so it is negative on $[0, \nu)$ when
+it is at most 0 at $y = \nu$: $3\nu^2 + 2\mu\nu - \mu^2 = (3\nu - \mu)(\nu + \mu) \le 0$, that is $\nu \le \mu/3$. Then
+$d(y) > 0$ on $[0, \nu)$ and $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu)$, with equality only when
+$\mathrm P(y < \nu) = 0$. $\square$
 
 **The three right-skewed families satisfy Lemma B's condition.** With $r(t) = p(-t)/p(t)$:
 
@@ -125,7 +146,10 @@ positive forecast).
   $\mu$; by convexity and H1, $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every
   $\delta \le 1 - (-1)\text{-median}/\mu$.
 - **H5 (sMAPE).** $L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$, and these distributions are continuous, so by Lemma A and H2
-  $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1-\delta)$ for every $\delta < \delta_0$. $\square$
+  $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1-\delta)$ for every $\delta < \delta_0$.
+- **msMAPE (proposed H12).** With $\nu \le \mu/3$, $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$ by the
+  paragraph after Lemma B, and $L_\nu$ is continuously differentiable near $\mu$ by Lemma A (5), so by H2
+  $f^*_{\nu}(\delta) = \mu(1-\delta)$ for every $\delta$ below its own $\delta_0$. $\square$
 
 In terms of the coefficient of variation $c$, for the lognormal ($1 + c^2 = e^{\sigma^2}$): median $= \mu(1+c^2)^{-1/2}$;
 the $(-1)$-weighted law is lognormal with log-mean $m - \sigma^2$, so the $(-1)$-median is $\mu(1+c^2)^{-3/2}$; and the
@@ -225,4 +249,5 @@ sMAPE is excluded: its value on a test set is not convex in the forecast (entryl
 
 - Boyd, S. and Vandenberghe, L. (2004). *Convex Optimization*. Cambridge University Press.
   https://web.stanford.edu/~boyd/cvxbook/
+- Kolassa, S. (2026). doi:10.3390/forecast8020024 (Definition 4: msMAPE), as cited by entrylib:2026.000013.
 - Svetunkov, I. (2026). What does sMAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000013.
