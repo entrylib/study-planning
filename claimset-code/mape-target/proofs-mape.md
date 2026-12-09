@@ -3,7 +3,8 @@
 Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3). Sections 2 to 5 carry over the proofs
 first written and checked in the record of the study measure-rankings (`claimset-code/measure-rankings/proofs-mape.md`
 at commit f70d5a2), with the conditions of H2 and H3 widened and the minor points of their independent check corrected;
-section 1 is new.
+section 1 is new. The wording points raised by the independent check of this file (AC3, checks CK1 to CK5 of the study's
+record, on commit 9995c66) are corrected here; no statement or step of a proof changed.
 
 ## 0. Setting
 
@@ -39,7 +40,8 @@ interval, often a single point.
    and in the same way the left derivative is $M'_-(f) = 100\,\big(W((-\infty, f)) - W([f, \infty))\big)$.
 
 4. Minimisers. A convex function of one variable that is finite everywhere is minimised at $f$ if and only if
-   $M'_-(f) \le 0 \le M'_+(f)$. With $W((-\infty, f)) + W([f, \infty)) = w$, the first is $W((-\infty, f)) \le w/2$; with
+   $M'_-(f) \le 0 \le M'_+(f)$: its difference quotients are non-decreasing, so $M(g) \ge M(f)$ for every $g > f$ if
+   and only if $M'_+(f) \ge 0$, and for every $g < f$ if and only if $M'_-(f) \le 0$. With $W((-\infty, f)) + W([f, \infty)) = w$, the first is $W((-\infty, f)) \le w/2$; with
    $W((-\infty, f]) + W((f, \infty)) = w$, the second is $W((f, \infty)) \le w/2$.
 
 5. Existence. $|y - f| \ge |f| - |y|$, so $M(f) \ge 100\,(|f|\,w - 1) \to \infty$ as $|f| \to \infty$. A finite convex
@@ -54,6 +56,9 @@ interval, often a single point.
   is the median of a gamma with shape $k - 1$ and scale $\theta$; for $k \le 1$, $w = \infty$ and section 2 applies.
 - Outcomes of both signs. A negative outcome weighs $1/|y|$ like a positive one; the target is wherever half of the weight
   lies on each side, and may be negative.
+- The target need not be a single positive value. It is an interval when the weight below some interval and the weight
+  above it are each exactly $w/2$: for $Y = \pm 1$ with probability $\frac12$ each, every $f \in [-1, 1]$ is a weighted
+  median. It contains the forecast 0 when neither side of 0 carries more than $w/2$.
 - An outcome equal to zero with positive probability makes the MAPE term infinite with that probability, for every
   forecast: no forecast is preferred. This is outside the setting of section 0.
 
@@ -78,14 +83,15 @@ of $M$.
 
 ### Remarks
 
-- When $w = \infty$. Only the outcomes next to 0 can make $w$ infinite, since $1/|Y|$ is bounded away from 0. It holds
+- When $w = \infty$. Only the outcomes next to 0 can make $w$ infinite, since $1/|Y| \le 1/\varepsilon$ wherever $|Y| \ge \varepsilon$. It holds
   wherever $Y$ has a density $p \ge \kappa > 0$ on $(0, \delta)$ or $(-\delta, 0)$, since then
   $w \ge \kappa\int_0^\delta dy/y = \infty$: so for every normal, Laplace and logistic outcome, and every uniform outcome
   whose support reaches 0. A density need not be bounded below: with $p(y) = C/(1 + \ln(1/y))$ on $(0, 1)$, the density
   falls to 0 at 0, yet $w = C\int_0^\infty du/(1 + u) = \infty$ (substituting $u = \ln(1/y)$). A density that falls to 0
   fast enough, such as $p(y) = 2y$ on $(0, 1)$, gives $w < \infty$, and section 1 applies.
 - Where $Y$ has a continuous distribution function $F$ that is strictly increasing at 0, the forecast 0 is the quantile
-  of $Y$ at level $F(0) = P(Y \le 0)$. On the uniform on $[0, 200]$, $F(0) = 0$ and 0 is the lower end of the support.
+  of $Y$ at level $F(0) = P(Y \le 0)$. Where $F$ is flat to the left of 0, as for the uniform on $[0, 200]$ ($F(0) = 0$),
+  this sentence does not apply as written: there 0 is the lower end of the support.
 - On a finite test set with no outcome equal to zero, the forecast 0 scores MAPE exactly 100, whatever the outcomes; on
   a test set the minimisers are those of section 4, and section 3 says how long test sets move towards 0.
 
@@ -150,7 +156,8 @@ Let $y_1, \dots, y_n$ be nonzero outcomes of either sign, $w_t = 1/|y_t|$ and $W
 
 $$\mathrm{MAPE}(f) = \frac{100}{n} \sum_{t=1}^n \frac{|y_t - f|}{|y_t|} = \frac{100}{n} \sum_{t=1}^n w_t\,|y_t - f|,$$
 
-is a convex, piecewise linear function of $f$, and $f$ minimises it if and only if
+is a convex, piecewise linear function of $f$, and $f$ minimises it if and only if (with strict inequalities under the
+sums: an outcome equal to $f$ counts on neither side)
 
 $$\sum_{t:\,y_t < f} w_t \le \frac W2 \quad\text{and}\quad \sum_{t:\,y_t > f} w_t \le \frac W2,$$
 
@@ -178,8 +185,12 @@ consecutive corners the function is linear, so if it is minimised at an inner po
 - The sign of an outcome enters only through its weight $1/|y_t|$: the statement is the same for positive outcomes,
   negative ones and both.
 - The forecast 0 scores exactly 100 on every such test set (section 2), and is a minimiser only when it is a weighted
-  median. An outcome next to 0 carries a large weight and pulls the weighted median towards it; read with section 3,
-  that is how long test sets of outcomes with $w = \infty$ move their minimisers towards 0.
+  median. An outcome next to 0 carries a large weight and pulls the weighted median towards it, so long test sets of
+  outcomes with $w = \infty$ move their minimisers towards 0. In brief: for every $\varepsilon > 0$, the average weight
+  of the outcomes in $(-\varepsilon, \varepsilon)$ tends to infinity with probability one (by the truncation argument of
+  section 3, as $\mathrm E[1/|Y|;\ |Y| < \varepsilon] = \infty$), while that of the others stays below
+  $1/\varepsilon$; so eventually more than half of the weight lies in $(-\varepsilon, \varepsilon)$, and the minimisers lie in
+  $[-\varepsilon, \varepsilon]$. This is not part of H4.
 
 ## 5. The weighted median for symmetric outcomes with a small coefficient of variation (H5)
 
@@ -216,7 +227,7 @@ Substituting the expansion, for $t > -a$, $G(t) - \frac12 G(\infty) = T_1 - c\,T
 $$T_1 = P(-a < Z < t) - \tfrac12 P(Z > -a) = H(t) - \tfrac12 - \tfrac12\tau,$$
 $$T_2 = \mathrm E[Z;\ -a < Z < t] - \tfrac12\mathrm E[Z;\ Z > -a], \qquad T_3 = \mathrm E[R(Z);\ -a < Z < t] - \tfrac12\mathrm E[R(Z);\ Z > -a].$$
 
-(i) The solutions $t_c$ tend to 0. $|T_2| \le 2\,\mathrm E|Z| \le 2$ and $|T_3| \le 2/\delta$, so at a solution
+(i) The solutions $t_c$ tend to 0. $|T_2| \le \frac32\,\mathrm E|Z| \le \frac32$ and $|T_3| \le 2/\delta$, so at a solution
 $H(t_c) - \frac12 = \frac12\tau + c\,T_2 - c^2 T_3 = O(c)$. $h$ is continuous at 0 with $h(0) > 0$, so it is positive
 on a neighbourhood $(-\eta_0, \eta_0)$ of 0, and $H(\eta) - \frac12 > 0 > H(-\eta) - \frac12$ for every $\eta > 0$. As $H$
 is non-decreasing, $|t_c| \ge \eta$ would keep $|H(t_c) - \frac12|$ above a positive constant, which $O(c)$ cannot match
@@ -252,6 +263,11 @@ on $(-\eta_0, \eta_0)$, where $h > 0$, so the equation has one solution there an
   cut-off's choice changes $m_c$ only through $\tau$ and the tail terms, which are $o(c^2)$; for the normal, Laplace and
   logistic shapes they are exponentially small in $1/c$, but at larger $c$ they are not, and $m_c$ then depends on
   $\delta$.
+- Uniqueness. "The" weighted median in H5, and "the limit" of the test sets' minimisers, rest on (iv), which gives one
+  value for small $c$ only. At larger $c$ a density $h$ with a gap can make the weighted median an interval; H5 is an
+  asymptotic statement and claims nothing there.
+- How small. With a high cut-off the asymptotic regime sets in late: for the normal with $\delta = 0.7$ and $c = 0.2$,
+  $(1 - m_c/\mu)/c^2 \approx 0.40$, against its limit 1 (with $\delta = 0.5$ it is 0.99).
 - What $m_c$ describes. By section 1, $m_c$ is the MAPE target of the law of $Y$ restricted to $Y > \delta\mu$. A test set
   drawn from that law is minimised by its weighted medians (section 4). Its weighted distribution function
   $\sum_t w_t\mathbf 1\{y_t \le x\}/\sum_t w_t$ converges at every $x$ with probability one, by the strong law of large
