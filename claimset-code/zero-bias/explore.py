@@ -395,7 +395,7 @@ def check_directions(D):
         mae_formula = 2 * ((1 - p) + p * FZ) - 1
         mae_num = dL(D, "MAE", mu)
         put("R5: MAE L'(mean), formula minus exact sum", mae_formula - mae_num, setting=D.name)
-        sm_formula = 2 * p * float(sum(q * z / (z + mu) ** 2 * ((z < mu) - (z > mu)) for z, q in zip(D.zvals, D.zprobs)))
+        sm_formula = 2 * p * float(sum(q * z / (z + mu) ** 2 * (float(z < mu) - float(z > mu)) for z, q in zip(D.zvals, D.zprobs)))
         sm_num = dL(D, "sMAPE", mu)
         put("R5: sMAPE L'(mean), formula minus exact sum", sm_formula - sm_num, setting=D.name)
         say(f"  R5 on {D.name}: mean {mu:.4g}; MAE L'(mean) {mae_num:+.6g} (formula {mae_formula:+.6g}); "
