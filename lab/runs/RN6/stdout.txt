@@ -1,0 +1,12 @@
+
+=== R7 (c): MAPE path when the path of targets is feasible (kappa = 0)
+  delta 0.58: f/target [1. 1.]; G_t(f_t) [0.5 0.5]; L' [ 9.98112461e-11 -8.04611672e-12]; average relative bias -0.5604 (needed 0.5604); success True
+  delta 0.8: f/target [1. 1.]; G_t(f_t) [0.5 0.5]; L' [ 9.98112461e-11 -8.04611672e-12]; average relative bias -0.5604 (needed 0.5604); success True
+
+=== R8 (b) on paths: Q_t(f_t) = 1/2 (1 - kappa / A_t(f_t)) with one kappa
+  MAE | delta 0.0: kappa -0.214328 (per period [-0.21432784 -0.21432784]); Q_t [0.607164 0.607164]; predicted [0.607164 0.607164]; success True
+  MAE | delta 0.05: kappa -0.14939 (per period [-0.14938974 -0.14938974]); Q_t [0.574695 0.574695]; predicted [0.574695 0.574695]; success True
+  MAPE | delta 0.0: kappa -0.0105363 (per period [-0.01053632 -0.01053632]); Q_t [0.696651 0.935673]; predicted [0.696651 0.935673]; success True
+  MAPE | delta 0.05: kappa -0.0101973 (per period [-0.0101973 -0.0101973]); Q_t [0.690323 0.921655]; predicted [0.690323 0.921655]; success True
+  sMAPE | delta 0.0: kappa -0.000736227 (per period [-0.00073623 -0.00073623]); Q_t [0.582866 0.590872]; predicted [0.582866 0.590872]; success True
+  sMAPE | delta 0.05: kappa -0.000501929 (per period [-0.00050193 -0.00050193]); Q_t [0.553084 0.55906 ]; predicted [0.553084 0.55906 ]; success True
