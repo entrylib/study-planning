@@ -1,0 +1,1 @@
+Mean absolute error of a point forecast $f$ over a test set of actuals $y_1, \dots, y_n$: $\frac1n\sum_t |y_t-f|$.
