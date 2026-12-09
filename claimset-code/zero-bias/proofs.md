@@ -1,11 +1,16 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 2: the
-first revision was checked by an independent checker (check 1, `check-1/report.md`), and this revision corrects every gap
-and every false statement that check found. The results R1 to R9 (with Lemmas A to F) support the hypotheses H1 to H19 and H29 of
-the record; the hypotheses that predict what a test set selects are tested by simulation in the confirmation. Notation as in
-the record's terms (TM1 to TM20). The formulas are checked numerically by `explore.py`, on the exploration settings (TM19)
-only, in the exploratory runs RN3, RN4 and RN6 of the record.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 3.
+Revision 1 was checked by an independent checker (check 1, `check-1/report.md`), and revision 2 corrected every gap and
+every false statement that check found. Revision 2 was checked by a second independent checker, with no access to the first
+report (check 2, `check-2/report.md`), and this revision corrects every gap and every false statement that check found. The
+results R1 to R9 (with Lemmas A to F) support the hypotheses H1 to H19 and H29 of the record; the hypotheses that predict
+what a test set selects are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM20). The
+formulas are checked numerically by `explore.py`, on the exploration settings (TM19) only, in the exploratory runs RN3, RN4
+and RN6 of the record, and by the checkers' scripts in RN5 and RN7.
+
+The MAPE results cited here from entrylib:2026.000013@v6#C8 are to be cited from a separate study of what forecast
+minimises MAPE once it is published.
 
 ## 0. Notation and standing assumptions
 
@@ -38,12 +43,12 @@ One symbol for one idea throughout.
     entrylib:2026.000013@v6#C4);
   - $a_\nu = 2w(y,f)\mathbf 1\{y \ge \nu\} + (\nu+y)(f+\nu)^{-2}\mathbf 1\{y < \nu\}$.
 
-  $A_M(f) = \mathrm E[a_M(y,f)]$.
+  $\bar a_M(f) = \mathrm E[a_M(y,f)]$ is the expected weight.
 - **Signs.** $\operatorname{sgn}_f(y) = \mathbf 1\{y < f\} - \mathbf 1\{y > f\}$, and the one-sided versions are
   $\operatorname{sgn}^+_f(y) = \mathbf 1\{y \le f\} - \mathbf 1\{y > f\}$ and
   $\operatorname{sgn}^-_f(y) = \mathbf 1\{y < f\} - \mathbf 1\{y \ge f\}$.
-- **Reserved symbols.** $\kappa$ is the Lagrange multiplier of a constraint on the bias (or, in R8 (c), on the percentage
-  bias). $\lambda \ge 0$ is the weight of a penalty. $c$ is the coefficient of variation. $\varsigma_M = \operatorname{sgn}
+- **Reserved symbols.** $\kappa$ is the Lagrange multiplier of a constraint on the bias (the bias of a path in R7, the
+  relative bias in R8, the percentage bias in R8 (c)). $\lambda \ge 0$ is the weight of a penalty. $c$ is the coefficient of variation. $\varsigma_M = \operatorname{sgn}
   L_M^{\prime}(\mu)$ is the direction in which a measure pulls at the mean.
 - **Local minimum.** A point $x \ge 0$ is a local minimum of $L$ if $L(x) \le L(g)$ for every $g \ge 0$ near $x$. The point
   0 counts.
@@ -62,14 +67,13 @@ Let $M \ne$ RMSE, $f > 0$, and $\mathrm E[1/|y|] < \infty$ when $M = $ MAPE.
 3. $L_M$ is continuous on $(0, \infty)$.
 4. RMSE: $L_{\mathrm{RMSE}}(f) = \mathrm{Var}(y) + (f-\mu)^2$, with derivative $2(f - \mu)$, when $\mathrm E[y^2] < \infty$.
 
-In particular, $L_{\mathrm{MAE}}^{\prime}(f) = 2F(f) - 1$. For positive actuals,
-$L_{\mathrm{MAPE}}^{\prime}(f) = \mathrm E[1/y]\,(2G(f) - 1)$, where $G$ is the distribution function of the actuals
-weighted by $1/y$, whose median is MAPE's target (entrylib:2026.000013@v6#C8 (c)). And
+In particular, $L_{\mathrm{MAE}}^{\prime}(f) = 2F(f) - 1$, and
+$L_{\mathrm{MAPE}}^{\prime}(f) = \mathrm E[1/|y|]\,(2G(f) - 1)$, where $G$ is the distribution function of the actuals
+weighted by $1/|y|$. For positive actuals the median of $G$ is MAPE's target (entrylib:2026.000013@v6#C8 (c)). And
 $L_{\mathrm{sMAPE}}^{\prime}(f) = 2\,\mathrm E[w(y,f)\operatorname{sgn}_f(y)]$, whose zero is the first-order condition of
 entrylib:2026.000013@v6#C4.
 
-*Proof.* Fix $f_0 \in (0, f)$ and consider $g \ge f_0$. Write $\tau_M(y, g)$ for the term of $M$ at the actual $y$ and the
-forecast $g$.
+*Proof.* Fix $f_0 \in (0, f)$ and consider $g \ge f_0$.
 
 *Derivatives of each term in $g$, for $g \ne y$:*
 - MAE: $\partial_g|y-g| = \operatorname{sgn}_g(y)$.
@@ -218,10 +222,14 @@ with probabilities 0.9 and 0.1. With 0 included, it has two local minima, 0 and 
 Let $L$ be continuous on an interval $J$, with one-sided derivatives at every interior point, all positive. Then $L$ is
 strictly increasing on $J$. The same holds with "negative" and "decreasing".
 
-*Proof.* Suppose $a < b$ in $J$ with $L(b) \le L(a)$. The right derivative at $a$ is positive, so $L > L(a)$ just to the
-right of $a$. Let $x_0 = \inf\{x \in (a, b] : L(x) \le L(a)\}$. Then $x_0 > a$, $L(x_0) = L(a)$ by continuity, and $L > L(a)$
-on $(a, x_0)$. So $(L(x_0) - L(x))/(x_0 - x) < 0$ for $x \in (a, x_0)$, and the left derivative at $x_0$ is at most 0. This
-is a contradiction. $\square$
+*Proof.* *Interior points.* Suppose $a < b$ are interior points of $J$ with $L(b) \le L(a)$. The right derivative at $a$ is
+positive, so $L > L(a)$ just to the right of $a$. Let $x_0 = \inf\{x \in (a, b] : L(x) \le L(a)\}$. Then $a < x_0 \le b$,
+so $x_0$ is interior; $L(x_0) = L(a)$ by continuity, and $L > L(a)$ on $(a, x_0)$. So $(L(x_0) - L(x))/(x_0 - x) < 0$ for
+$x \in (a, x_0)$, and the left derivative at $x_0$ is at most 0. This is a contradiction.
+
+*Any points.* Let $a < b$ in $J$, endpoints allowed, and take interior points $a < a' < b' < b$. For interior $x \in (a, a')$,
+$L(x) < L(a')$, so $L(a) = \lim_{x \downarrow a}L(x) \le L(a')$ by continuity; likewise $L(b) \ge L(b')$. With the interior
+case, $L(a) \le L(a') < L(b') \le L(b)$. $\square$
 
 ## 2. One distribution
 
@@ -239,8 +247,11 @@ $A_\delta$, so its left end minimises; symmetrically for the right end. $\square
 
 - RMSE (with $\mathrm E[y^2] < \infty$): $L_{\mathrm{RMSE}}(f) = \mathrm{Var}(y) + (f-\mu)^2$ is minimised only at
   $\mu \in A_\delta$, so $f^*_{\mathrm{RMSE}}(\delta) = \mu$ for every $\delta$.
-- MAE and MAPE: their expected values are convex, as means of convex functions of $f$. So they are nonincreasing before
-  their set of minimisers, an interval, and nondecreasing after it. R1 holds with $m_M$ the minimiser nearest to $A_\delta$.
+- MAE, and MAPE with $\mathrm E[1/|y|] < \infty$: their expected values are finite on $[0,\infty)$ (the MAPE term is at most
+  $1 + f/|y|$) and convex, as means of convex functions of $f$. So they are nonincreasing before their set of minimisers, an
+  interval, and nondecreasing after it. R1 holds with $m_M$ the minimiser nearest to $A_\delta$. When
+  $\mathrm E[1/|y|] = \infty$, expected MAPE is infinite at every positive forecast (entrylib:2026.000013@v6#C8 (c)), every
+  point of $A_\delta$ ties, and R1 says nothing; with $\mathrm P(y = 0) > 0$, MAPE is undefined.
 - $\delta = 0$: $A_0 = \{\mu\}$, so every measure's constrained target is $\mu$, wherever $L_M(\mu)$ is finite.
 
 Expected sMAPE and msMAPE can have several local minima (RN3: the normal mixture for sMAPE, both Bernoulli settings for
@@ -267,7 +278,9 @@ $L_M^{\prime}(\mu) = 0$, since $\mu$ is interior to $A_\delta$. For MAE this hap
 a median, and minimises $L_{\mathrm{MAE}}$ everywhere.
 
 Without $\mathrm P(y = \mu) = 0$ the converse fails. Poisson(4) has $F(4) = 0.63$, yet its mean 4 is its median and is the
-constrained target of every measure (RN3).
+constrained target of MAE, sMAPE and msMAPE ($\nu = 0.5$ and 1) for every $\delta$ checked, from 0.01 to 0.9 (RN3, and
+`check-2/poisson_remark.py` in RN7). MAPE is excluded: $\mathrm P(y = 0) = e^{-4} = 0.018$, so it is infinite or undefined
+at every forecast.
 
 So under the bias-first workflow with a small tolerance, every measure except RMSE selects a forecast biased by the full
 tolerance, unless its derivative happens to vanish at the mean. The direction $\varsigma_M$ is given by the next results.
@@ -289,8 +302,10 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
   the mean, not from msMAPE being equal to sMAPE, which Lemma D does not give.
 
 In the coefficient of variation $c$:
-- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$, the MAPE target $\mu(1+c^2)^{-3/2}$, and the sMAPE target the median
-  (entrylib:2026.000013@v6#C5). So for the lognormal, the tolerances used in full by MAE, MAPE and sMAPE grow with $c$.
+- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$ and the MAPE target $\mu(1+c^2)^{-3/2}$. So the tolerances that MAE
+  and MAPE use in full, $1 - \text{median}/\mu$ and $1 - m_{\mathrm{MAPE}}/\mu$, grow with $c$. The sMAPE target is also
+  the median (entrylib:2026.000013@v6#C5), but that $L_{\mathrm{sMAPE}}$ is monotone between the median and $\mu$ is not
+  shown. So for sMAPE only a small enough tolerance is shown to be used in full (R2).
 - **Gamma.** $k = 1/c^2$, and the $1/y$-weighted law is the gamma with shape $k-1$ and the same scale.
 - **Inverse Gaussian.** $c^2 = 1/\phi$.
 
@@ -316,9 +331,9 @@ normal, Laplace, uniform and logistic distributions, and the symmetric mixture.
 - **MAPE, density positive at 0** (normal, Laplace, logistic, and uniform with $c > 1/\sqrt3$). $\mathrm E[1/|y|] = \infty$,
   and expected MAPE is infinite for every positive forecast (at $f = 0$ the MAPE term is 1). Infinite expectations can still
   rank forecasts, and a test set without actuals near zero has a target of its own that depends on the CV. Neither result
-  is published, and neither belongs to this study. Both are being added to entrylib:2026.000009 in a new version, by a study
-  of its own. This part of R4 is completed by citing that version once it is published. Until then, MAPE on symmetric
-  actuals that can be zero or negative is left open here.
+  belongs to this study. Both are the subject of a separate study of what forecast minimises MAPE, and this part of R4 is
+  completed by citing it once it is published. Until then, MAPE on symmetric actuals that can be zero or negative is left
+  open here.
 - **msMAPE** is defined for $y \ge 0$ only, and is not applied where actuals can be negative. $\square$
 
 ### R5 (intermittent actuals: the zeros decide the direction)
@@ -337,7 +352,8 @@ allowed (R2).
   $\delta < \delta_0$. sMAPE forecasts too high, whatever the share of zeros.
 - **msMAPE** with $\nu \le z_{\min}$: $L_\nu^{\prime}(\mu) = L_{\mathrm{sMAPE}}^{\prime}(\mu) + (1-p)\,\nu/(\mu+\nu)^2$. The zeros
   pull down. msMAPE forecasts too low (relative bias $-\delta$) when $(1-p)\nu/(\mu+\nu)^2 > -L_{\mathrm{sMAPE}}^{\prime}(\mu)$,
-  and too high when the reverse holds. With $p = 1$ and $\nu \le z_{\min}$, msMAPE is sMAPE (Lemma D (1)).
+  and too high when the reverse holds. (The case $p = 1$, with no zeros, lies outside this setting. There
+  $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
 - **MAPE.** Zero actuals make it infinite or undefined for every positive forecast (entrylib:2026.000013@v6#C8 (c)).
 - **RMSE** is unbiased, as everywhere.
 
@@ -348,12 +364,15 @@ $\square$
 
 ### R6 (the price of the tolerance)
 
-Let $\delta < \delta_0$ of R2, so that $f^* = \mu(1 - \varsigma_M\delta)$. Then
+Let $M \ne$ RMSE meet the conditions of R2 ($\mathrm P(y = \mu) = 0$, $\mathrm E[1/|y|] < \infty$ for MAPE, $y \ge 0$ for
+msMAPE, $L_M^{\prime}(\mu) \ne 0$), so that $L_M^{\prime}(\mu)$ exists. Let $\delta < \delta_0$ of R2, and write
+$f^* = f^*_M(\delta) = \mu(1 - \varsigma_M\delta)$. Then
 $\mathrm E[(y-f^*)^2] = \mathrm{Var}(y) + (\delta\mu)^2$ exactly (when $\mathrm E[y^2] < \infty$), and:
 
 - if $L_M^{\prime}$ is Lipschitz on a neighbourhood of $\mu$ (for example $L_M$ twice continuously differentiable there),
   $L_M(f^*) = L_M(\mu) - \delta\mu|L_M^{\prime}(\mu)| + O(\delta^2)$;
-- under R2's conditions alone, $L_M(f^*) = L_M(\mu) - \delta\mu|L_M^{\prime}(\mu)| + o(\delta)$.
+- under R2's conditions alone, $L_M(f^*) = L_M(\mu) - \delta\mu|L_M^{\prime}(\mu)| + o(\delta)$. This needs only that $L_M$
+  is differentiable at $\mu$: $L_M(\mu \pm \delta\mu) = L_M(\mu) \pm \delta\mu L_M^{\prime}(\mu) + o(\delta)$.
 
 *Proof.* $L_M(f^*) - L_M(\mu) = \int_\mu^{f^*}L_M^{\prime}$. Here $L_M^{\prime}$ exists almost everywhere near $\mu$, with
 $L_M$ absolutely continuous by Lemma A (1) and the bound in its proof. Its value is $-\varsigma_M\delta\mu L_M^{\prime}(\mu)$
@@ -373,7 +392,7 @@ Minimise $\mathcal L(f) = \sum_t L_{M,t}(f_t)$ over paths $f = (f_1, \dots, f_n)
 $|\sum_t (f_t - \mu_t)| \le \delta\sum_t\mu_t$.
 
 Let $f^\circ$ be a local minimum (the problem may have none: R7 says nothing then) with every $f^\circ_t > 0$ and
-$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/y_t] < \infty$ for MAPE and $\mathrm E[y_t^2] < \infty$ for RMSE. By Lemma A,
+$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/|y_t|] < \infty$ for MAPE and $\mathrm E[y_t^2] < \infty$ for RMSE. By Lemma A,
 each $L_{M,t}$ is differentiable at $f^\circ_t$. Let $\gamma_t = L_{M,t}^{\prime}(f^\circ_t)$.
 
 Then there is one $\kappa \in \mathbb R$ with $\gamma_t = -\kappa$ for every $t$, and:
@@ -384,33 +403,42 @@ Then there is one $\kappa \in \mathbb R$ with $\gamma_t = -\kappa$ for every $t$
 When every $L_{M,t}$ is convex (RMSE, MAE, MAPE), these conditions are also sufficient: a feasible path that meets them is a
 global minimum.
 
-*Proof.* Write $S(f) = \sum_t f_t$ and $C = \sum_t\mu_t$. For a feasible direction $d$, meaning $f^\circ + \epsilon d$ is
+*Proof.* Write $S(f) = \sum_t f_t$. For a feasible direction $d$, meaning $f^\circ + \epsilon d$ is
 feasible for small $\epsilon > 0$, local minimality gives
 $0 \le \lim_{\epsilon\downarrow0}[\mathcal L(f^\circ + \epsilon d) - \mathcal L(f^\circ)]/\epsilon = \sum_t\gamma_t d_t$.
 
 - If the constraint is not active, every $d$ is feasible, so $\gamma = 0$.
-- If $S(f^\circ) = (1+\delta)C$ with $\delta > 0$, every $d$ with $\sum_t d_t = 0$ is feasible together with $-d$, so
+- If $S(f^\circ) = (1+\delta)\sum_t\mu_t$ with $\delta > 0$, every $d$ with $\sum_t d_t = 0$ is feasible together with $-d$, so
   $\gamma \perp \{d : \sum d_t = 0\}$, and $\gamma = -\kappa\mathbf 1$ for some $\kappa$. The direction $d = -e_t$ is
   feasible, which gives $\kappa \ge 0$.
 - The lower side is symmetric.
-- With $\delta = 0$ the constraint is the equality $S = C$, and $\kappa$ has either sign.
+- With $\delta = 0$ the constraint is the equality $S(f) = \sum_t\mu_t$, and $\kappa$ has either sign.
 
 Sufficiency: by convexity, for every feasible $f$,
 $\mathcal L(f) \ge \mathcal L(f^\circ) + \sum_t\gamma_t(f_t - f^\circ_t) = \mathcal L(f^\circ) - \kappa\,(S(f) - S(f^\circ))$.
 The last term is $\ge 0$ by the sign of $\kappa$: if the upper side is active, $\kappa \ge 0$ and $S(f) \le S(f^\circ)$. $\square$
 
-With continuous $F_t$, by Lemma A:
+With continuous $F_t$, by Lemma A, at a local minimum as above (every forecast positive):
 
 - **(a) RMSE.** The path of means is feasible and minimises each term, so it is the constrained target, with $\kappa = 0$.
 - **(b) MAE.** $F_t(f_t) = (1-\kappa)/2$, the same for all $t$: a path of quantiles at one level. When the path of medians
   is not feasible, the level solves $\sum_t F_t^{-1}(q) = (1\pm\delta)\sum_t\mu_t$ on the active side.
-- **(c) MAPE.** $G_t(f_t) = \tfrac12(1 - \kappa/\mathrm E[1/y_t])$: one multiplier, but a level that varies with
-  $\mathrm E[1/y_t]$. The levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/y_t]$ differ.
+- **(c) MAPE.** With $G_t$ the distribution function of the actuals of period $t$ weighted by $1/|y_t|$,
+  $G_t(f_t) = \tfrac12(1 - \kappa/\mathrm E[1/|y_t|])$: one multiplier, but a level that varies with
+  $\mathrm E[1/|y_t|]$. The levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/|y_t|]$
+  differ.
   When the path of MAPE targets is feasible, it is the constrained target, $\kappa = 0$, and every level is 1/2.
 - **(d) sMAPE and msMAPE.** $L_{M,t}^{\prime}(f_t) = -\kappa$ for every $t$, at every local minimum with positive forecasts
   and no atom at $f_t$. These measures are not convex, so this condition is necessary but not sufficient.
 - **(e) $\delta = 0$ and MAE.** The path of means is the constrained target if and only if $F_t(\mu_t)$ is the same for all
   $t$ (by sufficiency). Otherwise the selected path has zero average bias and nonzero bias in some periods.
+
+**A forecast at 0.** R7 needs every forecast positive. At a local minimum with $f^\circ_t = 0$, period $t$ meets only the
+one-sided condition $L_{M,t,+}^{\prime}(0) + \kappa \ge 0$, and (b) and (c) can fail for it. Check 2 gives an example for MAE
+(`check-2/h16_boundary.py`, RN7): $y_1 \sim 0.7\,U[-1,-0.5] + 0.3\,U[10,12]$, $\mu_1 = 2.775$;
+$y_2 \sim 0.3\,U[0,2] + 0.7\,U[20,22]$, $\mu_2 = 15$; $\delta = 0.1$. The constrained target path is $(0,\ 19.5525)$, with
+the upper side active and $\kappa = 0.4$. Period 2 is at level $F_2(19.5525) = 0.3 = (1-\kappa)/2$, but period 1 is at
+$F_1(0) = 0.7$. It is the global minimum, by convexity and $L_{1,+}^{\prime}(0) + \kappa = 0.8 \ge 0$.
 
 A constraint on the average bias of a path therefore does not make each forecast unbiased. It moves all of them by one common
 multiplier, and the periods where the measure pulls hardest absorb the most bias.
@@ -418,10 +446,12 @@ multiplier, and the periods where the measure pulls hardest absorb the most bias
 ## 4. Regularisation (R8)
 
 Let $L_M$ be convex (MAE, or MAPE with $\mathrm E[1/|y|] < \infty$) and $\delta > 0$. Minimising $L_M(f)$ subject to
-$|f - \mu|/\mu \le \delta$ is a convex problem with a strictly feasible point ($f = \mu$). So there is $\lambda^* \ge 0$ for
-which every constrained target minimises the L1 penalised measure $L_M(f) + \lambda^*|f-\mu|/\mu$ (Boyd and Vandenberghe
-2004, sections 5.2.3 and 5.5.2). Conversely, a minimiser $f_\lambda$ of the penalised measure is a constrained target for
-$\delta' = |f_\lambda - \mu|/\mu$: an admissible $f$ with $L_M(f) < L_M(f_\lambda)$ would have a lower penalised value.
+$|f - \mu|/\mu \le \delta$ is a convex problem with a strictly feasible point ($f = \mu$). So it has a Lagrange multiplier
+$\kappa \ge 0$, and every constrained target minimises the L1 penalised measure $L_M(f) + \lambda|f-\mu|/\mu$ with weight
+$\lambda = \kappa$ (Boyd and Vandenberghe 2004, sections 5.2.3 and 5.5.2). Conversely, a minimiser $f_\lambda$ of the
+penalised measure is a constrained target for $\delta' = |f_\lambda - \mu|/\mu$: an admissible $f$ with
+$L_M(f) < L_M(f_\lambda)$ would have a lower penalised value. When $\delta' \ge 1$, outside the range of §0, the admissible
+set is $[0, \mu(1+\delta')]$, since forecasts are nonnegative, and the same argument applies.
 
 - **L1 penalty (LASSO-like).** $L_M(f) + \lambda|f-\mu|/\mu$ is convex. Its one-sided derivatives at $\mu$ are
   $L_{M,+}^{\prime}(\mu) + \lambda/\mu$ and $L_{M,-}^{\prime}(\mu) - \lambda/\mu$. So $\mu$ minimises it exactly when
@@ -436,13 +466,19 @@ $\delta' = |f_\lambda - \mu|/\mu$: an admissible $f$ with $L_M(f) < L_M(f_\lambd
 
 ### R8 (b): under a bias constraint, the target is a quantile of the weighted actuals
 
-Let $M \ne$ RMSE, and let $f^\circ$ be a constrained target path of R7 with $\mathrm P(y_t = f^\circ_t) = 0$ and
-$0 < A_{M,t}(f^\circ_t) < \infty$ in every period. Let $Q_{M,t,g}(x) = \mathrm E[a_M(y_t,g)\mathbf 1\{y_t \le x\}]/A_{M,t}(g)$ be the
-distribution function of the actuals of period $t$ weighted by $a_M(\cdot, g)$. Then, with the one multiplier $\kappa$ of R7,
-$$Q_{M,t,f^\circ_t}(f^\circ_t) = \tfrac12\big(1 - \kappa/A_{M,t}(f^\circ_t)\big) \quad\text{for every } t.$$
+Let $M \ne$ RMSE, and let $f^\circ$ be a constrained target path of R7 with every forecast positive, $f^\circ_t > 0$,
+$\mathrm P(y_t = f^\circ_t) = 0$ and $0 < \bar a_{M,t}(f^\circ_t) < \infty$ in every period. Let
+$Q_{M,t,g}(x) = \mathrm E[a_M(y_t,g)\mathbf 1\{y_t \le x\}]/\bar a_{M,t}(g)$ be the distribution function of the actuals of
+period $t$ weighted by $a_M(\cdot, g)$. Then, with the one multiplier $\kappa$ of R7,
+$$Q_{M,t,f^\circ_t}(f^\circ_t) = \tfrac12\big(1 - \kappa/\bar a_{M,t}(f^\circ_t)\big) \quad\text{for every } t.$$
+So each $f^\circ_t$ is a quantile of the weighted actuals at that level: a quantile, not the quantile, because
+$Q_{M,t,f^\circ_t}$ can be flat at $f^\circ_t$.
 
 *Proof.* By Lemma A, $L_{M,t}^{\prime}(g) = \mathrm E[a_M\mathbf 1\{y_t<g\}] - \mathrm E[a_M\mathbf 1\{y_t>g\}]
-= A_{M,t}(g)\,(2Q_{M,t,g}(g) - 1)$ when $\mathrm P(y_t = g) = 0$. Set this equal to $-\kappa$ (R7). $\square$
+= \bar a_{M,t}(g)\,(2Q_{M,t,g}(g) - 1)$ when $\mathrm P(y_t = g) = 0$. Set this equal to $-\kappa$ (R7). $\square$
+
+Positive forecasts are needed: in the example of R7 with a forecast at 0, period 1's forecast 0 is not a quantile at level
+$(1-\kappa)/2 = 0.3$ of $y_1$, which is $-0.786$.
 
 What this says:
 - **Without the constraint** ($\kappa = 0$), each forecast is a median of its period's weighted actuals: the median for MAE,
@@ -451,7 +487,7 @@ What this says:
 - **With the constraint active**, each is a quantile of the same kind of weighted actuals, at a level set by one multiplier
   shared by all periods.
 - **MAE.** The level is the same in every period.
-- **MAPE.** The weights do not depend on the forecast, but the level varies with $A_{M,t} = \mathrm E[1/y_t]$.
+- **MAPE.** The weights do not depend on the forecast, but the level varies with $\bar a_{M,t} = \mathrm E[1/|y_t|]$.
 - **sMAPE and msMAPE.** The weights are evaluated at the forecast itself, so the condition is a fixed point.
 - **One period.** For a single distribution the identity is only a restatement of the first-order condition. Its content is
   the common multiplier across periods.
@@ -466,11 +502,23 @@ Let the actuals be positive with $\mathrm E[1/y_t] < \infty$, and $G_t$ continuo
 - **Percentage-bias constraint.** Constrain the average percentage bias (TM20) of a path,
   $|\frac1n\sum_t\mathrm E[(f_t - y_t)/y_t]| \le \delta$, instead of the bias. The Lagrangian term $|u|/y + \kappa(f-y)/y$ is
   $2\rho_q(u)/y$ with $q = (1-\kappa)/2$, by the identity of R8 divided by $y > 0$. The constraint is
-  $|\sum_t e_t f_t - n| \le n\delta$ with $e_t = \mathrm E[1/y_t]$. The argument of R7, with the vector $\mathbf 1$ replaced by
-  $e = (e_t)_t$, gives one $\kappa$ with $L_{\mathrm{MAPE},t}^{\prime}(f_t) = -\kappa e_t$ for every $t$. That is,
+  $|\sum_t e_t f_t - n| \le n\delta$ with $e_t = \mathrm E[1/y_t]$. Every local minimum under this constraint has every
+  forecast positive (shown below). So the argument of R7, with the vector $\mathbf 1$ replaced by $e = (e_t)_t$, gives one
+  $\kappa$ with $L_{\mathrm{MAPE},t}^{\prime}(f_t) = -\kappa e_t$ for every $t$. That is,
   $e_t(2G_t(f_t) - 1) = -\kappa e_t$, so $G_t(f_t) = (1-\kappa)/2$: one level for every period. Under the bias
   constraint the level varies with $\mathrm E[1/y_t]$ (R7 (c)). So the percentage bias is the constraint that fits MAPE, as
   the bias fits MAE.
+- **Every forecast is positive.** Let $f$ be a local minimum with $f_{t_0} = 0$ for some $t_0$. For $g \le \operatorname{ess\,inf}
+  y_{t_0}$ the MAPE term is $(y-g)/y$, so the right derivative of $L_{\mathrm{MAPE},t_0}$ at 0 is $-e_{t_0} < 0$.
+  - If the upper side of the constraint is not active, raising $f_{t_0}$ a little keeps the path feasible and lowers
+    $\mathcal L$. This contradicts local minimality.
+  - If the upper side is active, $\sum_t e_tf_t = n(1+\delta) > 0$, so some $f_s > 0$. Take any such $s$. The direction that
+    raises $f_{t_0}$ by $\epsilon/e_{t_0}$ and lowers $f_s$ by $\epsilon/e_s$ keeps $\sum_t e_tf_t$ fixed, so it is feasible
+    for small $\epsilon > 0$. Its derivative is $-1 - (2G_s(f_s) - 1) = -2G_s(f_s)$, so local minimality needs
+    $G_s(f_s) = 0$. Then $y_s > f_s$ almost surely, so $e_sf_s = \mathrm E[f_s/y_s] < 1$. That holds for every $s$ with
+    $f_s > 0$, and $e_tf_t = 0$ for the others, so $\sum_t e_tf_t < n \le n(1+\delta)$. The upper side is not active, a
+    contradiction.
+  - With $\delta = 0$ the constraint is $\sum_t e_tf_t = n$, and the second argument applies unchanged.
 - **Where it centres the forecasts.** $\mathrm E[(f-y)/y] = f\,\mathrm E[1/y] - 1$ is zero at the harmonic mean
   $1/\mathrm E[1/y]$. That lies below $\mu$ for every positive $y$ that is not constant, by Jensen's inequality. A forecast
   with zero percentage bias is biased downwards.
@@ -484,10 +532,10 @@ Let the actuals be positive with $\mathrm E[1/y_t] < \infty$, and $G_t$ continuo
 ### R8 (d): for sMAPE and msMAPE the link to the L1 penalty can fail
 
 The duality argument of R8 needs $L_M$ convex, and expected sMAPE and msMAPE need not be. Let the constraint be active at
-$f^* \ne \mu$, with $\mathrm P(y = f^*) = 0$.
+the constrained target $f^* = f^*_M(\delta) \ne \mu$, with $\mathrm P(y = f^*) = 0$.
 
 Near $f^*$ the penalty $\lambda|f - \mu|/\mu$ is linear, with slope $\pm\lambda/\mu$. So $f^*$ can minimise the penalised
-measure only if its derivative there is zero, that is, only for $\lambda^* = \mu|L_M^{\prime}(f^*)|$. At that $\lambda^*$,
+measure only if its derivative there is zero, that is, only for the weight $\lambda = \mu|L_M^{\prime}(f^*)|$. At that weight,
 $f^*$ is a stationary point, and a local minimum when $L_M$ is convex near $f^*$. But the penalised measure can be lower at
 another local minimum of $L_M$ away from $\mu$. Then no $\lambda$ reproduces the constrained target, and the bias-first
 workflow and the L1 penalised measure select different forecasts.
@@ -495,9 +543,10 @@ workflow and the L1 penalised measure select different forecasts.
 An example from independent check 1 (`check-1/h18.py`, rerun as RN5):
 - The actuals are $y \sim 0.55\,U[0.9,1.1] + 0.45\,U[9,11]$, so $\mu = 5.05$ and $L_{\mathrm{sMAPE}}^{\prime}(\mu) = -0.0097$.
 - Expected sMAPE has local minima at $f \approx 1.03$ ($L = 0.381$) and $f \approx 9.58$ ($L = 0.459$).
-- With $\delta = 0.1$, $f^* = 5.555$ and $\lambda^* = 0.0586$. The penalised measure is 0.516 at $f^*$ and 0.427 at
+- With $\delta = 0.1$, $f^* = 5.555$, and the only candidate weight is $\lambda = 0.0586$. The penalised measure is 0.516 at $f^*$ and 0.427 at
   $f = 1.034$.
-- Over $\lambda \in [0, 2]$, $f^*$ is never its global minimiser.
+- Over $\lambda \in [0, 2]$, $f^*$ is never its global minimiser. Check 2 recomputed the example with exact antiderivatives
+  (`check-2/r8d_example.py`, RN7) and found the same numbers.
 - Every actual is at least 0.9, so by Lemma D (1) the same holds for msMAPE with $\nu \le 0.9$.
 
 On the exploration settings (RN4): msMAPE on Bernoulli(0.3) (every $\nu$), where the penalised minimiser is near 0, and sMAPE
@@ -510,16 +559,16 @@ constant forecasts with spacing $h > 0$, and the admissible interval $I = [\bar 
 least one grid point.
 
 Let $\hat L$ be the test-set value of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$. Each is
-convex. Let $C$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there, otherwise
-the end of $I$ nearest to them.
+convex. Let $\mathcal X$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there,
+otherwise the end of $I$ nearest to them.
 
 Then every candidate the bias-first workflow can select, that is every grid point in $I$ minimising $\hat L$ among the grid
-points in $I$, ties included, lies within $h$ of $C$.
+points in $I$, ties included, lies within $h$ of $\mathcal X$.
 
-*Proof.* Let $g$ be a grid point in $I$ with distance more than $h$ from $C$, and let $c \in C$ be nearest to it. The grid
-point $g'$ one step from $g$ towards $c$ lies strictly between $g$ and $c$, so in $I$. Write
-$g' = \theta g + (1-\theta)c$ with $\theta \in (0,1)$. By convexity, $\hat L(g') \le \theta\hat L(g) + (1-\theta)\hat L(c)$.
-Since $g \notin C$, $\hat L(c) < \hat L(g)$, so $\hat L(g') < \hat L(g)$, and $g$ is not selected. $\square$
+*Proof.* Let $g$ be a grid point in $I$ with distance more than $h$ from $\mathcal X$, and let $x \in \mathcal X$ be nearest to
+it. The grid point $g'$ one step from $g$ towards $x$ lies strictly between $g$ and $x$, so in $I$. Write
+$g' = \theta g + (1-\theta)x$ with $\theta \in (0,1)$. By convexity, $\hat L(g') \le \theta\hat L(g) + (1-\theta)\hat L(x)$.
+Since $g \notin \mathcal X$, $\hat L(x) < \hat L(g)$, so $\hat L(g') < \hat L(g)$, and $g$ is not selected. $\square$
 
 The selected forecast is therefore, up to the grid spacing, the test-set target moved into the interval around $\bar y$. Its
 relative bias against $\mu$ differs from the population result of R1 to R5 for two reasons: the test-set target differs from
@@ -534,7 +583,7 @@ sMAPE and msMAPE are outside this result, because their test-set values need not
 |---|---|---|---|---|---|
 | right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; infinite for gamma with $c \ge 1$ | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ (R3) |
 | symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace: open (R4) | $\mu(1+\delta)$ | not defined for negative actuals |
-| intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of R5's sum |
+| intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of R5's sum, for $\nu \le z_{\min}$ |
 
 ## References
 
