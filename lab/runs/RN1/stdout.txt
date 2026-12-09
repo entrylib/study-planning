@@ -1,0 +1,6 @@
+H1: minimiser of expected MAPE (direct search) against the weighted median
+  both signs (0.3 U[-3,-1], 0.7 U[1,4]): E[1/|Y|] = 0.488261; minimiser 1.404978201; weighted median 1.404978222; exact None; M(minimiser) = 81.1010163231, M(weighted median) = 81.1010163231
+  lognormal, median 100, sigma 1: E[1/|Y|] = 0.0164872; minimiser 36.78794379; weighted median 36.78794412; exact 36.78794412; M(minimiser) = 68.2689492137, M(weighted median) = 68.2689492137
+  gamma, shape 3, mean 100: E[1/|Y|] = 0.015; minimiser 55.94490051; weighted median 55.94489967; exact 55.94489967; M(minimiser) = 52.5855803859, M(weighted median) = 52.5855803859
+H4: 10000 random test sets of 1 to 50 outcomes of mixed sign: 0 disagreements; largest gap 0
+quadrature warnings: 0
