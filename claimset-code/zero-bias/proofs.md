@@ -2,7 +2,7 @@
 
 Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 2: the
 first revision was checked by an independent checker (check 1, `check-1/report.md`), and this revision corrects every gap
-and every false statement that check found. The results R1 to R9 (with Lemmas A to F) support the hypotheses H1 to H20 of
+and every false statement that check found. The results R1 to R9 (with Lemmas A to F) support the hypotheses H1 to H19 and H29 of
 the record; the hypotheses that predict what a test set selects are tested by simulation in the confirmation. Notation as in
 the record's terms (TM1 to TM20). The formulas are checked numerically by `explore.py`, on the exploration settings (TM19)
 only, in the exploratory runs RN3, RN4 and RN6 of the record.
@@ -284,7 +284,7 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
   expected MAPE is infinite for every positive forecast (entrylib:2026.000013@v6#C8 (c)).
 - **sMAPE.** $L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$, so by R2 $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1-\delta)$ for
   $\delta < \delta_0$.
-- **msMAPE** with $\nu \le \mu/3$. By Lemma D (3), $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$. So by R2
+- **msMAPE** with $\nu \le \mu/3$ (H29). By Lemma D (3), $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$. So by R2
   $f^*_\nu(\delta) = \mu(1-\delta)$ for $\delta$ below its own $\delta_0$. This follows from the direction of the pull at
   the mean, not from msMAPE being equal to sMAPE, which Lemma D does not give.
 
