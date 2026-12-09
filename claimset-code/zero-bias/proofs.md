@@ -183,8 +183,12 @@ symmetric mixture, negative actuals included).
 - MAPE, uniform with $c < 1/\sqrt3$: the support is $(\mu(1-a), \mu(1+a))$, $a = c\sqrt3$;
   $G(f) = \ln\{f/(\mu(1-a))\}/\ln\{(1+a)/(1-a)\}$; $G(\mu) > 1/2$ because $1 > 1-a^2$; the MAPE target is
   $\mu\sqrt{1-3c^2}$, and $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - \sqrt{1-3c^2}$.
-- MAPE, normal and Laplace (and uniform with $c \ge 1/\sqrt3$): the density is positive at 0, so $\mathrm E[1/|y|] = \infty$ and
-  expected MAPE is infinite for every forecast; the bias-first workflow with MAPE has no constrained target.
+- MAPE, normal and Laplace (and uniform with $c \ge 1/\sqrt3$, and logistic): the density is positive at 0, so
+  $\mathrm E[1/|y|] = \infty$ and expected MAPE is infinite for every forecast, at every CV. Infinite expectations can still
+  rank forecasts, and a test set without actuals near zero has a target of its own that depends on the CV. Neither result is
+  published, and neither belongs to this study: both are being added to entrylib:2026.000009 in a new version, by a study of
+  its own. This part of R4 is completed by citing that version once it is published. Until then MAPE on symmetric actuals
+  that can be zero or negative is left open here.
 - msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be negative. $\square$
 
 ### R5 (intermittent actuals: the zeros decide the direction)
@@ -262,6 +266,53 @@ $f_\lambda$ of the penalised measure is a constrained target for $\delta' = |f_\
 $(\lambda/\mu)[-1,1]$; $|u| - \kappa u$ is $(1-\kappa)u$ for $u \ge 0$ and $-(1+\kappa)u$ for $u < 0$, which is
 $2\rho_q(u)$. $\square$
 
+### R8 (b): under a bias constraint, a weighted median becomes a weighted quantile
+
+By Lemma A, the derivative of each of MAE, MAPE, sMAPE and msMAPE has the form
+$L_M^{\prime}(f) = \mathrm E[a_M(y,f)\operatorname{sgn}_f(y)]$ with a weight $a_M \ge 0$: $a_{\mathrm{MAE}} = 1$,
+$a_{\mathrm{MAPE}} = 1/|y|$, $a_{\mathrm{sMAPE}} = 2w(y,f)$, and
+$a_\nu = 2w(y,f)\mathbf 1\{y \ge \nu\} + \tfrac{\nu+y}{(f+\nu)^2}\mathbf 1\{y<\nu\}$. Let $A_M(f) = \mathrm E[a_M(y,f)]$,
+finite and positive, and let $Q_{M,f}(x) = \mathrm E[a_M(y,f)\mathbf 1\{y \le x\}]/A_M(f)$ be the distribution function of the
+actuals weighted by $a_M(\cdot, f)$. Where $\mathrm P(y = f) = 0$,
+$$L_M^{\prime}(f) = A_M(f)\,\big(2Q_{M,f}(f) - 1\big),$$
+so the condition $L_M^{\prime}(f) + \kappa = 0$ of R7 (for one distribution, $\kappa = -L_M^{\prime}(f^*)$) is
+$$Q_{M,f}(f) = \tfrac12\big(1 - \kappa/A_M(f)\big).$$
+Without the constraint ($\kappa = 0$) the target is a median of the weighted actuals: the median (MAE), the median weighted
+by $1/y$ (MAPE, entrylib:2026.000013@v6#C8), the median weighted by $w$ (sMAPE, its C4). With the constraint active it is a
+quantile of the same weighted actuals, at a level set by the multiplier. For MAE and MAPE the weights do not depend on $f$,
+so the weighted law is fixed ($F$, and $G$ with $A_{\mathrm{MAPE}} = \mathrm E[1/y]$). For sMAPE and msMAPE they do, and the
+condition is a fixed point in $f$.
+
+*Proof.* $\mathrm E[a_M\operatorname{sgn}_f(y)] = \mathrm E[a_M\mathbf 1\{y<f\}] - \mathrm E[a_M\mathbf 1\{y>f\}]
+= A_M(f)\,(2Q_{M,f}(f) - 1)$ when $\mathrm P(y = f) = 0$. $\square$
+
+### R8 (c): the losses whose minimisers these are
+
+- MAE: the pinball loss at level $q = (1-\kappa)/2$ (R8).
+- MAPE: for positive actuals with $\mathrm E[1/y] < \infty$, the percentage pinball loss
+  $\mathrm E[\rho_q(y - f)/y]$ has derivative $\mathrm E[(\mathbf 1\{y<f\} - q)/y] = \mathrm E[1/y]\,(G(f) - q)$, so it is minimised
+  where $G(f) = q$. The constrained target of MAPE is therefore its minimiser at $q = G(f^*_{\mathrm{MAPE}}(\delta))$.
+- MAPE under a constraint on the percentage bias (TM20), $|\mathrm E[(f - y)/y]| \le \delta$, instead of the bias: the
+  Lagrangian term $|u|/y + \kappa(f - y)/y$ is $2\rho_q(u)/y$ with $q = (1-\kappa)/2$, by the identity of R8 divided by
+  $y > 0$. On a path, with the average percentage bias $\frac1n\sum_t\mathrm E[(f_t - y_t)/y_t]$ constrained, the conditions are
+  $\mathrm E[1/y_t](2G_t(f_t) - 1) + \kappa\,\mathrm E[1/y_t] = 0$, that is $G_t(f_t) = (1-\kappa)/2$, the same level for every
+  period. Under the bias constraint the level is $\tfrac12(1 - \kappa/\mathrm E[1/y_t])$ and differs between periods (R7 (c)).
+  So the percentage bias is the constraint that fits MAPE, as the bias fits MAE.
+  But it centres the admissible forecasts elsewhere: $\mathrm E[(f-y)/y] = f\,\mathrm E[1/y] - 1$ is zero at the harmonic
+  mean $1/\mathrm E[1/y]$, which lies below $\mu$ for every nondegenerate positive $y$ (Jensen's inequality). A forecast with
+  zero percentage bias is biased downwards, the more so the larger the CV.
+- sMAPE and msMAPE: their weights move with $f$, and no loss is known here whose minimiser is the quantile of R8 (b).
+
+### R8 (d): for sMAPE and msMAPE the link to the L1 penalty is local
+
+The duality argument of R8 needs $L_M$ convex. Expected sMAPE and msMAPE need not be convex (R1, RN3: two or three local
+minima on the exploration settings). With the constraint active at $f^*$ and $\lambda^* = \mu|L_M^{\prime}(f^*)|$, $f^*$ is a
+stationary point of the L1 penalised measure, and a local minimum of it when $L_M^{\prime\prime}(f^*) > 0$. But the penalised
+measure can be lower at another local minimum of $L_M$, away from $\mu$, where the penalty does not outweigh the gain; then no
+$\lambda$ reproduces the constrained target, and the bias-first workflow and the L1 penalised measure select different
+forecasts. The squared penalty is never minimised at $\mu$ for any measure with $L_M^{\prime}(\mu) \ne 0$, with or without
+convexity (R8).
+
 ## 5. A test set (R9)
 
 On a test set every candidate is a constant forecast $g$, with bias $g - \bar y$ and relative bias $(g - \bar y)/\bar y$;
@@ -279,7 +330,7 @@ select forecasts at the end of the admissible interval that R2 to R5 give, with 
 | actuals | RMSE | MAE | MAPE | sMAPE | msMAPE |
 |---|---|---|---|---|---|
 | right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$ or infinite | $\mu(1-\delta)$ | = sMAPE (Lemma D) |
-| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform: $\mu(1-\delta)$; else infinite | $\mu(1+\delta)$ | not defined for negative actuals |
+| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform: $\mu(1-\delta)$; normal, Laplace: open (R4) | $\mu(1+\delta)$ | not defined for negative actuals |
 | intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$, $\mu(1+\delta)$ if $p>1/2$ | undefined | $\mu(1+\delta)$ | sign of R5's sum |
 
 ## References

@@ -427,10 +427,113 @@ def check_lemma_d(D):
         say(line)
 
 
+def weight(M, y, f):
+    """a_M(y, f) of R8 (b)."""
+    if M == "MAE":
+        return 1.0
+    if M == "MAPE":
+        return 1.0 / abs(y)
+    if M.startswith("msMAPE"):
+        nu = nu_of(M)
+        return (nu + y) / (f + nu) ** 2 if y < nu else 2 * y / (y + f) ** 2
+    return 2 * y / (y + f) ** 2 if y > 0 else 0.0
+
+
+def check_r8_extension(Ds):
+    """R8 (b), (c) and (d)."""
+    say("\n=== R8 (b): constrained targets are quantiles of the weighted actuals")
+    cases = [(Ds[0], ["MAE", "MAPE", "sMAPE"]), (Ds[1], ["MAE", "MAPE", "sMAPE"]),
+             (Ds[5], MSMAPE + ["sMAPE"]), (Ds[6], MSMAPE + ["sMAPE"])]
+    for D, Ms in cases:
+        for M in Ms:
+            for delta in (0.01, 0.05):
+                fstar, _, _, _ = minimise_on(D, M, D.mu * (1 - delta), D.mu * (1 + delta))
+                if D.atoms_near(fstar):
+                    continue
+                kappa = -dL(D, M, fstar)
+                A = D.expect(lambda y: weight(M, y, fstar), cuts(M, fstar))
+                Q = D.expect(lambda y: weight(M, y, fstar) * (y <= fstar), cuts(M, fstar)) / A
+                pred = 0.5 * (1 - kappa / A)
+                put("R8 (b): Q(f*) minus 1/2 (1 - kappa / A(f*))", Q - pred, setting=D.name, measure=M, delta=delta)
+                say(f"  {D.name} | {M} | delta {delta}: f*/mean {fstar / D.mu:.5f}; Q(f*) {Q:.6f}; "
+                    f"predicted {pred:.6f}; difference {Q - pred:+.1e}")
+
+    say("\n=== R8 (c): MAPE and the percentage pinball loss")
+    for D in (Ds[0], Ds[1]):
+        Einv = D.expect(lambda y: 1 / y)
+        for delta in (0.01, 0.05):
+            fstar, _, _, _ = minimise_on(D, "MAPE", D.mu * (1 - delta), D.mu * (1 + delta))
+            q = D.expect(lambda y: (y <= fstar) / y, (fstar,)) / Einv
+            pp = lambda f: D.expect(lambda y: (y - f) * (q - (y < f)) / y, (f,))
+            r = optimize.minimize_scalar(pp, bounds=(0.3 * D.mu, 1.5 * D.mu), method="bounded",
+                                         options={"xatol": 1e-10 * D.mu})
+            put("R8 (c): percentage pinball minimiser minus the MAPE constrained target, relative to the mean",
+                (r.x - fstar) / D.mu, setting=D.name, delta=delta, q=q)
+            say(f"  {D.name} | delta {delta}: q = G(f*) {q:.5f}; percentage pinball minimiser / mean {r.x / D.mu:.6f}; "
+                f"f*/mean {fstar / D.mu:.6f}")
+
+    say("\n=== R8 (c): MAPE paths under a percentage-bias constraint (Weibull + log-logistic)")
+    P = [Ds[0], Ds[1]]
+    mus = np.array([D.mu for D in P])
+    Einv = np.array([D.expect(lambda y: 1 / y) for D in P])
+    for delta in (0.0, 0.05):
+        scale = sum(L(D, "MAPE", D.mu) for D in P)
+        obj = lambda x: sum(L(D, "MAPE", D.mu * xi) for D, xi in zip(P, x)) / scale
+        jac = lambda x: np.array([dL(D, "MAPE", D.mu * xi) * D.mu for D, xi in zip(P, x)]) / scale
+        pbias = lambda x: float(np.mean(x * mus * Einv - 1))  # average percentage bias of the path
+        cons = ([{"type": "eq", "fun": pbias}] if delta == 0 else
+                [{"type": "ineq", "fun": lambda x: delta - pbias(x)}, {"type": "ineq", "fun": lambda x: delta + pbias(x)}])
+        best = None
+        for start in (1.0, 0.8, 0.6):
+            r = optimize.minimize(obj, np.full(2, start), jac=jac, constraints=cons, method="SLSQP",
+                                  bounds=[(0.02, 3.0)] * 2, options={"ftol": 1e-15, "maxiter": 1000})
+            if best is None or r.fun < best.fun:
+                best = r
+        f = best.x * mus
+        lev = np.array([D.expect(lambda y, x=x: (y < x) / y, (x,)) / e for D, x, e in zip(P, f, Einv)])
+        cond = dict(path="Weibull + log-logistic", measure="MAPE", delta=delta, constraint="percentage bias")
+        put("R8 (c): spread of G_t(f_t) over periods under a percentage-bias constraint (predicted 0)", lev.max() - lev.min(), **cond)
+        put("R8 (c): average percentage bias of the path", pbias(best.x), **cond)
+        put("R8 (c): largest relative bias of a period", np.max(np.abs(f - mus) / mus), **cond)
+        say(f"  delta {delta}: rel. biases {np.round((f - mus) / mus, 5)}; G_t(f_t) = {np.round(lev, 6)}; "
+            f"average percentage bias {pbias(best.x):+.2e}; success {best.success}")
+
+    say("\n=== R8 (d): is the constrained target the global minimiser of the L1 penalised measure?")
+    for D, M in [(Ds[4], "sMAPE"), (Ds[0], "sMAPE"), (Ds[1], "sMAPE")] + [(Ds[5], m) for m in MSMAPE] + [(Ds[6], m) for m in MSMAPE]:
+        for delta in (0.01, 0.05):
+            fstar, _, _, _ = minimise_on(D, M, D.mu * (1 - delta), D.mu * (1 + delta))
+            if D.atoms_near(fstar):
+                continue
+            lam = D.mu * abs(dL(D, M, fstar))
+            g = lambda f: L(D, M, f) + lam * abs(f - D.mu) / D.mu
+            fmin, gmin, _, _ = (lambda r: r)(minimise_on_fn(g, 0.02 * D.mu, 3 * D.mu, D.mu))
+            gap = (g(fstar) - gmin) / abs(gmin)
+            put("R8 (d): L1 penalised measure at f* minus its global minimum, relative", gap, setting=D.name, measure=M,
+                delta=delta)
+            put("R8 (d): global minimiser of the L1 penalised measure over the mean", fmin / D.mu, setting=D.name,
+                measure=M, delta=delta)
+            say(f"  {D.name} | {M} | delta {delta}: f*/mean {fstar / D.mu:.4f}; lambda* {lam:.4g}; "
+                f"penalised minimiser/mean {fmin / D.mu:.4f}; gap {gap:+.2e}")
+
+
+def minimise_on_fn(g, a, b, mu, n=300):
+    xs = np.linspace(a, b, n)
+    vals = np.array([g(x) for x in xs])
+    i = int(np.argmin(vals))
+    lo, hi = xs[max(i - 1, 0)], xs[min(i + 1, n - 1)]
+    r = optimize.minimize_scalar(g, bounds=(lo, hi), method="bounded", options={"xatol": 1e-10 * mu})
+    if r.fun < vals[i]:
+        return float(r.x), float(r.fun), xs, vals
+    return float(xs[i]), float(vals[i]), xs, vals
+
+
 def main():
     Ds = settings()
     if "--paths-only" in sys.argv:
         check_paths(Ds)
+        return write_out()
+    if "--r8-only" in sys.argv:
+        check_r8_extension(Ds)
         return write_out()
     for D in Ds:
         check_one_distribution(D)
@@ -439,6 +542,7 @@ def main():
     check_paths(Ds)
     check_penalised(Ds[0])
     check_penalised(Ds[1])
+    check_r8_extension(Ds)
     return write_out()
 
 
