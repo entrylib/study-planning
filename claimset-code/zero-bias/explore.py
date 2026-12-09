@@ -389,7 +389,7 @@ def check_directions(D):
         dm = dL(D, "MAE", D.mu)
         put("R4: MAE L'(mean) (predicted 0)", dm, setting=D.name)
         say(f"  R4 on {D.name}: sMAPE L'(mean) {d:+.4g} (predicted negative); MAE L'(mean) {dm:+.2e} (predicted 0)")
-    if D.p is not None:
+    if getattr(D, "p", None) is not None:
         p, mu = D.p, D.mu
         FZ = float(D.zprobs[D.zvals <= mu].sum())
         mae_formula = 2 * ((1 - p) + p * FZ) - 1
