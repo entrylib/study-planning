@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v6#C27",
+ "name": "Actuals at or below zero do not move the positive target",
+ "statement": "Let the actual $Y$ have any distribution, and $s$ be the [[D1:sMAPE term]]. For every forecast $f > 0$, $\\mathrm E[s(Y, f)] = P(Y \\le 0) + \\mathrm E[s(Y, f)\\,\\mathbf 1\\{Y > 0\\}]$: every actual at or below zero scores 1 against every positive forecast and so adds the same constant to the [[D3:expected sMAPE]] of each. So among positive forecasts, the [[D6:sMAPE target]] is the same as for the positive actuals alone ($Y$ given $Y > 0$, when $P(Y > 0) > 0$)."
+}
