@@ -1,0 +1,3 @@
+/home/user/study-planning/claimset-code/measure-rankings/check_mape_analytic.py:164: IntegrationWarning: Extremely bad integrand behavior occurs at some points of the
+  integration interval.
+  tot += integrate.quad(f, a, min(b, u), epsabs=1e-15, epsrel=1e-13, limit=400)[0]
