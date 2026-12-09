@@ -6,9 +6,9 @@
 figures/target_<setting>.png   1. per distribution: violins of the quantile level of the test-set minimiser against n
 figures/overview.png           2. every distribution: the outcomes, then violins at n = 6, 18, 100, 1,000
 figures/target_by_cv.png       3. target / mean against CV: exact lines, simulated means with 99% intervals
-figures/precision_by_n.png     4. the settings where the relative standard error does not follow C6's sqrt(V / n): the
+figures/precision_by_n.png     4. the settings where the relative standard error does not follow the large-sample sqrt(V / n): the
                                   minimiser's sd / m against n, with the band in which the other settings lie
-figures/precision_by_cv.png    5. C6's relative standard error at n = 100, 100 sqrt(V / 100) %, against CV
+figures/precision_by_cv.png    5. the large-sample relative standard error at n = 100, 100 sqrt(V / 100) %, against CV
 figures/drift_to_zero.png      6. outcomes that reach 0: the minimiser's median and the share below 50, against n
 """
 import collections
@@ -182,8 +182,8 @@ def main(run, dest=None):
         if s in ratio:
             ax.plot(ns, ratio[s], "o-", color=FAMILY_COLOUR[by[s].family], ms=4, lw=1.5, label=s)
     ax.set_xscale("log"); ax.set_xlabel("test-set size n")
-    ax.set_ylabel("simulated sd(m_hat) / C6's sqrt(V / n)")
-    ax.set_title("where the large-sample formula of C6 applies", loc="left", fontsize=10, color=INK)
+    ax.set_ylabel("simulated sd(m_hat) / sqrt(V / n)")
+    ax.set_title("where the large-sample formula applies", loc="left", fontsize=10, color=INK)
     ax.legend(fontsize=8, frameon=False); style(ax)
     ax = axes[1]
     for s in off:
@@ -196,7 +196,7 @@ def main(run, dest=None):
     ax.set_ylabel("relative standard error sd(m_hat) / m")
     ax.set_title("where it does not: E[1/Y²] infinite", loc="left", fontsize=10, color=INK)
     ax.legend(fontsize=8, frameon=False); style(ax)
-    fig.suptitle("Where a test set's precision departs from C6: slow convergence where E[1/Y²] is only just finite, "
+    fig.suptitle("Where a test set's precision departs from the large-sample formula: slow convergence where E[1/Y²] is only just finite, "
                  "and a slower decline where it is infinite", fontsize=10, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "precision_by_n.png"), dpi=150); plt.close(fig)
 
@@ -210,9 +210,9 @@ def main(run, dest=None):
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("coefficient of variation")
         ax.set_title(title, loc="left", fontsize=10, color=INK); ax.legend(fontsize=8, frameon=False); style(ax)
     axes[0].set_ylabel("relative standard error of the MAPE minimiser\nof a test set of 100 outcomes (%)")
-    fig.suptitle("How precisely a test set of 100 outcomes locates the MAPE target as the CV grows (C6)",
+    fig.suptitle("How precisely a test set of 100 outcomes locates the MAPE target as the CV grows",
                  fontsize=10, x=0.01, ha="left")
-    fig.text(0.01, 0.005, "100 sqrt(V / 100) %, V of C6. For n outcomes multiply by sqrt(100 / n). A line ends where "
+    fig.text(0.01, 0.005, "100 sqrt(V / 100) %, V the large-sample variance. For n outcomes multiply by sqrt(100 / n). A line ends where "
              "E[1/Y²] becomes infinite.", fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(out, "precision_by_cv.png"), dpi=150); plt.close(fig)
 
@@ -233,7 +233,7 @@ def main(run, dest=None):
     for ax in axes:
         ax.set_xscale("log"); ax.set_xlabel("test-set size n"); style(ax)
     axes[1].legend(fontsize=7.5, frameon=False)
-    fig.suptitle("Outcomes that reach 0: MAPE's target is 0 (C3), and test-set minimisers drift towards it as n grows",
+    fig.suptitle("Outcomes that reach 0: MAPE's target is 0, and test-set minimisers drift towards it as n grows",
                  fontsize=10, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "drift_to_zero.png"), dpi=150); plt.close(fig)
 
