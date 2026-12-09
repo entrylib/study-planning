@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v6#D12",
+ "term": "MAPE",
+ "definition": "Mean absolute percentage error of a point forecast $f$ over a test set of actuals $y_1, \\dots, y_n$: $\\frac{\\frac{100}{n}\\sum_t |y_t-f|}{|y_t|}$; infinite when an actual is zero."
+}
