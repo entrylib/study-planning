@@ -1,0 +1,5 @@
+/home/user/study-planning/claimset-code/zero-bias/check-1/signs.py:12: IntegrationWarning: The algorithm does not converge.  Roundoff error is detected
+  in the extrapolation table.  It is assumed that the requested tolerance
+  cannot be achieved, and that the returned result (if full_output = 1) is 
+  the best which can be obtained.
+  b = integrate.quad(lambda y: dist.pdf(y)/abs(y), mu, hi, limit=500)[0]

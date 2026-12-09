@@ -1,0 +1,68 @@
+=== h1_msmape.py
+mu = 10.0  L(0) = 0.1
+local max near f = 25.6556, L = 0.925401
+local min near f = 100.0000, L = 0.891089
+L at 0+ : 0.10000089799910003  increasing at 0+: True
+delta=0.1: argmin over A_delta = 9.0000; clip(m_M) = 11.0000
+delta=0.5: argmin over A_delta = 5.0000; clip(m_M) = 15.0000
+delta=0.9: argmin over A_delta = 1.0000; clip(m_M) = 19.0000
+=== signs.py
+Right-skewed (expect all > 0):
+  lognormal c=0.1: MAE' +3.9779e-02  MAPE' +1.2013e-03  sMAPE' +1.9791e-04
+  gamma     c=0.1: MAE' +2.6598e-02  MAPE' +1.0739e-03  sMAPE' +1.3167e-04
+  invgauss  c=0.1: MAE' +3.9795e-02  MAPE' +1.2018e-03  sMAPE' +1.9799e-04
+  lognormal c=0.5: MAE' +1.8672e-01  MAPE' +6.5176e-03  sMAPE' +8.4102e-04
+  gamma     c=0.5: MAE' +1.3306e-01  MAPE' +6.9839e-03  sMAPE' +5.2255e-04
+  invgauss  c=0.5: MAE' +1.8882e-01  MAPE' +6.5627e-03  sMAPE' +8.5199e-04
+  lognormal c=1.0: MAE' +3.2279e-01  MAPE' +1.5765e-02  sMAPE' +1.2057e-03
+  gamma     c=1.0: MAE' +2.6424e-01  MAPE' +nan  sMAPE' +5.7745e-04
+  invgauss  c=1.0: MAE' +3.3620e-01  MAPE' +1.5958e-02  sMAPE' +1.2548e-03
+  lognormal c=2.0: MAE' +4.7413e-01  MAPE' +4.7148e-02  sMAPE' +1.3176e-03
+  gamma     c=2.0: MAE' +4.8736e-01  MAPE' +nan  sMAPE' +2.9418e-04
+  invgauss  c=2.0: MAE' +5.2316e-01  MAPE' +4.7610e-02  sMAPE' +1.3736e-03
+  lognormal c=4.0: MAE' +5.9999e-01  MAPE' +1.6803e-01  sMAPE' +1.2085e-03
+  gamma     c=4.0: MAE' +7.3185e-01  MAPE' +nan  sMAPE' +6.8466e-05
+  invgauss  c=4.0: MAE' +6.9924e-01  MAPE' +1.6872e-01  sMAPE' +1.1207e-03
+Symmetric (expect sMAPE' < 0):
+  normal   c=0.05: sMAPE' -2.5059e-07
+  laplace  c=0.05: sMAPE' -3.3568e-07
+  logistic c=0.05: sMAPE' -2.8563e-07
+  uniform  c=0.05: sMAPE' -2.0348e-07
+  normal   c=0.3: sMAPE' -6.5212e-05
+  laplace  c=0.3: sMAPE' -8.2715e-05
+  logistic c=0.3: sMAPE' -7.3983e-05
+  uniform  c=0.3: sMAPE' -4.8111e-05
+  normal   c=1.0: sMAPE' -9.0556e-04
+  laplace  c=1.0: sMAPE' -6.9051e-04
+  logistic c=1.0: sMAPE' -8.1506e-04
+  uniform  c=1.0: sMAPE' -1.1467e-03
+  normal   c=3.0: sMAPE' -1.3407e-03
+  laplace  c=3.0: sMAPE' -1.1912e-03
+  logistic c=3.0: sMAPE' -1.3123e-03
+  uniform  c=3.0: sMAPE' -1.3976e-03
+  normal   c=10.0: sMAPE' -1.0108e-03
+  laplace  c=10.0: sMAPE' -1.0691e-03
+  logistic c=10.0: sMAPE' -1.0417e-03
+  uniform  c=10.0: sMAPE' -9.3914e-04
+=== h13.py
+L'(mu) = 0.16666666666666652 (> 0, so f* = mu(1-delta))
+delta=1e-01: remainder 1.0541e-02, remainder/delta^2 1.0541e+00, remainder/delta^1.5 0.3333
+delta=1e-02: remainder 3.3333e-04, remainder/delta^2 3.3333e+00, remainder/delta^1.5 0.3333
+delta=1e-03: remainder 1.0541e-05, remainder/delta^2 1.0541e+01, remainder/delta^1.5 0.3333
+delta=1e-04: remainder 3.3334e-07, remainder/delta^2 3.3334e+01, remainder/delta^1.5 0.3333
+delta=1e-05: remainder 1.0541e-08, remainder/delta^2 1.0541e+02, remainder/delta^1.5 0.3333
+=== h18.py
+mu = 5.05, L'(mu) = -0.00971
+local min of L near f = 1.029, L = 0.3807
+local min of L near f = 9.581, L = 0.4594
+delta = 0.1: constrained target f* = 5.5550 (mu(1+delta) = 5.5550), L(f*) = 0.51041, L'(f*) = -0.01161
+only candidate lambda = 0.05863: P(f*) = 0.51627; global min of P on grid at f = 1.034, P = 0.42737
+min over lambda in [0,2] of P(f*) - min P : 0.011525011649671235 (> 0 means f* never a global minimiser)
+=== h19.py
+admissible interval 1.0 3.0 ; MAE minimisers among admissible grid points: 1.0 ... 3.0 (21 tied)
+np.argmin picks 1.0 ; the conventional median (midpoint) is 2.0 -> distance 1.0 > h = 0.1
+MAPE with a zero actual: [np.float64(inf), np.float64(inf), np.float64(inf), np.float64(inf), np.float64(inf)]
+delta=0, ybar = 1.6833333333333333 on grid of step 0.1? False
+=== cv.py
+CV 0.500: values 0.5000,1.5000 probs 0.5,0.5; harmonic mean 0.7500, relative bias -0.2500
+CV 0.600: values 0.8000,2.8000 probs 0.9,0.1; harmonic mean 0.8615, relative bias -0.1385
