@@ -1,0 +1,2 @@
+disagreements: mean 0/30, variance 1/29
+quadrature warnings: 4
