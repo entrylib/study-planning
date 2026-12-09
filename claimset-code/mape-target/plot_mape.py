@@ -1,12 +1,14 @@
 """Figures of plan PL5 (and of PL4's numerical checks), drawn from a run of mape_sim.py.
 
-    python3 plot_mape.py RUN_DIR        # reads results.json (or $CLAIMSET_RESULTS), minimisers.npz, curves.csv
+    python3 plot_mape.py RUN_DIR [OUT_DIR]   # reads RUN_DIR/results.json (else $CLAIMSET_RESULTS), minimisers.npz and
+                                             # curves.csv; writes OUT_DIR/figures (OUT_DIR defaults to RUN_DIR)
 
 figures/target_<setting>.png   1. per distribution: violins of the quantile level of the test-set minimiser against n
 figures/overview.png           2. every distribution: the outcomes, then violins at n = 6, 18, 100, 1,000
 figures/target_by_cv.png       3. target / mean against CV: exact lines, simulated means with 99% intervals
-figures/precision_by_n.png     4. relative standard error of the minimiser against n, with sqrt(V / n) of H6
-figures/precision_by_cv.png    5. V of H6 against CV, one line per family
+figures/precision_by_n.png     4. the settings where the relative standard error does not follow H6's sqrt(V / n): the
+                                  minimiser's sd / m against n, with the band in which the other settings lie
+figures/precision_by_cv.png    5. H6's relative standard error at n = 100, 100 sqrt(V / 100) %, against CV
 figures/drift_to_zero.png      6. outcomes that reach 0: the minimiser's median and the share below 50, against n
 """
 import collections
@@ -59,8 +61,9 @@ def violins(ax, data, pos, width=0.7):
         ax.plot(p, d.mean(), marker="D", color=INK, ms=4, zorder=5)
 
 
-def main(run):
-    res = json.load(open(os.environ.get("CLAIMSET_RESULTS") or os.path.join(run, "results.json")))
+def main(run, dest=None):
+    own = os.path.join(run, "results.json")
+    res = json.load(open(own if os.path.exists(own) else os.environ["CLAIMSET_RESULTS"]))
     npz = np.load(os.path.join(run, "minimisers.npz"))
     mins, names, ns = npz["minimisers"].astype(float), list(npz["settings"]), list(npz["n"])
     by = {d.name: d for d in S.SETTINGS}
@@ -69,7 +72,7 @@ def main(run):
         c = r["conditions"]
         R[r["variable"]][(c.get("setting"), c.get("n"))] = r
     target = {s: R["MAPE target / 100"][(s, None)]["value"] * S.MEAN for s in names}
-    out = os.path.join(run, "figures"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(dest or run, "figures"); os.makedirs(out, exist_ok=True)
 
     # 1. per distribution
     for i, s in enumerate(names):
@@ -132,7 +135,8 @@ def main(run):
                 ax.set_xlabel("quantile level of the test-set MAPE minimiser (the share of outcomes at or below it)")
             style(ax)
     fig.suptitle(f"MAPE: the minimiser of each of {mins.shape[2]:,} test sets of n outcomes.  "
-                 "Cross: MAPE's target; circle: the mean; dashed: the median", x=0.01, ha="left", fontsize=11)
+                 "Cross: MAPE's target; circle: the mean; dashed: the median", x=0.01, y=0.995, ha="left", fontsize=11)
+    fig.subplots_adjust(top=1 - 0.75 / fig.get_figheight())
     fig.savefig(os.path.join(out, "overview.png"), dpi=130, bbox_inches="tight"); plt.close(fig)
 
     # 3. target / mean against CV
@@ -161,24 +165,40 @@ def main(run):
                  "minimisers at n = 10,000, Bonferroni 99% intervals)", fontsize=10, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "target_by_cv.png"), dpi=150); plt.close(fig)
 
-    # 4. relative standard error against n
+    # 4. the settings that do not follow sqrt(V / n), against the band of those that do
     ss = [s for s in names if by[s].group != "zero"]
-    ncol = 6; nrow = math.ceil(len(ss) / ncol)
-    fig, axes = plt.subplots(nrow, ncol, figsize=(17, 2.4 * nrow), sharex=True)
-    for ax, s in zip(axes.flat, ss):
-        se = [R["relative standard error of m_hat"][(s, n)]["value"] for n in ns]
-        ax.plot(ns, se, "o-", color=EDGE, ms=3, lw=1.2)
-        Vr = R["H6 large-sample variance of sqrt(n) (m_hat / m - 1)"].get((s, None))
-        if Vr:
-            ax.plot(ns, [math.sqrt(Vr["value"] / n) for n in ns], "--", color=INK, lw=1)
-        ax.set_xscale("log"); ax.set_yscale("log")
-        ax.set_title(s + ("" if Vr else " (E[1/Y²] infinite)"), fontsize=8, loc="left", color=INK); style(ax)
-    for ax in list(axes.flat)[len(ss):]:
-        ax.axis("off")
-    fig.supxlabel("test-set size n"); fig.supylabel("sd(m_hat) / m")
-    fig.suptitle("Relative standard error of the test-set MAPE minimiser (points) against H6's sqrt(V / n) (dashed)",
-                 fontsize=11, x=0.01, ha="left")
-    fig.tight_layout(); fig.savefig(os.path.join(out, "precision_by_n.png"), dpi=130); plt.close(fig)
+    Vof = {s: R["H6 large-sample variance of sqrt(n) (m_hat / m - 1)"].get((s, None)) for s in ss}
+    rse = {s: np.array([R["relative standard error of m_hat"][(s, n)]["value"] for n in ns]) for s in ss}
+    ratio = {s: rse[s] / np.sqrt(Vof[s]["value"] / np.array(ns)) for s in ss if Vof[s]}
+    off = [s for s in ss if not Vof[s]] + [s for s in ratio if abs(ratio[s][ns.index(1000)] - 1) > 0.1]
+    good = [s for s in ratio if s not in off]
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.4))
+    ax = axes[0]
+    band = np.array([ratio[s] for s in good])
+    ax.fill_between(ns, band.min(0), band.max(0), color=GRID, alpha=0.9,
+                    label=f"the other {len(good)} settings (range)")
+    ax.axhline(1, ls="--", color=INK, lw=1)
+    for s in off:
+        if s in ratio:
+            ax.plot(ns, ratio[s], "o-", color=FAMILY_COLOUR[by[s].family], ms=4, lw=1.5, label=s)
+    ax.set_xscale("log"); ax.set_xlabel("test-set size n")
+    ax.set_ylabel("simulated sd(m_hat) / H6's sqrt(V / n)")
+    ax.set_title("where the large-sample formula of H6 applies", loc="left", fontsize=10, color=INK)
+    ax.legend(fontsize=8, frameon=False); style(ax)
+    ax = axes[1]
+    for s in off:
+        if s not in ratio:
+            y = rse[s]
+            ax.plot(ns, y, "o-", color=FAMILY_COLOUR[by[s].family], ms=4, lw=1.5, label=s + " (E[1/Y²] infinite)")
+            ref = y[ns.index(1000)] * np.sqrt(1000 / np.array(ns, float))
+            ax.plot(ns, ref, ":", color=MUTED, lw=1, label="a 1/sqrt(n) decline, for comparison")
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("test-set size n")
+    ax.set_ylabel("relative standard error sd(m_hat) / m")
+    ax.set_title("where it does not: E[1/Y²] infinite", loc="left", fontsize=10, color=INK)
+    ax.legend(fontsize=8, frameon=False); style(ax)
+    fig.suptitle("Where a test set's precision departs from H6: slow convergence where E[1/Y²] is only just finite, "
+                 "and a slower decline where it is infinite", fontsize=10, x=0.01, ha="left")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "precision_by_n.png"), dpi=150); plt.close(fig)
 
     # 5. V against CV
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.4), sharey=True)
@@ -186,13 +206,15 @@ def main(run):
                             (axes[1], list(S.SHAPES), "100 (1 + c Z) above the cut-off 50")):
         for f in fams:
             cv, _, V = map(np.array, zip(*curves[f]))
-            ax.plot(cv, V, color=FAMILY_COLOUR[f], lw=2, label=f)
+            ax.plot(cv, 100 * np.sqrt(V / 100), color=FAMILY_COLOUR[f], lw=2, label=f)
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel("coefficient of variation")
         ax.set_title(title, loc="left", fontsize=10, color=INK); ax.legend(fontsize=8, frameon=False); style(ax)
-    axes[0].set_ylabel("V: large-sample variance of sqrt(n) (m_hat / m - 1)")
-    fig.suptitle("How precisely a test set locates the MAPE target as the CV grows (H6; a line ends where E[1/Y²] "
-                 "becomes infinite)", fontsize=10, x=0.01, ha="left")
-    fig.tight_layout(); fig.savefig(os.path.join(out, "precision_by_cv.png"), dpi=150); plt.close(fig)
+    axes[0].set_ylabel("relative standard error of the MAPE minimiser\nof a test set of 100 outcomes (%)")
+    fig.suptitle("How precisely a test set of 100 outcomes locates the MAPE target as the CV grows (H6)",
+                 fontsize=10, x=0.01, ha="left")
+    fig.text(0.01, 0.005, "100 sqrt(V / 100) %, V of H6. For n outcomes multiply by sqrt(100 / n). A line ends where "
+             "E[1/Y²] becomes infinite.", fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(out, "precision_by_cv.png"), dpi=150); plt.close(fig)
 
     # 6. drift towards 0
     ss = [s for s in names if by[s].group == "zero"]
@@ -217,4 +239,4 @@ def main(run):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else os.environ.get("CLAIMSET_RUN_DIR", "."))
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
