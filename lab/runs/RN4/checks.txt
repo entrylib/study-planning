@@ -1,0 +1,60 @@
+
+=== R8 (b): constrained targets are quantiles of the weighted actuals
+  Weibull shape 1.5 | MAE | delta 0.01: f*/mean 0.99000; Q(f*) 0.570396; predicted 0.570396; difference +0.0e+00
+  Weibull shape 1.5 | MAE | delta 0.05: f*/mean 0.95000; Q(f*) 0.548060; predicted 0.548060; difference +0.0e+00
+  Weibull shape 1.5 | MAPE | delta 0.01: f*/mean 0.99000; Q(f*) 0.879907; predicted 0.879907; difference +0.0e+00
+  Weibull shape 1.5 | MAPE | delta 0.05: f*/mean 0.95000; Q(f*) 0.870383; predicted 0.870383; difference -1.1e-16
+  Weibull shape 1.5 | sMAPE | delta 0.01: f*/mean 0.99000; Q(f*) 0.538763; predicted 0.538763; difference +0.0e+00
+  Weibull shape 1.5 | sMAPE | delta 0.05: f*/mean 0.95000; Q(f*) 0.518158; predicted 0.518158; difference +0.0e+00
+  log-logistic shape 3 | MAE | delta 0.01: f*/mean 0.99000; Q(f*) 0.631748; predicted 0.631748; difference +0.0e+00
+  log-logistic shape 3 | MAE | delta 0.05: f*/mean 0.95000; Q(f*) 0.602525; predicted 0.602525; difference +0.0e+00
+  log-logistic shape 3 | MAPE | delta 0.01: f*/mean 0.99000; Q(f*) 0.822244; predicted 0.822244; difference +0.0e+00
+  log-logistic shape 3 | MAPE | delta 0.05: f*/mean 0.95000; Q(f*) 0.801631; predicted 0.801631; difference +0.0e+00
+  log-logistic shape 3 | sMAPE | delta 0.01: f*/mean 0.99000; Q(f*) 0.625062; predicted 0.625062; difference +1.1e-16
+  log-logistic shape 3 | sMAPE | delta 0.05: f*/mean 0.95000; Q(f*) 0.597270; predicted 0.597270; difference +0.0e+00
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.01: f*/mean 1.01000; Q(f*) 0.355220; predicted 0.355220; difference -5.6e-17
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.05: f*/mean 1.05000; Q(f*) 0.344408; predicted 0.344408; difference +1.7e-16
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.01: f*/mean 0.99000; Q(f*) 0.600755; predicted 0.600755; difference +1.1e-16
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.05: f*/mean 0.95000; Q(f*) 0.609394; predicted 0.609394; difference +0.0e+00
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.01: f*/mean 0.99000; Q(f*) 0.639941; predicted 0.639941; difference +1.1e-16
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.05: f*/mean 0.95000; Q(f*) 0.645330; predicted 0.645330; difference -1.1e-16
+  Bernoulli(0.3) x (1+Poisson(3)) | sMAPE | delta 0.01: f*/mean 1.01000; Q(f*) 0.067088; predicted 0.067088; difference -1.4e-17
+  Bernoulli(0.3) x (1+Poisson(3)) | sMAPE | delta 0.05: f*/mean 1.05000; Q(f*) 0.065698; predicted 0.065698; difference +0.0e+00
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.01: f*/mean 1.01000; Q(f*) 0.219965; predicted 0.219965; difference +2.8e-17
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.05: f*/mean 1.05000; Q(f*) 0.216490; predicted 0.216490; difference +1.4e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.01: f*/mean 1.01000; Q(f*) 0.280631; predicted 0.280631; difference -1.1e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.05: f*/mean 1.05000; Q(f*) 0.275917; predicted 0.275917; difference +1.1e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.01: f*/mean 1.01000; Q(f*) 0.317265; predicted 0.317265; difference -2.2e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.05: f*/mean 1.05000; Q(f*) 0.312679; predicted 0.312679; difference -2.8e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | sMAPE | delta 0.01: f*/mean 1.01000; Q(f*) 0.196352; predicted 0.196352; difference +2.8e-17
+  Bernoulli(0.7) x (1+Poisson(3)) | sMAPE | delta 0.05: f*/mean 1.05000; Q(f*) 0.193709; predicted 0.193709; difference +1.1e-16
+
+=== R8 (c): MAPE and the percentage pinball loss
+  Weibull shape 1.5 | delta 0.01: q = G(f*) 0.87991; percentage pinball minimiser / mean 0.990000; f*/mean 0.990000
+  Weibull shape 1.5 | delta 0.05: q = G(f*) 0.87038; percentage pinball minimiser / mean 0.950000; f*/mean 0.950000
+  log-logistic shape 3 | delta 0.01: q = G(f*) 0.82224; percentage pinball minimiser / mean 0.990000; f*/mean 0.990000
+  log-logistic shape 3 | delta 0.05: q = G(f*) 0.80163; percentage pinball minimiser / mean 0.950000; f*/mean 0.950000
+
+=== R8 (c): MAPE paths under a percentage-bias constraint (Weibull + log-logistic)
+  delta 0.0: rel. biases [-0.60889 -0.27905]; G_t(f_t) = [0.632502 0.632502]; average percentage bias +0.00e+00; success True
+  delta 0.05: rel. biases [-0.6375  -0.30012]; G_t(f_t) = [0.612164 0.612164]; average percentage bias -5.00e-02; success True
+
+=== R8 (d): is the constrained target the global minimiser of the L1 penalised measure?
+  normal mixture 60/140 | sMAPE | delta 0.01: f*/mean 1.0100; lambda* 0.01154; penalised minimiser/mean 1.2121; gap +4.33e-03
+  normal mixture 60/140 | sMAPE | delta 0.05: f*/mean 1.0500; lambda* 0.01462; penalised minimiser/mean 1.1960; gap +1.74e-03
+  Weibull shape 1.5 | sMAPE | delta 0.01: f*/mean 0.9900; lambda* 0.0341; penalised minimiser/mean 0.9900; gap +1.93e-16
+  Weibull shape 1.5 | sMAPE | delta 0.05: f*/mean 0.9500; lambda* 0.01668; penalised minimiser/mean 0.9500; gap -1.93e-16
+  log-logistic shape 3 | sMAPE | delta 0.01: f*/mean 0.9900; lambda* 0.1161; penalised minimiser/mean 0.9900; gap +0.00e+00
+  log-logistic shape 3 | sMAPE | delta 0.05: f*/mean 0.9500; lambda* 0.09436; penalised minimiser/mean 0.9500; gap +0.00e+00
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.01: f*/mean 1.0100; lambda* 0.04575; penalised minimiser/mean 0.0200; gap +6.67e-01
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.05: f*/mean 1.0500; lambda* 0.04738; penalised minimiser/mean 0.0200; gap +6.61e-01
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.01: f*/mean 0.9900; lambda* 0.05195; penalised minimiser/mean 0.0200; gap +6.94e-01
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.05: f*/mean 0.9500; lambda* 0.05887; penalised minimiser/mean 0.0200; gap +6.64e-01
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.01: f*/mean 0.9900; lambda* 0.08001; penalised minimiser/mean 0.0200; gap +3.55e-01
+  Bernoulli(0.3) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.05: f*/mean 0.9500; lambda* 0.08614; penalised minimiser/mean 0.0200; gap +3.35e-01
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.01: f*/mean 1.0100; lambda* 0.1868; penalised minimiser/mean 1.0100; gap +2.51e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.1 | delta 0.05: f*/mean 1.0500; lambda* 0.1824; penalised minimiser/mean 1.0500; gap +2.51e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.01: f*/mean 1.0100; lambda* 0.1586; penalised minimiser/mean 1.0100; gap +8.18e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=0.5 | delta 0.05: f*/mean 1.0500; lambda* 0.156; penalised minimiser/mean 1.0500; gap +1.36e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.01: f*/mean 1.0100; lambda* 0.1392; penalised minimiser/mean 1.0100; gap +1.48e-16
+  Bernoulli(0.7) x (1+Poisson(3)) | msMAPE nu=1.0 | delta 0.05: f*/mean 1.0500; lambda* 0.1374; penalised minimiser/mean 1.0500; gap +0.00e+00
