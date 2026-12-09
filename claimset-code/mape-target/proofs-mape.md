@@ -4,8 +4,8 @@ Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3), a
 and 7). Sections 2 to 5 carry over the proofs
 first written and checked in the record of the study measure-rankings (`claimset-code/measure-rankings/proofs-mape.md`
 at commit f70d5a2), with the conditions of H2 and H3 widened and the minor points of their independent check corrected;
-section 1 is new. The wording points raised by the independent check of this file (AC3, checks CK1 to CK5 of the study's
-record, on commit 9995c66) are corrected here; no statement or step of a proof changed.
+section 1 is new. The wording points raised by the independent checks of this file (AC3: checks CK1 to CK5 on commit
+9995c66, CK11 and CK12 on commit 8789b49) are corrected here; no result or step of a proof changed.
 
 ## 0. Setting
 
@@ -291,8 +291,9 @@ on $(-\eta_0, \eta_0)$, where $h > 0$, so the equation has one solution there an
 
 ### Statement
 
-Let $Y > 0$ have $\mathrm E[1/Y^2] < \infty$ and a density $p$ that is continuous at its MAPE target $m$ with $p(m) > 0$.
-(Then $w = \mathrm E[1/Y] < \infty$, and $m$ is the unique weighted median of section 1.) Let $\hat m_n$ be a minimiser of
+Let $Y > 0$ have $\mathrm E[1/Y^2] < \infty$, and let $m$ be a MAPE target of $Y$ (a weighted median, section 1) near
+which $Y$ has a density $p$, continuous at $m$ with $p(m) > 0$ (for one version of the density). (Then
+$w = \mathrm E[1/Y] < \infty$, and step 2 shows that $m$ is the unique weighted median.) Let $\hat m_n$ be a minimiser of
 the MAPE of the test set $Y_1, \dots, Y_n$ of independent copies of $Y$, any point of the interval of section 4. Then
 
 $$\sqrt n\,\Big(\frac{\hat m_n}{m} - 1\Big) \xrightarrow{d} N\!\Big(0,\ V\Big), \qquad V = \frac{\mathrm E[1/Y^2]}{4\,p(m)^2}.$$
@@ -309,9 +310,9 @@ $\psi(Y_t, x) = \mathrm{sgn}(Y_t - x)/Y_t$; let $\lambda(x) = \mathrm E\,\psi(Y,
    $W_n((0, x)) \ge W_n((0, \hat m]) = W_n - W_n((\hat m, \infty)) \ge W_n/2$, so $\Psi_n(x) \le 0$. Hence
    $$\{\Psi_n(x) > 0\} \subseteq \{\hat m_n \ge x\}, \qquad \{\hat m_n > x\} \subseteq \{\Psi_n(x) \ge 0\}.$$
 
-2. The mean. $W$ has density $p(y)/y$ on $(0, \infty)$, so $\lambda(x) = w - 2\int_0^x p(y)/y\,dy$, which is
-   differentiable at $m$ with $\lambda'(m) = -2p(m)/m$, as $p$ is continuous there; $\lambda(m) = 0$ by section 1, and
-   $\lambda$ is strictly decreasing near $m$, so $m$ is the unique weighted median. With $x_n = m(1 + t/\sqrt n)$,
+2. The mean. Near $m$, $W$ has density $p(y)/y$, so $\lambda(x) - \lambda(m) = -2\int_m^x p(y)/y\,dy$ for $x$ near $m$,
+   which is differentiable at $m$ with $\lambda'(m) = -2p(m)/m$, as $p$ is continuous there; $\lambda(m) = 0$ by section 1, and
+   $\lambda$ is non-increasing everywhere and strictly decreasing near $m$, so $m$ is the unique weighted median. With $x_n = m(1 + t/\sqrt n)$,
    $\sqrt n\,\lambda(x_n) \to \lambda'(m)\,m\,t = -2p(m)\,t$.
 
 3. The fluctuation. $\sqrt n\,(\Psi_n(x_n) - \lambda(x_n))$ is a normalised sum of the independent, centred, row-wise
@@ -332,38 +333,47 @@ $\psi(Y_t, x) = \mathrm{sgn}(Y_t - x)/Y_t$; let $\lambda(x) = \mathrm E\,\psi(Y,
 
 ### Remarks
 
+- Measurability. Whichever point of the interval of minimisers is taken, step 1 bounds the event
+  $\{\hat m_n \ge x\}$ between two measurable events, so the limit holds for inner and outer probabilities alike.
 - In terms of the weighted law, $V = \mathrm E[1/Y^2]/(4p(m)^2)$ is the asymptotic variance of an M-estimator with the
   monotone score $\psi$: its variance $\mathrm E[1/Y^2]$ (at $m$) over the square of the slope $2p(m)/m$, divided by
-  $m^2$. For the sample median ($\psi = \mathrm{sgn}(y - x)$) the same steps give the familiar $1/(4p(\mathrm{med})^2)$.
+  $m^2$. For the sample median ($\psi = \mathrm{sgn}(y - x)$) the same steps give the familiar $1/(4p(\mathrm{med})^2)$ for
+  $\sqrt n(\widehat{\mathrm{med}} - \mathrm{med})$, that is $1/(4p(\mathrm{med})^2\mathrm{med}^2)$ on the relative scale of $V$.
 - Lognormal outcomes, $\ln Y \sim N(\mu, \sigma^2)$: $m = e^{\mu - \sigma^2}$, $p(m) = e^{-\sigma^2/2}/(m\sigma\sqrt{2\pi})$
   and $\mathrm E[1/Y^2] = e^{-2\mu + 2\sigma^2}$, so $V = \frac\pi2\,\sigma^2 e^{\sigma^2}$, against $\frac\pi2\,\sigma^2$
   for the relative variance of the sample median: the MAPE minimiser varies more by the factor $e^{\sigma^2} = 1 + \mathrm{CV}^2$.
 - Where $\mathrm E[1/Y] < \infty$ but $\mathrm E[1/Y^2] = \infty$ (gamma outcomes with shape between 1 and 2, i.e. CV
-  between $1/\sqrt2$ and 1), the score has infinite variance and the $\sqrt n$ rate fails; the numerical checks show
-  the spread there. Where $\mathrm E[1/Y^2]$ is finite only just (Weibull outcomes with shape a little above 2), the
+  between $1/\sqrt2$ and 1), the score has infinite variance and step 3 does not apply; the simulations show the
+  relative standard error falling more slowly than $1/\sqrt n$ there, which is not proved here and is not part of H6. Where $\mathrm E[1/Y^2]$ is finite only just (Weibull outcomes with shape a little above 2), the
   limit holds but is approached slowly, as the score's tails are heavy.
 
 ## 7. The target by coefficient of variation (H7)
 
 ### Statement
 
-1. If the law of $Y > 0$ belongs to a scale family, $Y = sX$ with $s > 0$ and $X$ fixed, and $\mathrm E[1/X] < \infty$,
-   then its MAPE target is $s$ times that of $X$; so the target divided by the mean depends only on the law of $X$. For
+1. If the law of $Y > 0$ belongs to a scale family, $Y = sX$ with $s > 0$ and $X$ fixed, with $\mathrm E[X] < \infty$ and
+   $\mathrm E[1/X] < \infty$, then its MAPE target is $s$ times that of $X$; so the target divided by the mean depends only on the law of $X$. For
    the lognormal, gamma, Weibull and inverse Gaussian families the shape is fixed by the coefficient of variation CV,
-   so the target divided by the mean is a function of the family and CV alone.
+   so the target divided by the mean is a function of the family and CV alone (for gamma and Weibull outcomes,
+   $\mathrm E[1/X] < \infty$ means shape $> 1$, i.e. CV $< 1$; at CV $\ge 1$ the target is 0 by section 2, and the ratio is
+   0). Where the target is an interval, the statement is about the set, which scales as a set.
 2. Lognormal outcomes: target / mean $= (1 + \mathrm{CV}^2)^{-3/2}$.
 3. Gamma outcomes with CV $< 1$: target / mean $= \mathrm{CV}^2\,q_{1/2}\big(1/\mathrm{CV}^2 - 1\big)$, with $q_{1/2}(a)$
    the median of the gamma law with shape $a$ and scale 1. For CV $\ge 1$, $\mathrm E[1/Y] = \infty$ and the target is 0
    (section 2).
-4. For $Y = \mu(1 + cZ)$ restricted to $Y > \delta\mu$ (section 5), the target divided by $\mu$ depends only on $h$, $c$
-   and $\delta$.
+4. For $Y = \mu(1 + cZ)$ restricted to $Y > \delta\mu$ (section 5, $\delta \in (0, 1)$), the target divided by $\mu$, and
+   so divided by the mean (which is $\mu$ times a number fixed by $h$, $c$ and $\delta$), depends only on $h$, $c$ and
+   $\delta$.
 
 ### Proof
 
 1. The MAPE of $sf$ against $sX$ equals that of $f$ against $X$, term by term, so $M_{sX}(sf) = M_X(f)$ and the sets of
    minimisers scale by $s$; the mean scales by $s$ too. The lognormal, Weibull and gamma families are scale families
    for each fixed shape ($\sigma$, $k$, $k$), with CV a strictly monotone function of the shape:
-   $\mathrm{CV}^2 = e^{\sigma^2} - 1$, $\Gamma(1 + 2/k)/\Gamma(1 + 1/k)^2 - 1$ and $1/k$. The inverse Gaussian law with
+   $\mathrm{CV}^2 = e^{\sigma^2} - 1$, $\Gamma(1 + 2/k)/\Gamma(1 + 1/k)^2 - 1$ and $1/k$ (for the Weibull this is the
+   standard fact that its CV falls strictly as the shape grows, taken here without proof; the numerical checks agree
+   on a grid of shapes). A Weibull law with shape $k \le 1$ has a density bounded below near 0, or growing there, so
+   $\mathrm E[1/Y] = \infty$. The inverse Gaussian law with
    mean $\mu$ and shape $\lambda$ is $\mu$ times that with mean 1 and shape $\lambda/\mu$, and $\mathrm{CV}^2 = \mu/\lambda$.
 2. Section 1's remark: $m = e^{\mu - \sigma^2}$, the mean is $e^{\mu + \sigma^2/2}$, and $e^{\sigma^2} = 1 + \mathrm{CV}^2$.
 3. Section 1's remark: with shape $k = 1/\mathrm{CV}^2 > 1$ and scale $\theta$, $m = \theta\,q_{1/2}(k - 1)$ and the mean is
