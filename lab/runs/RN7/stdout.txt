@@ -1,0 +1,49 @@
+=== r8d_example.py
+mu 5.05 L'(mu) -0.00970623886730181
+local minima: [(np.float64(1.0278), np.float64(0.3807)), (np.float64(9.5808), np.float64(0.45936))]
+L decreasing on A_delta: True  f*= 5.555000000000001 L(f*) 0.5104096990689941 L(mu(1-d)) 0.5200458124163653
+lambda* 0.0586322303250105
+P(f*) 0.5162729221014952 min P 0.4273689637550719 at 1.032244375
+=== lemmaD_table.py
+CV 0.5: gamma 1.03e-07  lognormal 9.29e-22  IG 2.95e-87 (log10 -86.5)
+CV 1: gamma 0.00995  lognormal 1.57e-07  IG 4.12e-23 (log10 -22.4)
+CV 1.5: gamma 0.102  lognormal 0.000108  IG 4.07e-11 (log10 -10.4)
+CV 2: gamma 0.247  lognormal 0.00137  IG 7.35e-07 (log10 -6.1)
+CV 3: gamma 0.496  lognormal 0.0114  IG 0.000959 (log10 -3.0)
+=== poisson_remark.py
+P(y=0) = 0.01831563888873418 -> MAPE infinite/undefined for every forecast
+delta 0.01: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.05: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.1: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.2: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.3: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.5: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+delta 0.9: MAE: 4.0000; sMAPE: 4.0000; msMAPE nu=0.5: 4.0000; msMAPE nu=1: 4.0000
+=== h16_boundary.py
+mu1,mu2,C 2.775 15.0 17.775 bounds 15.997499999999999 19.5525
+constrained target path: f1=0.0000, f2=19.5525, value 10.40400
+F1(f1)=0.7000, F2(f2)=0.3000  (H16 claims a common level (1-kappa)/2)
+kappa from period 2: L2'(f2)=2F2(f2)-1 = -0.4 -> kappa = 0.4
+=== signs_check.py
+gamma c=0.5: sMAPE' +5.226e-04; msMAPE(nu=1)' +5.226e-04; msMAPE(nu=33.3)' +5.286e-04
+lognormal c=0.5: sMAPE' +8.410e-04; msMAPE(nu=1)' +8.410e-04; msMAPE(nu=33.3)' +8.419e-04
+IG c=0.5: sMAPE' +8.520e-04; msMAPE(nu=1)' +8.520e-04; msMAPE(nu=33.3)' +8.526e-04
+gamma c=1: sMAPE' +5.775e-04; msMAPE(nu=1)' +5.779e-04; msMAPE(nu=33.3)' +7.479e-04
+lognormal c=1: sMAPE' +1.206e-03; msMAPE(nu=1)' +1.206e-03; msMAPE(nu=33.3)' +1.246e-03
+IG c=1: sMAPE' +1.255e-03; msMAPE(nu=1)' +1.255e-03; msMAPE(nu=33.3)' +1.292e-03
+gamma c=2: sMAPE' +2.942e-04; msMAPE(nu=1)' +3.134e-04; msMAPE(nu=33.3)' +1.050e-03
+lognormal c=2: sMAPE' +1.318e-03; msMAPE(nu=1)' +1.318e-03; msMAPE(nu=33.3)' +1.536e-03
+IG c=2: sMAPE' +1.374e-03; msMAPE(nu=1)' +1.374e-03; msMAPE(nu=33.3)' +1.635e-03
+gamma c=3: sMAPE' +1.358e-04; msMAPE(nu=1)' +1.794e-04; msMAPE(nu=33.3)' +1.284e-03
+lognormal c=3: sMAPE' +1.269e-03; msMAPE(nu=1)' +1.270e-03; msMAPE(nu=33.3)' +1.639e-03
+IG c=3: sMAPE' +1.258e-03; msMAPE(nu=1)' +1.258e-03; msMAPE(nu=33.3)' +1.757e-03
+normal c=0.2: sMAPE'(mu) = -1.736e-05
+normal c=1: sMAPE'(mu) = -9.056e-04
+normal c=3: sMAPE'(mu) = -1.341e-03
+normal c=10: sMAPE'(mu) = -1.011e-03
+BZ p=0.3 mu=0.900: sMAPE' -0.12596, msMAPE' +0.05262, formula +0.05262
+BZ p=0.3 mu=0.900: sMAPE' -0.12596, msMAPE' +0.06795, formula +0.06795
+BZ p=0.7 mu=1.167: sMAPE' +0.07624, msMAPE' +0.13024, formula +0.13024
+BZ p=0.7 mu=1.167: sMAPE' +0.07624, msMAPE' +0.14015, formula +0.14015
+BZ p=0.9 mu=1.125: sMAPE' +0.24763, msMAPE' +0.26656, formula +0.26656
+BZ p=0.9 mu=1.125: sMAPE' +0.24763, msMAPE' +0.26977, formula +0.26977
