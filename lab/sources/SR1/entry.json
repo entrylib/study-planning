@@ -1,0 +1,6 @@
+{
+ "target": "entrylib:2026.000013@v6#D1",
+ "term": "sMAPE term",
+ "definition": "The contribution of one actual $y$ and one point forecast $f$ to [[D2:sMAPE]]: $s(y,f) = \\frac{|y-f|}{|y|+|f|}$, between 0 and 1, with $s = 0$ when $y = f$ (including $y = f = 0$, where the fraction is $\\frac{0}{0}$).",
+ "symbol": "$s(y,f)$"
+}
