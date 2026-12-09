@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v6#C8",
+ "name": "Where RMSE, MAE and MAPE fail, and what they then target",
+ "statement": "For a positive random actual $y$: (a) [[D10:RMSE]]: $\\mathrm E[(y-f)^2]$ is finite exactly when $\\mathrm E[y^2]$ is; when $\\mathrm E[y^2]$ is infinite but $\\mathrm E[y]$ finite, every difference between two forecasts $f_1$ and $f_2$,\n$$\\mathrm E[(y-f_1)^2 - (y-f_2)^2] = (f_1-f_2)(f_1+f_2-2\\,\\mathrm E[y]),$$\nis finite and the mean is preferred to every other forecast; when $\\mathrm E[y]$ is infinite no forecast is preferred to all others. (b) [[D11:MAE]]: $\\mathrm E|y-f|$ is finite exactly when $\\mathrm E[y]$ is; otherwise differences are finite and a median is still preferred. (c) [[D12:MAPE]]: when $\\mathrm E[\\frac{1}{y}]$ is finite, the expected MAPE is finite and minimised by a median of the actuals weighted by $\\frac{1}{y}$; when $\\mathrm E[\\frac{1}{y}]$ is infinite, every positive forecast has infinite expected MAPE while the forecast 0 has MAPE 100, so MAPE targets 0; when $y$ is 0 with positive probability, MAPE is infinite or undefined for every forecast and targets nothing."
+}
