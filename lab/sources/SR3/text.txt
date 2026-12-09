@@ -1,0 +1,1 @@
+On every positive continuous outcome distribution studied, the [[D7:preferred candidate]] of [[D3:MAPE]] lies below the median, the further the more the outcomes vary: at quantile level 0.496 for normal outcomes with standard deviation 1, 0.159 for lognormal outcomes with s = 1 and 0.153 for gamma outcomes with shape 2.
