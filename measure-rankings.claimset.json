@@ -933,8 +933,8 @@
         },
         {
           "type": "supports",
-          "target": "smape-target/smape-target.claimset.json#C28",
-          "id_type": "claimset_local",
+          "target": "entrylib:2026.000013@v6#C28",
+          "id_type": "claimset",
           "note": "C28 computes the same targets from the equation of its C26; the preferred candidates here agree with it to within 0.001 of the mean at every coefficient both compute."
         }
       ]
