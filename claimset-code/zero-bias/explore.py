@@ -527,10 +527,69 @@ def minimise_on_fn(g, a, b, mu, n=300):
     return float(xs[i]), float(vals[i]), xs, vals
 
 
+def solve_path(P, M, delta):
+    """Constrained target path under a bias constraint, by SLSQP over x_t = f_t / mu_t from several starts."""
+    mus = np.array([D.mu for D in P])
+    scale = sum(L(D, M, D.mu) for D in P)
+    obj = lambda x: sum(L(D, M, D.mu * xi) for D, xi in zip(P, x)) / scale
+    jac = lambda x: np.array([dL(D, M, D.mu * xi) * D.mu for D, xi in zip(P, x)]) / scale
+    rel = lambda x: ((x - 1) * mus).sum() / mus.sum()
+    cons = ([{"type": "eq", "fun": rel}] if delta == 0 else
+            [{"type": "ineq", "fun": lambda x: delta - rel(x)}, {"type": "ineq", "fun": lambda x: delta + rel(x)}])
+    best = None
+    for start in (1.0, 0.8, 1.2, 0.5):
+        r = optimize.minimize(obj, np.full(len(P), start), jac=jac, constraints=cons, method="SLSQP",
+                              bounds=[(0.02, 3.0)] * len(P), options={"ftol": 1e-15, "maxiter": 1000})
+        if best is None or r.fun < best.fun:
+            best = r
+    return best.x * mus, rel(best.x), bool(best.success)
+
+
+def check_revision2(Ds):
+    """Checks added with revision 2 of proofs.md: R7 (c) with kappa = 0, and R8 (b) on paths."""
+    P = [Ds[0], Ds[1]]
+    name = "Weibull + log-logistic"
+    say("\n=== R7 (c): MAPE path when the path of targets is feasible (kappa = 0)")
+    targets = np.array([minimise_on(D, "MAPE", 0.02 * D.mu, 3 * D.mu, n=300)[0] for D in P])
+    mus = np.array([D.mu for D in P])
+    need = abs((targets - mus).sum()) / mus.sum()
+    put("R7 (c): smallest tolerance at which the path of MAPE targets is feasible", need, path=name)
+    for delta in (round(need + 0.02, 3), 0.8):
+        f, rel, ok = solve_path(P, "MAPE", delta)
+        lev = np.array([D.expect(lambda y, x=x: (y < x) / y, (x,)) / D.expect(lambda y: 1 / y) for D, x in zip(P, f)])
+        d = np.array([dL(D, "MAPE", x) for D, x in zip(P, f)])
+        cond = dict(path=name, measure="MAPE", delta=delta)
+        put("R7 (c): largest |G_t(f_t) - 1/2| (predicted 0 when kappa = 0)", np.max(np.abs(lev - 0.5)), **cond)
+        put("R7 (c): largest |f_t / target_t - 1|", np.max(np.abs(f / targets - 1)), **cond)
+        put("R7 (c): largest |L'_t(f_t)| (kappa)", np.max(np.abs(d)), **cond)
+        put("path: optimiser success (1 yes, 0 no)", float(ok), **cond)
+        say(f"  delta {delta}: f/target {np.round(f / targets, 6)}; G_t(f_t) {np.round(lev, 6)}; L' {d}; "
+            f"average relative bias {rel:+.4f} (needed {need:.4f}); success {ok}")
+
+    say("\n=== R8 (b) on paths: Q_t(f_t) = 1/2 (1 - kappa / A_t(f_t)) with one kappa")
+    for M in ("MAE", "MAPE", "sMAPE"):
+        for delta in (0.0, 0.05):
+            f, rel, ok = solve_path(P, M, delta)
+            kap = -np.array([dL(D, M, x) for D, x in zip(P, f)])
+            kappa = float(kap.mean())
+            A = np.array([D.expect(lambda y, x=x: weight(M, y, x), cuts(M, x)) for D, x in zip(P, f)])
+            Q = np.array([D.expect(lambda y, x=x: weight(M, y, x) * (y <= x), cuts(M, x)) for D, x in zip(P, f)]) / A
+            pred = 0.5 * (1 - kappa / A)
+            cond = dict(path=name, measure=M, delta=delta)
+            put("R8 (b) paths: largest |Q_t(f_t) - 1/2 (1 - kappa / A_t)| with the common kappa", np.max(np.abs(Q - pred)), **cond)
+            put("R8 (b) paths: spread of the levels Q_t(f_t) over periods", Q.max() - Q.min(), **cond)
+            put("path: optimiser success (1 yes, 0 no)", float(ok), **cond)
+            say(f"  {M} | delta {delta}: kappa {kappa:+.6g} (per period {np.round(kap, 8)}); Q_t {np.round(Q, 6)}; "
+                f"predicted {np.round(pred, 6)}; success {ok}")
+
+
 def main():
     Ds = settings()
     if "--paths-only" in sys.argv:
         check_paths(Ds)
+        return write_out()
+    if "--rev2-only" in sys.argv:
+        check_revision2(Ds)
         return write_out()
     if "--r8-only" in sys.argv:
         check_r8_extension(Ds)
@@ -543,6 +602,7 @@ def main():
     check_penalised(Ds[0])
     check_penalised(Ds[1])
     check_r8_extension(Ds)
+    check_revision2(Ds)
     return write_out()
 
 
