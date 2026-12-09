@@ -12,5 +12,7 @@ estimated from data. The study's lab record is on the branch `claimset/measure-r
 - `plot.py`: the figures, one per distribution. `plot_summary.py`: one figure per measure over all distributions,
   drawn from a run's recorded results (`python3 plot_summary.py RUN_DIR OUT_DIR`).
 - `test_rankings.py`: checks against exact results.
+- `proofs-mape.md`: proofs about MAPE's target (plans PL7 and PL8); `check_mape_analytic.py`: the numerical checks of
+  PL8 (`python3 check_mape_analytic.py OUT_DIR`).
 
 Requirements: `pip install -r requirements.txt` (Python 3.10+).
