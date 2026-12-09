@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v6#D43",
+ "term": "coefficient of variation",
+ "definition": "For an actual $Y$ with mean $\\mu > 0$ and standard deviation $\\sigma$: $c = \\sigma/\\mu$."
+}
