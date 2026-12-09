@@ -1,0 +1,4 @@
+{
+ "target": "entrylib:2026.000008@v2#C32",
+ "statement": "The absolute percentage error averaged by [[D9:MAPE]] is consistent for the [[D11:median of order -1]], a functional that supports severe underforecasts compared with the mean or the median."
+}
