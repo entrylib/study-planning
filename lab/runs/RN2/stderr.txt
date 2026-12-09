@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/user/study-planning/claimset-code/zero-bias/explore.py", line 457, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/study-planning/claimset-code/zero-bias/explore.py", line 437, in main
+    check_directions(D)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/home/user/study-planning/claimset-code/zero-bias/explore.py", line 398, in check_directions
+    sm_formula = 2 * p * float(sum(q * z / (z + mu) ** 2 * ((z < mu) - (z > mu)) for z, q in zip(D.zvals, D.zprobs)))
+                               ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/study-planning/claimset-code/zero-bias/explore.py", line 398, in <genexpr>
+    sm_formula = 2 * p * float(sum(q * z / (z + mu) ** 2 * ((z < mu) - (z > mu)) for z, q in zip(D.zvals, D.zprobs)))
+                                                            ~~~~~~~~~^~~~~~~~~~
+TypeError: numpy boolean subtract, the `-` operator, is not supported, use the bitwise_xor, the `^` operator, or the logical_xor function instead.
