@@ -1,6 +1,7 @@
 # What forecast minimises MAPE: proofs
 
-Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3). Sections 2 to 5 carry over the proofs
+Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3), and of H6 and H7 (plan PL4, sections 6
+and 7). Sections 2 to 5 carry over the proofs
 first written and checked in the record of the study measure-rankings (`claimset-code/measure-rankings/proofs-mape.md`
 at commit f70d5a2), with the conditions of H2 and H3 widened and the minor points of their independent check corrected;
 section 1 is new. The wording points raised by the independent check of this file (AC3, checks CK1 to CK5 of the study's
@@ -285,3 +286,95 @@ on $(-\eta_0, \eta_0)$, where $h > 0$, so the equation has one solution there an
   (the normal, Laplace, logistic and uniform shapes), the same steps give $O(c^3)$: then $T_1 = h(0)t + O(t^2)$ with
   $t = O(c)$, while the other error terms of the equation in (iii) are $o(c^2)$, so $t_c = -c\,\mathrm E|Z|/(2h(0)) + O(c^2)$.
   For smoother shapes the remainder can be smaller; the numerical checks estimate its order.
+
+## 6. How precisely a test set locates the target (H6)
+
+### Statement
+
+Let $Y > 0$ have $\mathrm E[1/Y^2] < \infty$ and a density $p$ that is continuous at its MAPE target $m$ with $p(m) > 0$.
+(Then $w = \mathrm E[1/Y] < \infty$, and $m$ is the unique weighted median of section 1.) Let $\hat m_n$ be a minimiser of
+the MAPE of the test set $Y_1, \dots, Y_n$ of independent copies of $Y$, any point of the interval of section 4. Then
+
+$$\sqrt n\,\Big(\frac{\hat m_n}{m} - 1\Big) \xrightarrow{d} N\!\Big(0,\ V\Big), \qquad V = \frac{\mathrm E[1/Y^2]}{4\,p(m)^2}.$$
+
+### Proof
+
+Write $W_n(A) = \sum_{t:\,Y_t \in A} 1/Y_t$ and $\Psi_n(x) = \frac1n\big(W_n((x, \infty)) - W_n((0, x))\big)$, the mean of
+$\psi(Y_t, x) = \mathrm{sgn}(Y_t - x)/Y_t$; let $\lambda(x) = \mathrm E\,\psi(Y, x) = W((x, \infty)) - W((0, x))$.
+
+1. Sandwich. Let $\hat m$ be a weighted median of the test set (section 4), so $W_n((0, \hat m)) \le W_n/2$ and
+   $W_n((\hat m, \infty)) \le W_n/2$, with $W_n = W_n((0, \infty))$. If $\hat m > x$, then
+   $W_n((0, x)) \le W_n((0, \hat m)) \le W_n/2$ and $W_n((x, \infty)) \ge W_n([\hat m, \infty)) = W_n - W_n((0, \hat m)) \ge W_n/2$,
+   so $\Psi_n(x) \ge 0$. If $\hat m < x$, then $W_n((x, \infty)) \le W_n((\hat m, \infty)) \le W_n/2$ and
+   $W_n((0, x)) \ge W_n((0, \hat m]) = W_n - W_n((\hat m, \infty)) \ge W_n/2$, so $\Psi_n(x) \le 0$. Hence
+   $$\{\Psi_n(x) > 0\} \subseteq \{\hat m_n \ge x\}, \qquad \{\hat m_n > x\} \subseteq \{\Psi_n(x) \ge 0\}.$$
+
+2. The mean. $W$ has density $p(y)/y$ on $(0, \infty)$, so $\lambda(x) = w - 2\int_0^x p(y)/y\,dy$, which is
+   differentiable at $m$ with $\lambda'(m) = -2p(m)/m$, as $p$ is continuous there; $\lambda(m) = 0$ by section 1, and
+   $\lambda$ is strictly decreasing near $m$, so $m$ is the unique weighted median. With $x_n = m(1 + t/\sqrt n)$,
+   $\sqrt n\,\lambda(x_n) \to \lambda'(m)\,m\,t = -2p(m)\,t$.
+
+3. The fluctuation. $\sqrt n\,(\Psi_n(x_n) - \lambda(x_n))$ is a normalised sum of the independent, centred, row-wise
+   identically distributed variables $\xi_{n,t} = \psi(Y_t, x_n) - \lambda(x_n)$, with $|\xi_{n,t}| \le 1/Y_t + w$, as
+   $|\psi| \le 1/Y_t$ and $|\lambda| \le w$. Their variance is $\mathrm E[1/Y^2] - \lambda(x_n)^2 \to \mathrm E[1/Y^2]$,
+   as $\psi^2 = 1/Y^2$ wherever $Y \ne x_n$, which holds with probability one. Lindeberg's condition holds: for
+   $\varepsilon > 0$, $\mathrm E[\xi_{n,1}^2;\ |\xi_{n,1}| > \varepsilon\sqrt n] \le \mathrm E[(1/Y + w)^2;\ 1/Y + w > \varepsilon\sqrt n] \to 0$
+   by dominated convergence, since $\mathrm E[(1/Y + w)^2] < \infty$. By the Lindeberg-Feller theorem,
+   $\sqrt n\,(\Psi_n(x_n) - \lambda(x_n)) \xrightarrow{d} N(0, \mathrm E[1/Y^2])$.
+
+4. Conclusion. By 2 and 3, $\sqrt n\,\Psi_n(x_n) \xrightarrow{d} N(-2p(m)t,\ \mathrm E[1/Y^2])$, whose distribution
+   function is continuous, so by 1
+   $$P\big(\sqrt n(\hat m_n/m - 1) \ge t\big) \to P\big(N(0, \mathrm E[1/Y^2]) > 2p(m)\,t\big) = 1 - \Phi\Big(\frac{2p(m)\,t}{\sqrt{\mathrm E[1/Y^2]}}\Big)$$
+   for every $t$. From below: $P(\hat m_n \ge x_n) \ge P(\Psi_n(x_n) > 0)$ by the first inclusion. From above: for
+   $\eta > 0$ and $x'_n = m(1 + (t - \eta)/\sqrt n)$, $P(\hat m_n \ge x_n) \le P(\hat m_n > x'_n) \le P(\Psi_n(x'_n) \ge 0)$
+   by the second, whose limit is $1 - \Phi(2p(m)(t - \eta)/\sqrt{\mathrm E[1/Y^2]})$; let $\eta \to 0$. The limit is the
+   upper tail of $N(0, V)$. $\square$
+
+### Remarks
+
+- In terms of the weighted law, $V = \mathrm E[1/Y^2]/(4p(m)^2)$ is the asymptotic variance of an M-estimator with the
+  monotone score $\psi$: its variance $\mathrm E[1/Y^2]$ (at $m$) over the square of the slope $2p(m)/m$, divided by
+  $m^2$. For the sample median ($\psi = \mathrm{sgn}(y - x)$) the same steps give the familiar $1/(4p(\mathrm{med})^2)$.
+- Lognormal outcomes, $\ln Y \sim N(\mu, \sigma^2)$: $m = e^{\mu - \sigma^2}$, $p(m) = e^{-\sigma^2/2}/(m\sigma\sqrt{2\pi})$
+  and $\mathrm E[1/Y^2] = e^{-2\mu + 2\sigma^2}$, so $V = \frac\pi2\,\sigma^2 e^{\sigma^2}$, against $\frac\pi2\,\sigma^2$
+  for the relative variance of the sample median: the MAPE minimiser varies more by the factor $e^{\sigma^2} = 1 + \mathrm{CV}^2$.
+- Where $\mathrm E[1/Y] < \infty$ but $\mathrm E[1/Y^2] = \infty$ (gamma outcomes with shape between 1 and 2, i.e. CV
+  between $1/\sqrt2$ and 1), the score has infinite variance and the $\sqrt n$ rate fails; the numerical checks show
+  the spread there. Where $\mathrm E[1/Y^2]$ is finite only just (Weibull outcomes with shape a little above 2), the
+  limit holds but is approached slowly, as the score's tails are heavy.
+
+## 7. The target by coefficient of variation (H7)
+
+### Statement
+
+1. If the law of $Y > 0$ belongs to a scale family, $Y = sX$ with $s > 0$ and $X$ fixed, and $\mathrm E[1/X] < \infty$,
+   then its MAPE target is $s$ times that of $X$; so the target divided by the mean depends only on the law of $X$. For
+   the lognormal, gamma, Weibull and inverse Gaussian families the shape is fixed by the coefficient of variation CV,
+   so the target divided by the mean is a function of the family and CV alone.
+2. Lognormal outcomes: target / mean $= (1 + \mathrm{CV}^2)^{-3/2}$.
+3. Gamma outcomes with CV $< 1$: target / mean $= \mathrm{CV}^2\,q_{1/2}\big(1/\mathrm{CV}^2 - 1\big)$, with $q_{1/2}(a)$
+   the median of the gamma law with shape $a$ and scale 1. For CV $\ge 1$, $\mathrm E[1/Y] = \infty$ and the target is 0
+   (section 2).
+4. For $Y = \mu(1 + cZ)$ restricted to $Y > \delta\mu$ (section 5), the target divided by $\mu$ depends only on $h$, $c$
+   and $\delta$.
+
+### Proof
+
+1. The MAPE of $sf$ against $sX$ equals that of $f$ against $X$, term by term, so $M_{sX}(sf) = M_X(f)$ and the sets of
+   minimisers scale by $s$; the mean scales by $s$ too. The lognormal, Weibull and gamma families are scale families
+   for each fixed shape ($\sigma$, $k$, $k$), with CV a strictly monotone function of the shape:
+   $\mathrm{CV}^2 = e^{\sigma^2} - 1$, $\Gamma(1 + 2/k)/\Gamma(1 + 1/k)^2 - 1$ and $1/k$. The inverse Gaussian law with
+   mean $\mu$ and shape $\lambda$ is $\mu$ times that with mean 1 and shape $\lambda/\mu$, and $\mathrm{CV}^2 = \mu/\lambda$.
+2. Section 1's remark: $m = e^{\mu - \sigma^2}$, the mean is $e^{\mu + \sigma^2/2}$, and $e^{\sigma^2} = 1 + \mathrm{CV}^2$.
+3. Section 1's remark: with shape $k = 1/\mathrm{CV}^2 > 1$ and scale $\theta$, $m = \theta\,q_{1/2}(k - 1)$ and the mean is
+   $k\theta$. For $k \le 1$, $\mathrm E[1/Y] = \int_0^\infty y^{k-2}e^{-y/\theta}\,dy\,/\,(\Gamma(k)\theta^k) = \infty$.
+4. By part 1 with $s = \mu$: $Y/\mu = 1 + cZ$ restricted to $Y/\mu > \delta$ is a law fixed by $h$, $c$ and $\delta$. $\square$
+
+### Remarks
+
+- For $Y = \mu(1 + cZ)$ the target over $\mu$ also depends on the cut-off once $c$ is large enough for the law to put
+  visible weight near $\delta\mu$ (section 5); the figure of the target against CV shows where.
+- Lognormal and gamma outcomes of the same CV have close targets for small CV (both $1 - \frac32\mathrm{CV}^2 + \dots$ and
+  $1 - \frac43\mathrm{CV}^2 + \dots$, by the expansion of the gamma median); they part as CV grows, and only the gamma's
+  reaches 0, at CV $= 1$.
+
