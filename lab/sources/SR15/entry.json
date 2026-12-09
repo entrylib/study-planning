@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v6#C5",
+ "name": "Symmetric, unimodal logs: the target is the median",
+ "statement": "Let $\\ln y$ have a density $g$ symmetric about $\\ln m$, $g(\\ln m+v) = g(\\ln m-v)$, and unimodal: $g(\\ln m+v_1) \\ge g(\\ln m+v_2)$ whenever $|v_1| \\le |v_2|$, strictly on a set of positive probability. Then the median $m$ of $y$ is the only [[D6:sMAPE target]]."
+}
