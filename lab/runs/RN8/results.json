@@ -1,0 +1,682 @@
+[
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.99064515883683,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.98999833263956,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.99,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": 0.0006451588368321381,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4960098,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.49601064368536635,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r3",
+   "shape": "normal",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.7487017648834,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.74894732719609,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.75,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.001298235116593105,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4799731,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4800611941616275,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r7",
+   "shape": "normal",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 98.97600233055594,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 98.98260013720514,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.0,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.023997669444057124,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4594678,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.460172162722971,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r11",
+   "shape": "normal",
+   "sd": 10,
+   "c": 0.1
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 97.65113149124709,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 97.67378429569182,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 97.75,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.09886850875291486,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4379303,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4403823076297575,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r15",
+   "shape": "normal",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.99492946310068,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.99498085261706,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.995,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -7.053689932945417e-05,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4964618,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4964769366832977,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r19",
+   "shape": "Laplace",
+   "sd": 1,
+   "c": 0.01
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.96765289444379,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.9684154792214,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.96875,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.001097105556212341,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4911487,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4912388319065241,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r23",
+   "shape": "Laplace",
+   "sd": 2.5,
+   "c": 0.025
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.8715502037845,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.87182516225008,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.875,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.003449796215505785,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.4821895,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4826311799457725,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r27",
+   "shape": "Laplace",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.70768686154463,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.70663164449017,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.71875,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.01106313845536988,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "quantile level of the published minimiser",
+  "value": 0.473056,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.4741743541564574,
+  "conditions": {
+   "table row of the published entry": "E1.T2.r31",
+   "shape": "Laplace",
+   "sd": 7.5,
+   "c": 0.075
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 99.62,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r39",
+   "shape": "uniform",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 99.62429422585637,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r39",
+   "shape": "uniform",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 99.625,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r39",
+   "shape": "uniform",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.0049999999999954525,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r39",
+   "shape": "uniform",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.47834936490538904,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r39",
+   "shape": "uniform",
+   "sd": 5,
+   "c": 0.05
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 96.57,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r43",
+   "shape": "uniform",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 96.56603957913983,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r43",
+   "shape": "uniform",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 96.625,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r43",
+   "shape": "uniform",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -0.05500000000000682,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r43",
+   "shape": "uniform",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.43504809471616707,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r43",
+   "shape": "uniform",
+   "sd": 15,
+   "c": 0.15
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 85.46,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r47",
+   "shape": "uniform",
+   "sd": 30,
+   "c": 0.3
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 85.44003745317532,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r47",
+   "shape": "uniform",
+   "sd": 30,
+   "c": 0.3
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 86.5,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r47",
+   "shape": "uniform",
+   "sd": 30,
+   "c": 0.3
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -1.0400000000000063,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r47",
+   "shape": "uniform",
+   "sd": 30,
+   "c": 0.3
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.3700961894323342,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r47",
+   "shape": "uniform",
+   "sd": 30,
+   "c": 0.3
+  }
+ },
+ {
+  "variable": "published MAPE minimiser",
+  "value": 62.63,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r51",
+   "shape": "uniform",
+   "sd": 45,
+   "c": 0.45
+  }
+ },
+ {
+  "variable": "MAPE target by quadrature",
+  "value": 62.64982043070836,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r51",
+   "shape": "uniform",
+   "sd": 45,
+   "c": 0.45
+  }
+ },
+ {
+  "variable": "small-spread prediction mu (1 - K c^2)",
+  "value": 69.625,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r51",
+   "shape": "uniform",
+   "sd": 45,
+   "c": 0.45
+  }
+ },
+ {
+  "variable": "published minimiser minus the prediction",
+  "value": -6.994999999999997,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r51",
+   "shape": "uniform",
+   "sd": 45,
+   "c": 0.45
+  }
+ },
+ {
+  "variable": "quantile level of the prediction",
+  "value": 0.30514428414850125,
+  "conditions": {
+   "table row of the published entry": "E2.T2.r51",
+   "shape": "uniform",
+   "sd": 45,
+   "c": 0.45
+  }
+ }
+]
