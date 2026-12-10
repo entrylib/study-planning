@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v1#C3",
+ "name": "Where $\\mathrm E[1/|Y|]$ is infinite, MAPE's target is the forecast 0",
+ "statement": "For an [[D2:outcome]] $Y$ with $P(Y = 0) = 0$ and $\\mathrm E[1/|Y|] = \\infty$ (as when $Y$ has a density bounded below by a positive constant on an interval with an endpoint at 0), the forecast 0 has [[D3:expected MAPE]] 100 and every other forecast an infinite one, so the [[D4:MAPE target]] is the forecast 0."
+}
