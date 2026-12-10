@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v1#C5",
+ "name": "Symmetric outcomes: the target falls below the mean in proportion to the squared CV",
+ "statement": "Let $Y = \\mu(1 + cZ)$ with $\\mu > 0$ and $c > 0$, where $Z$ has mean 0, variance 1 and a density $h$ that is symmetric about 0, continuous at 0 and positive there. For a fixed cut-off $\\delta \\in (0, 1)$, let $m_c$ be the [[D5:weighted median]] of the law of $Y$ restricted to $Y > \\delta\\mu$: by C1 its [[D4:MAPE target]], and by C10 the limit of the forecasts that minimise [[D1:MAPE]] on long test sets of such outcomes. Then $m_c/\\mu = 1 - c^2\\,\\mathrm E|Z|/(2h(0)) + o(c^2)$ as $c \\to 0$, for every $\\delta$. The constant $\\mathrm E|Z|/(2h(0))$ is 1 for normal, 1/2 for Laplace, 3/2 for uniform and $12\\ln 2/\\pi^2 \\approx 0.843$ for logistic outcomes."
+}
