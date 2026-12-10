@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v1#C10",
+ "name": "On one finite test set, the forecasts with the lowest MAPE are its weighted medians",
+ "statement": "On a test set of nonzero [[D2:outcomes]] $y_1, \\dots, y_n$ of either sign, the [[D1:MAPE]] of a forecast $f$ is a convex, piecewise linear function of $f$, and the forecasts that minimise it are exactly the [[D5:weighted medians]] of the outcomes: the $f$ for which the outcomes below $f$ and the outcomes above $f$ each carry at most half of the total weight $\\sum_t 1/|y_t|$."
+}
