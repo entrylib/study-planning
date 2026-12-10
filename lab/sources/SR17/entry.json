@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v1#C2",
+ "name": "Of two positive forecasts, the smaller has the lower MAPE on long test sets",
+ "statement": "For an [[D2:outcome]] $Y$ with $P(Y = 0) = 0$ and $\\mathrm E[1/|Y|] = \\infty$, and two positive forecasts $0 < f_2 < f_1$, the difference of their [[D1:MAPE]] terms, $D = (|Y - f_1| - |Y - f_2|)/|Y|$, is bounded below by $-(f_1 - f_2)/f_1$ and has expected value $+\\infty$, so on test sets of $n$ independent outcomes the MAPE of $f_2$ is lower than that of $f_1$ with probability tending to 1 as $n \\to \\infty$: of two positive forecasts, MAPE prefers the smaller."
+}
