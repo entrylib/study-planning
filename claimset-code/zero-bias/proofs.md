@@ -4,13 +4,13 @@ Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations 
 Revision 1 was checked by an independent checker (check 1, `check-1/report.md`), and revision 2 corrected every gap and
 every false statement that check found. Revision 2 was checked by a second independent checker, with no access to the first
 report (check 2, `check-2/report.md`), and this revision corrects every gap and every false statement that check found. The
-results R1 to R9 (with Lemmas A to F) support the hypotheses H1 to H19 and H29 of the record; the hypotheses that predict
+results R1 to R10 (with Lemmas A to F) support the hypotheses H1 to H19, H29 and H33 of the record; the hypotheses that predict
 what a test set selects are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM20). The
 formulas are checked numerically by `explore.py`, on the exploration settings (TM19) only, in the exploratory runs RN3, RN4
 and RN6 of the record, and by the checkers' scripts in RN5 and RN7.
 
-The MAPE results cited here from entrylib:2026.000013@v6#C8 are to be cited from a separate study of what forecast
-minimises MAPE once it is published.
+What MAPE rewards is cited from Svetunkov (2026), *What does MAPE reward?*, entrylib:2026.000023@v1 (record sources SR16
+to SR20).
 
 ## 0. Notation and standing assumptions
 
@@ -69,7 +69,8 @@ Let $M \ne$ RMSE, $f > 0$, and $\mathrm E[1/|y|] < \infty$ when $M = $ MAPE.
 
 In particular, $L_{\mathrm{MAE}}^{\prime}(f) = 2F(f) - 1$, and
 $L_{\mathrm{MAPE}}^{\prime}(f) = \mathrm E[1/|y|]\,(2G(f) - 1)$, where $G$ is the distribution function of the actuals
-weighted by $1/|y|$. For positive actuals the median of $G$ is MAPE's target (entrylib:2026.000013@v6#C8 (c)). And
+weighted by $1/|y|$. With $\mathrm P(y = 0) = 0$, MAPE's target is exactly the set of medians of $G$
+(entrylib:2026.000023@v1#C1). And
 $L_{\mathrm{sMAPE}}^{\prime}(f) = 2\,\mathrm E[w(y,f)\operatorname{sgn}_f(y)]$, whose zero is the first-order condition of
 entrylib:2026.000013@v6#C4.
 
@@ -250,8 +251,9 @@ $A_\delta$, so its left end minimises; symmetrically for the right end. $\square
 - MAE, and MAPE with $\mathrm E[1/|y|] < \infty$: their expected values are finite on $[0,\infty)$ (the MAPE term is at most
   $1 + f/|y|$) and convex, as means of convex functions of $f$. So they are nonincreasing before their set of minimisers, an
   interval, and nondecreasing after it. R1 holds with $m_M$ the minimiser nearest to $A_\delta$. When
-  $\mathrm E[1/|y|] = \infty$, expected MAPE is infinite at every positive forecast (entrylib:2026.000013@v6#C8 (c)), every
-  point of $A_\delta$ ties, and R1 says nothing; with $\mathrm P(y = 0) > 0$, MAPE is undefined.
+  $\mathrm E[1/|y|] = \infty$ and $\mathrm P(y = 0) = 0$, expected MAPE is infinite at every positive forecast and MAPE's
+  target is 0 (entrylib:2026.000023@v1#C3); every point of $A_\delta$ ties, and R1 says nothing. What a test set selects
+  then is R10. With $\mathrm P(y = 0) > 0$, the MAPE term of a zero actual divides by 0, and MAPE is undefined.
 - $\delta = 0$: $A_0 = \{\mu\}$, so every measure's constrained target is $\mu$, wherever $L_M(\mu)$ is finite.
 
 Expected sMAPE and msMAPE can have several local minima (RN3: the normal mixture for sMAPE, both Bernoulli settings for
@@ -294,7 +296,8 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
 - **MAPE**, when $\mathrm E[1/y] < \infty$: always for the lognormal and the inverse Gaussian, and for the gamma when
   $k > 1$, that is $c < 1$. The $1/y$-weighted median $m_{\mathrm{MAPE}}$ lies below $\mu$, and
   $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - m_{\mathrm{MAPE}}/\mu$. For the gamma with $k \le 1$,
-  expected MAPE is infinite for every positive forecast (entrylib:2026.000013@v6#C8 (c)).
+  $\mathrm E[1/y] = \infty$: expected MAPE is infinite for every positive forecast and the target is 0
+  (entrylib:2026.000023@v1#C3), and on long test sets MAPE uses the whole tolerance downwards (R10).
 - **sMAPE.** $L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$, so by R2 $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1-\delta)$ for
   $\delta < \delta_0$.
 - **msMAPE** with $\nu \le \mu/3$ (H29). By Lemma D (3), $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$. So by R2
@@ -302,11 +305,13 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
   the mean, not from msMAPE being equal to sMAPE, which Lemma D does not give.
 
 In the coefficient of variation $c$:
-- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$ and the MAPE target $\mu(1+c^2)^{-3/2}$. So the tolerances that MAE
+- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$ and the MAPE target $\mu(1+c^2)^{-3/2}$ (entrylib:2026.000023@v1#C4). So the tolerances that MAE
   and MAPE use in full, $1 - \text{median}/\mu$ and $1 - m_{\mathrm{MAPE}}/\mu$, grow with $c$. The sMAPE target is also
   the median (entrylib:2026.000013@v6#C5), but that $L_{\mathrm{sMAPE}}$ is monotone between the median and $\mu$ is not
   shown. So for sMAPE only a small enough tolerance is shown to be used in full (R2).
-- **Gamma.** $k = 1/c^2$, and the $1/y$-weighted law is the gamma with shape $k-1$ and the same scale.
+- **Gamma.** $k = 1/c^2$, and the $1/y$-weighted law is the gamma with shape $k-1$ and the same scale, so the MAPE target
+  is $\mu c^2 q_{1/2}(1/c^2 - 1)$ for $c < 1$, with $q_{1/2}(a)$ the median of the gamma with shape $a$ and scale 1
+  (entrylib:2026.000023@v1#C4).
 - **Inverse Gaussian.** $c^2 = 1/\phi$.
 
 For the gamma and the inverse Gaussian, the growth with $c$ is not shown here.
@@ -328,12 +333,13 @@ normal, Laplace, uniform and logistic distributions, and the symmetric mixture.
   $G(f) = \ln\{f/(\mu(1-\alpha))\}/\ln\{(1+\alpha)/(1-\alpha)\}$. $G(\mu) > 1/2$, because $1/(1-\alpha) > 1+\alpha$. The
   MAPE target is $\mu\sqrt{1-3c^2}$, and $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every
   $\delta \le 1 - \sqrt{1-3c^2}$.
-- **MAPE, density positive at 0** (normal, Laplace, logistic, and uniform with $c > 1/\sqrt3$). $\mathrm E[1/|y|] = \infty$,
-  and expected MAPE is infinite for every positive forecast (at $f = 0$ the MAPE term is 1). Infinite expectations can still
-  rank forecasts, and a test set without actuals near zero has a target of its own that depends on the CV. Neither result
-  belongs to this study. Both are the subject of a separate study of what forecast minimises MAPE, and this part of R4 is
-  completed by citing it once it is published. Until then, MAPE on symmetric actuals that can be zero or negative is left
-  open here.
+  This agrees with entrylib:2026.000023@v1#C1 (the target is the $1/|y|$-weighted median) and with its C5 for small $c$:
+  $\sqrt{1-3c^2} = 1 - \tfrac32c^2 + O(c^4)$, its constant for the uniform being 3/2.
+- **MAPE, density positive at 0** (normal, Laplace and logistic at every CV, and uniform with $c \ge 1/\sqrt3$).
+  $\mathrm E[1/|y|] = \infty$, so expected MAPE is infinite for every positive forecast, and MAPE's target is the forecast 0
+  (entrylib:2026.000023@v1#C3). Every point of $A_\delta$ ties at $\infty$, so the population result says nothing about the
+  bias-first workflow. On test sets it does: by R10, with probability tending to 1 as the test set grows, MAPE selects the
+  lowest admissible candidate, using the whole tolerance downwards, at every CV.
 - **msMAPE** is defined for $y \ge 0$ only, and is not applied where actuals can be negative. $\square$
 
 ### R5 (intermittent actuals: the zeros decide the direction)
@@ -354,7 +360,7 @@ allowed (R2).
   pull down. msMAPE forecasts too low (relative bias $-\delta$) when $(1-p)\nu/(\mu+\nu)^2 > -L_{\mathrm{sMAPE}}^{\prime}(\mu)$,
   and too high when the reverse holds. (The case $p = 1$, with no zeros, lies outside this setting. There
   $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
-- **MAPE.** Zero actuals make it infinite or undefined for every positive forecast (entrylib:2026.000013@v6#C8 (c)).
+- **MAPE.** The MAPE term of a zero actual divides by 0, so MAPE is undefined on intermittent actuals.
 - **RMSE** is unbiased, as everywhere.
 
 *Proof.* $F(\mu) = (1-p) + pF_Z(\mu)$, and $F_Z(\mu) = 0$ when $\mu < z_{\min}$. For sMAPE, Lemma A with $w(0, f) = 0$. For
@@ -482,7 +488,7 @@ $(1-\kappa)/2 = 0.3$ of $y_1$, which is $-0.786$.
 
 What this says:
 - **Without the constraint** ($\kappa = 0$), each forecast is a median of its period's weighted actuals: the median for MAE,
-  the median weighted by $1/y$ for MAPE (entrylib:2026.000013@v6#C8, and entrylib:2026.000008@v2#C32), and the median
+  the median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v1#C1), and the median
   weighted by $w(\cdot, f)$ for sMAPE (entrylib:2026.000013@v6#C4).
 - **With the constraint active**, each is a quantile of the same kind of weighted actuals, at a level set by one multiplier
   shared by all periods.
@@ -559,7 +565,7 @@ constant forecasts with spacing $h > 0$, and the admissible interval $I = [\bar 
 least one grid point.
 
 Let $\hat L$ be the test-set value of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$. Each is
-convex. Let $\mathcal X$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there,
+convex (for MAPE, entrylib:2026.000023@v1#C10). Let $\mathcal X$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there,
 otherwise the end of $I$ nearest to them.
 
 Then every candidate the bias-first workflow can select, that is every grid point in $I$ minimising $\hat L$ among the grid
@@ -577,12 +583,37 @@ what the simulation tests.
 
 sMAPE and msMAPE are outside this result, because their test-set values need not be convex in $g$.
 
+### R10 (MAPE where $\mathrm E[1/|y|]$ is infinite: the whole tolerance, downwards)
+
+Let $y_1, \dots, y_n$ be independent copies of an actual $y$ with finite mean $\mu > 0$, $\mathrm P(y = 0) = 0$ and
+$\mathrm E[1/|y|] = \infty$: for example normal, Laplace or logistic actuals at every CV, uniform actuals with
+$c \ge 1/\sqrt3$, and gamma actuals with $c \ge 1$. Let $\delta \in (0, 1)$, and let the candidates be a grid with spacing
+$h > 0$, as in R9. Then, with probability tending to 1 as $n \to \infty$, the test-set MAPE is strictly increasing on
+$I = [\bar y(1-\delta), \bar y(1+\delta)]$, and the bias-first workflow under MAPE selects the smallest grid point in $I$:
+its relative bias against $\bar y$ is $-\delta$ up to $h/\bar y$.
+
+*Proof.* Let $f_1 = \mu(1-\delta)/2 > 0$ and $f_2 = f_1/2$. Write $\hat L_n$ for the test-set MAPE.
+- By entrylib:2026.000023@v1#C2, $\mathrm P(\hat L_n(f_2) < \hat L_n(f_1)) \to 1$.
+- On that event, every minimiser $x$ of $\hat L_n$ is below $f_1$. Otherwise $f_2 < f_1 \le x$, and by convexity
+  (entrylib:2026.000023@v1#C10) $\hat L_n(f_1) \le \max\{\hat L_n(f_2), \hat L_n(x)\} = \hat L_n(f_2)$, since
+  $\hat L_n(x) \le \hat L_n(f_2)$. This contradicts $\hat L_n(f_2) < \hat L_n(f_1)$.
+- By the strong law of large numbers, $\bar y \to \mu$ almost surely, so $\mathrm P(\bar y(1-\delta) > f_1) \to 1$.
+- On both events, every minimiser of $\hat L_n$ lies below $I$. A convex function is strictly increasing to the right of its
+  set of minimisers, so $\hat L_n$ is strictly increasing on $I$, and the smallest grid point in $I$ is the only one selected.
+  $\square$
+
+The limit can be slow. On normal and Laplace actuals with $c = 0.25$ or $0.33$, the median of the test-set MAPE minimiser
+over test sets of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v1#C9, simulated). On a
+test set whose minimiser $\hat m_n$ lies inside $I$, a tolerance $\delta > 1 - \hat m_n/\bar y$ is not used in full: by R9
+the selected forecast is $\hat m_n$, up to $h$. With the median minimiser at 0.79 to 0.94 of the mean, that happens for
+$\delta$ above about 0.06 to 0.21. How often the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
+
 ## Summary of directions (small $\delta$)
 
 | actuals | RMSE | MAE | MAPE | sMAPE | msMAPE |
 |---|---|---|---|---|---|
-| right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; infinite for gamma with $c \ge 1$ | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ (R3) |
-| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace: open (R4) | $\mu(1+\delta)$ | not defined for negative actuals |
+| right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on long test sets (R10) | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ (R3) |
+| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on long test sets (R10) | $\mu(1+\delta)$ | not defined for negative actuals |
 | intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of R5's sum, for $\nu \le z_{\min}$ |
 
 ## References
@@ -592,6 +623,6 @@ sMAPE and msMAPE are outside this result, because their test-set values need not
 - Kolassa, S. (2026). The symmetric mean absolute percentage error: unnecessary or dangerous. *Forecasting* 8(2), 24.
   doi:10.3390/forecast8020024 (Definition 4: msMAPE).
 - Svetunkov, I. (2026). What does sMAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000013@v6
-  (D33, C4, C5, C8, C20, C27).
-- Svetunkov, I. (2026). Evaluating forecasts and classifiers: which measures, scoring rules and tests to use. EntryLib,
-  entrylib:2026.000008@v2 (C32).
+  (D33, C4, C5, C20, C27).
+- Svetunkov, I. (2026). What does MAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000023@v1
+  (C1, C2, C3, C4, C5, C9, C10).
