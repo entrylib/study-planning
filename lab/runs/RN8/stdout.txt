@@ -1,0 +1,54 @@
+=== h14_h16_paths.py
+MAE low f= [28.6427 19.6882 70.4191] sum/musum= 0.95 derivs= [0.09145 0.09145 0.09145]
+   F_t(f_t)= [0.54572 0.54572 0.54572] (1-k)/2= 0.54572
+MAE up f= [30.7056 20.7658 76.0286] sum/musum= 1.02 derivs= [0.18486 0.18486 0.18486]
+   F_t(f_t)= [0.59243 0.59243 0.59243] (1-k)/2= 0.59243
+MAPE low f= [22.3722 17.2152 79.1625] sum/musum= 0.95 derivs= [0.01544 0.01544 0.01544]
+   G_t(f_t)= [0.65441 0.62353 0.84743] pred= [0.65441 0.62353 0.84743]
+MAPE up f= [22.9602 17.4637 87.076 ] sum/musum= 1.02 derivs= [0.01682 0.01682 0.01682]
+   G_t(f_t)= [0.66823 0.63458 0.87851] pred= [0.66823 0.63458 0.87851]
+sMAPE low f= [27.881  19.0318 71.8372] sum/musum= 0.95 derivs= [0.0005 0.0005 0.0005]
+   Q_t(f_t)= [0.5152  0.51002 0.53991] pred= [0.5152  0.51002 0.53991]
+sMAPE up f= [28.7479 19.3125 79.4397] sum/musum= 1.02 derivs= [0.00109 0.00109 0.00109]
+   Q_t(f_t)= [0.5343  0.52225 0.59713] pred= [0.5343  0.52225 0.59713]
+=== r7_boundary.py
+mu= [ 2.775 15.   ] upper= 19.5525
+brute-force best (np.float64(10.405), (np.float64(0.0), np.float64(19.55)))  value at (0,19.5525): 10.404
+=== h17_pctbias.py
+gamma k=3: (L(eps)-L(0))/eps at eps=0.01: -0.050000  -E[1/y]=-0.050000
+gamma k=3: (L(eps)-L(0))/eps at eps=0.0001: -0.050000  -E[1/y]=-0.050000
+gamma k=3: (L(eps)-L(0))/eps at eps=1e-06: -0.050000  -E[1/y]=-0.050000
+gamma k=1.5: (L(eps)-L(0))/eps at eps=0.01: -0.190487  -E[1/y]=-0.200000
+gamma k=1.5: (L(eps)-L(0))/eps at eps=0.0001: -0.199048  -E[1/y]=-0.200000
+gamma k=1.5: (L(eps)-L(0))/eps at eps=1e-06: -0.199905  -E[1/y]=-0.200000
+gamma k=1.1: (L(eps)-L(0))/eps at eps=0.01: 2.052861  -E[1/y]=-10.000000
+gamma k=1.1: (L(eps)-L(0))/eps at eps=0.0001: -2.391578  -E[1/y]=-10.000000
+gamma k=1.1: (L(eps)-L(0))/eps at eps=1e-06: -5.199388  -E[1/y]=-10.000000
+lognormal: (L(eps)-L(0))/eps at 0.01: -1.648619  -E[1/y]=-1.648721
+lognormal: (L(eps)-L(0))/eps at 0.001: -1.648721  -E[1/y]=-1.648721
+lognormal: (L(eps)-L(0))/eps at 0.0001: -1.648721  -E[1/y]=-1.648721
+delta 0.05 f= [18.913  15.9436 40.8544] pct bias avg= -0.05 G_t(f_t)= [0.56377 0.56377 0.56377]
+delta 0.0 f= [19.9637 16.5519 43.5294] pct bias avg= 0.0 G_t(f_t)= [0.59301 0.59301 0.59301]
+gamma 3.0 10.0 harmonic 20.0 < mean 30.0
+gamma 5.0 4.0 harmonic 16.0 < mean 20.0
+gamma 2.5 30.0 harmonic 45.0 < mean 75.0
+=== h33_grid.py
+(a) normal mu=100 c=0.5, delta=0.1, grid 50+100Z (h=100 > 2*delta*mu=20)
+  n 100 share selected=smallest, share I empty: (0.0, 1.0)
+  n 1000 share selected=smallest, share I empty: (0.0, 1.0)
+  n 10000 share selected=smallest, share I empty: (0.0, 1.0)
+(b) h=1, grid Z
+  normal c=1 n 100 (np.float64(1.0), 0.0)
+  normal c=1 n 1000 (np.float64(1.0), 0.0)
+  normal c=1 n 10000 (np.float64(1.0), 0.0)
+  normal c=0.25 n 100 (np.float64(0.175), 0.0)
+  normal c=0.25 n 1000 (np.float64(0.02), 0.0)
+  normal c=0.25 n 10000 (np.float64(0.015), 0.0)
+  exponential (gamma c=1) n 100 (np.float64(1.0), 0.0)
+  exponential (gamma c=1) n 1000 (np.float64(1.0), 0.0)
+  exponential (gamma c=1) n 10000 (np.float64(1.0), 0.0)
+=== h1_mape_negative.py
+mu 4.5 argmin over R -1.0 argmin over f>=0 0.0
+delta 0.1 constrained target 4.05 clip 4.05
+delta 0.5 constrained target 2.25 clip 2.25
+delta 0.9 constrained target 0.4499999999999999 clip 0.4499999999999999
