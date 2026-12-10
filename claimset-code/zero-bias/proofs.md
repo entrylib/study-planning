@@ -1,13 +1,15 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 3.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 4.
 Revision 1 was checked by an independent checker (check 1, `check-1/report.md`), and revision 2 corrected every gap and
 every false statement that check found. Revision 2 was checked by a second independent checker, with no access to the first
-report (check 2, `check-2/report.md`), and this revision corrects every gap and every false statement that check found. The
+report (check 2, `check-2/report.md`), and revision 3 corrected every gap and every false statement that check found. A
+third independent checker checked what revision 3 and the MAPE citations changed (check 3, `check-3/report.md`), and this
+revision, revision 4, corrects every gap and every false statement that check found. The
 results R1 to R10 (with Lemmas A to F) support the hypotheses H1 to H19, H29 and H33 of the record; the hypotheses that predict
 what a test set selects are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM20). The
 formulas are checked numerically by `explore.py`, on the exploration settings (TM19) only, in the exploratory runs RN3, RN4
-and RN6 of the record, and by the checkers' scripts in RN5 and RN7.
+and RN6 of the record, and by the checkers' scripts in RN5, RN7 and RN8.
 
 What MAPE rewards is cited from Svetunkov (2026), *What does MAPE reward?*, entrylib:2026.000023@v1 (record sources SR16
 to SR20).
@@ -66,11 +68,15 @@ Let $M \ne$ RMSE, $f > 0$, and $\mathrm E[1/|y|] < \infty$ when $M = $ MAPE.
 2. If $\mathrm P(y = f) = 0$, both one-sided derivatives at $g$ tend to $L_M^{\prime}(f)$ as $g \to f$.
 3. $L_M$ is continuous on $(0, \infty)$.
 4. RMSE: $L_{\mathrm{RMSE}}(f) = \mathrm{Var}(y) + (f-\mu)^2$, with derivative $2(f - \mu)$, when $\mathrm E[y^2] < \infty$.
+5. MAPE at $f = 0$: with $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] < \infty$, $L_{\mathrm{MAPE}}$ has a right derivative at
+   0, $L_{\mathrm{MAPE},+}^{\prime}(0) = \mathrm E[\operatorname{sgn}^+_0(y)/|y|]$. For positive actuals it is $-\mathrm E[1/y]$.
 
 In particular, $L_{\mathrm{MAE}}^{\prime}(f) = 2F(f) - 1$, and
 $L_{\mathrm{MAPE}}^{\prime}(f) = \mathrm E[1/|y|]\,(2G(f) - 1)$, where $G$ is the distribution function of the actuals
-weighted by $1/|y|$. With $\mathrm P(y = 0) = 0$, MAPE's target is exactly the set of medians of $G$
-(entrylib:2026.000023@v1#C1). And
+weighted by $1/|y|$. With $\mathrm P(y = 0) = 0$, the forecasts of all signs that minimise expected MAPE are exactly the
+medians of $G$ (entrylib:2026.000023@v1#C1). Forecasts here are $f \ge 0$, so MAPE's target is that set moved onto
+$[0, \infty)$: its nonnegative part, or 0 when every median of $G$ is negative. For example, with $y = -1$ or $10$ with
+probability 1/2 each, the median of $G$ is $-1$ and the target is 0 (`check-3/h1_mape_negative.py`, RN8). And
 $L_{\mathrm{sMAPE}}^{\prime}(f) = 2\,\mathrm E[w(y,f)\operatorname{sgn}_f(y)]$, whose zero is the first-order condition of
 entrylib:2026.000013@v6#C4.
 
@@ -100,6 +106,10 @@ So the difference quotients of each term are bounded by an integrable function (
 
 (1) Dominated convergence on the one-sided difference quotients gives the one-sided derivatives. Their difference is the
 contribution of $\{y = f\}$, where $\operatorname{sgn}^+_f - \operatorname{sgn}^-_f = 2$.
+
+(5) The MAPE term's difference quotients are bounded by $1/|y|$ for every $g \ge 0$, a bound that does not depend on $f_0$.
+So dominated convergence applies at $f = 0$ too, and the right difference quotients tend to
+$\mathrm E[\operatorname{sgn}^+_0(y)/|y|]$.
 
 (2) As $g \to f$, $a_M(y,g)\operatorname{sgn}^\pm_g(y) \to a_M(y,f)\operatorname{sgn}_f(y)$ for every $y \ne f$. That is
 almost surely when $\mathrm P(y=f) = 0$, under the same bound, so dominated convergence applies.
@@ -398,7 +408,8 @@ Minimise $\mathcal L(f) = \sum_t L_{M,t}(f_t)$ over paths $f = (f_1, \dots, f_n)
 $|\sum_t (f_t - \mu_t)| \le \delta\sum_t\mu_t$.
 
 Let $f^\circ$ be a local minimum (the problem may have none: R7 says nothing then) with every $f^\circ_t > 0$ and
-$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/|y_t|] < \infty$ for MAPE and $\mathrm E[y_t^2] < \infty$ for RMSE. By Lemma A,
+$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/|y_t|] < \infty$ for MAPE, $\mathrm E[y_t^2] < \infty$ for RMSE and $y_t \ge 0$
+for msMAPE (the conventions of §0, which H14 takes as given). By Lemma A,
 each $L_{M,t}$ is differentiable at $f^\circ_t$. Let $\gamma_t = L_{M,t}^{\prime}(f^\circ_t)$.
 
 Then there is one $\kappa \in \mathbb R$ with $\gamma_t = -\kappa$ for every $t$, and:
@@ -514,8 +525,8 @@ Let the actuals be positive with $\mathrm E[1/y_t] < \infty$, and $G_t$ continuo
   $e_t(2G_t(f_t) - 1) = -\kappa e_t$, so $G_t(f_t) = (1-\kappa)/2$: one level for every period. Under the bias
   constraint the level varies with $\mathrm E[1/y_t]$ (R7 (c)). So the percentage bias is the constraint that fits MAPE, as
   the bias fits MAE.
-- **Every forecast is positive.** Let $f$ be a local minimum with $f_{t_0} = 0$ for some $t_0$. For $g \le \operatorname{ess\,inf}
-  y_{t_0}$ the MAPE term is $(y-g)/y$, so the right derivative of $L_{\mathrm{MAPE},t_0}$ at 0 is $-e_{t_0} < 0$.
+- **Every forecast is positive.** Let $f$ be a local minimum with $f_{t_0} = 0$ for some $t_0$. By Lemma A (5), the right
+  derivative of $L_{\mathrm{MAPE},t_0}$ at 0 is $-e_{t_0} < 0$, whether or not the actuals are bounded away from 0.
   - If the upper side of the constraint is not active, raising $f_{t_0}$ a little keeps the path feasible and lowers
     $\mathcal L$. This contradicts local minimality.
   - If the upper side is active, $\sum_t e_tf_t = n(1+\delta) > 0$, so some $f_s > 0$. Take any such $s$. The direction that
@@ -587,26 +598,40 @@ sMAPE and msMAPE are outside this result, because their test-set values need not
 
 Let $y_1, \dots, y_n$ be independent copies of an actual $y$ with finite mean $\mu > 0$, $\mathrm P(y = 0) = 0$ and
 $\mathrm E[1/|y|] = \infty$: for example normal, Laplace or logistic actuals at every CV, uniform actuals with
-$c \ge 1/\sqrt3$, and gamma actuals with $c \ge 1$. Let $\delta \in (0, 1)$, and let the candidates be a grid with spacing
-$h > 0$, as in R9. Then, with probability tending to 1 as $n \to \infty$, the test-set MAPE is strictly increasing on
-$I = [\bar y(1-\delta), \bar y(1+\delta)]$, and the bias-first workflow under MAPE selects the smallest grid point in $I$:
-its relative bias against $\bar y$ is $-\delta$ up to $h/\bar y$.
+$c \ge 1/\sqrt3$, and gamma actuals with $c \ge 1$. Let $\delta \in (0, 1)$, and let the candidates be a regular grid
+$\{a + kh : k \in \mathbb Z\}$ with spacing $0 < h < 2\delta\mu$. Then, with probability tending to 1 as $n \to \infty$,
+$I = [\bar y(1-\delta), \bar y(1+\delta)]$ contains a grid point, the test-set MAPE is strictly increasing on $I$, and the
+bias-first workflow under MAPE selects the smallest grid point in $I$: its relative bias against $\bar y$ lies in
+$[-\delta, -\delta + h/\bar y)$.
 
 *Proof.* Let $f_1 = \mu(1-\delta)/2 > 0$ and $f_2 = f_1/2$. Write $\hat L_n$ for the test-set MAPE.
 - By entrylib:2026.000023@v1#C2, $\mathrm P(\hat L_n(f_2) < \hat L_n(f_1)) \to 1$.
 - On that event, every minimiser $x$ of $\hat L_n$ is below $f_1$. Otherwise $f_2 < f_1 \le x$, and by convexity
   (entrylib:2026.000023@v1#C10) $\hat L_n(f_1) \le \max\{\hat L_n(f_2), \hat L_n(x)\} = \hat L_n(f_2)$, since
   $\hat L_n(x) \le \hat L_n(f_2)$. This contradicts $\hat L_n(f_2) < \hat L_n(f_1)$.
-- By the strong law of large numbers, $\bar y \to \mu$ almost surely, so $\mathrm P(\bar y(1-\delta) > f_1) \to 1$.
-- On both events, every minimiser of $\hat L_n$ lies below $I$. A convex function is strictly increasing to the right of its
-  set of minimisers, so $\hat L_n$ is strictly increasing on $I$, and the smallest grid point in $I$ is the only one selected.
-  $\square$
+- By the strong law of large numbers, $\bar y \to \mu$ almost surely, so $\mathrm P(\bar y(1-\delta) > f_1) \to 1$, and
+  $\mathrm P(2\delta\bar y > h) \to 1$, since $2\delta\mu > h$. A closed interval longer than $h$ contains a point of the
+  grid.
+- On these events, every minimiser of $\hat L_n$ lies below $I$. A convex function is strictly increasing to the right of its
+  set of minimisers, so $\hat L_n$ is strictly increasing on $I$, and the smallest grid point $g$ in $I$ is the only one
+  selected.
+- $g - h$ is a grid point below $g \le \bar y(1+\delta)$ and not in $I$, so $g - h < \bar y(1-\delta)$. Hence
+  $\bar y(1-\delta) \le g < \bar y(1-\delta) + h$. $\square$
+
+The grid condition is needed. With normal actuals, $\mu = 100$, $c = 0.5$, $\delta = 0.1$ and the grid $50 + 100\mathbb Z$
+($h = 100 > 2\delta\mu = 20$), $I \approx [90, 110]$ contains no grid point in every simulated test set, and nothing is
+selected (`check-3/h33_grid.py`, RN8).
 
 The limit can be slow. On normal and Laplace actuals with $c = 0.25$ or $0.33$, the median of the test-set MAPE minimiser
 over test sets of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v1#C9, simulated). On a
 test set whose minimiser $\hat m_n$ lies inside $I$, a tolerance $\delta > 1 - \hat m_n/\bar y$ is not used in full: by R9
 the selected forecast is $\hat m_n$, up to $h$. With the median minimiser at 0.79 to 0.94 of the mean, that happens for
-$\delta$ above about 0.06 to 0.21. How often the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
+$\delta$ above about 0.06 to 0.21. Check 3 found the same on normal actuals with $c = 0.25$, $\delta = 0.1$ and $h = 1$
+(`check-3/h33_grid.py`, RN8): the share of test sets selecting the smallest grid point in $I$ was 0.175, 0.02 and 0.015 at
+$n = 100$, 1000 and 10000. The share first falls as $n$ grows, while the test-set minimiser settles near the weighted
+median of the actuals away from 0, which lies at about $\mu(1 - c^2)$ for normal actuals (entrylib:2026.000023@v1#C5,
+constant 1), inside $I$ when $c^2 < \delta$. It rises towards 1 only at test sets far larger than any in practice. How often
+the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
 
 ## Summary of directions (small $\delta$)
 
