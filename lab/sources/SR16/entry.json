@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v1#C1",
+ "name": "In expectation, MAPE rewards a median weighted by one over the size of the outcome",
+ "statement": "For an [[D2:outcome]] $Y$ of either sign with $P(Y = 0) = 0$ and $\\mathrm E[1/|Y|] < \\infty$, the long-run [[D1:MAPE]] of every forecast, its [[D3:expected MAPE]], is finite, and the [[D4:MAPE target]] is exactly the set of [[D5:weighted medians]] of $Y$."
+}
