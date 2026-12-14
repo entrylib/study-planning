@@ -1,0 +1,1 @@
+For actuals and forecasts of any sign, $0 \le s \le 1$. So the [[D3:expected sMAPE]] of every forecast is finite, between 0 and 200, whatever the distribution of the actuals and without any moment of it being finite (unlike RMSE, MAE and MAPE, C8). For a positive random actual $y$, at least one forecast has the lowest expected sMAPE.
