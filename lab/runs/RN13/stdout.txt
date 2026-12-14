@@ -1,0 +1,25 @@
+H16: uniform outcomes on (a, b), mean 100: minimiser of expected MAPE (quadrature) against sqrt(ab)
+  c = 0.01 (no cut-off): (a, b) = (98.2679, 101.732); minimiser 99.98499927; weighted median 99.98499887; sqrt(ab) 99.98499887
+  c = 0.02 (no cut-off): (a, b) = (96.5359, 103.464); minimiser 99.93998199; weighted median 99.93998199; sqrt(ab) 99.93998199
+  c = 0.05 (no cut-off): (a, b) = (91.3397, 108.66); minimiser 99.62429409; weighted median 99.62429423; sqrt(ab) 99.62429423
+  c = 0.1 (no cut-off): (a, b) = (82.6795, 117.321); minimiser 98.488578; weighted median 98.48857802; sqrt(ab) 98.48857802
+  c = 0.2 (no cut-off): (a, b) = (65.359, 134.641); minimiser 93.80831526; weighted median 93.8083152; sqrt(ab) 93.8083152
+  c = 0.25 (no cut-off): (a, b) = (56.6987, 143.301); minimiser 90.13878189; weighted median 90.13878189; sqrt(ab) 90.13878189
+  c = 0.4 (no cut-off): (a, b) = (30.718, 169.282); minimiser 72.1110265; weighted median 72.11102551; sqrt(ab) 72.11102551
+  c = 0.5 (no cut-off): (a, b) = (13.3975, 186.603); minimiser 49.99999926; weighted median 50; sqrt(ab) 50
+  c = 0.55 (no cut-off): (a, b) = (4.73721, 195.263); minimiser 30.41381265; weighted median 30.41381265; sqrt(ab) 30.41381265
+  c = 0.57 (no cut-off): (a, b) = (1.2731, 198.727); minimiser 15.90597361; weighted median 15.90597372; sqrt(ab) 15.90597372
+  c = 0.05 (restricted to Y > 50): (a, b) = (91.3397, 108.66); minimiser 99.62429409; weighted median 99.62429423; sqrt(ab) 99.62429423
+  c = 0.1 (restricted to Y > 50): (a, b) = (82.6795, 117.321); minimiser 98.488578; weighted median 98.48857802; sqrt(ab) 98.48857802
+  c = 0.25 (restricted to Y > 50): (a, b) = (56.6987, 143.301); minimiser 90.13878189; weighted median 90.13878189; sqrt(ab) 90.13878189
+  c = 0.5 (restricted to Y > 50): (a, b) = (50, 186.603); minimiser 96.59258263; weighted median 96.59258263; sqrt(ab) 96.59258263
+H17: minimiser of expected MAPE over f >= 0 against the weighted medians [m-, m+] moved onto [0, inf)
+  -1 or 10, 1/2 each: weighted medians [-1, -1]; minimisers over f >= 0: grid [0, 0], H17 [0, 0]; M = 100
+  -1 or 1, 1/2 each: weighted medians [-1, 1]; minimisers over f >= 0: grid [0, 1], H17 [0, 1]; M = 100
+  -2, 1 or 3: weighted medians [1, 1]; minimisers over f >= 0: grid [1, 1], H17 [1, 1]; M = 71.66666667
+  -5, -1 or 4: weighted medians [-1, -1]; minimisers over f >= 0: grid [0, 0], H17 [0, 0]; M = 100
+  1, 2 or 5: weighted medians [1, 1]; minimisers over f >= 0: grid [1, 1], H17 [1, 1]; M = 44
+  0.3 U[-3,-1], 0.7 U[1,4]: weighted medians [1.4049782, 1.4049782]; minimiser over f >= 0: direct 1.4049782 (M = 81.10101632), H17 1.4049782 (M = 81.10101632)
+  0.7 U[-3,-1], 0.3 U[1,4]: weighted medians [-1.4208625, -1.4208625]; minimiser over f >= 0: direct 0 (M = 100), H17 0 (M = 100)
+  0.5 U[-3,-1], 0.5 U[1,4]: weighted medians [-1.0911236, -1.0911236]; minimiser over f >= 0: direct 0 (M = 100), H17 0 (M = 100)
+quadrature warnings: 0
