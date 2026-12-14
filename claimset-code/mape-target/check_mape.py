@@ -7,6 +7,8 @@ python3 check_mape.py --part weighted|zero|ranking [OUT_DIR]
 --part zero (plan PL2): H2, expected MAPE over |y| > eps of the forecasts 0, 50, 100 and 150 as eps falls.
 --part ranking (plan PL3): H3, the expectation of D over |y| > eps and the share of test sets on which the smaller
     forecast has the lower MAPE; H5, the weighted median m_c of the outcomes above a cut-off against 1 - K c^2.
+--part extend (plan PL6): H16, the minimiser of expected MAPE of uniform outcomes, by quadrature, against sqrt(ab);
+    H17, the minimiser of expected MAPE over forecasts f >= 0 against the weighted medians moved onto [0, inf).
 
 Results go to the JSON file named by $CLAIMSET_RESULTS (a list of {variable, value, conditions}); tables to
 OUT_DIR/check_<part>.txt (OUT_DIR defaults to $CLAIMSET_RUN_DIR, else the current directory).
@@ -323,15 +325,119 @@ def part_ranking(out):
     return lines
 
 
+# ======================================================================= part extend (PL6: H16, H17)
+UNIFORM_C = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.4, 0.5, 0.55, 0.57]
+UNIFORM_CUTOFF = [0.05, 0.1, 0.25, 0.5]       # the entry's simulated uniform outcomes, restricted to Y > 50
+CUTOFF = 0.5
+
+
+def uniform_minimiser(a, b):
+    pdf = lambda y: 1 / (b - a) if a <= y <= b else 0.0
+    br = [a, b]
+    res = optimize.minimize_scalar(lambda f: expected_mape(pdf, br, f), bounds=(a, b), method="bounded",
+                                   options=dict(xatol=1e-11, maxiter=1000))
+    wm, W = weighted_median_pdf(pdf, br)
+    return res.x, res.fun, wm, W
+
+
+def min_over_nonneg(pdf, br, hi):
+    """Minimiser of expected MAPE over [0, hi]: bounded Brent search, plus the end point 0 (the convex function may be
+    minimised there)."""
+    res = optimize.minimize_scalar(lambda f: expected_mape(pdf, br, f), bounds=(0.0, hi), method="bounded",
+                                   options=dict(xatol=1e-11, maxiter=1000))
+    m0 = expected_mape(pdf, br, 0.0)
+    return (0.0, m0) if m0 <= res.fun else (res.x, res.fun)
+
+
+def part_extend(out):
+    lines = ["H16: uniform outcomes on (a, b), mean 100: minimiser of expected MAPE (quadrature) against sqrt(ab)"]
+    cases = [(c, MU * (1 - c * R3), MU * (1 + c * R3), "no cut-off") for c in UNIFORM_C]
+    cases += [(c, max(MU * (1 - c * R3), CUTOFF * MU), MU * (1 + c * R3), "restricted to Y > 50") for c in UNIFORM_CUTOFF]
+    for c, a, b, cut in cases:
+        fmin, mmin, wm, W = uniform_minimiser(a, b)
+        exact = math.sqrt(a * b)
+        cond = dict(distribution="uniform", c=c, a=a, b=b, cutoff=cut)
+        result("minimiser of expected MAPE, direct search", fmin, **cond)
+        result("weighted median, by quadrature", wm, **cond)
+        result("sqrt(ab)", exact, **cond)
+        result("minimiser minus sqrt(ab)", fmin - exact, **cond)
+        result("weighted median minus sqrt(ab)", wm - exact, **cond)
+        result("expected MAPE at sqrt(ab) minus at the minimiser", expected_mape(lambda y: 1 / (b - a) if a <= y <= b else 0.0, [a, b], exact) - mmin, **cond)
+        result("E[1/Y], quadrature minus ln(b/a)/(b-a)", W - math.log(b / a) / (b - a), **cond)
+        if cut == "no cut-off":
+            result("100 sqrt(1 - 3c^2)", MU * math.sqrt(1 - 3 * c * c), **cond)
+            result("(1 - target/mean)/c^2", (1 - exact / MU) / c ** 2, **cond)
+            result("quantile level of the target", (exact - a) / (b - a), **cond)
+        lines.append(f"  c = {c} ({cut}): (a, b) = ({a:.6g}, {b:.6g}); minimiser {fmin:.10g}; weighted median {wm:.10g}; "
+                     f"sqrt(ab) {exact:.10g}")
+
+    lines.append("H17: minimiser of expected MAPE over f >= 0 against the weighted medians [m-, m+] moved onto [0, inf)")
+    # discrete laws: values and probabilities; the target over R from the weighted medians (section 4's algorithm)
+    def discrete(ys, ps):
+        ys, ps = np.asarray(ys, float), np.asarray(ps, float)
+        w = ps / np.abs(ys); W = w.sum()
+        o = np.argsort(ys); ys, w = ys[o], w[o]
+        ok = [(w[ys < v].sum() <= W / 2 * (1 + 1e-12)) and (w[ys > v].sum() <= W / 2 * (1 + 1e-12)) for v in ys]
+        meds = ys[np.array(ok)]
+        lo, hi = meds.min(), meds.max()
+        # between two adjacent weighted medians every point is one too (an interval)
+        L = lambda f: 100 * float((ps[o] * np.abs(ys - f) / np.abs(ys)).sum())
+        grid = np.unique(np.concatenate([[0.0], ys[ys >= 0], np.linspace(0, ys.max() + 1, 20001)]))
+        vals = np.array([L(f) for f in grid])
+        best = vals.min()
+        arg = grid[vals <= best + 1e-9]
+        return (lo, hi), (arg.min(), arg.max()), best, L
+    examples = {"-1 or 10, 1/2 each": ([-1, 10], [.5, .5]),
+                "-1 or 1, 1/2 each": ([-1, 1], [.5, .5]),
+                "-2, 1 or 3": ([-2, 1, 3], [.3, .3, .4]),
+                "-5, -1 or 4": ([-5, -1, 4], [.2, .5, .3]),
+                "1, 2 or 5": ([1, 2, 5], [.3, .4, .3])}
+    for name, (ys, ps) in examples.items():
+        (lo, hi), (alo, ahi), best, L = discrete(ys, ps)
+        plo, phi = (max(lo, 0.0), hi) if hi >= 0 else (0.0, 0.0)
+        cond = dict(distribution=name)
+        result("lowest weighted median", lo, **cond); result("highest weighted median", hi, **cond)
+        result("lowest minimiser over f >= 0, grid", alo, **cond); result("highest minimiser over f >= 0, grid", ahi, **cond)
+        result("lowest minimiser over f >= 0, H17", plo, **cond); result("highest minimiser over f >= 0, H17", phi, **cond)
+        result("expected MAPE at the minimiser over f >= 0", best, **cond)
+        lines.append(f"  {name}: weighted medians [{lo:g}, {hi:g}]; minimisers over f >= 0: grid [{alo:.6g}, {ahi:.6g}], "
+                     f"H17 [{plo:g}, {phi:g}]; M = {best:.10g}")
+    # continuous laws of both signs, E[1/|Y|] finite
+    cont = {"0.3 U[-3,-1], 0.7 U[1,4]": (mixed_pdf, [-3, -1, 1, 4], 4.0),
+            "0.7 U[-3,-1], 0.3 U[1,4]": (lambda y: 0.7 / 2 if -3 <= y <= -1 else (0.3 / 3 if 1 <= y <= 4 else 0.0),
+                                         [-3, -1, 1, 4], 4.0),
+            "0.5 U[-3,-1], 0.5 U[1,4]": (lambda y: 0.5 / 2 if -3 <= y <= -1 else (0.5 / 3 if 1 <= y <= 4 else 0.0),
+                                         [-3, -1, 1, 4], 4.0)}
+    for name, (pdf, br, hi) in cont.items():
+        wm, W = weighted_median_pdf(pdf, br)
+        # the weighted medians of a law with a gap in its support may form an interval [m-, m+]
+        pts = sorted(set(br) | {0.0})
+        below = lambda m: _quad_pieces(lambda y: pdf(y) / abs(y) if y != 0 else 0.0, [p for p in pts if p < m] + [m])
+        lo_m = optimize.brentq(lambda m: below(m) - W / 2 + 1e-12, pts[0] + 1e-12, pts[-1], xtol=1e-13)
+        hi_m = optimize.brentq(lambda m: below(m) - W / 2 - 1e-12, pts[0] + 1e-12, pts[-1], xtol=1e-13)
+        f0, m0 = min_over_nonneg(pdf, br, hi)
+        h17 = max(lo_m, 0.0) if hi_m >= 0 else 0.0
+        cond = dict(distribution=name)
+        result("weighted median (lowest)", lo_m, **cond); result("weighted median (highest)", hi_m, **cond)
+        result("minimiser over f >= 0, direct search", f0, **cond)
+        result("minimiser over f >= 0, H17 (lowest point)", h17, **cond)
+        result("expected MAPE at the minimiser over f >= 0, direct search", m0, **cond)
+        result("expected MAPE at H17's point", expected_mape(pdf, br, h17), **cond)
+        lines.append(f"  {name}: weighted medians [{lo_m:.8g}, {hi_m:.8g}]; minimiser over f >= 0: direct {f0:.8g} "
+                     f"(M = {m0:.10g}), H17 {h17:.8g} (M = {expected_mape(pdf, br, h17):.10g})")
+    return lines
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["weighted", "zero", "ranking"])
+    ap.add_argument("--part", required=True, choices=["weighted", "zero", "ranking", "extend"])
     ap.add_argument("out", nargs="?", default=os.environ.get("CLAIMSET_RUN_DIR", "."))
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always", integrate.IntegrationWarning)
-        lines = {"weighted": part_weighted, "zero": part_zero, "ranking": part_ranking}[args.part](args.out)
+        lines = {"weighted": part_weighted, "zero": part_zero, "ranking": part_ranking,
+                 "extend": part_extend}[args.part](args.out)
     n_warn = sum(1 for w in caught if issubclass(w.category, integrate.IntegrationWarning))
     result("quadrature warnings", n_warn, part=args.part)
     lines.append(f"quadrature warnings: {n_warn}")

@@ -1,7 +1,9 @@
 # What forecast minimises MAPE: proofs
 
-Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3), and of H6 and H7 (plan PL4, sections 6
-and 7). Sections 2 to 5 carry over the proofs
+Proofs of the hypotheses H1 to H5 of the study mape-target (plans PL1 to PL3), of H6 and H7 (plan PL4, sections 6
+and 7), and of H16 and H17 (plan PL6, sections 8 and 9). Sections 8 and 9 re-derive two results of the unpublished
+derivations of the study zero-bias (`claimset-code/zero-bias/proofs.md` at commit b793fca: R4, the MAPE bullet for
+uniform outcomes, and Lemma A). Sections 2 to 5 carry over the proofs
 first written and checked in the record of the study measure-rankings (`claimset-code/measure-rankings/proofs-mape.md`
 at commit f70d5a2), with the conditions of H2 and H3 widened and the minor points of their independent check corrected;
 section 1 is new. The wording points raised by the independent checks of this file (AC3: checks CK1 to CK5 on commit
@@ -388,3 +390,71 @@ $\psi(Y_t, x) = \mathrm{sgn}(Y_t - x)/Y_t$; let $\lambda(x) = \mathrm E\,\psi(Y,
   $1 - \frac43\mathrm{CV}^2 + \dots$, by the expansion of the gamma median); they part as CV grows, and only the gamma's
   reaches 0, at CV $= 1$.
 
+
+## 8. The target of uniform outcomes (H16)
+
+### Statement
+
+Let $Y$ be uniform on $(a, b)$ with $0 < a < b$. Then $w = \mathrm E[1/Y] = \ln(b/a)/(b - a) < \infty$, and the MAPE target
+is unique and equals the geometric mean of the endpoints, $\sqrt{ab}$. With mean $\mu$ and coefficient of variation $c$,
+$a = \mu(1 - c\sqrt3)$ and $b = \mu(1 + c\sqrt3)$, so $a > 0$ means $c < 1/\sqrt3$, and the target is
+$\mu\sqrt{1 - 3c^2}$: below the mean, which is also the median, for every $c > 0$, with a ratio to the mean that falls as
+$c$ grows. At $c = 1/\sqrt3$, $a = 0$, $\mathrm E[1/Y] = \infty$ and the target is 0 (section 2), the limit of the formula.
+
+### Proof
+
+1. $w = \int_a^b \frac{dy}{y(b - a)} = \ln(b/a)/(b - a)$, finite since $a > 0$. By section 1 the target is the set of
+   medians of $Y$ weighted by $1/y$.
+2. The weighted law has density proportional to $1/y$ on $(a, b)$, so its distribution function is
+   $G(f) = \ln(f/a)/\ln(b/a)$ for $a \le f \le b$, continuous and strictly increasing there, with $G(a) = 0$ and $G(b) = 1$.
+   It has no atoms, so $f$ is a weighted median exactly when $G(f) = \frac12$; outside $[a, b]$, $G$ is 0 or 1.
+3. $G(f) = \frac12$ exactly when $\ln(f/a) = \ln(b/f)$, that is $f^2 = ab$. So the weighted median is unique, $\sqrt{ab}$.
+4. $ab = \mu^2(1 - 3c^2)$, so the target is $\mu\sqrt{1 - 3c^2}$, which is below $\mu$ for $c > 0$ and falls strictly as
+   $c$ grows on $[0, 1/\sqrt3)$. The mean and the median of the uniform law are both $\mu = (a + b)/2$.
+5. At $c = 1/\sqrt3$, $Y$ is uniform on $(0, 2\mu)$: its density is bounded below by $1/(2\mu)$ next to 0, so
+   $\mathrm E[1/Y] = \infty$ and the target is the forecast 0 by section 2. $\mu\sqrt{1 - 3c^2} \to 0$ as
+   $c \uparrow 1/\sqrt3$. $\square$
+
+### Remarks
+
+- Agreement with section 5. $\sqrt{1 - 3c^2} = 1 - \frac32c^2 + O(c^4)$, and section 5's constant for the uniform is
+  $\mathrm E|Z|/(2h(0)) = (\sqrt3/2)/(2 \cdot \frac1{2\sqrt3}) = \frac32$, with $Z$ uniform on $(-\sqrt3, \sqrt3)$. For
+  $c < 1/\sqrt3$ the uniform puts no mass below $a > 0$, so section 5's cut-off $\delta\mu$ does not bind once
+  $\delta \le 1 - c\sqrt3$.
+- The law of section 5 restricted to $Y > \delta\mu$ is, for the uniform, again uniform, on $(\max(a, \delta\mu), b)$, so its
+  target is $\sqrt{\max(a, \delta\mu)\,b}$; with the cut-off binding, this is no longer $\mu\sqrt{1 - 3c^2}$.
+- The quantile level of the target is $G_Y(\sqrt{ab}) = (\sqrt{ab} - a)/(b - a) = (\sqrt{1 - 3c^2} - 1 + c\sqrt3)/(2c\sqrt3)$,
+  which tends to $\frac12$ as $c \to 0$ and to 0 as $c \uparrow 1/\sqrt3$.
+
+## 9. The target over nonnegative forecasts (H17)
+
+### Statement
+
+Let $w < \infty$, and let $[m_-, m_+]$ be the set of weighted medians of section 1, the minimisers of $M$ over all real
+forecasts. Over forecasts $f \ge 0$, the forecasts with the lowest expected MAPE are $[\max(m_-, 0), m_+]$ when
+$m_+ \ge 0$, and the forecast 0 alone when $m_+ < 0$. For example, $Y = -1$ or $10$ with probability $\frac12$ each has
+the single weighted median $-1$, while the target over $f \ge 0$ is 0.
+
+### Proof
+
+By section 1, $M$ is finite and convex on $\mathbb R$, and its set of minimisers is $[m_-, m_+]$.
+
+1. $m_+ \ge 0$. The interval $[\max(m_-, 0), m_+]$ is non-empty and lies in $[0, \infty)$; its points attain the minimum
+   of $M$ over $\mathbb R$, so they minimise over $[0, \infty)$ too. Every other $f \ge 0$ lies outside $[m_-, m_+]$, so
+   $M(f) > \min M$, and it is not a minimiser over $[0, \infty)$.
+2. $m_+ < 0$. Let $m_+ \le g < f$. Then $M(f) > M(m_+)$, since $f$ is not a minimiser, and $g$ is a convex combination
+   $g = \lambda m_+ + (1 - \lambda) f$ with $\lambda \in (0, 1]$, so
+   $M(g) \le \lambda M(m_+) + (1 - \lambda) M(f) < M(f)$. So $M$ is strictly increasing on $[m_+, \infty)$, which contains
+   $[0, \infty)$, and 0 is its only minimiser there.
+3. The example. $w = \frac12(1 + \frac1{10}) = \frac{11}{20}$; the weight of $\{-1\}$ is $\frac12 > \frac w2$, so $-1$ is the
+   only weighted median. Over $f \ge 0$, $M(f)/100 = \frac12(f + 1) + \frac12\,|10 - f|/10$, with slope
+   $\frac12 - \frac1{20} > 0$ on $[0, 10)$ and $\frac12 + \frac1{20}$ beyond, so the minimum over $f \ge 0$ is at 0, where
+   $M(0) = 100$. $\square$
+
+### Remarks
+
+- Positive outcomes. When $Y > 0$, $W((0, \infty)) = w$, so no $f \le 0$ has $W((f, \infty)) \le \frac w2$: every weighted
+  median is positive, $m_- > 0$, and the restriction to $f \ge 0$ changes nothing.
+- Where $w = \infty$, section 2's target is the forecast 0, already nonnegative.
+- The same argument gives the target over any closed interval of forecasts: the set of minimisers is moved onto the
+  interval's nearest point when it misses it.
