@@ -7,7 +7,7 @@ uniform outcomes, and Lemma A). Sections 2 to 5 carry over the proofs
 first written and checked in the record of the study measure-rankings (`claimset-code/measure-rankings/proofs-mape.md`
 at commit f70d5a2), with the conditions of H2 and H3 widened and the minor points of their independent check corrected;
 section 1 is new. The wording points raised by the independent checks of this file (AC3: checks CK1 to CK5 on commit
-9995c66, CK11 and CK12 on commit 8789b49) are corrected here; no result or step of a proof changed.
+9995c66, CK11 and CK12 on commit 8789b49, CK15 and CK16 on commit b75e7dc) are corrected here; no result or step of a proof changed.
 
 ## 0. Setting
 
@@ -398,8 +398,9 @@ $\psi(Y_t, x) = \mathrm{sgn}(Y_t - x)/Y_t$; let $\lambda(x) = \mathrm E\,\psi(Y,
 Let $Y$ be uniform on $(a, b)$ with $0 < a < b$. Then $w = \mathrm E[1/Y] = \ln(b/a)/(b - a) < \infty$, and the MAPE target
 is unique and equals the geometric mean of the endpoints, $\sqrt{ab}$. With mean $\mu$ and coefficient of variation $c$,
 $a = \mu(1 - c\sqrt3)$ and $b = \mu(1 + c\sqrt3)$, so $a > 0$ means $c < 1/\sqrt3$, and the target is
-$\mu\sqrt{1 - 3c^2}$: below the mean, which is also the median, for every $c > 0$, with a ratio to the mean that falls as
-$c$ grows. At $c = 1/\sqrt3$, $a = 0$, $\mathrm E[1/Y] = \infty$ and the target is 0 (section 2), the limit of the formula.
+$\mu\sqrt{1 - 3c^2}$: below the mean, which is also the median, for every $c \in (0, 1/\sqrt3)$, with a ratio to the mean
+that falls as $c$ grows. The case $c = 1/\sqrt3$ is outside $0 < a < b$ and is taken separately: there $a = 0$, $Y$ is
+uniform on $(0, 2\mu)$, $\mathrm E[1/Y] = \infty$ and the target is 0 (section 2), the limit of the formula.
 
 ### Proof
 
@@ -409,9 +410,10 @@ $c$ grows. At $c = 1/\sqrt3$, $a = 0$, $\mathrm E[1/Y] = \infty$ and the target 
    $G(f) = \ln(f/a)/\ln(b/a)$ for $a \le f \le b$, continuous and strictly increasing there, with $G(a) = 0$ and $G(b) = 1$.
    It has no atoms, so $f$ is a weighted median exactly when $G(f) = \frac12$; outside $[a, b]$, $G$ is 0 or 1.
 3. $G(f) = \frac12$ exactly when $\ln(f/a) = \ln(b/f)$, that is $f^2 = ab$. So the weighted median is unique, $\sqrt{ab}$.
-4. $ab = \mu^2(1 - 3c^2)$, so the target is $\mu\sqrt{1 - 3c^2}$, which is below $\mu$ for $c > 0$ and falls strictly as
+4. $\mu = (a + b)/2 > 0$ since $0 < a < b$, and the standard deviation is $(b - a)/(2\sqrt3)$, so $c > 0$ and
+   $a = \mu(1 - c\sqrt3)$, $b = \mu(1 + c\sqrt3)$. Then $ab = \mu^2(1 - 3c^2)$, so the target is $\mu\sqrt{1 - 3c^2}$, which is below $\mu$ for $c > 0$ and falls strictly as
    $c$ grows on $[0, 1/\sqrt3)$. The mean and the median of the uniform law are both $\mu = (a + b)/2$.
-5. At $c = 1/\sqrt3$, $Y$ is uniform on $(0, 2\mu)$: its density is bounded below by $1/(2\mu)$ next to 0, so
+5. At $c = 1/\sqrt3$, $Y$ is uniform on $(0, 2\mu)$: its density equals $1/(2\mu)$ next to 0, so
    $\mathrm E[1/Y] = \infty$ and the target is the forecast 0 by section 2. $\mu\sqrt{1 - 3c^2} \to 0$ as
    $c \uparrow 1/\sqrt3$. $\square$
 
@@ -446,8 +448,9 @@ By section 1, $M$ is finite and convex on $\mathbb R$, and its set of minimisers
    $g = \lambda m_+ + (1 - \lambda) f$ with $\lambda \in (0, 1]$, so
    $M(g) \le \lambda M(m_+) + (1 - \lambda) M(f) < M(f)$. So $M$ is strictly increasing on $[m_+, \infty)$, which contains
    $[0, \infty)$, and 0 is its only minimiser there.
-3. The example. $w = \frac12(1 + \frac1{10}) = \frac{11}{20}$; the weight of $\{-1\}$ is $\frac12 > \frac w2$, so $-1$ is the
-   only weighted median. Over $f \ge 0$, $M(f)/100 = \frac12(f + 1) + \frac12\,|10 - f|/10$, with slope
+3. The example. $w = \frac12(1 + \frac1{10}) = \frac{11}{20}$; the weight of $\{-1\}$ is $\frac12 > \frac w2$, so no
+   $f > -1$ has $W((-\infty, f)) \le \frac w2$ and no $f < -1$ has $W((f, \infty)) \le \frac w2$ (that weight is $w$), while
+   at $f = -1$ the two weights are 0 and $\frac1{20}$, both at most $\frac w2$: $-1$ is the only weighted median. Over $f \ge 0$, $M(f)/100 = \frac12(f + 1) + \frac12\,|10 - f|/10$, with slope
    $\frac12 - \frac1{20} > 0$ on $[0, 10)$ and $\frac12 + \frac1{20}$ beyond, so the minimum over $f \ge 0$ is at 0, where
    $M(0) = 100$. $\square$
 
@@ -456,5 +459,5 @@ By section 1, $M$ is finite and convex on $\mathbb R$, and its set of minimisers
 - Positive outcomes. When $Y > 0$, $W((0, \infty)) = w$, so no $f \le 0$ has $W((f, \infty)) \le \frac w2$: every weighted
   median is positive, $m_- > 0$, and the restriction to $f \ge 0$ changes nothing.
 - Where $w = \infty$, section 2's target is the forecast 0, already nonnegative.
-- The same argument gives the target over any closed interval of forecasts: the set of minimisers is moved onto the
-  interval's nearest point when it misses it.
+- The same argument gives the target over any closed interval of forecasts: it is the part of $[m_-, m_+]$ in the
+  interval when they meet, and otherwise the single point of the interval nearest to $[m_-, m_+]$.
