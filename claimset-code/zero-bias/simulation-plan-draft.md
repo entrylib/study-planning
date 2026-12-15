@@ -37,7 +37,7 @@ regularisation forms, the paths and the weighted quantiles. Its figures are the 
 
 5. **Confirm numerically the proved results that part A does not test** (part B): the constrained target and its price
    (Results 1.1, 1.6, 1.7), the penalised forms (1.2 to 1.5), the paths (1.8, 1.9), and the quantile forms of MAE, MAPE,
-   sMAPE and msMAPE (2.2, 2.4, 2.6, 2.7), and draw the figures that illustrate them in the claims. The supervisor asked
+   sMAPE and msMAPE (2.2, 2.4, 2.6, 2.7), msMAPE beside sMAPE (Result 2.7, Lemma D), and draw the figures that illustrate them in the claims. The supervisor asked
    for this so that each of these claims is shown, not only proved.
 
 ## 3. Data-generating mechanisms
@@ -49,7 +49,8 @@ continuous families. None of the exploration settings (TM19) is used, so every t
 |---|---|---|
 | normal, Laplace | $c \in \{0.1, 0.25, 0.5, 1\}$, negative actuals kept | 8 |
 | uniform | $c \in \{0.1, 0.25, 0.5, 1\}$ (support reaches 0 at $c = 1/\sqrt3$), negatives kept | 4 |
-| lognormal, gamma, inverse Gaussian | $c \in \{0.25, 0.5, 1, 1.5\}$ (lognormal: see section 10) | 12 |
+| lognormal | $c \in \{0.25, 0.75, 1, 1.5\}$ (not 0.5: section 10) | 4 |
+| gamma, inverse Gaussian | $c \in \{0.25, 0.5, 1, 1.5\}$ | 8 |
 | bimodal | (a) $0.5\,N(50, 15^2) + 0.5\,N(150, 15^2)$; (b) $0.7\,N(80, 10^2) + 0.3\,N(147, 15^2)$ (mean 100.1) | 2 |
 | intermittent $y = BZ$ | $p \in \{0.1, \dots, 0.9, 1\}$; $Z = 1 + W$, $W$ negative binomial, size 2, $\mathrm E[Z] \in \{2, 5, 10\}$ | 30 |
 
@@ -78,7 +79,7 @@ the exploration mixture (means 60 and 140, sd 10).
   $\delta$ and every measure (common random numbers), so differences between measures are not seed noise.
 - **Seeds:** one fixed seed per setting, derived from the setting's index, recorded in the plan.
 
-Size: 56 settings × 4 lengths × 1000 repetitions = 224,000 test sets. Each is scored by 8 measures on at most 200
+Size: 56 settings × 4 lengths × 1000 repetitions = 224,000 test sets. Each is scored by 7 measures (msMAPE once for each $\nu$) on about 200
 candidates. That is minutes to tens of minutes, vectorised.
 
 ## 5. The prediction, fixed before any test set is drawn
@@ -167,9 +168,13 @@ and not the result. Result 1.10's statement for test sets is already checked in 
 | **S5** constrained target | 1.1, 1.6, 1.7 | $f^*_M(\delta)$ exists and lies in $A_\delta$; at an end for every $\delta$ below the bound of Result 1.6; its RMSE price is at most $(\delta\mu)^2$ |
 | **S6** penalised forms | 1.2 to 1.5, 1.8 | for RMSE, MAE and MAPE: the L1 and squared forecasts equal $f^*$ at the weights of Results 1.2 and 1.3; for every measure: the dead-zone forecast equals $f^*$ for every $\lambda > \bar\lambda$; $R(f_\lambda)$ is nonincreasing in $\lambda$ for all three penalties |
 | **S7** MAE and MAPE quantiles | 2.2, 2.4, 1.9 | the forecast each problem selects equals the quantile the result names: of $F$ at level $\min\{q_+, F(\mu)\}$ (MAE); of $G$ at the level given by $\delta$, by $\lambda$ for the L1 penalty, and by $\lambda$ for the squared penalty (MAPE) |
-| **S8** sMAPE and msMAPE quantiles | 2.6, 2.7, 1.9 | at the forecast each problem selects, $Q_f(f)$ equals the level the result names; and the condition is necessary, not sufficient: the figure also marks every other forecast that meets it |
+| **S8** sMAPE quantiles | 2.6, 1.9 | at the forecast each problem selects, $Q_f(f)$ equals the level the result names; and the condition is necessary, not sufficient: the figure also marks every other forecast that meets it |
 
-Each is recorded with `--basis theory`, like S1 to S4.
+| **S9** msMAPE | 2.7, Lemma D, 1.4 | (a) where $\mathrm P(y < \nu) = 0$ (intermittent with $p = 1$), the msMAPE forecasts equal the sMAPE forecasts under the rule and under each penalty; elsewhere $|L_\nu(f) - L_{\mathrm{sMAPE}}(f)| \le \mathrm P(y < \nu)$ at every forecast; (b) intermittent, $\nu \le z_{\min}$: the target is at the end that the sign of Result 2.7's sum names, for $\delta$ below the bound of Result 1.6; (c) right-skewed, $\nu \le \mu/3$: the lower end; (d) the weighted quantile with the weight $a_\nu$ (zeros included), as in S8; (e) the dead-zone penalty is exact above $\bar\lambda$ for each $\nu$ |
+
+Each is recorded with `--basis theory`, like S1 to S4. S9 runs on every setting with nonnegative actuals and
+$\mathrm P(y < \nu) > 0$, for $\nu \in \{0.1, 0.5, 1\}$, and on the intermittent settings with $p = 1$ for (a): the
+equivalence the brief asks to record (NT1 (6)) is then shown both on test sets (part A) and in the population.
 
 **Decision rule.** **[S]** The tolerance $\tau$. Proposed: $\tau = 10^{-4}$, relative to $\mu$ for forecasts and absolute
 for levels and probabilities. That is coarse enough for quadrature and refinement errors, and fine enough that a wrong
@@ -193,11 +198,21 @@ intermittent $p = 0.3$, $\mathrm E[Z] = 5$, wherever the measure is defined). **
 5. *MAE as a quantile*: the same for $F$ (S7).
 6. *sMAPE as a weighted quantile*: $Q_f(f)$ and the named level against $f$. The curves cross at every forecast that
    meets the condition, and the selected one is marked (S8).
+7. *msMAPE beside sMAPE on intermittent actuals*: $f^*(\delta)/\mu - 1$ against $p$, for sMAPE and msMAPE with
+   $\nu = 0.1, 0.5, 1$, at $\delta = 0.05$, one panel for each $\mathrm E[Z] \in \{2, 5, 10\}$. The $p$ at which the sign of
+   Result 2.7's sum changes is marked for each $\nu$: there the target moves from the upper end to the lower end. At
+   $p = 1$ the curves meet (S9 (a), (b)).
+8. *How far msMAPE is from sMAPE*: the largest $|L_\nu - L_{\mathrm{sMAPE}}|$ over $A_\delta$ against $\mathrm P(y < \nu)$, one
+   point for each setting and $\nu$, below the line of equality (S9 (a)).
+9. *msMAPE as a weighted quantile*: as figure 6, intermittent $p = 0.3$, $\mathrm E[Z] = 5$, for each $\nu$, with the weight
+   the zeros carry shown (S9 (d)).
+
+Figure 3 has an msMAPE panel for each $\nu$ (S9 (e)). Figure 1 shows msMAPE with $\nu = 1$ beside the other measures.
 
 ## 10. What Q1 has already seen of these distributions
 
-TM19 says that no exploration setting is used in the later simulation. That holds for test sets with one exception, but
-not for population computations, so the record should say so before part A's plan is recorded:
+*Recorded, as agreed:* TM19 is corrected (TM19.R2), and NT26 lists what Q1 used of the brief's families and the
+consequence for this plan. What it says:
 
 - **Population computations on the brief's families:** checks 1 and 2 computed population signs for lognormal, gamma,
   inverse Gaussian, normal, Laplace and uniform actuals at several CVs (`check-1/signs.py`, `check-2/signs_check.py`).
@@ -209,8 +224,7 @@ not for population computations, so the record should say so before part A's pla
   $\delta = 0.1$ (`check-4/testset.py`). Proposed: replace lognormal $c = 0.5$ in section 3 by $c = 0.75$, so part A draws
   no test set from a distribution whose test-set outcome has been seen.
 
-**[S]** A note correcting TM19's scope (populations of the brief's families were computed in Q1; test sets only from
-lognormal $c = 0.5$), and the change of the lognormal grid to $\{0.25, 0.75, 1, 1.5\}$.
+Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
 
 ## 11. Open decisions for the supervisor
 
@@ -220,9 +234,10 @@ lognormal $c = 0.5$), and the change of the lognormal grid to $\{0.25, 0.75, 1, 
 4. $R = 1000$, and the msMAPE rule (section 4).
 5. The basis of the hypotheses (section 6).
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
-7. Part B: the tolerance $\tau$, population only or also one test set, and the representative settings for the figures
+7. Part B: the tolerance $\tau$, population only or also one test set, the representative settings for the figures,
+   and the msMAPE demonstrations S9 and figures 7 to 9
    (section 9).
-8. The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).
+8. ~~The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).~~ Agreed and recorded (TM19.R2, NT26).
 
 ## Reference
 
