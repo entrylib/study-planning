@@ -60,9 +60,16 @@ the exploration mixture (means 60 and 140, sd 10).
 
 ## 4. Methods: the bias-first workflow on a test set
 
-- **Test set:** $n$ independent draws. **[S]** $n \in \{20, 100, 1000, 10000\}$, from a short holdout to a large pooled
-  one. Result 2.3 shows that MAPE needs very large $n$, which is why 10000 is in the grid.
-- **Tolerance:** **[S]** $\delta \in \{0.01, 0.025, 0.05, 0.1\}$, from a strict tolerance to a loose one.
+- **Test set:** $n$ independent draws, $n \in \{6, 12, 100, 1000, 10000\}$: 6 is the shortest holdout, 12 a year of
+  monthly data, and 10000 a large pooled test set. Result 2.3 shows that MAPE needs very large $n$, which is why 10000 is
+  in the grid. *Agreed by the supervisor* ("Let's make the min n=6. And add 12, which is common on monthly data").
+- **Tolerance:** $\delta \in \{0.01, 0.025, 0.05, 0.1\}$, from a strict tolerance to a loose one. *Agreed.*
+- **All-zero test sets are skipped** (*agreed by the supervisor*: "yes to skipping all-zero test sets"). On an
+  intermittent setting a test set can have every actual 0; then $\bar y = 0$, $I = \{0\}$, sMAPE and msMAPE are $0/0$ and
+  MAPE is undefined. Such a test set is skipped for every measure, counted, and reported per setting. The shares are then
+  shares of the test sets with at least one nonzero actual, and the tables say so. The chance of an all-zero test set is
+  $(1-p)^n$: 0.53 for $p = 0.1$, $n = 6$, and 0.28 for $n = 12$, so those cells rest on fewer test sets (about 470 and
+  720 of 1000), with a larger Monte Carlo standard error (at most 0.023 and 0.019).
 - **Candidates:** a regular grid of constant forecasts $\{kh : k = 0, 1, \dots\}$ with $h = \mu/1000$. Result 2.3's grid
   condition needs $h < 2\delta\mu$. Here $h = 0.001\mu$ and $2\delta\mu \ge 0.02\mu$, so every interval $I$ holds at least
   20 grid points.
@@ -79,7 +86,7 @@ the exploration mixture (means 60 and 140, sd 10).
   $\delta$ and every measure (common random numbers), so differences between measures are not seed noise.
 - **Seeds:** one fixed seed per setting, derived from the setting's index, recorded in the plan.
 
-Size: 56 settings × 4 lengths × 1000 repetitions = 224,000 test sets. Each is scored by 7 measures (msMAPE once for each $\nu$) on about 200
+Size: 56 settings × 5 lengths × 1000 repetitions = 280,000 test sets. Each is scored by 7 measures (msMAPE once for each $\nu$) on about 200
 candidates. That is minutes to tens of minutes, vectorised.
 
 ## 5. The prediction, fixed before any test set is drawn
@@ -146,6 +153,7 @@ Two cases are excluded from the decision, and the plan declares them as exclusio
 
 - the number of test sets where RMSE's selected forecast is more than $h$ from $\bar y$ (must be 0);
 - the number of test sets where $I$ held no grid point (must be 0, by the grid condition);
+- the number of all-zero test sets skipped, per setting and $n$;
 - the number of test sets per setting with a zero actual (MAPE not computed) and with an actual below $\nu$ (msMAPE
   computed);
 - the number of ties broken.
@@ -230,7 +238,8 @@ Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
 
 1. ~~Q2 starts in confirmation (section 1).~~ Agreed. Part B is added (section 9).
 2. ~~The CV grids and the two bimodal mixtures (section 3).~~ Agreed.
-3. The test-set lengths $n$ and the tolerances $\delta$ (section 4).
+3. ~~The test-set lengths $n$ and the tolerances $\delta$ (section 4).~~ Agreed: $n \in \{6, 12, 100, 1000, 10000\}$,
+   all-zero test sets skipped.
 4. $R = 1000$, and the msMAPE rule (section 4).
 5. The basis of the hypotheses (section 6).
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
