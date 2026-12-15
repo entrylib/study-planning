@@ -1,6 +1,6 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 7.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 8.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
@@ -15,15 +15,20 @@ proofs, are in the appendix.
 Revisions 5 and 6 removed what the sMAPE entry (entrylib:2026.000013@v7) and the MAPE entry (entrylib:2026.000023@v2)
 prove about the measures alone and cite their claims instead. Revision 7 reorganises the results around regularisation, at
 the supervisor's request, and adds three results: that the bias tolerance regularises every measure towards the mean
-(Result 1.1, its second part), that the squared penalty is exact for the convex measures when $\delta > 0$ (Result 1.3),
+(Result 1.1: its opening paragraph and items (1) and (4)), that the squared penalty corresponds to the constraint for the convex measures when $\delta > 0$ (Result 1.3),
 and that a dead-zone penalty is exact for every measure (Result 1.4). It checks them numerically in
-`regularisation.py`. Revision 7 is not yet checked independently.
+`regularisation.py`. Revision 7 was checked by a fourth independent checker (check 4, `check-4/report.md`), and revision
+8 corrects every gap and every false statement that check found: it states the two forms' correspondence as what is
+proved, one direction each way (Results 1.2, 1.3 and 1.10); it no longer says that the constrained target reaches the
+measure's target when that lies $\mu$ or more away from $\mu$ (Result 1.1 (4)); it states the pinball forms of Section 2
+with a level on each side of the mean; and it corrects the numbers of the table of Result 1.4 that came from a scan and
+a rounding artefact in `regularisation.py`.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
-| revision 6 | revision 7 |
+| revision 6 | revisions 7 and 8 |
 |---|---|
-| R1 | Result 1.1 (first part) |
+| R1 | Result 1.1, items (2), (4) and (5) and the paragraphs after its proof |
 | R2 | Result 1.6 |
 | R3, R4, R5 | split by measure: Results 2.2 to 2.5, under "By actuals" |
 | R6 | Result 1.7 |
@@ -38,7 +43,7 @@ and that a dead-zone penalty is exact for every measure (Result 1.4). It checks 
 | R10 | Result 2.3, "Test sets" |
 
 The results support the hypotheses of the record as listed at the end. The hypotheses that predict what a test set selects
-are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM20). The formulas are checked
+are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM21). The formulas are checked
 numerically by `explore.py` on the exploration settings (TM19) only, in the exploratory runs RN3, RN4 and RN6, by the
 checkers' scripts in RN5, RN7 and RN8, and by `regularisation.py`.
 
@@ -121,9 +126,11 @@ constrained target exists.
    has exactly one local minimum $m_M$. Then
    $$\operatorname{clip}(m_M) = \min(\max(m_M, \mu(1-\delta)), \mu(1+\delta)) = \mu + \operatorname{sgn}(m_M - \mu)\,\min\{\delta\mu,\, |m_M - \mu|\}$$
    minimises $L_M$ over $A_\delta$, the only minimiser when $L_M$ is strictly monotone on each side of $m_M$. As $\delta$
-   grows from 0, the constrained target moves from $\mu$ towards $m_M$, at distance $\delta\mu$ from $\mu$, and reaches
-   $m_M$ at $\delta = |m_M - \mu|/\mu$. The tolerance shrinks the measure's target towards the mean, as a regularisation
-   parameter does.
+   grows from 0, this constrained target moves monotonically from $\mu$ towards $m_M$, at distance
+   $\min\{\delta\mu, |m_M - \mu|\}$ from $\mu$. It reaches $m_M$ at $\delta = |m_M - \mu|/\mu$ when that is below 1;
+   otherwise it stays at the end of $A_\delta$ nearer $m_M$ for every $\delta < 1$ (check 4: sMAPE on $y = 10B$,
+   $B \sim$ Bernoulli(0.3), has $\mu = 3$ and $m_M = 10$, and its constrained target is $\mu(1+\delta)$ for every
+   $\delta < 1$). The tolerance shrinks the measure's target towards the mean, as a regularisation parameter does.
 5. **Convex measures.** MAE, and MAPE with $\mathrm E[1/|y|] < \infty$, have expected values that are finite on
    $[0,\infty)$ and convex (for MAPE, entrylib:2026.000023@v2#C1, E9, S1 and S2). They are nonincreasing before their set
    of minimisers, an interval, and nondecreasing after it, so (4) holds with $m_M$ the minimiser nearest to $A_\delta$.
@@ -142,8 +149,10 @@ Bernoulli settings for msMAPE). Then (4) does not apply: the constrained target 
 inside $A_\delta$ and the ends of $A_\delta$. (1) to (3) and Result 1.6 still hold.
 
 **Other regularisers.** A different bound on the bias regularises towards a different point: the bound
-$|\mathrm E[(f - y)/y]| \le \delta$ on the percentage bias (TM20), for positive actuals, regularises towards the harmonic
-mean $1/\mathrm E[1/y]$, where the percentage bias is zero (Result 2.3).
+$|\mathrm E[(f - y)/y]| \le \delta$ on the percentage bias (TM20), for positive actuals with $\mathrm E[1/y] < \infty$,
+regularises towards the harmonic mean $1/\mathrm E[1/y]$, where the percentage bias is zero (Result 2.3). Its admissible
+interval is $[(1-\delta), (1+\delta)]/\mathrm E[1/y]$. When $\mathrm E[1/y] = \infty$ the percentage bias is infinite at
+every positive forecast, and no positive forecast is admissible.
 
 ### Result 1.2 (the penalised form with the Lagrangian penalty: convex measures)
 
@@ -161,8 +170,12 @@ penalised measure with weight $\lambda = \kappa$ (Boyd and Vandenberghe 2004, se
 minimiser $f_\lambda$ of the penalised measure is a constrained target for $\delta' = R(f_\lambda)$: an admissible $f$ with
 $L_M(f) < L_M(f_\lambda)$ would have a lower penalised value. When $\delta' \ge 1$, outside the range of §0, the admissible
 set is $[0, \mu(1+\delta')]$, since forecasts are nonnegative, and the same argument applies. So for convex measures the
-constrained form and the penalised form with the L1 penalty select the same forecasts, with $\delta$ and $\lambda$ in
-correspondence.
+two forms correspond, one direction each way: every constrained target is a penalised minimiser at the weight
+$\lambda = \kappa$, and every penalised minimiser is a constrained target for the tolerance $R(f_\lambda)$. The two sets
+are equal when the constrained target is unique and so is the penalised minimiser at $\lambda = \kappa$, as in the
+continuous examples below. They need not be equal otherwise. Check 4 gives MAE with $y \in \{0, 1, 2\}$ with
+probabilities 0.5, 0.4 and 0.1, so $\mu = 0.6$, and $\delta = 0.3$: every forecast in $A_\delta = [0.42, 0.78]$ is a
+constrained target, while the penalised minimisers are $[0, 1]$ at $\lambda = 0$ and $\{0.6\}$ for every $\lambda > 0$.
 
 **The mean at a finite weight.** $L_M + \lambda R$ is convex. Its one-sided derivatives at $\mu$ are
 $L_{M,+}^{\prime}(\mu) + \lambda/\mu$ and $L_{M,-}^{\prime}(\mu) - \lambda/\mu$. So $\mu$ minimises it exactly when
@@ -186,7 +199,7 @@ $L_M(f) + \kappa(R(f)^2 - \delta^2)$, gives the penalised measure with the squar
 2. When $\mathrm P(y = \mu) = 0$, $L_M + \lambda R^2$ has derivative $L_M^{\prime}(\mu)$ at $\mu$, since the squared penalty
    has derivative 0 there. So it is never minimised at $\mu$ when $L_M^{\prime}(\mu) \ne 0$, for any $\lambda$ and any
    measure, convex or not. It shrinks the target towards the mean without reaching it, and at $\delta = 0$, where $f = \mu$
-   is not strictly feasible for $R^2 \le 0$, it has no equivalent weight. $\square$
+   is not strictly feasible for $R^2 \le 0$, it has no equivalent weight when $L_M^{\prime}(\mu) \ne 0$. $\square$
 
 Numerically (`regularisation.py`), in the example of Result 1.2, the one weight that makes 90 a stationary point of the
 squared penalised measure is 5.25 for MAE and 2.33 for MAPE, and at that weight 90 is the global minimiser.
@@ -227,21 +240,25 @@ charges linearly for bias beyond it. It is the constraint itself, made soft. Wha
 it is zero on all of $A_\delta$, so it cannot move the minimiser inside $A_\delta$, while outside $A_\delta$ a large weight
 outweighs any gain in $L_M$, which is bounded near $A_\delta$ by its slope and elsewhere by $L_M \ge 0$.
 
-Numerically (`regularisation.py`), the smallest weight that gives the constrained target, with every larger weight in the
-scan giving it too, against the bound $\bar\lambda$ with $\eta = \mu(1-\delta)/2$ and $K$ the largest slope on $J$ of the
-computed measure:
+Numerically (`regularisation.py`), the smallest weight that gives the constrained target, computed as
+$\max_f\,(L_M(f^*) - L_M(f))/(R(f) - \delta)$ over forecasts $f$ outside $A_\delta$ on a grid with points close to its
+ends; every larger weight in the scan gives it too. Beside it, the bound $\bar\lambda$ with $\eta = \mu(1-\delta)/2$,
+with $K$ the Lipschitz constant stated above and, in brackets, with $K$ the largest slope of the computed measure on $J$:
 
-| example | $\delta$ | smallest weight | $\bar\lambda$ |
+| example | $\delta$ | smallest weight | $\bar\lambda$ (largest slope) |
 |---|---|---|---|
-| MAE, lognormal, $\mu = 100$, $c = 0.5$ | 0.1 | 1.01 | 100.0 |
-| MAE, same | 0 | 18.64 | 78.2 |
-| MAPE, same | 0.1 | 0.47 | 1.56 |
-| MAPE, same | 0 | 0.66 | 1.10 |
-| sMAPE, mixture of Result 1.5 | 0.1 | 0.187 | 1.13 |
-| sMAPE, same | 0 | 0.170 | 1.03 |
+| MAE, lognormal, $\mu = 100$, $c = 0.5$ | 0.1 | 1.049 | 100.0 (85.4) |
+| MAE, same | 0 | 18.67 | 100.0 (78.2) |
+| MAPE, same | 0.1 | 0.466 | 1.25 (1.12) |
+| MAPE, same | 0 | 0.652 | 1.25 (1.10) |
+| sMAPE, mixture of Result 1.5 | 0.1 | 0.187 | 4.44 (1.13) |
+| sMAPE, same | 0 | 0.170 | 4.00 (1.03) |
 
-For MAE at $\delta = 0$, the smallest weight is $\mu|L_{\mathrm{MAE}}^{\prime}(\mu)| = \mu|2F(\mu) - 1| = 18.7$
-(Result 1.2), up to the spacing of the scan.
+For MAE and MAPE at $\delta = 0.1$ the smallest weight equals the L1 weight of Result 1.2, $\mu|L_M^{\prime}(f^*)|$, as it
+must for a convex measure. For MAE at $\delta = 0$ it is $\mu|L_{\mathrm{MAE}}^{\prime}(\mu)| = \mu|2F(\mu) - 1| = 18.67$
+(Result 1.2). (Revision 7 reported 1.01, 18.64, 0.47, 0.66 and the bounds 100.0 and 1.56 for the $\delta = 0.1$ rows: the
+first four came from a scan that accepted a minimiser within two grid steps of $f^*$, the last two from a pair of
+near-duplicate grid points. Check 4 found both.)
 
 ### Result 1.5 (where the Lagrangian penalty fails: sMAPE and msMAPE)
 
@@ -274,17 +291,18 @@ penalised minimiser is near 0, and for sMAPE on the normal mixture, where it is 
 
 **So, for regularisation.** The bias tolerance regularises every measure towards the mean (Result 1.1). For RMSE, MAE and
 MAPE the same regularisation is the L1 penalty on the relative bias, and for $\delta > 0$ also the squared penalty, each
-with its own weight (Results 1.2 and 1.3). For sMAPE and msMAPE it need not be either. For every measure it is the
+with its own weight, in the sense of Result 1.2: every constrained target is a penalised minimiser and every penalised
+minimiser is a constrained target for some tolerance (Results 1.2 and 1.3). For sMAPE and msMAPE it need not be either. For every measure it is the
 dead-zone penalty with a large enough weight (Result 1.4).
 
 ### The five measures in the two forms
 
 With $u = y - f$ and $q_\pm = (1 \pm \lambda/\mu)/2$:
 
-| measure | constrained form: minimise, subject to $R(f) \le \delta$ | penalised form that selects the same forecasts |
+| measure | constrained form: minimise, subject to $R(f) \le \delta$ | penalised form (in the sense of Result 1.2 for RMSE, MAE and MAPE; exactly for the dead-zone penalty) |
 |---|---|---|
 | RMSE | $\mathrm E[(y-f)^2]$ | any of the three penalties, any weight: the target $\mu$ is unchanged (Result 2.1) |
-| MAE | $\mathrm E\lvert y-f\rvert$ | $\mathrm E\lvert y-f\rvert + \lambda R(f)$, equal for $f \le \mu$ to $2\,\mathrm E\rho_{q_+}(u)$ and for $f \ge \mu$ to $2\,\mathrm E\rho_{q_-}(u)$: a pinball loss (Result 2.2); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
+| MAE | $\mathrm E\lvert y-f\rvert$ | $\mathrm E\lvert y-f\rvert + \lambda R(f)$, equal for $f \le \mu$ to $2\,\mathrm E\rho_{q_+}(u)$ and for $f \ge \mu$ to $2\,\mathrm E\rho_{q_-}(u)$: a pinball loss on each side of $\mu$, at two levels (Result 2.2); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
 | MAPE, $\mathrm E[1/\lvert y\rvert] < \infty$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert]$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert] + \lambda R(f)$, minimised at a quantile of the actuals weighted by $1/\lvert y\rvert$ (Result 2.3); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
 | sMAPE | $\mathrm E[s(y,f)]$ | $\mathrm E[s(y,f)] + \lambda(R(f)-\delta)_+$ for a large weight; the L1 and squared penalties need not work (Result 1.5) |
 | msMAPE | $\mathrm E[s_\nu(y,f)]$ | as sMAPE |
@@ -409,16 +427,19 @@ first-order condition; its content is the common multiplier across periods.
 
 ### Result 1.10 (a test set)
 
-The test set is a distribution too: its actuals $y_1, \dots, y_n$, each with weight $1/n$. Its mean is $\bar y$, and the
-bias-first workflow on it is the constrained form of Result 1.1 with $\bar y$ in place of $\mu$, the interval
-$I = [\bar y(1-\delta), \bar y(1+\delta)]$ in place of $A_\delta$, and the test-set values of the measures in place of
-$L_M$. So Results 1.1 to 1.5 hold on a test set as they hold for one distribution: over all positive forecasts, the
-bias-first workflow is the test-set measure regularised towards $\bar y$, equal to the dead-zone penalised test-set measure
-for a large enough weight, and, for RMSE, MAE and MAPE (whose test-set values are convex, for MAPE by
-entrylib:2026.000023@v2#C10), to the L1 penalised one.
+The test set is a distribution too: its actuals $y_1, \dots, y_n$, each with weight $1/n$, with mean $\bar y > 0$ and, for
+MAPE, every $y_t \ne 0$. The bias-first workflow on it is the constrained form of Result 1.1 with $\bar y$ in place of
+$\mu$, the interval $I = [\bar y(1-\delta), \bar y(1+\delta)]$ in place of $A_\delta$, and the test-set values of the
+measures in place of $L_M$. So Results 1.1 to 1.5 hold on a test set as they hold for one distribution. Over all positive
+forecasts, the bias-first workflow is the test-set measure regularised towards $\bar y$; it has the same minimisers as the
+dead-zone penalised test-set measure for a large enough weight; and for RMSE, MAE and MAPE (whose test-set values are
+convex, for MAPE by entrylib:2026.000023@v2#C10) every constrained target minimises the L1 penalised test-set measure at
+the multiplier weight. That weight generally has other minimisers too: test-set MAE and MAPE are piecewise linear, so at
+the weight that makes a boundary target a minimiser the penalised measure is flat on the whole linear piece, which
+extends outside $I$ (check 4, `check-4/testset.py`: on a test set of 200 actuals, $I = [88.82, 108.56]$ and the L1
+penalised MAPE is minimised on $[88.52, 88.84]$).
 
-In practice the candidates are a grid. Take a test set with $\bar y > 0$; for MAPE, every $y_t \ne 0$. The candidates are
-a grid of constant forecasts with spacing $h > 0$, and $I$ contains at least one grid point. Let $\hat L$ be the test-set
+In practice the candidates are a grid. The candidates are a grid of constant forecasts with spacing $h > 0$, and $I$ contains at least one grid point. Let $\hat L$ be the test-set
 value of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$, and let $\mathcal X$ be the set of
 minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there, otherwise the end of $I$ nearest to
 them.
@@ -457,7 +478,8 @@ form minimises, the direction of the bias by kind of actuals, forecast paths and
   of $\bar y$ (Result 1.10).
 
 The bias tolerance thus regularises every other measure towards the forecast RMSE would choose. Result 1.7 is the price of
-not doing so fully: the other measures' constrained targets cost $(\delta\mu)^2$ in expected squared error.
+not doing so fully: a constrained target $f^*$ costs $(f^* - \mu)^2 \le (\delta\mu)^2$ in expected squared error, and
+$(\delta\mu)^2$ when the tolerance is used in full.
 
 ### Result 2.2 (MAE: the regularised MAE is a pinball loss)
 
@@ -470,17 +492,22 @@ not doing so fully: the other measures' constrained targets cost $(\delta\mu)^2$
 
   with $q_\pm = (1 \pm \lambda/\mu)/2$ and $\rho_q(u) = u\,(q - \mathbf 1\{u < 0\})$ the pinball loss. This uses the
   identity $|u| - \kappa u = 2\rho_{(1-\kappa)/2}(u)$ for $|\kappa| \le 1$: $|u| - \kappa u$ is $(1-\kappa)u$ for $u \ge 0$
-  and $-(1+\kappa)u$ for $u < 0$. So MAE regularised towards the mean is the pinball loss, at a level that moves from
-  $1/2$ towards $F(\mu)$ as the weight grows. By Result 1.2 the constrained form selects the same forecasts.
+  and $-(1+\kappa)u$ for $u < 0$. So MAE regularised towards the mean is a pinball loss on each side of $\mu$: at level
+  $q_+$ below $\mu$ and $q_-$ above it. For a continuous $F$ with $F(\mu) > 1/2$, its minimiser is the quantile at level
+  $\min\{q_+, F(\mu)\}$, which moves from $1/2$ to $F(\mu)$ as the weight grows to $\mu(2F(\mu) - 1)$; then it stays at
+  $\mu$. The constrained form and this penalised form correspond in the sense of Result 1.2.
   For a continuous $F$ with median $m < \mu(1-\delta)$, the constrained target $\mu(1-\delta)$ is the quantile at level
   $F(\mu(1-\delta))$, between $1/2$ and $F(\mu)$: under the bias tolerance, MAE selects the minimiser of the expected
-  pinball loss at that level. (A weight above $\mu$ is never needed: $|L_{\mathrm{MAE}}^{\prime}| \le 1$, so the weight
-  $\mu|L_{\mathrm{MAE}}^{\prime}(\mu)|$ of Result 1.2 is at most $\mu$.) $\square$
+  pinball loss at that level; the multiplier weight gives the same level, $q_+ = F(\mu(1-\delta))$. (A weight above $\mu$ is
+  never needed: the one-sided derivatives of $L_{\mathrm{MAE}}$ lie in $[-1, 1]$, so the multiplier weight, which for
+  $\delta > 0$ is $\mu|L_{\mathrm{MAE}}^{\prime}(f^*)|$ or lies between $\mu$ times the one-sided derivatives at an atom,
+  and for $\delta = 0$ is $\mu|L_{\mathrm{MAE}}^{\prime}(\mu)|$, is at most $\mu$.) $\square$
 - **By actuals** (directions from Result 1.6 and Result 1.1 (4)):
   - *Right-skewed* (lognormal, gamma, inverse Gaussian). By Lemma B the median lies below $\mu$. The density is positive on
     $(0,\infty)$, so $L_{\mathrm{MAE}}$ is strictly increasing above the median, and $f^*_{\mathrm{MAE}}(\delta) = \mu(1-\delta)$
     for every $\delta \le 1 - \text{median}/\mu$. For lognormal actuals the median is $\mu(1+c^2)^{-1/2}$, so the
-    tolerance used in full, $1 - (1+c^2)^{-1/2}$, grows with $c$ (entrylib:2026.000023@v2#C4).
+    tolerance used in full, $1 - (1+c^2)^{-1/2}$, grows with $c$ (entrylib:2026.000023@v2#C4). For the gamma and the
+    inverse Gaussian the growth with $c$ is not shown here.
   - *Symmetric* ($y = \mu + U$, $U$ symmetric about 0 and continuous, negative actuals included: normal, Laplace, uniform,
     logistic). If $\mu$ is the only median, $F(\mu - \varepsilon) < 1/2 < F(\mu+\varepsilon)$ for every $\varepsilon > 0$,
     then $\mu$ is the only minimiser of $L_{\mathrm{MAE}}$, and $f^*_{\mathrm{MAE}}(\delta) = \mu$ for every $\delta$: the
@@ -511,8 +538,10 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
   $\mathrm E[1/|y|] = \infty$, every positive forecast has infinite expected MAPE, and only test sets decide (below).
 - **Penalised form, relative bias.** By Result 1.2 the constrained form selects the same forecasts as
   $L_{\mathrm{MAPE}} + \lambda R$. Where $\mathrm P(y = f) = 0$ and $f \ne \mu$, its derivative is
-  $\mathrm E[1/|y|](2G(f) - 1) \pm \lambda/\mu$, so its minimiser satisfies
-  $G(f) = \tfrac12\big(1 \mp \lambda/(\mu\,\mathrm E[1/|y|])\big)$: a quantile of the actuals weighted by $1/|y|$. The penalty
+  $\mathrm E[1/|y|](2G(f) - 1) \pm \lambda/\mu$ (upper sign for $f > \mu$). So a minimiser $f$ that is positive, differs
+  from $\mu$ and has $\mathrm P(y = f) = 0$ satisfies $G(f) = \tfrac12\big(1 \mp \lambda/(\mu\,\mathrm E[1/|y|])\big)$: a
+  quantile of the actuals weighted by $1/|y|$. For $\lambda \ge \mu|L_{\mathrm{MAPE}}^{\prime}(\mu)|$ the minimiser is
+  $\mu$ itself (Result 1.2). The penalty
   is not weighted by $1/|y|$ as the measure is, so the regularised MAPE is not itself a pinball loss.
 - **Penalised form, percentage bias.** For positive actuals with $\mathrm E[1/y] < \infty$ and $G$ continuous at the
   forecasts considered:
@@ -524,7 +553,8 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     $\lambda R_{\%}(f) = -\lambda\,\mathrm E[u/y]$,
     so $L_{\mathrm{MAPE}}(f) + \lambda R_{\%}(f) = \mathrm E[(|u| - \lambda u)/y] = 2\,\mathrm E[\rho_{(1-\lambda)/2}(u)/y]$,
     by the identity of Result 2.2 divided by $y > 0$; the other side gives level $(1+\lambda)/2$. MAPE regularised by the
-    percentage bias is exactly the percentage pinball loss.
+    percentage bias is exactly a percentage pinball loss on each side of the harmonic mean, at the two levels
+    $(1 \mp \lambda)/2$.
   - It regularises towards the harmonic mean $1/\mathrm E[1/y]$, where the percentage bias is zero. That lies below $\mu$
     for every positive $y$ that is not constant, by Jensen's inequality: a forecast with zero percentage bias is biased
     downwards. Lognormal: $\mathrm E[1/y] = (1+c^2)/\mu$, so the harmonic mean is $\mu/(1+c^2)$. Inverse Gaussian:
@@ -537,7 +567,7 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - m_{\mathrm{MAPE}}/\mu$. Lognormal:
     $m_{\mathrm{MAPE}} = \mu(1+c^2)^{-3/2}$, so the tolerance used in full grows with $c$. Gamma with $c < 1$:
     $m_{\mathrm{MAPE}} = \mu c^2 q_{1/2}(1/c^2 - 1)$, with $q_{1/2}(a)$ the median of the gamma with shape $a$ and scale 1
-    (entrylib:2026.000023@v2#C4). For the gamma with $c \ge 1$, $\mathrm E[1/y] = \infty$: the target is 0
+    (entrylib:2026.000023@v2#C4); for the gamma and the inverse Gaussian the growth with $c$ is not shown here. For the gamma with $c \ge 1$, $\mathrm E[1/y] = \infty$: the target is 0
     (entrylib:2026.000023@v2#C3), and on long test sets MAPE uses the whole tolerance downwards (below).
   - *Uniform* with $c < 1/\sqrt3$: the target is unique and equals $\mu\sqrt{1-3c^2}$, below $\mu$
     (entrylib:2026.000023@v2#C11), so $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - \sqrt{1-3c^2}$.
@@ -681,7 +711,7 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 
 | result | hypotheses |
 |---|---|
-| 1.1 | H30 (first part), H36 (second part) |
+| 1.1 | H30 (items (4) and (5)), H39 (the opening paragraph and items (1), (2) and (4); it corrects H36) |
 | 1.2, 1.3 | H38 (which corrects H25) |
 | 1.4 | H37 |
 | 1.5 | H18 |
@@ -690,8 +720,8 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 | 1.8 | H31 |
 | 1.9 | H32 |
 | 1.10 | H28 |
-| 2.2 | H3, H9, H22 |
-| 2.3 | H4, H8, H27, H34 |
+| 2.2 | H3, H9, H22, H31 (MAE paths) |
+| 2.3 | H4, H8, H27, H31 (MAPE paths), H34 |
 | 2.4 | H5, H7, H10 |
 | 2.5 | H11, H29 |
 
