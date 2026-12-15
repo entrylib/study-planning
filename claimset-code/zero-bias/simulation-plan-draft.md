@@ -196,7 +196,7 @@ Each has the same basis as S1 to S4.
 **Data part B reuses.** A deterministic computation run again is the same data as the run that suggested the
 hypothesis, whatever the seed (lab record, *New data*). Q1 computed the sign of the derivative at the mean, which is what
 S5 uses to place the target at an end, for gamma and inverse Gaussian at CVs 0.5 and 1, lognormal at CV 1 (checks 1 and
-2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Proposed: those 7 settings are left out of S5's decision
+2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Proposed: those 8 settings are left out of S5's decision
 and reported as exploratory, and the claim says so. Every other comparison of part B (the weights of the penalties,
 $\bar\lambda$, the quantile levels, the msMAPE gap) was computed in Q1 only on the exploration settings and on lognormal
 at CV 0.5, which section 3 no longer contains, so it is new data. S9 runs on every setting with nonnegative actuals and
