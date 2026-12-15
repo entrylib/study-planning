@@ -1,0 +1,119 @@
+RMSE
+  Weibull shape 1.5                delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=1                     delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=1                     delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal mixture 60/140            delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal mixture 60/140            delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+MAE
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   lower        -0.1000  approx. share at n=1000 0.973, n=10000 1.000
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  inside       +0.0000  approx. share at n=1000 0.852, n=10000 1.000
+  logistic c=0.3                   delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=1                     delta 0.01  inside       -0.0000  approx. share at n=1000 0.336, n=10000 0.830
+  logistic c=1                     delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal mixture 60/140            delta 0.01  inside       -0.0000  approx. share at n=1000 0.001, n=10000 0.002
+  normal mixture 60/140            delta 0.1   inside       -0.0000  approx. share at n=1000 0.035, n=10000 0.109
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   inside       +0.0714  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+MAPE
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  none         
+  logistic c=0.3                   delta 0.1   none         
+  logistic c=1                     delta 0.01  none         
+  logistic c=1                     delta 0.1   none         
+  normal mixture 60/140            delta 0.01  none         
+  normal mixture 60/140            delta 0.1   none         
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  undefined    
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   undefined    
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  undefined    
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   undefined    
+  Poisson(4)                       delta 0.01  undefined    
+  Poisson(4)                       delta 0.1   undefined    
+sMAPE
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   inside       -0.0846  approx. share at n=1000 0.759, n=10000 0.987
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  inside       +0.0051  approx. share at n=1000 0.722, n=10000 0.981
+  logistic c=0.3                   delta 0.1   inside       +0.0051  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=1                     delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=1                     delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  normal mixture 60/140            delta 0.01  upper        +0.0100  approx. share at n=1000 0.766, n=10000 0.989
+  normal mixture 60/140            delta 0.1   upper        +0.1000  approx. share at n=1000 0.892, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+msMAPE (nu = 0.1)
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   inside       -0.0846  approx. share at n=1000 0.759, n=10000 0.987
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  not computed 
+  logistic c=0.3                   delta 0.1   not computed 
+  logistic c=1                     delta 0.01  not computed 
+  logistic c=1                     delta 0.1   not computed 
+  normal mixture 60/140            delta 0.01  not computed 
+  normal mixture 60/140            delta 0.1   not computed 
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   upper        +0.1000  approx. share at n=1000 0.998, n=10000 1.000
+  Poisson(4)                       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+msMAPE (nu = 0.5)
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   inside       -0.0846  approx. share at n=1000 0.759, n=10000 0.987
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  not computed 
+  logistic c=0.3                   delta 0.1   not computed 
+  logistic c=1                     delta 0.01  not computed 
+  logistic c=1                     delta 0.1   not computed 
+  normal mixture 60/140            delta 0.01  not computed 
+  normal mixture 60/140            delta 0.1   not computed 
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   upper        +0.1000  approx. share at n=1000 0.786, n=10000 0.994
+  Poisson(4)                       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+msMAPE (nu = 1)
+  Weibull shape 1.5                delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Weibull shape 1.5                delta 0.1   inside       -0.0846  approx. share at n=1000 0.759, n=10000 0.987
+  log-logistic shape 3             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  log-logistic shape 3             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  logistic c=0.3                   delta 0.01  not computed 
+  logistic c=0.3                   delta 0.1   not computed 
+  logistic c=1                     delta 0.01  not computed 
+  logistic c=1                     delta 0.1   not computed 
+  normal mixture 60/140            delta 0.01  not computed 
+  normal mixture 60/140            delta 0.1   not computed 
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.3) x (1+Poisson(3))  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  Bernoulli(0.7) x (1+Poisson(3))  delta 0.1   inside       +0.0714  approx. share at n=1000 0.715, n=10000 0.964
+  Poisson(4)                       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Poisson(4)                       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
