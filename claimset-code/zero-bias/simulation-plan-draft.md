@@ -159,14 +159,14 @@ For each setting, $\delta$, $n$ and measure:
 All of these are estimands of an estimation plan, reported as tables (aims 2 to 4).
 
 The hypotheses S1 to S4 are decided at $n = 10000$, on the settings the file places at an end or inside, by a fixed
-rule. **[S]** The rule and its thresholds. Proposal (deterministic, on the Monte Carlo estimates):
+rule. *Agreed by the supervisor ("Fixed thresholds")*: deterministic, on the Monte Carlo estimates:
 - **supported:** in every such setting, the share at the predicted position is at least 0.9;
 - **not supported:** in some such setting, the share at the opposite end is at least 0.5;
 - otherwise **inconclusive**.
 
-The 0.9 threshold is not from the literature; it is a choice of what "rises towards 1" must reach at $n = 10000$. The
-alternative is a frequentist rule on each share (a one-sided test that it exceeds 0.5, Holm-corrected across settings),
-with the significance level yours to choose (study-planning `inference/analysis#significance-level`, `#multiple-tests`).
+The 0.9 threshold is not from the literature; it is a choice of what "rises towards 1" must reach at $n = 10000$. No
+significance test is used, so no significance level or multiple-test correction is needed. Each share is reported with
+its Monte Carlo standard error (at most 0.0095 near 0.9), so a reader can see which settings sit close to a threshold.
 
 Two cases are excluded from the decision, and the plan declares them as exclusions:
 - **Near-ties:** settings where the setting's value lies within $h$ of an end of the admissible interval. There the
@@ -257,8 +257,7 @@ the settings' values.
 4. ~~$R = 1000$, and the msMAPE rule (section 4).~~ Agreed.
 5. ~~The basis of the hypotheses (section 6).~~ Agreed: `--basis exploration`, prompted by the Q1 hypotheses, with
    `--new-data`.
-6. The decision rule for S1 to S4: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level
-   (section 7).
+6. ~~The decision rule for S1 to S4 (section 7).~~ Agreed: the fixed thresholds 0.9 and 0.5.
 7. Part B: the tolerance $\tau$, 100 draws per setting and $n$, and the figures' settings and $n = 100$ (section 9).
 8. ~~The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).~~ Agreed and recorded (NT26).
 
