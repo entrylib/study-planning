@@ -109,7 +109,7 @@ For each family, what proofs.md predicts at small $\delta$, and the file checks 
 
 ## 6. Hypotheses (Q2)
 
-**[S]** The basis. Two truthful options (lab record rule L40; the tool writes the hypothesis's origin from it):
+*Agreed by the supervisor: the first option, `--basis exploration`.* The two truthful options (lab record rule L40; the tool writes the hypothesis's origin from it):
 
 - **Proposed: `--basis exploration`**, `--prompted-by` the Q1 hypotheses each one restates (for S1: H3, H9, H22;
   S2: H4, H8, H34; S3: H5, H7, H10; S4: H11, H29; S5 to S9: the Q1 hypotheses of the results named), with `--new-data`
@@ -196,8 +196,8 @@ Each has the same basis as S1 to S4.
 **Data part B reuses.** A deterministic computation run again is the same data as the run that suggested the
 hypothesis, whatever the seed (lab record, *New data*). Q1 computed the sign of the derivative at the mean, which is what
 S5 uses to place the target at an end, for gamma and inverse Gaussian at CVs 0.5 and 1, lognormal at CV 1 (checks 1 and
-2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Proposed: those 8 settings are left out of S5's decision
-and reported as exploratory, and the claim says so. Every other comparison of part B (the weights of the penalties,
+2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Those 8 settings are left out of S5's decision and reported
+as exploratory, and the claim says so (*agreed by the supervisor*). Every other comparison of part B (the weights of the penalties,
 $\bar\lambda$, the quantile levels, the msMAPE gap) was computed in Q1 only on the exploration settings and on lognormal
 at CV 0.5, which section 3 no longer contains, so it is new data. S9 runs on every setting with nonnegative actuals and
 $\mathrm P(y < \nu) > 0$, for $\nu \in \{0.1, 0.5, 1\}$, and on the intermittent settings with $p = 1$ for (a): the
@@ -260,7 +260,8 @@ Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
 3. ~~The test-set lengths $n$ and the tolerances $\delta$ (section 4).~~ Agreed: $n \in \{6, 12, 100, 1000, 10000\}$,
    all-zero test sets skipped.
 4. ~~$R = 1000$, and the msMAPE rule (section 4).~~ Agreed.
-5. The basis of the hypotheses (section 6).
+5. ~~The basis of the hypotheses (section 6).~~ Agreed: `--basis exploration`, prompted by the Q1 hypotheses, with
+   `--new-data`; the 8 settings Q1 computed are left out of S5's decision.
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
 7. Part B: the tolerance $\tau$, population only or also one test set, the representative settings for the figures,
    and the msMAPE demonstrations S9 and figures 7 to 9
