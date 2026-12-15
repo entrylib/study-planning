@@ -78,7 +78,9 @@ is not always small: on widely spread gamma actuals it can reach half the range 
 **Statement.** For actuals $y \ge 0$, a constant $\nu > 0$ and every forecast $f \ge 0$,
 $$\big|\mathrm E[s_\nu(y,f)] - \mathrm E[s(y,f)]\big| \le P(y < \nu).$$
 The bound is on the expected terms, not on the forecasts that minimise them; those coincide when every actual is at
-least $\nu$ (C20 (a)).
+least $\nu$ (C20 (a)). It is not always small: for actuals with mean 100 and $\nu = 1$, $P(y < 1)$ is 0.0100, 0.102,
+0.247 and 0.496 for gamma actuals with coefficient of variation 1, 1.5, 2 and 3, while it is 0.0114 for lognormal and
+0.00096 for inverse Gaussian actuals with coefficient of variation 3 (the table below).
 
 **Proof.**
 
@@ -88,7 +90,7 @@ least $\nu$ (C20 (a)).
    $|\mathrm E[s_\nu(y,f)] - \mathrm E[s(y,f)]| \le \mathrm E|s_\nu(y,f) - s(y,f)| \le P(y < \nu)$. Both expectations
    are finite, as the terms are bounded.
 
-**How large the bound gets.** For actuals with mean 100 and $\nu = 1$, $P(y < 1)$ (gamma with shape $1/c^2$; lognormal
+**How large the bound gets.** The numbers of the statement are read off this table. For actuals with mean 100 and $\nu = 1$, $P(y < 1)$ (gamma with shape $1/c^2$; lognormal
 with $\sigma^2 = \ln(1 + c^2)$; inverse Gaussian with shape $100/c^2$; $c$ the coefficient of variation):
 
 | actuals | $c = 0.5$ | 1 | 1.5 | 2 | 3 |
