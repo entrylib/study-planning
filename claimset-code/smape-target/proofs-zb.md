@@ -48,8 +48,8 @@ $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
    At $y = g$, $a(g,g) = 2g/(2g)^2 = 1/(2g)$; $a_\nu(g,g) = 1/(2g)$ when $g \ge \nu$ and $(\nu + g)/(g + \nu)^2 = 1/(g + \nu)$
    when $g < \nu$.
 3. *A bound uniform in $g \ge f_0$.* $(y + g)^2 \ge 4yg$ gives $2w(y,g) \le 1/(2g) \le 1/(2f_0)$ (H5 step 2); and for
-   $0 \le y < \nu$, $(\nu + y)/(g + \nu)^2 \le 2\nu/\nu^2 = 2/\nu$. So $|a(y,g)| \le K$ and $|a_\nu(y,g)| \le K$ with
-   $K = \max\{1/(2f_0), 2/\nu\}$, for every $y$. Each term is continuous in $g$ and piecewise differentiable with at most one
+   $0 \le y < \nu$, $(\nu + y)/(g + \nu)^2 < 2\nu/(g + \nu)^2 \le 1/(2g)$, as $(g + \nu)^2 \ge 4g\nu$. So
+   $|a(y,g)| \le K$ and $|a_\nu(y,g)| \le K$ with $K = 1/(2f_0)$, for every $y$. Each term is continuous in $g$ and piecewise differentiable with at most one
    break, at $g = y$, so by the mean value theorem on each side of $y$ every one-sided difference quotient
    $\big(s(y, g + h) - s(y, g)\big)/h$, with $g, g + h \ge f_0$, is bounded by $K$ in absolute value; the same for $s_\nu$.
 4. *(a).* As $h \downarrow 0$, the difference quotient at $f$ tends, for every $y$, to the term's right derivative,
@@ -61,7 +61,8 @@ $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
    $P(y = f) = 0$, and otherwise the right derivative is the larger: an upward kink.
 6. *(c).* Let $P(y = f) = 0$ and $g \to f$, with $g \ge f_0$. For every $y \ne f$, $a(y,g) \to a(y,f)$ by continuity of
    $w$ and of $(\nu + y)/(g + \nu)^2$ in $g$, and $\operatorname{sgn}^\pm_g(y) = \operatorname{sgn}_f(y)$ once $g$ is close
-   enough to $f$. So $a(y,g)\operatorname{sgn}^\pm_g(y) \to a(y,f)\operatorname{sgn}_f(y)$ almost surely, bounded by $K$;
+   enough to $f$. So $a(y,g)\operatorname{sgn}^\pm_g(y) \to a(y,f)\operatorname{sgn}_f(y)$ almost surely, bounded by $K$, and
+   the same with $a_\nu$;
    by dominated convergence both one-sided derivatives at $g$ tend to the derivative at $f$. Continuity: each term is
    continuous in $g > 0$ and lies in $[0, 1]$ (H4 for $s$, C20 (c) for $s_\nu$), so $L$ and $L_\nu$ are continuous on
    $(0, \infty)$ by dominated convergence.
@@ -73,10 +74,14 @@ $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
 8. *(d), at $f = 0$.* $s(y, 0) = 1$ for $y \ne 0$ and $s(0, 0) = 0$ (H1), so $L(0) = 1 - P(y = 0)$. As $f \downarrow 0$,
    $s(y, f) \to 1$ for every $y \ne 0$ (for $y > 0$, $|y - f|/(y + f) \to 1$; for $y < 0$ the term is 1, H56) and
    $s(0, f) = 1$ for $f > 0$; the terms lie in $[0, 1]$, so $L(f) \to 1$ by dominated convergence. So $L$ jumps down by
-   $P(y = 0)$ at $f = 0$. By step 7 the best positive forecast does not depend on the zeros. For actuals $y \ge 0$ no
-   negative forecast does better than 0 (a negative forecast scores 1 on every actual, C7), so the target is that
-   forecast or 0, whichever scores lower: 0 once the zeros are frequent enough, the condition of C7. With negative
-   actuals the target can be negative (C11), so this last sentence is for $y \ge 0$.
+   $P(y = 0)$ at $f = 0$. Now let $y \ge 0$ and $p_0 = P(y = 0)$. If $p_0 = 1$ the target is 0. Otherwise let
+   $M(f) = \mathrm E[s(y,f) \mid y > 0]$: it is continuous on $(0, \infty)$ (part (c)), below 1 there, and tends to 1
+   as $f \downarrow 0$ and as $f \to \infty$ (dominated convergence), so it attains its least value $s_+ < 1$, at one
+   or more best positive forecasts, which by step 7 do not depend on the zeros. A negative forecast scores 1 on every
+   actual $y \ge 0$ (C7), so $L = 1$ there, above $L(0)$. So the target is a best positive forecast, with score
+   $p_0 + (1 - p_0)s_+$, or 0, with score $1 - p_0$: 0 when $p_0 > (1 - s_+)/(2 - s_+)$, a best positive forecast when
+   $p_0 < (1 - s_+)/(2 - s_+)$, and both at equality, the condition of C7. With negative actuals the target can be
+   negative (C11), so this last part is for $y \ge 0$.
 
 So expected sMAPE and msMAPE have one-sided derivatives at every positive forecast, given by the weighted signs; they
 differ only by an upward kink at each positive atom of the actuals, and are continuous on the positive forecasts. Zero actuals
