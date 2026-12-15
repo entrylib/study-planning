@@ -113,7 +113,7 @@ def kinks(out, rows):
     ax2.legend(fontsize=9, frameon=False, loc="lower right")
     ax2.set_title("Derivatives: left (open) and right (filled) differ only at atoms", fontsize=10, loc="left")
     style(ax2)
-    fig.suptitle("H57. Zero-inflated counts (30% zeros, otherwise 1 + NB(2, 0.4)): one-sided derivatives with an "
+    fig.suptitle("Zero-inflated counts (30% zeros, otherwise 1 + NB(2, 0.4)): one-sided derivatives with an "
                  "upward jump at each positive atom", fontsize=10.5, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "figures", "kinks.png"), dpi=160); plt.close(fig)
 
@@ -144,15 +144,15 @@ def zero_pull(out, rows):
     sp = L(ys, ps, argmin_pos(ys, ps))
     th = (1 - sp) / (2 - sp)
     ax.axvline(th, color=BLUE, ls=":", lw=1.2)
-    ax.annotate(f"sMAPE: (1 − s₊)/(2 − s₊) = {th:.3f} (C7).\nThe jump of expected sMAPE at f = 0,\n"
+    ax.annotate(f"sMAPE: (1 − s₊)/(2 − s₊) = {th:.3f}.\nThe jump of expected sMAPE at f = 0,\n"
                 "not its slope, moves the target", (th, 1.5), (0.03, 1.1), fontsize=8.5, color=BLUE,
                 arrowprops=dict(arrowstyle="->", color=BLUE))
     ax.set_xlabel("share of zero actuals P(y = 0)"); ax.set_ylabel("target (minimiser over f ≥ 0)")
     ax.legend(fontsize=9, frameon=False, loc="upper right", bbox_to_anchor=(1, 0.9)); style(ax)
     ax.text(0.99, 0.1, "nonzero actuals: 1 + NB(2, 0.4)", transform=ax.transAxes, ha="right", fontsize=8.5,
             color=MUTED)
-    fig.suptitle("H57 (d). On f > 0, zero actuals leave the slope of expected sMAPE unchanged (they add a constant, "
-                 "C27)\nand add P(y = 0)ν/(f + ν)² to that of msMAPE; sMAPE's target moves only by its jump at f = 0",
+    fig.suptitle("On f > 0, zero actuals leave the slope of expected sMAPE unchanged (they add a constant)\n"
+                 "and add P(y = 0)ν/(f + ν)² to that of msMAPE; sMAPE's target moves only by its jump at f = 0",
                  fontsize=10, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "figures", "zero_pull.png"), dpi=160); plt.close(fig)
 
@@ -210,7 +210,7 @@ def gap(out, rows):
     ax2.set_xlabel("coefficient of variation"); ax2.set_ylabel("P(y < 1), actuals with mean 100")
     ax2.legend(fontsize=9, frameon=False, loc="lower right")
     ax2.set_title("How large the bound gets: dots are the table's values", fontsize=10, loc="left"); style(ax2)
-    fig.suptitle("H58. msMAPE and sMAPE differ in expectation by at most P(y < ν), which is not always small",
+    fig.suptitle("msMAPE and sMAPE differ in expectation by at most P(y < ν), which is not always small",
                  fontsize=10.5, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "figures", "msmape_gap.png"), dpi=160); plt.close(fig)
 
