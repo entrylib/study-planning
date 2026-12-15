@@ -1,0 +1,44 @@
+MAPE, lognormal, mu = 100, c = 0.5; E[1/y] = 0.0125 ; median of G = 71.554 ; G(mu) = 0.7607
+ under the bias tolerance: constrained target, its level G(f*) among the actuals weighted by 1/y, and the
+ multiplier kappa = mu E[1/y] |2 G(f*) - 1|, so that G(f*) = 1/2(1 + kappa/(mu E[1/y])) at the lower end
+  delta 0.05: f* = 95.00, G(f*) = 0.7257, kappa = 0.5644
+  delta 0.1: f* = 90.00, G(f*) = 0.6863, kappa = 0.4659
+  delta 0.2: f* = 80.00, G(f*) = 0.5934, kappa = 0.2334
+  delta 0.3: f* = 71.55, G(f*) = 0.5000, kappa = 0.0000
+  delta 0.4: f* = 71.55, G(f*) = 0.5000, kappa = 0.0000
+ L1 penalty: selected forecast against the G-quantile at level min(q+, G(mu)), q+ = 1/2(1 + lambda/(mu E[1/y]))
+  lambda 0.0: selected 71.55, predicted 71.55 (level 0.5000)
+  lambda 0.2: selected 78.71, predicted 78.71 (level 0.5800)
+  lambda 0.4659: selected 90.00, predicted 90.00 (level 0.6864)
+  lambda 0.6: selected 96.97, predicted 96.97 (level 0.7400)
+  lambda 0.65: selected 99.89, predicted 99.89 (level 0.7600)
+  lambda 1.0: selected 100.00, predicted 100.00 (level 0.7607)
+ squared penalty: selected forecast against the solution of G(f) = 1/2(1 + 2 lambda (mu - f)/(mu^2 E[1/y]))
+  lambda 0.5: selected 79.07, predicted 79.07, level 0.5837
+  lambda 2.3294: selected 90.00, predicted 90.00, level 0.6864
+  lambda 10.0: selected 97.00, predicted 97.00, level 0.7402
+  lambda 100.0: selected 99.68, predicted 99.68, level 0.7586
+ dead-zone penalty, delta = 0.4 (the median of G lies inside the band): selected forecast
+  lambda 0.0: selected 71.55 (median of G 71.55)
+  lambda 1.0: selected 71.55 (median of G 71.55)
+  lambda 10.0: selected 71.55 (median of G 71.55)
+
+sMAPE, mixture, mu = 5.05
+ no tolerance: target 1.028, its level Q_f(f) = 0.5000 (the weighted median: 1/2)
+ under the bias tolerance: constrained target, its level, and the multiplier kappa = mu a(f)|1 - 2Q|
+  delta 0.05: f* = 5.301, Q_f*(f*) = 0.4187, kappa = 0.0543
+  delta 0.1: f* = 5.555, Q_f*(f*) = 0.4075, kappa = 0.0586
+  delta 0.3: f* = 6.563, Q_f*(f*) = 0.3695, kappa = 0.0686
+ L1 penalty: selected forecast, its level, and the predicted level 1/2(1 -/+ lambda/(mu a(f)))
+  lambda 0.03: selected 1.030, level 0.5087, predicted 0.5087
+  lambda 0.0586: selected 1.032, level 0.5171, predicted 0.5171
+  lambda 0.1: selected 1.035, level 0.5292, predicted 0.5292
+  lambda 0.16: selected 1.040, level 0.5469, predicted 0.5469
+  lambda 0.18: selected the mean 5.050 (a kink of the penalty: no level condition)
+ squared penalty: selected forecast, its level, and the predicted level 1/2(1 - 2 lambda (f - mu)/(mu^2 a(f)))
+  lambda 0.1: selected 1.040, level 0.5465, predicted 0.5465
+  lambda 0.2932: selected 5.555, level 0.4075, predicted 0.4075
+  lambda 0.5: selected 5.327, level 0.4175, predicted 0.4175
+  lambda 1.5: selected 5.136, level 0.4263, predicted 0.4263
+ a point that meets the condition without being selected: at lambda = 0.0586 (L1),
+  f = 5.555 has level 0.4075, predicted 0.4076, penalised value 0.5163; the selected forecast 1.032 has penalised value 0.4273
