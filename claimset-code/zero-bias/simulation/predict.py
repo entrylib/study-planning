@@ -28,7 +28,7 @@ from scipy import stats
 from scipy.optimize import minimize_scalar
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DELTAS, MEASURES, NS, get_settings, nu_of, term  # noqa: E402
+from common import DELTAS, MEASURES, NS, get_settings, nu_of, term, weight  # noqa: E402
 
 GRID_T = np.linspace(-0.1, 0.1, 201)
 
@@ -67,6 +67,8 @@ def approx_shares(setting, measure, delta, ns):
     an average over the actuals; to first order its value is L'(e) + mean of [psi(y, e) - L'(e) + L''(e) k (y - mu)],
     with e the end of A and k = 1 - delta or 1 + delta, so its sign is that of a normal variable.
     """
+    if setting.discrete:
+        return approx_shares_discrete(setting, measure, delta, ns)
     mu = setting.mean
     eps = 1e-9 * mu
     out = {}
@@ -86,6 +88,57 @@ def approx_shares(setting, measure, delta, ns):
         up = _phi(-out["upper"][0], out["upper"][1], n)
         shares[n] = {"lower": lo, "upper": up, "inside": max(0.0, 1.0 - lo - up)}
     return shares
+
+
+def _deriv_discrete(setting, measure, g, side):
+    """One-sided derivative of the expected measure at each g (Lemma A), and the per-atom terms at g[0]."""
+    v, p = setting.values, setting.probs
+    G = np.atleast_1d(g)[:, None]
+    V = v[None, :]
+    sg = ((V <= G).astype(float) - (V > G)) if side > 0 else ((V < G).astype(float) - (V >= G))
+    if measure == "RMSE":
+        terms = 2.0 * (G - V)
+    else:
+        terms = np.broadcast_to(weight(measure, V, G), sg.shape) * sg
+    return terms @ p, terms[0]
+
+
+def approx_shares_discrete(setting, measure, delta, ns):
+    """As approx_shares, for a discrete setting, where the ends of the interval of a draw can cross an atom and the
+    derivative jumps there. Given the mean x of a draw, the derivative of the measure on its actuals at x(1 - delta) is
+    taken as normal, with mean L'(x(1 - delta)) + beta (x - mu) and variance (Var psi - cov(psi, y)^2 / Var y)/n, from the
+    regression of psi(y, e) on y at the end e of A; x is normal with mean mu and variance Var y / n, and the share is
+    averaged over x on a grid of 2001 points within 6 standard deviations."""
+    v, p = setting.values, setting.probs
+    mu = setting.mean
+    var_y = float(((v - mu) ** 2) @ p)
+    out = {}
+    for n in ns:
+        sdx = math.sqrt(var_y / n)
+        z = np.linspace(-6, 6, 2001)
+        wz = stats.norm.pdf(z)
+        wz /= wz.sum()
+        x = mu + z * sdx
+        res = {}
+        for side, k, sgn in (("lower", 1 - delta, +1), ("upper", 1 + delta, -1)):
+            e = mu * k
+            # right derivative at the lower end, left derivative at the upper end (from inside the interval)
+            dvals, psi = _deriv_discrete(setting, measure, np.concatenate([[e], x * k]), side=sgn)
+            d_e, d_x = dvals[0], dvals[1:]
+            m_psi = float(psi @ p)
+            cov = float(((psi - m_psi) * (v - mu)) @ p)
+            beta = cov / var_y
+            var_c = max(float(((psi - m_psi) ** 2) @ p) - cov * cov / var_y, 0.0)
+            mean = d_x + beta * (x - mu)
+            sd = math.sqrt(var_c / n)
+            if sd == 0:
+                pr = np.where(sgn * mean > 0, 1.0, np.where(mean == 0, 0.5, 0.0))
+            else:
+                pr = stats.norm.cdf(sgn * mean / sd)
+            res[side] = float(pr @ wz)
+        res["inside"] = max(0.0, 1.0 - res["lower"] - res["upper"])
+        out[n] = res
+    return out
 
 
 def atom_distance(setting, delta, ns):
