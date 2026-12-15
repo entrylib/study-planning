@@ -10,7 +10,8 @@ constant $\nu > 0$ (C20, proved in the second proof of proof-suilin.md).
 
 *What it shows:* the derivative of expected sMAPE of H5 holds from each side at every positive forecast, also where the
 actuals have an atom at the forecast, as counts do, and for msMAPE too. An atom at the forecast puts an upward kink in the
-expected score; zero actuals put none, but under msMAPE they pull a positive forecast down.
+expected score; zero actuals put none. On positive forecasts zero actuals leave the slope of expected sMAPE unchanged
+and add to that of msMAPE; they move sMAPE's target only through the jump of expected sMAPE at the zero forecast.
 
 **Statement.** Let $f > 0$. For sMAPE let the actual $y$ be real; for msMAPE let $y \ge 0$ and $\nu > 0$. Write
 $$\operatorname{sgn}^+_f(y) = \mathbf 1\{y \le f\} - \mathbf 1\{y > f\}, \qquad \operatorname{sgn}^-_f(y) = \mathbf 1\{y < f\} - \mathbf 1\{y \ge f\},$$
@@ -25,9 +26,10 @@ Let $L(f) = \mathrm E[s(y,f)]$ and $L_\nu(f) = \mathrm E[s_\nu(y,f)]$ (expected 
   at $f$ puts an upward kink in it there.
 - (c) Where $P(y = f) = 0$, both one-sided derivatives at $g$ tend to the derivative at $f$ as $g \to f$. $L$ and $L_\nu$
   are continuous on $(0, \infty)$.
-- (d) Zero actuals put no kink in either on $(0, \infty)$. They add nothing to the derivative of $L$, and add
-  $P(y = 0)\,\nu/(f + \nu)^2 > 0$ (when $P(y = 0) > 0$) to that of $L_\nu$: under msMAPE a zero actual pulls a positive
-  forecast down.
+- (d) Zero actuals put no kink in either on $(0, \infty)$. They add nothing to the derivative of $L$ there, so among
+  positive forecasts they leave sMAPE's choice unchanged (C27), and add $P(y = 0)\,\nu/(f + \nu)^2$ to that of $L_\nu$.
+  Their only effect on $L$ is at $f = 0$: $L(0) = 1 - P(y = 0)$, while $L(f) \to 1$ as $f \downarrow 0$, a downward jump
+  of $P(y = 0)$, through which they can make 0 the sMAPE target (C7).
 
 **Proof.** Fix $f > 0$ and $f_0 \in (0, f)$, and consider forecasts $g \ge f_0$. Write
 $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
@@ -63,12 +65,18 @@ $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
    $(0, \infty)$ by dominated convergence.
 7. *(d).* At $y = 0 < f$, $a(0, f) = 0$, and $a_\nu(0,f) = \nu/(f + \nu)^2$ with $\operatorname{sgn}^\pm_f(0) = +1$. A
    zero actual is never at $f > 0$, so it adds nothing to the jump of step 5. Its contribution to both one-sided
-   derivatives is $0$ for $L$ and $P(y = 0)\,\nu/(f + \nu)^2 > 0$ for $L_\nu$: a positive slope, which raises the score of
-   a higher forecast, so a zero actual pulls a positive forecast down under msMAPE and not under sMAPE.
+   derivatives is $0$ for $L$ and $P(y = 0)\,\nu/(f + \nu)^2$ for $L_\nu$. For $L$ this is C27: on $f > 0$ every zero
+   actual scores 1, so the zeros add the constant $P(y = 0)$ to $L$ and leave its minimisers among positive forecasts
+   unchanged.
+8. *(d), at $f = 0$.* $s(y, 0) = 1$ for $y \ne 0$ and $s(0, 0) = 0$ (H1), so $L(0) = 1 - P(y = 0)$. As $f \downarrow 0$,
+   $s(y, f) \to 1$ for every $y \ne 0$ (for $y > 0$, $|y - f|/(y + f) \to 1$; for $y < 0$ the term is 1, H56) and
+   $s(0, f) = 1$ for $f > 0$; the terms lie in $[0, 1]$, so $L(f) \to 1$ by dominated convergence. So $L$ jumps down by
+   $P(y = 0)$ at $f = 0$ and, by step 7, this jump is the only way zero actuals change the comparison of forecasts under
+   sMAPE: they make 0 the target exactly when it beats the best positive forecast, the condition of C7.
 
 So expected sMAPE and msMAPE have one-sided derivatives at every positive forecast, given by the weighted signs; they
-differ only by an upward kink at each atom of the actuals, are continuous, and a zero actual pulls a positive forecast
-down under msMAPE alone. ∎
+differ only by an upward kink at each atom of the actuals, and are continuous on the positive forecasts. Zero actuals
+change the slope of msMAPE there and not of sMAPE, which they move only through its jump at the zero forecast. ∎
 
 ## H58. How far msMAPE can be from sMAPE
 

@@ -94,6 +94,19 @@ def main(out):
     # sMAPE with actuals of both signs and zero, an atom at the forecast
     discrete_checks("both signs {-2, 0, 1, 3, 5}", [-2, 0, 1, 3, 5], [.15, .2, .2, .25, .2], [3.0, 2.0], [])
 
+    # H57 (d) at f = 0: L(0) = 1 - P(y = 0) and L(f) -> 1 as f decreases to 0 (expected sMAPE jumps down by P(y = 0))
+    LINES.append("H57 (d): expected sMAPE at the zero forecast and just above it")
+    laws = [("Poisson(4)", k, pois), ("both signs {-2, 0, 1, 3, 5}", np.array([-2, 0, 1, 3, 5.]), np.array([.15, .2, .2, .25, .2]))]
+    for p in (0.3, 0.7, 0.9):
+        laws.append((f"zero-inflated, p={p}", np.concatenate([[0.0], zk + 1.0]), np.concatenate([[1 - p], p * nb])))
+    for name, ys, ps in laws:
+        ys = np.asarray(ys, float); p0 = float(ps[ys == 0].sum())
+        L0, Leps = float(ps @ s(ys, 0.0)), float(ps @ s(ys, 1e-9))
+        c = dict(distribution=name, measure="sMAPE")
+        result("expected sMAPE at f = 0", L0, **c); result("1 - P(y = 0)", 1 - p0, **c)
+        result("expected sMAPE at f = 1e-9", Leps, **c)
+        LINES.append(f"  {name}: L(0) {L0:.9f} vs 1 - P(y=0) {1 - p0:.9f}; L(1e-9) {Leps:.9f}")
+
     # a continuous law: gamma, shape 2, mean 4: no atoms, the two sides agree and the derivative is continuous
     LINES.append("H57 (c): gamma, shape 2, mean 4")
     g = stats.gamma(2, scale=2.0)
