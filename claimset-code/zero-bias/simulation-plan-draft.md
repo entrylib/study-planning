@@ -12,35 +12,48 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 
 ## 1. The question (Q2, in confirmation)
 
-> When $n$ actuals are drawn from the distributions of the brief, where does the bias-first workflow put its selected
-> forecast for each of RMSE, MAE, MAPE, sMAPE and msMAPE: at the lower end of the admissible interval, inside it, or at
-> its upper end, and how does that depend on $n$?
+> For each measure $M$ and tolerance $\delta$, the bias-first workflow defines a functional $T_{M,\delta}$ of the
+> distribution function of the actuals: the minimiser of the expected measure $L_M$ over the forecasts within $\delta$ of the mean. On $n$
+> actuals drawn from the distributions of the brief, where does the statistic $T_{M,\delta}(F_n)$ lie in its admissible
+> interval (at the lower end, inside, or at the upper end), and how often is that where $T_{M,\delta}$ of the
+> distribution they are drawn from lies, as $n$ grows?
 
 Q1 stays in exploration: the derivations are its result. Q2 starts in confirmation because the derivations give its
 hypotheses a basis (PL1's analysis already says so). *Agreed by the supervisor.*
 
-**Terms.** Every result is about the actuals $y_1, \dots, y_n$ (TM1): their distribution function $F$ and their mean
-$\bar y$, so the admissible interval is $I = [\bar y(1-\delta), \bar y(1+\delta)]$ (proofs.md, §0 and Result 1.10). The
-simulation adds two terms. A **draw** is one set of $n$ actuals drawn independently from one setting of section 3. The
-**limiting target** $f^*_M(\delta)$ of a setting is the constrained target of the setting's distribution: what the
-workflow selects as $n$ grows. *Agreed by the supervisor: no separate notion of a test set ("You don't need to mention the
+**Terms.** Every result of proofs.md is about a distribution function of the actuals (TM1) and the constrained target
+it has for each measure: that target is the functional $T_{M,\delta}$. The simulation names three things.
+- A **draw** is one set of $n$ actuals drawn independently from one setting of section 3. $F_n$ is its distribution
+  function (weight $1/n$ on each actual), $\bar y$ its mean and $I = [\bar y(1-\delta), \bar y(1+\delta)]$ its admissible
+  interval.
+- The **statistic** is $T_{M,\delta}(F_n)$, the constrained target of the draw. It is computed on the grid of candidate
+  forecasts: the candidate the bias-first workflow keeps, which is within $h$ of the statistic for RMSE, MAE and MAPE
+  (Result 1.10).
+- The **setting's value** is $T_{M,\delta}(F)$, with $F$ the distribution function of the setting (the constrained target
+  $f^*_M(\delta)$ of proofs.md). The derivations give its position; the hypotheses say that the statistic's position
+  approaches it as $n$ grows.
+
+The study does not choose a forecasting method. It asks what statistic each measure, constrained by the bias tolerance,
+computes from the actuals, and where that statistic lies.
+
+*Agreed by the supervisor: no separate notion of a test set ("You don't need to mention the
 term "test set" at all").*
 
-Q2 has two parts, both on the same draws. **Part A** (sections 3 to 8) confirms the directions: where the selected
-forecast lies in $I$, and how that depends on $n$. **Part B** (section 9) confirms numerically, on each draw, the results
+Q2 has two parts, both on the same draws. **Part A** (sections 3 to 8) confirms the directions: where the statistic lies
+in $I$, and how that depends on $n$. **Part B** (section 9) confirms numerically, on each draw, the results
 that are not about directions: the regularisation forms, the paths and the weighted quantiles. Its figures are the ones
 the claims will show.
 
 ## 2. Aims
 
 1. **Confirm the directions** that Section 2 of proofs.md derives (Results 2.1 to 2.7, with the small-tolerance result
-   1.6) for each kind of actuals: for each $n$, where in $I$ the selected forecast lies.
-2. **Estimate how fast** few actuals reach what many select: the share of draws that put the selected forecast where the
-   limiting target lies, for each $n$.
+   1.6) for each kind of actuals: for each $n$, where in $I$ the statistic lies.
+2. **Estimate how fast** the statistic reaches the position of the setting's value: the share of draws on which the
+   statistic lies where the setting's value lies, for each $n$.
 3. **Estimate MAPE where expected MAPE is infinite** (normal, Laplace, uniform with $c \ge 1/\sqrt3$, gamma with
-   $c \ge 1$): there the limiting target is not defined, and Result 2.3 says the selection settles slowly. This is an
+   $c \ge 1$): there the setting's value is not defined, and Result 2.3 says the statistic settles slowly. This is an
    estimate, not a test.
-4. **Estimate the price in RMSE** of each measure's selected forecast (Result 1.7).
+4. **Estimate the price in RMSE** of each measure's statistic (Result 1.7).
 5. **Confirm numerically, on each draw, the proved results that part A does not test** (part B): the constrained target
    and its price (Results 1.1, 1.6, 1.7), the penalised forms (1.2 to 1.5), the paths (1.8, 1.9), the quantile forms of
    MAE, MAPE, sMAPE and msMAPE (2.2, 2.4, 2.6, 2.7), and msMAPE beside sMAPE (Result 2.7, Lemma D), and draw the figures
@@ -62,7 +75,7 @@ settings (TM19) is used, so every draw is new data.
 | intermittent $y = BZ$ | $p \in \{0.1, \dots, 0.9, 1\}$; $Z = 1 + W$, $W$ negative binomial, size 2, $\mathrm E[Z] \in \{2, 5, 10\}$ | 30 |
 
 *Agreed by the supervisor ("Accept section 3").* The brief says only "bimodal". (a) is symmetric, so sMAPE should
-forecast above the mean (Result 2.5). (b) is asymmetric, with the limiting target computed per measure. Both differ from
+forecast above the mean (Result 2.5). (b) is asymmetric, with the setting's value computed per measure. Both differ from
 the exploration mixture (means 60 and 140, sd 10).
 
 ## 4. Methods: the bias-first workflow on each draw
@@ -84,7 +97,7 @@ the exploration mixture (means 60 and 140, sd 10).
   actuals, the lowest candidate if there is a tie. Do this for each measure: RMSE, MAE, MAPE (only when no actual is 0),
   sMAPE, and msMAPE with $\nu \in \{0.1, 0.5, 1\}$.
 - **msMAPE, computed only where it differs from sMAPE (NT1 (6)).** On a draw with every actual at least $\nu$, the two are
-  equal at every candidate (Lemma D (1)), so the selected forecast is the same. msMAPE is computed on every draw with
+  equal at every candidate (Lemma D (1)), so the statistic is the same. msMAPE is computed on every draw with
   nonnegative actuals, and for each setting the share of draws on which it equals sMAPE exactly is reported (the
   equivalence the brief asks to record). msMAPE is reported separately only where that share is below 1: in practice the
   intermittent settings with $p < 1$, and right-skewed settings with a large CV. *Agreed by the supervisor.*
@@ -99,7 +112,7 @@ each $\nu$) on about 200 candidates. That is minutes to tens of minutes, vectori
 
 ## 5. The prediction, fixed before any actual is drawn
 
-For every setting, $\delta$ and measure, the limiting target $f^*_M(\delta)$ is computed and written to
+For every setting, $\delta$ and measure, the setting's value $T_{M,\delta}(F)$ is computed and written to
 `predictions.json`, which the plan hashes as its data. It is computed from the setting's distribution by quadrature, or by
 exact sums for the intermittent settings. The file records its position: lower end of the admissible interval, inside, or
 upper end. Where expected MAPE is infinite, it records "none". The computation uses the proved results only through the
@@ -122,9 +135,9 @@ For each family, what proofs.md predicts at small $\delta$, and the file checks 
 and `--new-data` saying what is new: draws with fresh seeds, from settings Q1 never drew actuals from (NT26). The
 derivations are the exploration, and the simulations are the confirmation; the claimset shows the chain from Q1 to Q2.
 
-S1 to S4 each say the same thing for one measure: *in every setting where the prediction file places the limiting target
-at an end of the admissible interval, the selected forecast lies at that end of $I$ on a share of draws that rises
-towards 1 as $n$ grows; and where it places it inside, the selected forecast lies inside $I$ on such a share.*
+S1 to S4 each say the same thing for one measure: *in every setting where the prediction file places the setting's value
+at an end of its admissible interval, the statistic lies at that end of $I$ on a share of draws that rises towards 1 as
+$n$ grows; and where it places it inside, the statistic lies inside $I$ on such a share.*
 
 - **S1 MAE** (Results 1.6, 2.2): right-skewed: lower end; symmetric: inside; intermittent: per the file.
 - **S2 MAPE, where $\mathrm E[1/|y|] < \infty$** (Results 1.6, 2.3): right-skewed, and uniform with $c < 1/\sqrt3$: lower
@@ -132,16 +145,16 @@ towards 1 as $n$ grows; and where it places it inside, the selected forecast lie
 - **S3 sMAPE** (Results 1.6, 2.5): right-skewed: lower end; symmetric and intermittent: upper end.
 - **S4 msMAPE** (Results 1.6, 2.7): right-skewed with $\nu$ at most a third of the mean: lower end; intermittent: the side
   Result 2.7's sum gives.
-- **RMSE** gets no hypothesis. By Result 1.10 the selected forecast is within $h$ of $\bar y$ on every draw. That is
+- **RMSE** gets no hypothesis. Its statistic is $\bar y$, and by Result 1.10 the candidate kept is within $h$ of it on every draw. That is
   checked as a diagnostic (any draw where it fails is a code error).
 
 ## 7. Performance measures and the decision rule
 
 For each setting, $\delta$, $n$ and measure:
 - the share of draws selecting the lower end, inside, and the upper end, each with its Monte Carlo standard error;
-- the mean relative bias of the selected forecast against $\bar y$ and against the setting's mean, each with its Monte
+- the mean relative bias of the statistic against $\bar y$ and against the setting's mean, each with its Monte
   Carlo standard error;
-- the ratio of the selected forecast's RMSE on the actuals to that of $\bar y$ (Aim 4).
+- the ratio of the statistic's RMSE on the actuals to that of $\bar y$ (Aim 4).
 
 All of these are estimands of an estimation plan, reported as tables (aims 2 to 4).
 
@@ -156,13 +169,13 @@ alternative is a frequentist rule on each share (a one-sided test that it exceed
 with the significance level yours to choose (study-planning `inference/analysis#significance-level`, `#multiple-tests`).
 
 Two cases are excluded from the decision, and the plan declares them as exclusions:
-- **Near-ties:** settings where the limiting target lies within $h$ of an end of the admissible interval. There the
+- **Near-ties:** settings where the setting's value lies within $h$ of an end of the admissible interval. There the
   position is not determined at the grid's resolution, so the share there is not a test of the position.
 - **Settings outside a result's conditions:** for example MAPE with zeros, or msMAPE with negative actuals.
 
 ## 8. Diagnostics every run reports
 
-- the number of draws where RMSE's selected forecast is more than $h$ from $\bar y$ (must be 0);
+- the number of draws where the candidate kept for RMSE is more than $h$ from $\bar y$ (must be 0);
 - the number of draws where $I$ held no grid point (must be 0, by the grid condition);
 - the number of all-zero draws skipped, per setting and $n$;
 - the number of draws per setting with a zero actual (MAPE not computed) and with an actual below $\nu$ (msMAPE
@@ -233,7 +246,7 @@ Figure 3 has an msMAPE panel for each $\nu$ (S9 (e)). Figure 1 shows msMAPE with
 of them only: lognormal with $c = 0.5$ (check 4, `check-4/testset.py`, 200 and 2000 actuals, $\delta = 0.1$). Section 3
 therefore uses $c = 0.75$ in its place, and every draw of Q2 is new data. Q1 also computed values of the distributions
 themselves for several of the families (checks 1 and 2); those enter only the prediction file of section 5, which states
-the limiting targets.
+the settings' values.
 
 ## 11. Open decisions for the supervisor
 
