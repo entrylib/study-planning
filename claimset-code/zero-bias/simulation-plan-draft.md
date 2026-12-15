@@ -54,7 +54,7 @@ continuous families. None of the exploration settings (TM19) is used, so every t
 | bimodal | (a) $0.5\,N(50, 15^2) + 0.5\,N(150, 15^2)$; (b) $0.7\,N(80, 10^2) + 0.3\,N(147, 15^2)$ (mean 100.1) | 2 |
 | intermittent $y = BZ$ | $p \in \{0.1, \dots, 0.9, 1\}$; $Z = 1 + W$, $W$ negative binomial, size 2, $\mathrm E[Z] \in \{2, 5, 10\}$ | 30 |
 
-**[S]** The CV grids, and the two bimodal mixtures. The brief says only "bimodal". (a) is symmetric, so sMAPE should
+*Agreed by the supervisor ("Accept section 3").* The CV grids, and the two bimodal mixtures. The brief says only "bimodal". (a) is symmetric, so sMAPE should
 forecast above the mean (Result 2.5). (b) is asymmetric, with the population answer computed per measure. Both differ from
 the exploration mixture (means 60 and 140, sd 10).
 
@@ -229,7 +229,7 @@ Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
 ## 11. Open decisions for the supervisor
 
 1. ~~Q2 starts in confirmation (section 1).~~ Agreed. Part B is added (section 9).
-2. The CV grids and the two bimodal mixtures (section 3).
+2. ~~The CV grids and the two bimodal mixtures (section 3).~~ Agreed.
 3. The test-set lengths $n$ and the tolerances $\delta$ (section 4).
 4. $R = 1000$, and the msMAPE rule (section 4).
 5. The basis of the hypotheses (section 6).
