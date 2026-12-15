@@ -18,7 +18,11 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 > grows?
 
 Q1 stays in exploration: the derivations are its result. Q2 starts in confirmation because the derivations give its
-hypotheses a basis (PL1's analysis already says so). **[S]** Agree that Q2 starts in confirmation.
+hypotheses a basis (PL1's analysis already says so). *Agreed by the supervisor.*
+
+Q2 has two parts. **Part A** (sections 3 to 8) simulates test sets and confirms the directions. **Part B** (section 9)
+confirms numerically, on the same distributions, the results that are proved but are not about directions: the
+regularisation forms, the paths and the weighted quantiles. Its figures are the ones the claims will show.
 
 ## 2. Aims
 
@@ -31,8 +35,10 @@ hypotheses a basis (PL1's analysis already says so). **[S]** Agree that Q2 start
    $c \ge 1$): the population says nothing there, and Result 2.3 says the limit is slow. This is an estimate, not a test.
 4. **Estimate the price in RMSE** of each measure's selected forecast (Result 1.7) on test sets.
 
-Out of scope, and said so in the claimset: forecast paths (Results 1.8, 1.9), regularisation (Results 1.2 to 1.5),
-weighted quantiles (Results 2.4, 2.6). They are proved, not simulated. **[S]** Agree, or name any of them to simulate.
+5. **Confirm numerically the proved results that part A does not test** (part B): the constrained target and its price
+   (Results 1.1, 1.6, 1.7), the penalised forms (1.2 to 1.5), the paths (1.8, 1.9), and the quantile forms of MAE, MAPE,
+   sMAPE and msMAPE (2.2, 2.4, 2.6, 2.7), and draw the figures that illustrate them in the claims. The supervisor asked
+   for this so that each of these claims is shown, not only proved.
 
 ## 3. Data-generating mechanisms
 
@@ -43,7 +49,7 @@ continuous families. None of the exploration settings (TM19) is used, so every t
 |---|---|---|
 | normal, Laplace | $c \in \{0.1, 0.25, 0.5, 1\}$, negative actuals kept | 8 |
 | uniform | $c \in \{0.1, 0.25, 0.5, 1\}$ (support reaches 0 at $c = 1/\sqrt3$), negatives kept | 4 |
-| lognormal, gamma, inverse Gaussian | $c \in \{0.25, 0.5, 1, 1.5\}$ | 12 |
+| lognormal, gamma, inverse Gaussian | $c \in \{0.25, 0.5, 1, 1.5\}$ (lognormal: see section 10) | 12 |
 | bimodal | (a) $0.5\,N(50, 15^2) + 0.5\,N(150, 15^2)$; (b) $0.7\,N(80, 10^2) + 0.3\,N(147, 15^2)$ (mean 100.1) | 2 |
 | intermittent $y = BZ$ | $p \in \{0.1, \dots, 0.9, 1\}$; $Z = 1 + W$, $W$ negative binomial, size 2, $\mathrm E[Z] \in \{2, 5, 10\}$ | 30 |
 
@@ -143,14 +149,80 @@ Two cases are excluded from the decision, and the plan declares them as exclusio
   computed);
 - the number of ties broken.
 
-## 9. Open decisions for the supervisor
+## 9. Part B: numerical confirmation of the proved results, with the figures
 
-1. Q2 starts in confirmation, and paths and regularisation stay proved only (sections 1 and 2).
+**What is computed.** For each setting of section 3 where a result's conditions hold, the population quantities each
+result describes are computed directly from the definitions: the measure $L_M$ by quadrature (exact sums for the
+intermittent settings), and each forecast by minimising over a fine grid and then refining with a bounded scalar
+minimiser, as `quantiles.py` does. Then each computed quantity is compared with what the result says. No formula from
+proofs.md enters the computation of the forecasts, only the comparison. No test set is drawn: these are properties of the
+distribution, so there is no Monte Carlo error.
+
+**[S]** Also show each figure on one test set of length 1000, beside the population curve? Proposed: no. The proved
+results are about the distribution, and on a test set the weighted quantiles are of a step function, which shows ties
+and not the result. Result 1.10's statement for test sets is already checked in part A (the RMSE diagnostic).
+
+| hypothesis | results | what is compared, in every setting where the conditions hold |
+|---|---|---|
+| **S5** constrained target | 1.1, 1.6, 1.7 | $f^*_M(\delta)$ exists and lies in $A_\delta$; at an end for every $\delta$ below the bound of Result 1.6; its RMSE price is at most $(\delta\mu)^2$ |
+| **S6** penalised forms | 1.2 to 1.5, 1.8 | for RMSE, MAE and MAPE: the L1 and squared forecasts equal $f^*$ at the weights of Results 1.2 and 1.3; for every measure: the dead-zone forecast equals $f^*$ for every $\lambda > \bar\lambda$; $R(f_\lambda)$ is nonincreasing in $\lambda$ for all three penalties |
+| **S7** MAE and MAPE quantiles | 2.2, 2.4, 1.9 | the forecast each problem selects equals the quantile the result names: of $F$ at level $\min\{q_+, F(\mu)\}$ (MAE); of $G$ at the level given by $\delta$, by $\lambda$ for the L1 penalty, and by $\lambda$ for the squared penalty (MAPE) |
+| **S8** sMAPE and msMAPE quantiles | 2.6, 2.7, 1.9 | at the forecast each problem selects, $Q_f(f)$ equals the level the result names; and the condition is necessary, not sufficient: the figure also marks every other forecast that meets it |
+
+Each is recorded with `--basis theory`, like S1 to S4.
+
+**Decision rule.** **[S]** The tolerance $\tau$. Proposed: $\tau = 10^{-4}$, relative to $\mu$ for forecasts and absolute
+for levels and probabilities. That is coarse enough for quadrature and refinement errors, and fine enough that a wrong
+level would be seen (the levels in `quantiles.py` differ by at least $10^{-2}$). A hypothesis is supported if every
+comparison agrees within $\tau$, and every inequality holds up to $\tau$. Otherwise it is not supported, and the
+disagreement is reported as an error in a proof or in the code, to be found before anything else is reported.
+
+**The sMAPE jump** (Result 1.5): on which of the brief's settings the L1 path of sMAPE or msMAPE jumps is not known in
+advance. Part B reports the settings where it does. If there are none, the figure uses the mixture of Result 1.5, labelled
+as an exploration setting (TM19). In that case it illustrates a proved result and is not new data.
+
+**The figures** (one panel per family: lognormal $c = 1$, normal $c = 0.25$, uniform $c = 0.25$, bimodal (b) and
+intermittent $p = 0.3$, $\mathrm E[Z] = 5$, wherever the measure is defined). **[S]** These representative settings.
+
+1. *Constrained target against $\delta$*: $f^*_M(\delta)/\mu - 1$ for the five measures, with the lines $\pm\delta$ (S5).
+2. *Price in RMSE against $\delta$*, with the bound $(\delta\mu)^2$ (S5).
+3. *Penalised paths*: $R(f_\lambda)$ against $\lambda$ for the L1, squared and dead-zone penalties, with $\bar\lambda$
+   marked, for each measure (S6). The sMAPE panel shows the jump, if any.
+4. *MAPE as a weighted quantile*: the distribution function of $G$, with the forecasts the rule, the L1 penalty and the
+   squared penalty select marked at their levels, against $\delta$ or $\lambda$ (S7).
+5. *MAE as a quantile*: the same for $F$ (S7).
+6. *sMAPE as a weighted quantile*: $Q_f(f)$ and the named level against $f$. The curves cross at every forecast that
+   meets the condition, and the selected one is marked (S8).
+
+## 10. What Q1 has already seen of these distributions
+
+TM19 says that no exploration setting is used in the later simulation. That holds for test sets with one exception, but
+not for population computations, so the record should say so before part A's plan is recorded:
+
+- **Population computations on the brief's families:** checks 1 and 2 computed population signs for lognormal, gamma,
+  inverse Gaussian, normal, Laplace and uniform actuals at several CVs (`check-1/signs.py`, `check-2/signs_check.py`).
+  `regularisation.py` and `quantiles.py` used lognormal with $c = 0.5$. These are population values: the kind of thing
+  section 5's prediction file computes. They draw no test set, so they reveal nothing about part A's outcome. But part B
+  is a population computation, so for part B they are not new data. Section 3 shares the CVs 0.1, 0.5 and 1 with those
+  scripts. Part B is a check of proved identities, so this does not weaken it, but it should be stated.
+- **Test sets:** check 4 drew test sets of length 200 and 2000 from lognormal $c = 0.5$ and applied the workflow with
+  $\delta = 0.1$ (`check-4/testset.py`). Proposed: replace lognormal $c = 0.5$ in section 3 by $c = 0.75$, so part A draws
+  no test set from a distribution whose test-set outcome has been seen.
+
+**[S]** A note correcting TM19's scope (populations of the brief's families were computed in Q1; test sets only from
+lognormal $c = 0.5$), and the change of the lognormal grid to $\{0.25, 0.75, 1, 1.5\}$.
+
+## 11. Open decisions for the supervisor
+
+1. ~~Q2 starts in confirmation (section 1).~~ Agreed. Part B is added (section 9).
 2. The CV grids and the two bimodal mixtures (section 3).
 3. The test-set lengths $n$ and the tolerances $\delta$ (section 4).
 4. $R = 1000$, and the msMAPE rule (section 4).
 5. The basis of the hypotheses (section 6).
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
+7. Part B: the tolerance $\tau$, population only or also one test set, and the representative settings for the figures
+   (section 9).
+8. The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).
 
 ## Reference
 
