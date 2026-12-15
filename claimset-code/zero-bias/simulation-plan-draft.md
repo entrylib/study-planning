@@ -109,8 +109,19 @@ For each family, what proofs.md predicts at small $\delta$, and the file checks 
 
 ## 6. Hypotheses (Q2)
 
-Each is recorded with `--basis theory`: the derivations of Q1 (proofs.md, the results named), checked by four
-independent checkers and the supervisor. **[S]** The basis. Each says the same thing for one measure: *in every setting
+**[S]** The basis. Two truthful options (lab record rule L40; the tool writes the hypothesis's origin from it):
+
+- **Proposed: `--basis exploration`**, `--prompted-by` the Q1 hypotheses each one restates (for S1: H3, H9, H22;
+  S2: H4, H8, H34; S3: H5, H7, H10; S4: H11, H29; S5 to S9: the Q1 hypotheses of the results named), with `--new-data`
+  saying what is new: test sets drawn with fresh seeds, from settings Q1 never drew a test set from (NT26). This matches
+  how the study was agreed: the derivations are the exploration, and the simulations are the confirmation. The
+  claimset then shows the chain from Q1 to Q2, and a reader sees that the hypotheses are the study's own.
+- **`--basis theory`**, `--basis-ref` NT24 and the Q1 hypotheses, `--basis-text` "proved in Q1 (proofs.md, revision 9),
+  checked by four independent checks and by the supervisor". Also true, since the hypotheses follow from proofs and
+  not from patterns in runs. But it presents a theory the study derived itself as if it came from outside, and
+  `claimset lab next` already lists those Q1 hypotheses as having come out of the exploration of Q1.
+
+Each says the same thing for one measure: *in every setting
 where the prediction file places $f^*_M(\delta)$ at an end of $A_\delta$, the selected forecast lies at that end of $I$ on
 a share of test sets that rises towards 1 as $n$ grows; and where it places $f^*_M(\delta)$ inside, the selected forecast
 lies inside $I$ on such a share.*
@@ -180,7 +191,15 @@ and not the result. Result 1.10's statement for test sets is already checked in 
 
 | **S9** msMAPE | 2.7, Lemma D, 1.4 | (a) where $\mathrm P(y < \nu) = 0$ (intermittent with $p = 1$), the msMAPE forecasts equal the sMAPE forecasts under the rule and under each penalty; elsewhere $|L_\nu(f) - L_{\mathrm{sMAPE}}(f)| \le \mathrm P(y < \nu)$ at every forecast; (b) intermittent, $\nu \le z_{\min}$: the target is at the end that the sign of Result 2.7's sum names, for $\delta$ below the bound of Result 1.6; (c) right-skewed, $\nu \le \mu/3$: the lower end; (d) the weighted quantile with the weight $a_\nu$ (zeros included), as in S8; (e) the dead-zone penalty is exact above $\bar\lambda$ for each $\nu$ |
 
-Each is recorded with `--basis theory`, like S1 to S4. S9 runs on every setting with nonnegative actuals and
+Each has the same basis as S1 to S4.
+
+**Data part B reuses.** A deterministic computation run again is the same data as the run that suggested the
+hypothesis, whatever the seed (lab record, *New data*). Q1 computed the sign of the derivative at the mean, which is what
+S5 uses to place the target at an end, for gamma and inverse Gaussian at CVs 0.5 and 1, lognormal at CV 1 (checks 1 and
+2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Proposed: those 7 settings are left out of S5's decision
+and reported as exploratory, and the claim says so. Every other comparison of part B (the weights of the penalties,
+$\bar\lambda$, the quantile levels, the msMAPE gap) was computed in Q1 only on the exploration settings and on lognormal
+at CV 0.5, which section 3 no longer contains, so it is new data. S9 runs on every setting with nonnegative actuals and
 $\mathrm P(y < \nu) > 0$, for $\nu \in \{0.1, 0.5, 1\}$, and on the intermittent settings with $p = 1$ for (a): the
 equivalence the brief asks to record (NT1 (6)) is then shown both on test sets (part A) and in the population.
 
