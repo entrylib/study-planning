@@ -194,7 +194,7 @@ comparison. The actuals' distribution function $F$ is a step function, and so is
 A quantile at level $q$ is then any $f$ with $F(f^-) \le q \le F(f)$, and the comparisons use that form.
 
 **Which draws.** The first 100 draws of part A for each setting and $n$: 28,000 draws, each with the four tolerances and
-a grid of weights $\lambda$ for each penalty. **[S]** 100 per setting and $n$. They come from settings Q1 drew no actuals
+a grid of weights $\lambda$ for each penalty. *Agreed: 100 per setting and $n$.* They come from settings Q1 drew no actuals
 from (NT26), with fresh seeds, so every comparison is on new data.
 
 | hypothesis | results | what is compared, on every draw where the conditions hold |
@@ -209,7 +209,7 @@ Each has the same basis as S1 to S4. S9 runs on every draw with nonnegative actu
 the draws with every actual at least $\nu$ for (a), which records the equivalence the brief asks for (NT1 (6)), and on
 the others for (b) to (e).
 
-**Decision rule.** **[S]** The tolerance $\tau$. Proposed: $\tau = 10^{-4}$, relative to $\bar y$ for forecasts and
+**Decision rule.** *Agreed:* $\tau = 10^{-4}$, relative to $\bar y$ for forecasts and
 absolute for levels and shares. That is coarse enough for the refinement error, and fine enough that a wrong level would
 be seen (the levels in `quantiles.py` differ by at least $10^{-2}$). A hypothesis is supported if every comparison agrees
 within $\tau$ on every draw, and every inequality holds up to $\tau$. Otherwise it is not supported, and each draw where
@@ -220,7 +220,7 @@ counts them, per setting and $n$, and figure 3 shows one.
 
 **The figures**: each from one draw of 100 actuals per family (lognormal $c = 1$, normal $c = 0.25$, uniform $c = 0.25$,
 bimodal (b) and intermittent $p = 0.3$, $\mathrm E[Z] = 5$, wherever the measure is defined), the first of the setting.
-**[S]** These settings and $n = 100$.
+*Agreed: these settings and $n = 100$.*
 
 1. *Constrained target against $\delta$*: $f^*(\delta)/\bar y - 1$ for the five measures, with the lines $\pm\delta$ (S5).
 2. *Price in mean squared error against $\delta$*, with the bound $(\delta\bar y)^2$ (S5).
@@ -260,7 +260,8 @@ the settings' values.
 5. ~~The basis of the hypotheses (section 6).~~ Agreed: `--basis exploration`, prompted by the Q1 hypotheses, with
    `--new-data`.
 6. ~~The decision rule for S1 to S4 (section 7).~~ Agreed: the fixed thresholds 0.9 and 0.5.
-7. Part B: the tolerance $\tau$, 100 draws per setting and $n$, and the figures' settings and $n = 100$ (section 9).
+7. ~~Part B: the tolerance $\tau$, 100 draws per setting and $n$, and the figures' settings (section 9).~~ Agreed
+   ("Accept Part B").
 8. ~~The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).~~ Agreed and recorded (NT26).
 
 ## Reference
