@@ -1,0 +1,31 @@
+minimum share at the predicted position {'measure': 'MAE'} 0.77
+maximum share at the opposite end {'measure': 'MAE'} 0.135
+settings and tolerances compared {'measure': 'MAE'} 24
+minimum share at the predicted position {'measure': 'MAPE'} 1.0
+maximum share at the opposite end {'measure': 'MAPE'} 0.0
+settings and tolerances compared {'measure': 'MAPE'} 8
+minimum share at the predicted position {'measure': 'sMAPE'} 0.945
+maximum share at the opposite end {'measure': 'sMAPE'} 0.055
+settings and tolerances compared {'measure': 'sMAPE'} 24
+minimum share at the predicted position {'measure': 'msMAPE'} 0.975
+maximum share at the opposite end {'measure': 'msMAPE'} 0.015
+settings and tolerances compared {'measure': 'msMAPE'} 48
+draws where the RMSE candidate is more than h from the mean of the draw {} 0
+draws whose admissible interval held no grid point {} 0
+draws skipped for a mean that is not positive {} 0
+ties broken {} 917
+   {'group': 'MAE', 'setting': 'logistic c=1', 'delta': 0.01, 'measure': 'MAE', 'prediction': 'inside', 'share_predicted': 0.77, 'share_opposite': 0.135}
+   {'group': 'sMAPE', 'setting': 'logistic c=0.3', 'delta': 0.01, 'measure': 'sMAPE', 'prediction': 'inside', 'share_predicted': 0.945, 'share_opposite': 0.055}
+   {'group': 'msMAPE', 'setting': 'Bernoulli(0.7) x (1+Poisson(3))', 'delta': 0.1, 'measure': 'msMAPE (nu = 0.5)', 'prediction': 'upper', 'share_predicted': 0.975, 'share_opposite': 0.0}
+   {'group': 'msMAPE', 'setting': 'Bernoulli(0.7) x (1+Poisson(3))', 'delta': 0.1, 'measure': 'msMAPE (nu = 1)', 'prediction': 'inside', 'share_predicted': 0.985, 'share_opposite': 0.015}
+   {'group': 'MAE', 'setting': 'Bernoulli(0.7) x (1+Poisson(3))', 'delta': 0.05, 'measure': 'MAE', 'prediction': 'upper', 'share_predicted': 0.99, 'share_opposite': 0.0}
+   {'group': 'sMAPE', 'setting': 'Weibull shape 1.5', 'delta': 0.1, 'measure': 'sMAPE', 'prediction': 'inside', 'share_predicted': 0.99, 'share_opposite': 0.01}
+   {'group': 'msMAPE', 'setting': 'Weibull shape 1.5', 'delta': 0.1, 'measure': 'msMAPE (nu = 0.1)', 'prediction': 'inside', 'share_predicted': 0.99, 'share_opposite': 0.01}
+   {'group': 'msMAPE', 'setting': 'Weibull shape 1.5', 'delta': 0.1, 'measure': 'msMAPE (nu = 0.5)', 'prediction': 'inside', 'share_predicted': 0.99, 'share_opposite': 0.01}
+   {'group': 'msMAPE', 'setting': 'Weibull shape 1.5', 'delta': 0.1, 'measure': 'msMAPE (nu = 1)', 'prediction': 'inside', 'share_predicted': 0.99, 'share_opposite': 0.01}
+   {'group': 'MAE', 'setting': 'Bernoulli(0.7) x (1+Poisson(3))', 'delta': 0.1, 'measure': 'MAE', 'prediction': 'inside', 'share_predicted': 0.995, 'share_opposite': 0.005}
+   {'group': 'msMAPE', 'setting': 'Bernoulli(0.7) x (1+Poisson(3))', 'delta': 0.05, 'measure': 'msMAPE (nu = 1)', 'prediction': 'upper', 'share_predicted': 0.995, 'share_opposite': 0.0}
+   {'group': 'MAE', 'setting': 'Weibull shape 1.5', 'delta': 0.01, 'measure': 'MAE', 'prediction': 'lower', 'share_predicted': 1.0, 'share_opposite': 0.0}
+   {'group': 'MAE', 'setting': 'Weibull shape 1.5', 'delta': 0.025, 'measure': 'MAE', 'prediction': 'lower', 'share_predicted': 1.0, 'share_opposite': 0.0}
+   {'group': 'MAE', 'setting': 'Weibull shape 1.5', 'delta': 0.05, 'measure': 'MAE', 'prediction': 'lower', 'share_predicted': 1.0, 'share_opposite': 0.0}
+   {'group': 'MAE', 'setting': 'Weibull shape 1.5', 'delta': 0.1, 'measure': 'MAE', 'prediction': 'lower', 'share_predicted': 1.0, 'share_opposite': 0.0}

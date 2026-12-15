@@ -1,0 +1,105 @@
+group,setting,delta,measure,prediction,share_predicted,share_opposite
+MAE,Weibull shape 1.5,0.01,MAE,lower,1.0,0.0
+MAE,Weibull shape 1.5,0.025,MAE,lower,1.0,0.0
+MAE,Weibull shape 1.5,0.05,MAE,lower,1.0,0.0
+MAE,Weibull shape 1.5,0.1,MAE,lower,1.0,0.0
+MAE,log-logistic shape 3,0.01,MAE,lower,1.0,0.0
+MAE,log-logistic shape 3,0.025,MAE,lower,1.0,0.0
+MAE,log-logistic shape 3,0.05,MAE,lower,1.0,0.0
+MAE,log-logistic shape 3,0.1,MAE,lower,1.0,0.0
+MAE,logistic c=0.3,0.01,MAE,inside,1.0,0.0
+MAE,logistic c=0.3,0.025,MAE,inside,1.0,0.0
+MAE,logistic c=0.3,0.05,MAE,inside,1.0,0.0
+MAE,logistic c=0.3,0.1,MAE,inside,1.0,0.0
+MAE,logistic c=1,0.01,MAE,inside,0.77,0.135
+MAE,logistic c=1,0.025,MAE,inside,1.0,0.0
+MAE,logistic c=1,0.05,MAE,inside,1.0,0.0
+MAE,logistic c=1,0.1,MAE,inside,1.0,0.0
+MAE,Bernoulli(0.3) x (1+Poisson(3)),0.01,MAE,lower,1.0,0.0
+MAE,Bernoulli(0.3) x (1+Poisson(3)),0.025,MAE,lower,1.0,0.0
+MAE,Bernoulli(0.3) x (1+Poisson(3)),0.05,MAE,lower,1.0,0.0
+MAE,Bernoulli(0.3) x (1+Poisson(3)),0.1,MAE,lower,1.0,0.0
+MAE,Bernoulli(0.7) x (1+Poisson(3)),0.01,MAE,upper,1.0,0.0
+MAE,Bernoulli(0.7) x (1+Poisson(3)),0.025,MAE,upper,1.0,0.0
+MAE,Bernoulli(0.7) x (1+Poisson(3)),0.05,MAE,upper,0.99,0.0
+MAE,Bernoulli(0.7) x (1+Poisson(3)),0.1,MAE,inside,0.995,0.005
+MAPE,Weibull shape 1.5,0.01,MAPE,lower,1.0,0.0
+MAPE,Weibull shape 1.5,0.025,MAPE,lower,1.0,0.0
+MAPE,Weibull shape 1.5,0.05,MAPE,lower,1.0,0.0
+MAPE,Weibull shape 1.5,0.1,MAPE,lower,1.0,0.0
+MAPE,log-logistic shape 3,0.01,MAPE,lower,1.0,0.0
+MAPE,log-logistic shape 3,0.025,MAPE,lower,1.0,0.0
+MAPE,log-logistic shape 3,0.05,MAPE,lower,1.0,0.0
+MAPE,log-logistic shape 3,0.1,MAPE,lower,1.0,0.0
+sMAPE,Weibull shape 1.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,Weibull shape 1.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,Weibull shape 1.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,Weibull shape 1.5,0.1,sMAPE,inside,0.99,0.01
+sMAPE,log-logistic shape 3,0.01,sMAPE,lower,1.0,0.0
+sMAPE,log-logistic shape 3,0.025,sMAPE,lower,1.0,0.0
+sMAPE,log-logistic shape 3,0.05,sMAPE,lower,1.0,0.0
+sMAPE,log-logistic shape 3,0.1,sMAPE,lower,1.0,0.0
+sMAPE,logistic c=0.3,0.01,sMAPE,inside,0.945,0.055
+sMAPE,logistic c=0.3,0.025,sMAPE,inside,1.0,0.0
+sMAPE,logistic c=0.3,0.05,sMAPE,inside,1.0,0.0
+sMAPE,logistic c=0.3,0.1,sMAPE,inside,1.0,0.0
+sMAPE,logistic c=1,0.01,sMAPE,upper,1.0,0.0
+sMAPE,logistic c=1,0.025,sMAPE,upper,1.0,0.0
+sMAPE,logistic c=1,0.05,sMAPE,upper,1.0,0.0
+sMAPE,logistic c=1,0.1,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.01,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.025,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.05,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.1,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.01,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.025,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.05,sMAPE,upper,1.0,0.0
+sMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.1,sMAPE,upper,1.0,0.0
+msMAPE,Weibull shape 1.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Weibull shape 1.5,0.1,msMAPE (nu = 0.1),inside,0.99,0.01
+msMAPE,Weibull shape 1.5,0.1,msMAPE (nu = 0.5),inside,0.99,0.01
+msMAPE,Weibull shape 1.5,0.1,msMAPE (nu = 1),inside,0.99,0.01
+msMAPE,log-logistic shape 3,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,log-logistic shape 3,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,Bernoulli(0.3) x (1+Poisson(3)),0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.01,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.025,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.05,msMAPE (nu = 1),upper,0.995,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.1,msMAPE (nu = 0.5),upper,0.975,0.0
+msMAPE,Bernoulli(0.7) x (1+Poisson(3)),0.1,msMAPE (nu = 1),inside,0.985,0.015
