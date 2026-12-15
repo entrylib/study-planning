@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v2#C9",
+ "name": "On finite simulated test sets, the lowest-MAPE forecast falls towards 0 when outcomes reach 0",
+ "statement": "On simulated test sets of outcomes that reach 0, $100(1 + cZ)$ with normal or Laplace $Z$ and no cut-off and the uniform on (0, 200) ([[D7:simulated outcome distributions]]), whose [[D4:MAPE target]] is 0, the [[D8:test-set MAPE minimiser]] falls towards 0 as the test set grows, at a speed set by $c$: with $c = 1$ and on the uniform it is below 50 in most test sets from 6 outcomes on and in all but a few from 100 on; with $c = 0.5$, in most test sets from 48 outcomes (normal) and from 250 (Laplace); with $c$ = 0.25 or 0.33, in at most 13.41% of test sets even with 10000 outcomes, where its median is still between 0.7894 and 0.9356 of 100."
+}
