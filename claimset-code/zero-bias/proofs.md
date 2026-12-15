@@ -1,6 +1,6 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 10.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 11.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
@@ -25,9 +25,10 @@ with a level on each side of the mean; and it corrects the numbers of the table 
 a rounding artefact in `regularisation.py`. The supervisor checked revision 8 and found the proofs fine. Revision 9 adds,
 at the supervisor's request, two results that state the weighted quantile explicitly: for MAPE (Result 2.4) and for sMAPE
 (Result 2.6), checked numerically in `quantiles.py`. The results after them are renumbered: revision 8's 2.4 and 2.5 are
-now 2.5 and 2.7. Revision 10, at the supervisor's request ("They should be all about test sets by design"), states
-that every result is about a test set (§0, *Actuals*): Result 1.10 says why that holds, and the wording that set a test
-set against "the population" is removed. No result changes.
+now 2.5 and 2.7. Revisions 10 and 11, at the supervisor's request ("They should be all about test sets by design", then
+"You don't need to mention the term "test set" at all"), state every result for the actuals themselves (§0, *Actuals*):
+$F$ is their distribution function and $\mu$ their mean, and a result stated with the distribution the actuals are drawn
+from is what many actuals give. No result changes.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
@@ -45,10 +46,10 @@ set against "the population" is removed. No result changes.
 | R8 (c) | Result 2.3, "Penalised form" and "Paths" |
 | R8 (d) | Result 1.5 |
 | R9 | Result 1.10 |
-| R10 | Result 2.3, "Test sets" |
+| R10 | Result 2.3, "On the grid, and many actuals" |
 
-The results support the hypotheses of the record as listed at the end. The hypotheses that predict what a test set selects
-are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM21). The formulas are checked
+The results support the hypotheses of the record as listed at the end. The hypotheses that predict what the bias-first workflow
+selects on $n$ actuals are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM21). The formulas are checked
 numerically by `explore.py` on the exploration settings (TM19) only, in the exploratory runs RN3, RN4 and RN6, by the
 checkers' scripts in RN5, RN7 and RN8, and by `regularisation.py`.
 
@@ -61,11 +62,11 @@ in entrylib:2026.000023@v2#C1 (E9, S3).
 
 One symbol for one idea throughout.
 
-- **Actuals.** Every result is about the actuals of a test set. $y$ is one actual with distribution function $F$ and
-  mean $\mu = \mathrm E[y]$, finite and positive. On a test set of $n$ actuals, $F$ is its distribution function (each
-  actual with weight $1/n$) and $\mu = \bar y$, its mean (Result 1.10). $F$ may also be the distribution the actuals are
-  drawn from; it then states what a long test set gives. In a forecast path, $y_t$ has $F_t$ and $\mu_t$,
-  $t = 1, \dots, n$.
+- **Actuals.** Every result is about the actuals $y_1, \dots, y_n$. $y$ is one actual taken at random from them, $F$ its
+  distribution function and $\mu = \mathrm E[y]$ its mean, finite and positive: for $n$ actuals, $F$ puts weight $1/n$ on
+  each and $\mu = \bar y$ (Result 1.10). Where the actuals are drawn from a distribution, $F$ approaches its distribution
+  function as $n$ grows, and a result stated with that distribution function is what many actuals give. In a forecast
+  path, $y_t$ has $F_t$ and $\mu_t$, $t = 1, \dots, n$.
 - **Forecasts.** A forecast $f$ is a number $f \ge 0$; the set of forecasts is $[0, \infty)$. Its bias is $f - \mu$ and
   its relative bias $(f - \mu)/\mu$.
 - **Regulariser.** $R(f) = |f - \mu|/\mu$, the absolute relative bias.
@@ -111,7 +112,7 @@ One symbol for one idea throughout.
 
 ### Result 1.1 (the constrained form)
 
-The bias-first workflow, applied to one distribution, solves
+The bias-first workflow, applied to the actuals, solves
 
 $$\min_{f \ge 0} L_M(f) \quad\text{subject to}\quad R(f) = \frac{|f - \mu|}{\mu} \le \delta .$$
 
@@ -149,7 +150,8 @@ $\square$
 
 **Where the regularisation says nothing.** When $\mathrm E[1/|y|] = \infty$ and $\mathrm P(y = 0) = 0$, expected MAPE is
 infinite at every positive forecast (entrylib:2026.000023@v2#C3), every point of $A_\delta$ ties, and the constrained form
-selects nothing in particular. What a test set selects then is Result 2.3, "Test sets". With $\mathrm P(y = 0) > 0$, the
+selects nothing in particular. What $n$ actuals drawn from such a distribution select is Result 2.3, "On the grid,
+and many actuals". With $\mathrm P(y = 0) > 0$, the
 MAPE term of a zero actual divides by 0, and MAPE is undefined.
 
 **Several local minima.** Expected sMAPE and msMAPE can have several local minima (RN3: the normal mixture for sMAPE, both
@@ -433,23 +435,21 @@ median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v2#C1), and the median
 level set by one multiplier shared by all periods. For a single distribution the identity is only a restatement of the
 first-order condition; its content is the common multiplier across periods.
 
-### Result 1.10 (every result holds on a test set; the grid of candidates)
+### Result 1.10 ($n$ actuals; the grid of candidates)
 
-The test set is a distribution too: its actuals $y_1, \dots, y_n$, each with weight $1/n$, with mean $\bar y > 0$ and, for
-MAPE, every $y_t \ne 0$. The bias-first workflow on it is the constrained form of Result 1.1 with $\bar y$ in place of
-$\mu$, the interval $I = [\bar y(1-\delta), \bar y(1+\delta)]$ in place of $A_\delta$, and the test-set values of the
-measures in place of $L_M$. So every result holds on a test set: each is stated for a distribution $F$, and a test
-set is one. Over all positive
-forecasts, the bias-first workflow is the test-set measure regularised towards $\bar y$; it has the same minimisers as the
-dead-zone penalised test-set measure for a large enough weight; and for RMSE, MAE and MAPE (whose test-set values are
-convex, for MAPE by entrylib:2026.000023@v2#C10) every constrained target minimises the L1 penalised test-set measure at
-the multiplier weight. That weight generally has other minimisers too: test-set MAE and MAPE are piecewise linear, so at
-the weight that makes a boundary target a minimiser the penalised measure is flat on the whole linear piece, which
-extends outside $I$ (check 4, `check-4/testset.py`: on a test set of 200 actuals, $I = [88.82, 108.56]$ and the L1
-penalised MAPE is minimised on $[88.52, 88.84]$).
+For $n$ actuals $y_1, \dots, y_n$, $F$ puts weight $1/n$ on each (§0), with mean $\bar y > 0$ and, for MAPE, every
+$y_t \ne 0$. Then $\mu = \bar y$, $A_\delta$ is the interval $I = [\bar y(1-\delta), \bar y(1+\delta)]$, and $L_M(f)$ is the
+mean of the measure's term over the actuals. Every result applies to such an $F$; what a step $F$ changes is the
+following. Over all positive forecasts, the bias-first workflow is the measure regularised towards $\bar y$; it has the
+same minimisers as the dead-zone penalised measure for a large enough weight; and for RMSE, MAE and MAPE (convex in the
+forecast, for MAPE by entrylib:2026.000023@v2#C10) every constrained target minimises the L1 penalised measure at the
+multiplier weight. That weight generally has other minimisers too: on $n$ actuals MAE and MAPE are piecewise linear, so
+at the weight that makes a boundary target a minimiser the penalised measure is flat on the whole linear piece, which
+extends outside $I$ (check 4, `check-4/testset.py`: on 200 actuals, $I = [88.82, 108.56]$ and the L1 penalised MAPE is
+minimised on $[88.52, 88.84]$).
 
-In practice the candidates are a grid. The candidates are a grid of constant forecasts with spacing $h > 0$, and $I$ contains at least one grid point. Let $\hat L$ be the test-set
-value of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$, and let $\mathcal X$ be the set of
+In practice the candidates are a grid. The candidates are a grid of constant forecasts with spacing $h > 0$, and $I$ contains at least one grid point. Let $\hat L$ be the value on the
+actuals of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$, and let $\mathcal X$ be the set of
 minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there, otherwise the end of $I$ nearest to
 them.
 
@@ -461,17 +461,17 @@ it. The grid point $g'$ one step from $g$ towards $x$ lies strictly between $g$ 
 $g' = \theta g + (1-\theta)x$ with $\theta \in (0,1)$. By convexity, $\hat L(g') \le \theta\hat L(g) + (1-\theta)\hat L(x)$.
 Since $g \notin \mathcal X$, $\hat L(x) < \hat L(g)$, so $\hat L(g') < \hat L(g)$, and $g$ is not selected. $\square$
 
-The selected forecast is therefore, up to the grid spacing, the test-set target moved into the interval around $\bar y$.
+The selected forecast is therefore, up to the grid spacing, the target moved into the interval around $\bar y$.
 Section 2 states the directions for each kind of actuals through the distribution the actuals are drawn from, which is
-what a long test set gives. A short test set can differ, because its distribution function differs from the one it is
+what many actuals give. A few actuals can differ, because their distribution function differs from the one they are
 drawn from. How fast the frequency of the predicted direction grows with $n$ is what the simulation tests.
 
-sMAPE and msMAPE are outside the grid result, because their test-set values need not be convex in $g$.
+sMAPE and msMAPE are outside the grid result, because on $n$ actuals they need not be convex in $g$.
 
 ## 2. What the regularised measures minimise
 
 Each measure in turn: what the constrained form selects, which penalised form selects the same and what that penalised
-form minimises, the direction of the bias by kind of actuals, forecast paths and test sets.
+form minimises, the direction of the bias by kind of actuals, forecast paths and the grid of candidates.
 
 ### Result 2.1 (RMSE: the regularisation is never active)
 
@@ -483,7 +483,7 @@ form minimises, the direction of the bias by kind of actuals, forecast paths and
 - **By actuals.** Unbiased on every distribution with $\mathrm E[y^2] < \infty$.
 - **Paths.** The path of means is feasible and minimises each term, so it is the constrained target path, with $\kappa = 0$
   (Result 1.8).
-- **Test sets.** The test-set mean squared error is minimised at $\bar y \in I$, so the selected forecast lies within $h$
+- **On the grid.** The mean squared error of the actuals is minimised at $\bar y \in I$, so the selected forecast lies within $h$
   of $\bar y$ (Result 1.10).
 
 The bias tolerance thus regularises every other measure towards the forecast RMSE would choose. Result 1.7 is the price of
@@ -532,7 +532,7 @@ $(\delta\mu)^2$ when the tolerance is used in full.
   $\sum_t F_t^{-1}(q) = (1\pm\delta)\sum_t\mu_t$ on the active side. At $\delta = 0$, the path of means is the constrained
   target if and only if $F_t(\mu_t)$ is the same for all $t$ (by sufficiency in Result 1.8); otherwise the selected path has
   zero average bias and nonzero bias in some periods. A forecast at 0 can break the common level (Result 1.8).
-- **Test sets.** Result 1.10: within $h$ of the test-set median moved into $I$.
+- **On the grid.** Result 1.10: within $h$ of the median of the actuals moved into $I$.
 
 ### Result 2.3 (MAPE: a quantile of the actuals weighted by $1/|y|$, and a regularisation towards the harmonic mean)
 
@@ -544,7 +544,7 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
 
 - **Constrained form.** With $\mathrm E[1/|y|] < \infty$, $L_{\mathrm{MAPE}}$ is finite and convex, so the constrained
   target is the median of $G$ nearest to $A_\delta$, moved into $A_\delta$ (Result 1.1 (5)). With
-  $\mathrm E[1/|y|] = \infty$, every positive forecast has infinite expected MAPE, and only test sets decide (below).
+  $\mathrm E[1/|y|] = \infty$, every positive forecast has infinite expected MAPE, and only the actuals drawn decide (below).
 - **Penalised form, relative bias.** By Result 1.2 the constrained form selects the same forecasts as
   $L_{\mathrm{MAPE}} + \lambda R$. Where $\mathrm P(y = f) = 0$ and $f \ne \mu$, its derivative is
   $\mathrm E[1/|y|](2G(f) - 1) \pm \lambda/\mu$ (upper sign for $f > \mu$). So a minimiser $f$ that is positive, differs
@@ -577,13 +577,13 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     $m_{\mathrm{MAPE}} = \mu(1+c^2)^{-3/2}$, so the tolerance used in full grows with $c$. Gamma with $c < 1$:
     $m_{\mathrm{MAPE}} = \mu c^2 q_{1/2}(1/c^2 - 1)$, with $q_{1/2}(a)$ the median of the gamma with shape $a$ and scale 1
     (entrylib:2026.000023@v2#C4); for the gamma and the inverse Gaussian the growth with $c$ is not shown here. For the gamma with $c \ge 1$, $\mathrm E[1/y] = \infty$: the target is 0
-    (entrylib:2026.000023@v2#C3), and on long test sets MAPE uses the whole tolerance downwards (below).
+    (entrylib:2026.000023@v2#C3), and on many actuals MAPE uses the whole tolerance downwards (below).
   - *Uniform* with $c < 1/\sqrt3$: the target is unique and equals $\mu\sqrt{1-3c^2}$, below $\mu$
     (entrylib:2026.000023@v2#C11), so $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - \sqrt{1-3c^2}$.
   - *Density positive at 0* (normal, Laplace and logistic at every CV, and uniform with $c \ge 1/\sqrt3$):
     $\mathrm E[1/|y|] = \infty$, MAPE's target is the forecast 0 (entrylib:2026.000023@v2#C3), and every point of
-    $A_\delta$ ties at $\infty$. The distribution the actuals are drawn from then says nothing; each test set
-    still has a finite MAPE, and on long test sets MAPE selects the lowest admissible candidate (below).
+    $A_\delta$ ties at $\infty$. The distribution the actuals are drawn from then says nothing; any $n$ actuals
+    still have a finite MAPE, and on many actuals MAPE selects the lowest admissible candidate (below).
 - **Paths.** Under the bias constraint, at a constrained target path with positive forecasts and continuous $G_t$,
   $G_t(f_t) = \tfrac12(1 - \kappa/\mathrm E[1/|y_t|])$ (Results 1.8 and 1.9): one multiplier, but a level that varies with
   $\mathrm E[1/|y_t|]$. The levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/|y_t|]$
@@ -608,18 +608,19 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     $f_s > 0$, and $e_tf_t = 0$ for the others, so $\sum_t e_tf_t < n \le n(1+\delta)$. The upper side is not active, a
     contradiction.
   - With $\delta = 0$ the constraint is $\sum_t e_tf_t = n$, and the second argument applies unchanged. $\square$
-- **Test sets.** With every $y_t \ne 0$, Result 1.10: within $h$ of the test-set MAPE minimiser moved into $I$. Where
+- **On the grid, and many actuals.** With every $y_t \ne 0$, Result 1.10: within $h$ of the MAPE minimiser of the actuals
+  moved into $I$. Where
   $\mathrm E[1/|y|] = \infty$, the following holds.
 
   *MAPE where $\mathrm E[1/|y|]$ is infinite: the whole tolerance, downwards.* Let $y_1, \dots, y_n$ be independent copies
   of an actual $y$ with finite mean $\mu > 0$, $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] = \infty$: for example normal,
   Laplace or logistic actuals at every CV, uniform actuals with $c \ge 1/\sqrt3$, and gamma actuals with $c \ge 1$. Let
   $\delta \in (0, 1)$, and let the candidates be a regular grid $\{a + kh : k \in \mathbb Z\}$ with spacing
-  $0 < h < 2\delta\mu$. Then, with probability tending to 1 as $n \to \infty$, $I$ contains a grid point, the test-set MAPE
-  is strictly increasing on $I$, and the bias-first workflow under MAPE selects the smallest grid point in $I$: its
+  $0 < h < 2\delta\mu$. Then, with probability tending to 1 as $n \to \infty$, $I$ contains a grid point, the MAPE of the
+  actuals is strictly increasing on $I$, and the bias-first workflow under MAPE selects the smallest grid point in $I$: its
   relative bias against $\bar y$ lies in $[-\delta, -\delta + h/\bar y)$.
 
-  *Proof.* Let $f_1 = \mu(1-\delta)/2 > 0$ and $f_2 = f_1/2$. Write $\hat L_n$ for the test-set MAPE.
+  *Proof.* Let $f_1 = \mu(1-\delta)/2 > 0$ and $f_2 = f_1/2$. Write $\hat L_n$ for the MAPE of the $n$ actuals.
   - By entrylib:2026.000023@v2#C2, $\mathrm P(\hat L_n(f_2) < \hat L_n(f_1)) \to 1$.
   - On that event, every minimiser $x$ of $\hat L_n$ is below $f_1$. Otherwise $f_2 < f_1 \le x$, and by convexity
     (entrylib:2026.000023@v2#C10) $\hat L_n(f_1) \le \max\{\hat L_n(f_2), \hat L_n(x)\} = \hat L_n(f_2)$, since
@@ -634,18 +635,18 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     $\bar y(1-\delta) \le g < \bar y(1-\delta) + h$. $\square$
 
   The grid condition is needed. With normal actuals, $\mu = 100$, $c = 0.5$, $\delta = 0.1$ and the grid $50 + 100\mathbb Z$
-  ($h = 100 > 2\delta\mu = 20$), $I \approx [90, 110]$ contains no grid point in every simulated test set, and nothing is
+  ($h = 100 > 2\delta\mu = 20$), $I \approx [90, 110]$ contains no grid point in every simulated draw of actuals, and nothing is
   selected (`check-3/h33_grid.py`, RN8).
 
-  The limit can be slow. On normal and Laplace actuals with $c = 0.25$ or $0.33$, the median of the test-set MAPE
-  minimiser over test sets of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v2#C9,
-  simulated). On a test set whose minimiser $\hat m_n$ lies inside $I$, a tolerance $\delta > 1 - \hat m_n/\bar y$ is not
+  The limit can be slow. On normal and Laplace actuals with $c = 0.25$ or $0.33$, the median of the MAPE minimiser
+  over draws of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v2#C9,
+  simulated). On actuals whose MAPE minimiser $\hat m_n$ lies inside $I$, a tolerance $\delta > 1 - \hat m_n/\bar y$ is not
   used in full: by Result 1.10 the selected forecast is $\hat m_n$, up to $h$. With the median minimiser at 0.79 to 0.94 of
   the mean, that happens for $\delta$ above about 0.06 to 0.21. Check 3 found the same on normal actuals with $c = 0.25$,
-  $\delta = 0.1$ and $h = 1$ (`check-3/h33_grid.py`, RN8): the share of test sets selecting the smallest grid point in $I$
-  was 0.175, 0.02 and 0.015 at $n = 100$, 1000 and 10000. The share first falls as $n$ grows, while the test-set minimiser
+  $\delta = 0.1$ and $h = 1$ (`check-3/h33_grid.py`, RN8): the share of draws selecting the smallest grid point in $I$
+  was 0.175, 0.02 and 0.015 at $n = 100$, 1000 and 10000. The share first falls as $n$ grows, while the minimiser
   settles near the weighted median of the actuals away from 0, which lies at about $\mu(1 - c^2)$ for normal actuals
-  (entrylib:2026.000023@v2#C5, constant 1), inside $I$ when $c^2 < \delta$. It rises towards 1 only at test sets far larger
+  (entrylib:2026.000023@v2#C5, constant 1), inside $I$ when $c^2 < \delta$. It rises towards 1 only for far more actuals
   than any in practice. How often the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
 
 ### Result 2.4 (MAPE: the selected forecast is a quantile of the actuals weighted by $1/|y|$)
@@ -737,8 +738,8 @@ and $G(\mu) = 0.761$.
   for every $t$ (Result 1.8), and each forecast is a quantile of its period's actuals weighted by $w(\cdot, f_t)$ at level
   $\tfrac12(1 - \kappa/\bar a_{\mathrm{sMAPE},t}(f_t))$ (Result 1.9). The weights are evaluated at the forecast itself, so the
   condition is a fixed point, and it is necessary but not sufficient, since sMAPE is not convex. Result 2.6 gives the same
-  form for one distribution, under the tolerance and under each penalty.
-- **Test sets.** The test-set sMAPE need not be convex, so the grid result of Result 1.10 does not apply; the dead-zone
+  form for a constant forecast, under the tolerance and under each penalty.
+- **On the grid.** On $n$ actuals sMAPE need not be convex, so the grid result of Result 1.10 does not apply; the dead-zone
   equivalence of Result 1.4 does, over all positive forecasts.
 
 ### Result 2.6 (sMAPE: the selected forecast is a quantile of the actuals weighted at the forecast itself)
@@ -812,7 +813,7 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
     1.6. $\square$ (With $p = 1$ there are no zeros, $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
 - **Weighted quantile.** As Result 2.6, with the weight $a_\nu$ of §0 in place of $2w$: actuals below $\nu$, zeros
   included, count with weight $(\nu + y)/(f + \nu)^2$, so zeros enter the weighted actuals and pull the quantile down.
-- **Paths and test sets.** As sMAPE, with the weight $a_\nu$.
+- **Paths and the grid.** As sMAPE, with the weight $a_\nu$.
 
 ## 3. Summary
 
@@ -820,8 +821,8 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 
 | actuals | RMSE | MAE | MAPE | sMAPE | msMAPE |
 |---|---|---|---|---|---|
-| right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on long test sets | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ |
-| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on long test sets | $\mu(1+\delta)$ | not defined for negative actuals |
+| right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on many actuals | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ |
+| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on many actuals | $\mu(1+\delta)$ | not defined for negative actuals |
 | intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of the sum in Result 2.7, for $\nu \le z_{\min}$ |
 
 ### Results and the hypotheses they support
