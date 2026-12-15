@@ -1,0 +1,164 @@
+=== check_numbers.py
+== Results 1.2 / 1.3: weights making f* = 90 stationary (lognormal mu=100, c=0.5, delta=0.1)
+  MAE: L1 weight 1.0491 (doc 1.049), argmin 90.000; squared weight 5.2455 (doc 5.25), argmin 90.000
+  MAPE: L1 weight 0.4659 (doc 0.466), argmin 90.000; squared weight 2.3294 (doc 2.33), argmin 90.000
+  MAE at delta=0: mu|2F(mu)-1| = 18.6715 (doc 18.7)
+  MAPE at delta=0: mu|L'(mu)| = 0.6518
+
+== Result 1.4 table: exact smallest dead-zone weight, true sup|L'| on J, and lambda_bar
+  MAE delta=0.1: f*=90.000 L(f*)=36.3374  exact smallest weight 1.0489;  sup|L'| on J = 0.85411 -> lambda_bar 85.411;  with the document's K -> 100.000
+  MAE delta=0.0: f*=100.000 L(f*)=37.3430  exact smallest weight 18.6713;  sup|L'| on J = 0.78174 -> lambda_bar 78.174;  with the document's K -> 100.000
+  MAPE delta=0.1: f*=90.000 L(f*)=0.4088  exact smallest weight 0.4659;  sup|L'| on J = 0.01123 -> lambda_bar 1.123;  with the document's K -> 1.250
+  MAPE delta=0.0: f*=100.000 L(f*)=0.4650  exact smallest weight 0.6518;  sup|L'| on J = 0.01104 -> lambda_bar 1.104;  with the document's K -> 1.250
+  sMAPE mix delta=0.1: f*=5.5550 L(f*)=0.5104 exact smallest weight 0.1866; sup|L'| on J ~ 0.04277 -> lambda_bar 1.134; with the document's K = 2/g0 -> 4.444
+  sMAPE mix delta=0.0: f*=5.0500 L(f*)=0.5158 exact smallest weight 0.1699; sup|L'| on J ~ 0.03099 -> lambda_bar 1.032; with the document's K = 2/g0 -> 4.000
+
+== Result 1.5: squared-penalty candidate on the sMAPE mixture, checked globally on [1e-4, 1000]
+  L'(f*) = -0.01161; L1 candidate 0.0586, argmin 1.0323; squared candidate 0.2932, argmin 5.5550 (f* = 5.5550)
+  L'(mu) = -0.00971 (doc -0.0097)
+
+== Source of regularisation.py's K: largest difference quotient on its own grid
+  MAE: max quotient 1.00000 between f = np.float64(110.0) and np.float64(110.00000000000001) (gap 1.42e-14); without near-duplicate points: 0.85404
+  MAPE: max quotient 0.01562 between f = np.float64(110.0) and np.float64(110.00000000000001) (gap 1.42e-14); without near-duplicate points: 0.01123
+=== deadzone_stress.py
+sMAPE: 91% near 0.01, 9% near 1000 (deep far minimum)   mu= 90.9564 d=0.00 f*=  90.9564             K=  0.04398 maxquot=0.0001569 lam_bar=        4 margin=   0.0001 exact_smallest=   0.8729 margin_at_0.999*exact=-0.000873 -> OK
+sMAPE: atoms {0:0.6, 1:0.1, 50:0.3}                     mu= 15.1000 d=0.00 f*=  15.1000             K=   0.2649 maxquot= 0.006684 lam_bar=        4 margin= 0.000102 exact_smallest=   0.4484 margin_at_0.999*exact=-0.000448 -> OK
+sMAPE: negative actuals {-5:.3, 1:.4, 20:.3}            mu=  4.9000 d=0.00 f*=   4.9000             K=   0.8163 maxquot=   0.0434 lam_bar=        4 margin= 9.96e-05 exact_smallest=   0.2198 margin_at_0.999*exact=-0.000175 -> OK
+msMAPE nu=0.1: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.00 f*=   1.2000             K=    2.857 maxquot=  0.04399 lam_bar=    3.429 margin= 8.68e-05 exact_smallest=    0.493 margin_at_0.999*exact=-0.000493 -> OK
+msMAPE nu=0.1: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.00 f*=  10.0000             K=   0.3922 maxquot= 0.001646 lam_bar=    3.922 margin= 9.82e-05 exact_smallest=   0.8729 margin_at_0.999*exact=-0.000873 -> OK
+msMAPE nu=1.0: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.00 f*=   1.2000             K=     1.25 maxquot=   0.1486 lam_bar=      1.5 margin= 3.55e-05 exact_smallest=   0.2287 margin_at_0.999*exact=-0.000229 -> OK
+msMAPE nu=1.0: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.00 f*=  10.0000             K=   0.3333 maxquot=  0.02318 lam_bar=    3.333 margin= 8.19e-05 exact_smallest=      0.8 margin_at_0.999*exact=  -0.0008 -> OK
+MAPE: two actuals at 1e-3, 2e-3 among U[5,15]           mu=  9.9066 d=0.00 f*=   9.9066             K=    7.533 maxquot=    7.532 lam_bar=    147.6 margin=  0.00184 exact_smallest=    73.86 margin_at_0.999*exact=-0.000977 -> OK
+MAPE: negative actuals {-3:.4, 0.5:.2, 10:.4}           mu=  2.9000 d=0.00 f*=   2.9000             K=   0.5733 maxquot=   0.4933 lam_bar=    4.061 margin= 6.58e-05 exact_smallest=    1.431 margin_at_0.999*exact= -0.00118 -> OK
+MAE: Poisson(4) atoms                                   mu=  4.0000 d=0.00 f*=   4.0000             K=        1 maxquot=   0.5703 lam_bar=        4 margin= 0.000113 exact_smallest=  -0.5322 margin_at_0.999*exact=      nan -> OK
+MAE: gap in support {0:.5, 1:.4, 2:.1} (flat MAE)       mu=  0.6000 d=0.00 f*=   0.6000             K=        1 maxquot=3.701e-12 lam_bar=      1.2 margin=    3e-05 exact_smallest=        0 margin_at_0.999*exact=      nan -> OK
+RMSE: {0:.5, 10:.5}                                     mu=  5.0000 d=0.00 f*=   5.0000             K=        5 maxquot=        5 lam_bar=       50 margin=  0.00125 exact_smallest=-0.000625 margin_at_0.999*exact=      nan -> OK
+sMAPE: 91% near 0.01, 9% near 1000 (deep far minimum)   mu= 90.9603 d=0.05 f*=  95.5083             K=  0.04629 maxquot=0.0001568 lam_bar=    4.211 margin=  0.00147 exact_smallest=   0.9171 margin_at_0.999*exact=-0.000871 -> OK
+sMAPE: atoms {0:0.6, 1:0.1, 50:0.3}                     mu= 15.1000 d=0.05 f*=  15.8550             K=   0.2788 maxquot= 0.006684 lam_bar=    4.211 margin=  0.00847 exact_smallest=    0.467 margin_at_0.999*exact=-0.000444 -> OK
+sMAPE: negative actuals {-5:.3, 1:.4, 20:.3}            mu=  4.9000 d=0.05 f*=   4.6550             K=   0.8593 maxquot=  0.04818 lam_bar=    4.211 margin= 9.94e-05 exact_smallest=    0.233 margin_at_0.999*exact=-0.000174 -> OK
+msMAPE nu=0.1: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.05 f*=   1.2600             K=    2.985 maxquot=  0.04399 lam_bar=    3.582 margin=  0.00461 exact_smallest=   0.5165 margin_at_0.999*exact=-0.000491 -> OK
+msMAPE nu=0.1: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.05 f*=  10.5000             K=   0.4124 maxquot= 0.002003 lam_bar=    4.124 margin= 0.000867 exact_smallest=   0.9184 margin_at_0.999*exact=-0.000873 -> OK
+msMAPE nu=1.0: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.05 f*=   1.1400             K=    1.274 maxquot=   0.1569 lam_bar=    1.529 margin= 3.43e-05 exact_smallest=   0.2364 margin_at_0.999*exact=-0.000225 -> OK
+msMAPE nu=1.0: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.05 f*=   9.5000             K=   0.3478 maxquot=   0.0254 lam_bar=    3.478 margin= 8.11e-05 exact_smallest=   0.8389 margin_at_0.999*exact=-0.000797 -> OK
+MAPE: two actuals at 1e-3, 2e-3 among U[5,15]           mu= 10.2125 d=0.05 f*=   9.7018             K=     7.53 maxquot=     7.53 lam_bar=    152.2 margin=  0.00181 exact_smallest=    75.99 margin_at_0.999*exact=-0.000555 -> OK
+MAPE: negative actuals {-3:.4, 0.5:.2, 10:.4}           mu=  2.9000 d=0.05 f*=   2.7550             K=   0.5733 maxquot=   0.4933 lam_bar=    4.124 margin=  6.4e-05 exact_smallest=    1.431 margin_at_0.999*exact= -0.00111 -> OK
+MAE: Poisson(4) atoms                                   mu=  4.0000 d=0.05 f*=   4.0000             K=        1 maxquot=   0.8168 lam_bar=        4 margin=   0.0267 exact_smallest=  -0.6653 margin_at_0.999*exact=      nan -> OK
+MAE: gap in support {0:.5, 1:.4, 2:.1} (flat MAE)       mu=  0.6000 d=0.05 f*=   0.5700..0.6300     K=        1 maxquot=3.525e-12 lam_bar=    1.263 margin=    3e-05 exact_smallest=        0 margin_at_0.999*exact=      nan -> OK
+RMSE: {0:.5, 10:.5}                                     mu=  5.0000 d=0.05 f*=   5.0000             K=     5.25 maxquot=     5.25 lam_bar=    52.63 margin=   0.0638 exact_smallest=       -5 margin_at_0.999*exact=      nan -> OK
+sMAPE: 91% near 0.01, 9% near 1000 (deep far minimum)   mu= 90.9560 d=0.30 f*= 118.2428             K=  0.06282 maxquot=0.0001568 lam_bar=    5.714 margin=  0.00829 exact_smallest=    1.242 margin_at_0.999*exact=-0.000869 -> OK
+sMAPE: atoms {0:0.6, 1:0.1, 50:0.3}                     mu= 15.1000 d=0.30 f*=  19.6300             K=   0.3784 maxquot= 0.006684 lam_bar=    5.714 margin=   0.0116 exact_smallest=   0.6016 margin_at_0.999*exact=-0.000421 -> OK
+sMAPE: negative actuals {-5:.3, 1:.4, 20:.3}            mu=  4.9000 d=0.30 f*=   3.4300             K=    1.166 maxquot=  0.08307 lam_bar=    5.714 margin= 9.84e-05 exact_smallest=   0.3229 margin_at_0.999*exact= -0.00016 -> OK
+msMAPE nu=0.1: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.30 f*=   1.5600             K=    3.846 maxquot=   0.1194 lam_bar=    4.615 margin=   0.0277 exact_smallest=    0.683 margin_at_0.999*exact=-0.000478 -> OK
+msMAPE nu=0.1: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.30 f*=  13.0000             K=   0.5556 maxquot= 0.005076 lam_bar=    5.556 margin=  0.00422 exact_smallest=    1.243 margin_at_0.999*exact= -0.00087 -> OK
+msMAPE nu=1.0: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.30 f*=   0.8400             K=    1.408 maxquot=   0.2077 lam_bar=     1.69 margin= 2.75e-05 exact_smallest=   0.2853 margin_at_0.999*exact=  -0.0002 -> OK
+msMAPE nu=1.0: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.30 f*=   7.0000             K=   0.4444 maxquot=  0.04257 lam_bar=    4.444 margin= 7.56e-05 exact_smallest=    1.106 margin_at_0.999*exact=-0.000774 -> OK
+MAPE: two actuals at 1e-3, 2e-3 among U[5,15]           mu=  9.8996 d=0.30 f*=   6.9297             K=    7.535 maxquot=    7.535 lam_bar=    147.9 margin=  0.00131 exact_smallest=    73.08 margin_at_0.999*exact= -0.00209 -> OK
+MAPE: negative actuals {-3:.4, 0.5:.2, 10:.4}           mu=  2.9000 d=0.30 f*=   2.0300             K=   0.5733 maxquot=   0.4933 lam_bar=    4.576 margin=  5.5e-05 exact_smallest=    1.431 margin_at_0.999*exact=-0.000755 -> OK
+MAE: Poisson(4) atoms                                   mu=  4.0000 d=0.30 f*=   4.0000             K=        1 maxquot=   0.8168 lam_bar=    4.466 margin=    0.238 exact_smallest=   -3.275 margin_at_0.999*exact=      nan -> OK
+MAE: gap in support {0:.5, 1:.4, 2:.1} (flat MAE)       mu=  0.6000 d=0.30 f*=   0.4200..0.7800     K=        1 maxquot=2.847e-12 lam_bar=    1.714 margin=    3e-05 exact_smallest=        0 margin_at_0.999*exact=      nan -> OK
+RMSE: {0:.5, 10:.5}                                     mu=  5.0000 d=0.30 f*=   5.0000             K=      6.5 maxquot=      6.5 lam_bar=    71.43 margin=     2.25 exact_smallest=      -30 margin_at_0.999*exact=      nan -> OK
+sMAPE: 91% near 0.01, 9% near 1000 (deep far minimum)   mu= 90.9660 d=0.90 f*= 172.8354             K=   0.4397 maxquot=0.0007788 lam_bar=       40 margin=   0.0232 exact_smallest=    8.631 margin_at_0.999*exact=-0.000862 -> OK
+sMAPE: atoms {0:0.6, 1:0.1, 50:0.3}                     mu= 15.1000 d=0.90 f*=  28.6900             K=    2.649 maxquot=  0.07653 lam_bar=       40 margin=   0.0817 exact_smallest=    3.745 margin_at_0.999*exact=-0.000375 -> OK
+sMAPE: negative actuals {-5:.3, 1:.4, 20:.3}            mu=  4.9000 d=0.90 f*=   1.0000             K=    8.163 maxquot=   0.5452 lam_bar=       40 margin=    0.151 exact_smallest=-0.002058 margin_at_0.999*exact=      nan -> OK
+msMAPE nu=0.1: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.90 f*=   0.1200             K=     12.5 maxquot=    2.552 lam_bar=       15 margin= 3.37e-05 exact_smallest=    3.601 margin_at_0.999*exact= -0.00036 -> OK
+msMAPE nu=0.1: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.90 f*=   1.0000             K=    3.333 maxquot=   0.2476 lam_bar=    33.33 margin= 8.15e-05 exact_smallest=    8.162 margin_at_0.999*exact=-0.000816 -> OK
+msMAPE nu=1.0: Bernoulli(0.3)*(1+Poisson3) atoms        mu=  1.2000 d=0.90 f*=   0.1200             K=    1.887 maxquot=   0.4423 lam_bar=    7.066 margin= 1.65e-05 exact_smallest=    0.533 margin_at_0.999*exact=-5.33e-05 -> OK
+msMAPE nu=1.0: {0:.9, 100:.1} (check-1 example)         mu= 10.0000 d=0.90 f*=   1.0000             K=    1.333 maxquot=   0.3978 lam_bar=    13.33 margin= 2.78e-05 exact_smallest=     4.48 margin_at_0.999*exact=-0.000448 -> OK
+MAPE: two actuals at 1e-3, 2e-3 among U[5,15]           mu=  9.5572 d=0.90 f*=   0.9557             K=    7.538 maxquot=    7.538 lam_bar=    159.4 margin= 0.000224 exact_smallest=     69.9 margin_at_0.999*exact= -0.00697 -> OK
+MAPE: negative actuals {-3:.4, 0.5:.2, 10:.4}           mu=  2.9000 d=0.90 f*=   0.5000             K=   0.5733 maxquot=   0.4933 lam_bar=    16.93 margin=   0.0644 exact_smallest=   -1.533 margin_at_0.999*exact=      nan -> OK
+MAE: Poisson(4) atoms                                   mu=  4.0000 d=0.90 f*=   4.0000..4.0000     K=        1 maxquot=   0.9634 lam_bar=    31.26 margin=     2.05 exact_smallest=   -4.004 margin_at_0.999*exact=      nan -> OK
+MAE: gap in support {0:.5, 1:.4, 2:.1} (flat MAE)       mu=  0.6000 d=0.90 f*=   0.0600..1.0000     K=        1 maxquot=      0.8 lam_bar=       12 margin=    3e-05 exact_smallest=        0 margin_at_0.999*exact=      nan -> OK
+RMSE: {0:.5, 10:.5}                                     mu=  5.0000 d=0.90 f*=   5.0000             K=      9.5 maxquot=      9.5 lam_bar=      500 margin=     20.3 exact_smallest=      -90 margin_at_0.999*exact=      nan -> OK
+
+ALL CASES CONSISTENT WITH RESULT 1.4: True
+=== lipschitz_terms.py
+('sMAPE', 0.001) 2.719e-16 2.842e-14 -4.585e-12 -> holds
+('msMAPE nu=0.01', 0.001) -2.273e-13 -> holds
+('msMAPE nu=1', 0.001) -2.292e-15 -> holds
+('msMAPE nu=10', 0.001) -2.293e-16 -> holds
+('RMSE |f+g-2mu| - K', 0.001) -1.033e-06 -> holds
+('sMAPE', 0.1) 3.331e-16 2.842e-14 -8.133e-12 -> holds
+('msMAPE nu=0.01', 0.1) -5.448e-12 -> holds
+('msMAPE nu=1', 0.1) -3.812e-13 -> holds
+('msMAPE nu=10', 0.1) -4.040e-14 -> holds
+('RMSE |f+g-2mu| - K', 0.1) -3.016e-04 -> holds
+('sMAPE', 1.0) 2.637e-16 2.842e-14 -3.151e-11 -> holds
+('msMAPE nu=0.01', 1.0) -2.403e-11 -> holds
+('msMAPE nu=1', 1.0) -9.690e-12 -> holds
+('msMAPE nu=10', 1.0) -1.492e-12 -> holds
+('RMSE |f+g-2mu| - K', 1.0) -3.410e-04 -> holds
+('sMAPE', 50.0) 2.592e-16 2.842e-14 -1.003e-11 -> holds
+('msMAPE nu=0.01', 50.0) -1.002e-11 -> holds
+('msMAPE nu=1', 50.0) -9.734e-12 -> holds
+('msMAPE nu=10', 50.0) -7.660e-12 -> holds
+('RMSE |f+g-2mu| - K', 50.0) -1.477e-01 -> holds
+=== counterexamples.py
+== (a) Results 1.2/1.3 'select the same forecasts': MAE, y in {0:.5, 1:.4, 2:.1}, mu = 0.6, delta = 0.3
+  constrained targets: [0.4200, 0.7800] (all of A_delta; MAE is flat on [0, 1])
+  lambda=0      L1       penalised minimisers: [0.0000, 1.0000]
+  lambda=0      squared  penalised minimisers: [0.0000, 1.0000]
+  lambda=1e-06  L1       penalised minimisers: [0.6000, 0.6000]
+  lambda=1e-06  squared  penalised minimisers: [0.5994, 0.6006]
+  lambda=0.01   L1       penalised minimisers: [0.6000, 0.6000]
+  lambda=0.01   squared  penalised minimisers: [0.6000, 0.6000]
+  lambda=0.1    L1       penalised minimisers: [0.6000, 0.6000]
+  lambda=0.1    squared  penalised minimisers: [0.6000, 0.6000]
+  lambda=1      L1       penalised minimisers: [0.6000, 0.6000]
+  lambda=1      squared  penalised minimisers: [0.6000, 0.6000]
+  -> no weight gives the set of constrained targets: lambda = 0 adds [0,0.42) and (0.78,1], lambda > 0 keeps only mu.
+     (H38's one-directional statement still holds: each constrained target minimises at lambda = kappa = 0.)
+
+== (b) Result 1.1 (4) / H36 'reaches m_M at delta = |m_M - mu|/mu': sMAPE, y = 10 B, B ~ Bernoulli(0.3)
+  L(0) = 0.300, L(0+) = 1.000000; argmin over (0, 100]: 10.0000; L nonincreasing on (0,10]: True, nondecreasing on [10,100]: True
+  delta=0.1: constrained target 3.3000 = mu(1+delta) = 3.3000; m_M = 10 not reached
+  delta=0.5: constrained target 4.5000 = mu(1+delta) = 4.5000; m_M = 10 not reached
+  delta=0.9: constrained target 5.7000 = mu(1+delta) = 5.7000; m_M = 10 not reached
+  delta=0.99: constrained target 5.9700 = mu(1+delta) = 5.9700; m_M = 10 not reached
+  |m_M - mu|/mu = 2.333 > 1: the target is never reached for delta in [0, 1).
+
+== (c) H36 'the constrained target is mu + sgn(m-mu) min{delta mu, |m-mu|}': uniqueness fails when the target is a set
+  MAE of (a): with m_M = 1 (a target; L unimodal in the sense of Result 1.1 (4)) the formula gives 0.78, but every point of [0.42, 0.78] is a constrained target.
+
+== (d) Result 2.2: level of the L1-penalised MAE minimiser, lognormal mu = 100, c = 0.5
+  F(mu) = 0.5934
+  lambda=  0: q+ = 0.500, minimiser   89.443, F(minimiser) = 0.5000, min(q+, F(mu)) = 0.5000
+  lambda=  5: q+ = 0.525, minimiser   92.132, F(minimiser) = 0.5250, min(q+, F(mu)) = 0.5250
+  lambda= 10: q+ = 0.550, minimiser   94.913, F(minimiser) = 0.5500, min(q+, F(mu)) = 0.5500
+  lambda= 18: q+ = 0.590, minimiser   99.592, F(minimiser) = 0.5900, min(q+, F(mu)) = 0.5900
+  lambda= 20: q+ = 0.600, minimiser  100.000, F(minimiser) = 0.5934, min(q+, F(mu)) = 0.5934
+  lambda= 50: q+ = 0.750, minimiser  100.000, F(minimiser) = 0.5934, min(q+, F(mu)) = 0.5934
+  lambda= 99: q+ = 0.995, minimiser  100.000, F(minimiser) = 0.5934, min(q+, F(mu)) = 0.5934
+  f=80.0: E|u|+lam R = 41.2168; 2E rho_q+ = 41.2168; 2E rho_q- = 33.2168  (one level on each side of mu: a piecewise pinball loss)
+  f=120.0: E|u|+lam R = 48.0638; 2E rho_q+ = 40.0638; 2E rho_q- = 48.0638  (one level on each side of mu: a piecewise pinball loss)
+
+== (e) Result 2.3: first-order condition of L1-penalised MAPE and the percentage-bias identity
+  at f* = 90 the L1 weight is 0.4659; G(90) = 0.68635, (1 + lam/(mu E[1/y]))/2 = 0.68635
+  percentage-bias identity L_MAPE + lam R_% = 2 E[rho_q(u)/y], q = (1 -/+ lam)/2 by side of the harmonic mean: holds (lam = 0.3, 1)
+  gamma c=0.50: harmonic mean / mu = 0.7500, 1 - c^2 = 0.7500
+  gamma c=0.71: harmonic mean / mu = 0.5000, 1 - c^2 = 0.5000
+  gamma c=0.90: harmonic mean / mu = 0.1900, 1 - c^2 = 0.1900
+=== testset.py
+  sMAPE, mixture test set n=200: ybar=4.7774 f*=5.2552 (rel. bias +0.100); L1 candidate 0.0352 -> global argmin 1.0220 (penalised(f*) - min = 1.4e-01: f* NOT a minimiser); dead-zone lambda_bar 4.444, margin 5.03e-03 (>0)
+  MAE, lognormal test set n=200: ybar=103.3295 f*=94.2572 (rel. bias -0.088); L1 candidate 0.0000 -> global argmin 94.3295 (penalised(f*) - min = 4.9e-13: f* is a global minimiser); dead-zone lambda_bar 103.330, margin 4.24e-02 (>0)
+  MAPE, lognormal test set n=200: ybar=103.3295 f*=92.9966 (rel. bias -0.100); L1 candidate 0.4110 -> global argmin 92.5781 (penalised(f*) - min = 1.4e-15: f* is a global minimiser); dead-zone lambda_bar 1.253, margin 1.26e-04 (>0)
+  sMAPE, mixture test set n=2000: ybar=5.0611 f*=5.5672 (rel. bias +0.100); L1 candidate 0.0592 -> global argmin 1.0249 (penalised(f*) - min = 8.9e-02: f* NOT a minimiser); dead-zone lambda_bar 4.444, margin 1.04e-02 (>0)
+  MAE, lognormal test set n=2000: ybar=101.5054 f*=91.3548 (rel. bias -0.100); L1 candidate 2.0301 -> global argmin 91.3244 (penalised(f*) - min = 1.2e-13: f* is a global minimiser); dead-zone lambda_bar 101.505, margin 1.49e-02 (>0)
+  MAPE, lognormal test set n=2000: ybar=101.5054 f*=91.3548 (rel. bias -0.100); L1 candidate 0.4670 -> global argmin 91.3244 (penalised(f*) - min = 6.7e-16: f* is a global minimiser); dead-zone lambda_bar 1.244, margin 1.17e-04 (>0)
+
+Test-set MAE and MAPE are piecewise linear: at the one weight kappa that makes f* a minimiser, the L1
+penalised test-set measure is constant on the linear piece containing f*, which extends outside I.
+  MAE n=200: constraint inactive (f* = 88.889 interior), skipped
+  MAPE n=200: I = [88.8189, 108.5565], f* = 88.8189, kappa = 0.3789; L1 penalised minimisers [88.5209, 88.8397], of which outside I: 1208 grid points
+  MAE n=2000: constraint inactive (f* = 90.644 interior), skipped
+  MAPE n=2000: I = [89.2916, 109.1341], f* = 89.2916, kappa = 0.4230; L1 penalised minimisers [89.2705, 89.3422], of which outside I: 85 grid points
+=== crossrefs.py
+Result headings: ['1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '2.1', '2.2', '2.3', '2.4', '2.5']
+references to missing results: none
+Lemma references: ['A', 'A(1)', 'A(2)', 'A(3)', 'A(4)', 'A(5)', 'B', 'C', 'D', 'D(1)', 'D(3)', 'E', 'F']
+  Lemma A numbered items: ['1', '2', '3', '4', '5']
+  Lemma D numbered items: ['1', '2', '3']
+  Lemma E numbered items: []
+Result 1.1 numbered items: ['1', '2', '3', '4', '5'] ; words "first part"/"second part" in 1.1: False False
+live hypotheses not in table: ['H35'] (H35 replaced H12, which ST1 marks abandoned)
+superseded hypotheses named in table: ['H25']
+terms in record: ['TM19', 'TM20', 'TM21'] ; document says "TM1 to TM20": False
