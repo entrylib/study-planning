@@ -8,7 +8,8 @@ compared with the ends of A. The position of the setting value is "lower", "insi
 lies inside within h = mu/1000 of an end. MAPE is "none" where E[1/|y|] is infinite and "undefined" where
 P(y = 0) > 0; msMAPE is "not computed" where actuals can be negative.
 
-It also gives, for each n, a normal approximation to the share of draws whose selected forecast lies at each end of
+It also gives, for each n, the distance from the ends of A to the nearest atom of a discrete setting, in standard
+deviations of the ends of the interval of a draw (atom_distance), and a normal approximation to the share of draws whose selected forecast lies at each end of
 the admissible interval of the draw (approx_shares): a guide to how fast the shares of part A should approach their
 limits, not a test.
 
@@ -87,6 +88,23 @@ def approx_shares(setting, measure, delta, ns):
     return shares
 
 
+def atom_distance(setting, delta, ns):
+    """For a discrete setting: the distance from the ends of the admissible interval to the nearest atom, in standard
+    deviations of the ends of the interval of a draw, ybar(1 -+ delta), for each n. The normal approximation above does
+    not see an atom that the ends of a draw can cross; None for a continuous setting."""
+    if not setting.discrete:
+        return None
+    mu = setting.mean
+    sd = math.sqrt(float(((setting.values - mu) ** 2) @ setting.probs))
+    out = {}
+    for n in ns:
+        dist = []
+        for k in (1 - delta, 1 + delta):
+            dist.append(float(np.min(np.abs(setting.values - mu * k))) / (k * sd / math.sqrt(n)))
+        out[str(n)] = min(dist)
+    return out
+
+
 def _phi(m, sd, n):
     if sd == 0:
         return 1.0 if m > 0 else (0.5 if m == 0 else 0.0)
@@ -134,11 +152,13 @@ def one_setting(args):
             val, T, pos = best
             near = pos == "inside" and min(T - lo, hi - T) < h
             approx = approx_shares(setting, measure, delta, NS)
+            atoms = atom_distance(setting, delta, NS)
             rows.append(dict(setting=setting.name, index=index, family=setting.family, kind=setting.kind,
                              measure=measure, nu=nu_of(measure), delta=delta,
                              position="near tie" if near else pos, end_or_inside=pos, value=T,
                              relative_bias=(T - mu) / mu,
-                             approximate_shares={str(n): v for n, v in approx.items()}))
+                             approximate_shares={str(n): v for n, v in approx.items()},
+                             atom_distance_sd=atoms))
     return rows
 
 
@@ -153,7 +173,7 @@ def main():
         rows = [r for part in pool.map(one_setting, [(a.settings, i) for i in range(n)]) for r in part]
     run_dir = os.environ.get("CLAIMSET_RUN_DIR", ".")
     with open(os.path.join(run_dir, a.out), "w") as f:
-        json.dump({"settings": a.settings, "rows": rows}, f, indent=1)
+        json.dump({"settings": a.settings, "rows": rows}, f)
     results = []
     for r in rows:
         if r["relative_bias"] is not None:

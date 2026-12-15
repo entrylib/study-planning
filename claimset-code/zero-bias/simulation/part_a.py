@@ -162,6 +162,17 @@ def covered(setting, measure):
     return (kind == "right-skewed" and nu_of(measure) <= setting.mean / 3) or kind == "intermittent"
 
 
+def precise(approx, atom_sd, position, n, share_min=0.95, atom_min=3.0):
+    """The exclusion for precision: n actuals can be expected to show the limit when the normal approximation of
+    predict.py gives a share of at least 0.95 at the position of the setting value, and no atom of a discrete setting lies
+    within three standard deviations of an end of the interval of a draw."""
+    if approx is None or str(n) not in approx:
+        return False
+    if approx[str(n)][position] < share_min:
+        return False
+    return atom_sd is None or atom_sd[str(n)] >= atom_min
+
+
 # ------------------------------------------------------------------ main
 def mc(x):
     x = x[~np.isnan(x)]
@@ -194,6 +205,7 @@ def main():
     assert pred["settings"] == a.settings, "predictions.json was written for other settings"
     where = {(r["setting"], r["delta"], r["measure"]): r["position"] for r in pred["rows"]}
     approx = {(r["setting"], r["delta"], r["measure"]): r.get("approximate_shares") for r in pred["rows"]}
+    atoms = {(r["setting"], r["delta"], r["measure"]): r.get("atom_distance_sd") for r in pred["rows"]}
 
     tasks = [(a.settings, i, n, a.reps) for i in range(len(settings)) for n in ns]
     tasks.sort(key=lambda t: -(t[2] * (1 if settings[t[1]].discrete else 50)))
@@ -256,6 +268,7 @@ def main():
     # decision quantities of PL2, at the largest n run (n = 10000 in the confirmatory run)
     n_dec = max(ns)
     compared = []
+    excluded = {g: 0 for g in ("MAE", "MAPE", "sMAPE", "msMAPE")}
     for g in ("MAE", "MAPE", "sMAPE", "msMAPE"):
         mins, opps = [], []
         for s in settings:
@@ -265,6 +278,9 @@ def main():
                         continue
                     pp = where.get((s.name, d, measure))
                     if pp not in POS:  # near tie, none, undefined, not computed
+                        continue
+                    if not precise(approx.get((s.name, d, measure)), atoms.get((s.name, d, measure)), pp, n_dec):
+                        excluded[g] += 1
                         continue
                     key = (s.name, d, n_dec, measure)
                     if key + ("lower",) not in shares:
@@ -280,6 +296,7 @@ def main():
             results.append(entry("minimum share at the predicted position", min(mins), None, {"measure": g}))
             results.append(entry("maximum share at the opposite end", max(opps), None, {"measure": g}))
         results.append(entry("settings and tolerances compared", len(mins), None, {"measure": g}))
+        results.append(entry("settings and tolerances excluded for precision", excluded[g], None, {"measure": g}))
 
     results.append(entry("draws where the RMSE candidate is more than h from the mean of the draw", tot["rmse_far"],
                          None, {}))
