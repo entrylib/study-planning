@@ -1,0 +1,24 @@
+MAE, lognormal c = 0.5: mu = 100.0000, delta = 0.1, f* = 90.0000, relative bias -0.1000, L(f*) = 36.3374, unconstrained minimiser 89.4400
+  L1   : the one weight with f* stationary is 1.0491; global minimiser there 90.0000 -> f*
+  ridge: the one weight with f* stationary is 5.2455; global minimiser there 90.0000 -> f*
+  dead : smallest weight in the scan giving f*: 1.010; every larger weight in the scan up to 100.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 1.00000, lambda_bar = 100.000
+MAE, lognormal c = 0.5: mu = 100.0000, delta = 0.0, f* = 100.0000, relative bias +0.0000, L(f*) = 37.3430, unconstrained minimiser 89.4400
+  dead : smallest weight in the scan giving f*: 18.640; every larger weight in the scan up to 100.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 0.78166, lambda_bar = 78.166
+MAPE, lognormal c = 0.5: mu = 100.0000, delta = 0.1, f* = 90.0000, relative bias -0.1000, L(f*) = 0.4088, unconstrained minimiser 71.5500
+  L1   : the one weight with f* stationary is 0.4659; global minimiser there 90.0000 -> f*
+  ridge: the one weight with f* stationary is 2.3294; global minimiser there 90.0000 -> f*
+  dead : smallest weight in the scan giving f*: 0.470; every larger weight in the scan up to 100.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 0.01562, lambda_bar = 1.562
+MAPE, lognormal c = 0.5: mu = 100.0000, delta = 0.0, f* = 100.0000, relative bias +0.0000, L(f*) = 0.4650, unconstrained minimiser 71.5500
+  dead : smallest weight in the scan giving f*: 0.660; every larger weight in the scan up to 100.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 0.01104, lambda_bar = 1.104
+sMAPE, mixture: mu = 5.0500, delta = 0.1, f* = 5.5550, relative bias +0.1000, L(f*) = 0.5104, unconstrained minimiser 1.0271
+  L1   : the one weight with f* stationary is 0.0586; global minimiser there 1.0321 -> NOT f*
+  ridge: the one weight with f* stationary is 0.2932; global minimiser there 5.5550 -> f*
+  dead : smallest weight in the scan giving f*: 0.187; every larger weight in the scan up to 5.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 0.04262, lambda_bar = 1.134
+sMAPE, mixture: mu = 5.0500, delta = 0.0, f* = 5.0500, relative bias +0.0000, L(f*) = 0.5158, unconstrained minimiser 1.0271
+  dead : smallest weight in the scan giving f*: 0.170; every larger weight in the scan up to 5.0 gives f*: True
+  dead-zone bound of Result 1.4 with eta = mu(1-delta)/2: K = 0.03089, lambda_bar = 1.032
