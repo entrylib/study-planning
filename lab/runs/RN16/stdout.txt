@@ -1,0 +1,791 @@
+RMSE
+  normal c=0.1                     delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.1                     delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.25                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.25                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.5                     delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.5                     delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=1                       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=1                       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.25                   delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.25                   delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.5                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.5                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=1                      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=1                      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.1                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=1                      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=1                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.25                 delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (b)                      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (b)                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+MAE
+  normal c=0.1                     delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.1                     delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.25                    delta 0.01  inside       +0.0000  approx. share at n=1000 0.906, n=10000 1.000
+  normal c=0.25                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.5                     delta 0.01  inside       -0.0000  approx. share at n=1000 0.597, n=10000 0.992
+  normal c=0.5                     delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=1                       delta 0.01  inside       -0.0000  approx. share at n=1000 0.324, n=10000 0.814
+  normal c=1                       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.25                   delta 0.01  inside       +0.0000  approx. share at n=1000 0.934, n=10000 1.000
+  Laplace c=0.25                   delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.5                    delta 0.01  inside       +0.0000  approx. share at n=1000 0.636, n=10000 0.996
+  Laplace c=0.5                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=1                      delta 0.01  inside       +0.0000  approx. share at n=1000 0.346, n=10000 0.844
+  Laplace c=1                      delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.1                    delta 0.01  inside       +0.0000  approx. share at n=1000 0.998, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       +0.0000  approx. share at n=1000 0.794, n=10000 1.000
+  uniform c=0.25                   delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  inside       -0.0000  approx. share at n=1000 0.473, n=10000 0.954
+  uniform c=0.5                    delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=1                      delta 0.01  inside       +0.0000  approx. share at n=1000 0.248, n=10000 0.683
+  uniform c=1                      delta 0.1   inside       +0.0000  approx. share at n=1000 0.998, n=10000 1.000
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0299  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 0.964, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0208  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       -0.0820  approx. share at n=1000 0.933, n=10000 1.000
+  gamma c=1                        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0302  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 0.792, n=10000 0.995
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  inside       +0.0000  approx. share at n=1000 0.005, n=10000 0.017
+  bimodal (a)                      delta 0.1   inside       +0.0000  approx. share at n=1000 0.099, n=10000 0.307
+  bimodal (b)                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (b)                      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       -0.0082  approx. share at n=1000 0.500, n=10000 0.500
+  intermittent p=0.5, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.500
+  intermittent p=0.6, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.01  inside       +0.0054  approx. share at n=1000 0.000, n=10000 0.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   inside       -0.0958  approx. share at n=1000 0.000, n=10000 0.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.950, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.950, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 0.993, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 0.993, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.501
+MAPE
+  normal c=0.1                     delta 0.01  none         
+  normal c=0.1                     delta 0.1   none         
+  normal c=0.25                    delta 0.01  none         
+  normal c=0.25                    delta 0.1   none         
+  normal c=0.5                     delta 0.01  none         
+  normal c=0.5                     delta 0.1   none         
+  normal c=1                       delta 0.01  none         
+  normal c=1                       delta 0.1   none         
+  Laplace c=0.1                    delta 0.01  none         
+  Laplace c=0.1                    delta 0.1   none         
+  Laplace c=0.25                   delta 0.01  none         
+  Laplace c=0.25                   delta 0.1   none         
+  Laplace c=0.5                    delta 0.01  none         
+  Laplace c=0.5                    delta 0.1   none         
+  Laplace c=1                      delta 0.01  none         
+  Laplace c=1                      delta 0.1   none         
+  uniform c=0.1                    delta 0.01  lower        -0.0100  approx. share at n=1000 0.945, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       -0.0151  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.1   inside       -0.0986  approx. share at n=1000 0.562, n=10000 0.690
+  uniform c=0.5                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=1                      delta 0.01  none         
+  uniform c=1                      delta 0.1   none         
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0869  approx. share at n=1000 0.976, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0832  approx. share at n=1000 0.993, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.01  none         
+  gamma c=1                        delta 0.1   none         
+  gamma c=1.5                      delta 0.01  none         
+  gamma c=1.5                      delta 0.1   none         
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0877  approx. share at n=1000 0.969, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  none         
+  bimodal (a)                      delta 0.1   none         
+  bimodal (b)                      delta 0.01  none         
+  bimodal (b)                      delta 0.1   none         
+  intermittent p=0.1, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.1, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.2, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.2, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.3, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.3, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.4, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.4, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.5, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.5, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.6, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.6, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.7, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.7, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.8, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.8, E[Z]=2       delta 0.1   undefined    
+  intermittent p=0.9, E[Z]=2       delta 0.01  undefined    
+  intermittent p=0.9, E[Z]=2       delta 0.1   undefined    
+  intermittent p=1, E[Z]=2         delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.1, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.2, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.2, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.3, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.3, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.4, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.4, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.5, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.5, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.6, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.6, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.7, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.7, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.8, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.8, E[Z]=5       delta 0.1   undefined    
+  intermittent p=0.9, E[Z]=5       delta 0.01  undefined    
+  intermittent p=0.9, E[Z]=5       delta 0.1   undefined    
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.1, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.2, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.2, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.3, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.3, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.4, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.4, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.5, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.5, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.6, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.6, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.7, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.7, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.8, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.8, E[Z]=10      delta 0.1   undefined    
+  intermittent p=0.9, E[Z]=10      delta 0.01  undefined    
+  intermittent p=0.9, E[Z]=10      delta 0.1   undefined    
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.504, n=10000 0.512
+sMAPE
+  normal c=0.1                     delta 0.01  inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.1                     delta 0.1   inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.25                    delta 0.01  inside       +0.0023  approx. share at n=1000 0.865, n=10000 1.000
+  normal c=0.25                    delta 0.1   inside       +0.0023  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=0.5                     delta 0.01  upper        +0.0100  approx. share at n=1000 0.984, n=10000 1.000
+  normal c=0.5                     delta 0.1   inside       +0.0418  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=1                       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  normal c=1                       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.1                    delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.25                   delta 0.01  inside       +0.0018  approx. share at n=1000 0.904, n=10000 1.000
+  Laplace c=0.25                   delta 0.1   inside       +0.0018  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=0.5                    delta 0.01  upper        +0.0100  approx. share at n=1000 0.778, n=10000 0.992
+  Laplace c=0.5                    delta 0.1   inside       +0.0203  approx. share at n=1000 1.000, n=10000 1.000
+  Laplace c=1                      delta 0.01  upper        +0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  Laplace c=1                      delta 0.1   upper        +0.1000  approx. share at n=1000 0.736, n=10000 0.977
+  uniform c=0.1                    delta 0.01  inside       +0.0001  approx. share at n=1000 0.998, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       +0.0025  approx. share at n=1000 0.748, n=10000 0.998
+  uniform c=0.25                   delta 0.1   inside       +0.0025  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  upper        +0.0100  approx. share at n=1000 0.991, n=10000 1.000
+  uniform c=0.5                    delta 0.1   inside       +0.0554  approx. share at n=1000 0.990, n=10000 1.000
+  uniform c=1                      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=1                      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0299  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 0.948, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0201  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       -0.0729  approx. share at n=1000 0.975, n=10000 1.000
+  gamma c=1                        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  gamma c=1.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0302  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 0.780, n=10000 0.993
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  upper        +0.0100  approx. share at n=1000 0.949, n=10000 1.000
+  bimodal (a)                      delta 0.1   upper        +0.1000  approx. share at n=1000 0.988, n=10000 1.000
+  bimodal (b)                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (b)                      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 0.523, n=10000 0.572
+  intermittent p=0.5, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.622, n=10000 0.836
+  intermittent p=0.6, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.792, n=10000 0.995
+  intermittent p=0.6, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.893, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.958, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.987, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.996, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  inside       -0.0000  approx. share at n=1000 0.960, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   inside       -0.0000  approx. share at n=1000 0.895, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.895, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.968, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 0.734, n=10000 0.976
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 0.896, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.998, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.567, n=10000 0.702
+  intermittent p=0.8, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.759, n=10000 0.987
+  intermittent p=0.9, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.791, n=10000 0.996
+  intermittent p=0.9, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 0.554, n=10000 0.731
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.501
+msMAPE (nu = 0.1)
+  normal c=0.1                     delta 0.01  not computed 
+  normal c=0.1                     delta 0.1   not computed 
+  normal c=0.25                    delta 0.01  not computed 
+  normal c=0.25                    delta 0.1   not computed 
+  normal c=0.5                     delta 0.01  not computed 
+  normal c=0.5                     delta 0.1   not computed 
+  normal c=1                       delta 0.01  not computed 
+  normal c=1                       delta 0.1   not computed 
+  Laplace c=0.1                    delta 0.01  not computed 
+  Laplace c=0.1                    delta 0.1   not computed 
+  Laplace c=0.25                   delta 0.01  not computed 
+  Laplace c=0.25                   delta 0.1   not computed 
+  Laplace c=0.5                    delta 0.01  not computed 
+  Laplace c=0.5                    delta 0.1   not computed 
+  Laplace c=1                      delta 0.01  not computed 
+  Laplace c=1                      delta 0.1   not computed 
+  uniform c=0.1                    delta 0.01  inside       +0.0001  approx. share at n=1000 0.998, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       +0.0025  approx. share at n=1000 0.748, n=10000 0.998
+  uniform c=0.25                   delta 0.1   inside       +0.0025  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  upper        +0.0100  approx. share at n=1000 0.991, n=10000 1.000
+  uniform c=0.5                    delta 0.1   inside       +0.0554  approx. share at n=1000 0.990, n=10000 1.000
+  uniform c=1                      delta 0.01  not computed 
+  uniform c=1                      delta 0.1   not computed 
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0299  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 0.948, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0201  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       -0.0729  approx. share at n=1000 0.975, n=10000 1.000
+  gamma c=1                        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  gamma c=1.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0302  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 0.780, n=10000 0.993
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  not computed 
+  bimodal (a)                      delta 0.1   not computed 
+  bimodal (b)                      delta 0.01  not computed 
+  bimodal (b)                      delta 0.1   not computed 
+  intermittent p=0.1, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.995, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 0.995, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 0.926, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 0.979, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.622, n=10000 0.836
+  intermittent p=0.7, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.806, n=10000 0.997
+  intermittent p=0.8, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.967, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.992, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.620, n=10000 0.833
+  intermittent p=0.2, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.837, n=10000 0.999
+  intermittent p=0.3, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 0.988, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 0.998, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 0.979, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 0.937, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.917, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.976, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 0.734, n=10000 0.976
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 0.896, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.913, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.983, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.995, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 0.501, n=10000 0.502
+  intermittent p=0.8, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.706, n=10000 0.957
+  intermittent p=0.9, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.770, n=10000 0.992
+  intermittent p=0.9, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 0.525, n=10000 0.641
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.501
+msMAPE (nu = 0.5)
+  normal c=0.1                     delta 0.01  not computed 
+  normal c=0.1                     delta 0.1   not computed 
+  normal c=0.25                    delta 0.01  not computed 
+  normal c=0.25                    delta 0.1   not computed 
+  normal c=0.5                     delta 0.01  not computed 
+  normal c=0.5                     delta 0.1   not computed 
+  normal c=1                       delta 0.01  not computed 
+  normal c=1                       delta 0.1   not computed 
+  Laplace c=0.1                    delta 0.01  not computed 
+  Laplace c=0.1                    delta 0.1   not computed 
+  Laplace c=0.25                   delta 0.01  not computed 
+  Laplace c=0.25                   delta 0.1   not computed 
+  Laplace c=0.5                    delta 0.01  not computed 
+  Laplace c=0.5                    delta 0.1   not computed 
+  Laplace c=1                      delta 0.01  not computed 
+  Laplace c=1                      delta 0.1   not computed 
+  uniform c=0.1                    delta 0.01  inside       +0.0001  approx. share at n=1000 0.998, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       +0.0025  approx. share at n=1000 0.748, n=10000 0.998
+  uniform c=0.25                   delta 0.1   inside       +0.0025  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  upper        +0.0100  approx. share at n=1000 0.991, n=10000 1.000
+  uniform c=0.5                    delta 0.1   inside       +0.0554  approx. share at n=1000 0.990, n=10000 1.000
+  uniform c=1                      delta 0.01  not computed 
+  uniform c=1                      delta 0.1   not computed 
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0299  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 0.948, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0201  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       -0.0729  approx. share at n=1000 0.975, n=10000 1.000
+  gamma c=1                        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  gamma c=1.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0302  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 0.780, n=10000 0.993
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  not computed 
+  bimodal (a)                      delta 0.1   not computed 
+  bimodal (b)                      delta 0.01  not computed 
+  bimodal (b)                      delta 0.1   not computed 
+  intermittent p=0.1, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.997, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 0.990, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 0.998, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.534, n=10000 0.607
+  intermittent p=0.8, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 0.751, n=10000 0.984
+  intermittent p=0.9, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.992, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 0.962, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 0.812, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 0.998, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 0.735, n=10000 0.976
+  intermittent p=0.6, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 0.499, n=10000 0.497
+  intermittent p=0.7, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 0.973, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 0.996, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  inside       -0.0000  approx. share at n=1000 0.998, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   inside       -0.0000  approx. share at n=1000 0.991, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.963, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.992, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 0.734, n=10000 0.976
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 0.896, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.435, n=10000 0.664
+  intermittent p=0.3, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 0.741, n=10000 0.979
+  intermittent p=0.4, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.963, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.995, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.5, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.997, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.915, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.977, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 0.718, n=10000 0.967
+  intermittent p=0.8, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 0.496, n=10000 0.522
+  intermittent p=0.9, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.684, n=10000 0.938
+  intermittent p=0.9, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 0.422, n=10000 0.300
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.501
+msMAPE (nu = 1)
+  normal c=0.1                     delta 0.01  not computed 
+  normal c=0.1                     delta 0.1   not computed 
+  normal c=0.25                    delta 0.01  not computed 
+  normal c=0.25                    delta 0.1   not computed 
+  normal c=0.5                     delta 0.01  not computed 
+  normal c=0.5                     delta 0.1   not computed 
+  normal c=1                       delta 0.01  not computed 
+  normal c=1                       delta 0.1   not computed 
+  Laplace c=0.1                    delta 0.01  not computed 
+  Laplace c=0.1                    delta 0.1   not computed 
+  Laplace c=0.25                   delta 0.01  not computed 
+  Laplace c=0.25                   delta 0.1   not computed 
+  Laplace c=0.5                    delta 0.01  not computed 
+  Laplace c=0.5                    delta 0.1   not computed 
+  Laplace c=1                      delta 0.01  not computed 
+  Laplace c=1                      delta 0.1   not computed 
+  uniform c=0.1                    delta 0.01  inside       +0.0001  approx. share at n=1000 0.998, n=10000 1.000
+  uniform c=0.1                    delta 0.1   inside       +0.0001  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.25                   delta 0.01  inside       +0.0025  approx. share at n=1000 0.748, n=10000 0.998
+  uniform c=0.25                   delta 0.1   inside       +0.0025  approx. share at n=1000 1.000, n=10000 1.000
+  uniform c=0.5                    delta 0.01  upper        +0.0100  approx. share at n=1000 0.991, n=10000 1.000
+  uniform c=0.5                    delta 0.1   inside       +0.0554  approx. share at n=1000 0.990, n=10000 1.000
+  uniform c=1                      delta 0.01  not computed 
+  uniform c=1                      delta 0.1   not computed 
+  lognormal c=0.25                 delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  lognormal c=0.25                 delta 0.1   inside       -0.0299  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=0.75                 delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1                    delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  lognormal c=1.5                  delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.25                     delta 0.01  lower        -0.0100  approx. share at n=1000 0.948, n=10000 1.000
+  gamma c=0.25                     delta 0.1   inside       -0.0201  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=0.5                      delta 0.1   inside       -0.0729  approx. share at n=1000 0.975, n=10000 1.000
+  gamma c=1                        delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1                        delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  gamma c=1.5                      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  gamma c=1.5                      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  inverse Gaussian c=0.25          delta 0.1   inside       -0.0302  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=0.5           delta 0.1   lower        -0.1000  approx. share at n=1000 0.780, n=10000 0.993
+  inverse Gaussian c=1             delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1             delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  inverse Gaussian c=1.5           delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  bimodal (a)                      delta 0.01  not computed 
+  bimodal (a)                      delta 0.1   not computed 
+  bimodal (b)                      delta 0.01  not computed 
+  bimodal (b)                      delta 0.1   not computed 
+  intermittent p=0.1, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.962, n=10000 1.000
+  intermittent p=0.4, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.978, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.01  inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.5, E[Z]=2       delta 0.1   inside       -0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.6, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.7, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.8, E[Z]=2       delta 0.01  lower        -0.0100  approx. share at n=1000 0.772, n=10000 0.991
+  intermittent p=0.8, E[Z]=2       delta 0.1   lower        -0.1000  approx. share at n=1000 0.904, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.01  upper        +0.0100  approx. share at n=1000 0.976, n=10000 1.000
+  intermittent p=0.9, E[Z]=2       delta 0.1   upper        +0.1000  approx. share at n=1000 0.995, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.01  inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=1, E[Z]=2         delta 0.1   inside       +0.0000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.4, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.771, n=10000 0.991
+  intermittent p=0.4, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.914, n=10000 1.000
+  intermittent p=0.5, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.704, n=10000 0.955
+  intermittent p=0.5, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.888, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.01  inside       -0.0000  approx. share at n=1000 0.988, n=10000 1.000
+  intermittent p=0.6, E[Z]=5       delta 0.1   inside       -0.0000  approx. share at n=1000 0.952, n=10000 1.000
+  intermittent p=0.7, E[Z]=5       delta 0.01  upper        +0.0100  approx. share at n=1000 0.693, n=10000 0.945
+  intermittent p=0.7, E[Z]=5       delta 0.1   upper        +0.1000  approx. share at n=1000 0.877, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.01  inside       +0.0000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.8, E[Z]=5       delta 0.1   inside       +0.0000  approx. share at n=1000 0.991, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.01  lower        -0.0100  approx. share at n=1000 0.983, n=10000 1.000
+  intermittent p=0.9, E[Z]=5       delta 0.1   lower        -0.1000  approx. share at n=1000 0.997, n=10000 1.000
+  intermittent p=1, E[Z]=5         delta 0.01  lower        -0.0100  approx. share at n=1000 0.734, n=10000 0.976
+  intermittent p=1, E[Z]=5         delta 0.1   lower        -0.1000  approx. share at n=1000 0.896, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.1, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.2, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 1.000, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.01  lower        -0.0100  approx. share at n=1000 0.996, n=10000 1.000
+  intermittent p=0.3, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 0.999, n=10000 1.000
+  intermittent p=0.4, E[Z]=10      delta 0.01  inside       +0.0000  approx. share at n=1000 0.658, n=10000 0.995
+  intermittent p=0.4, E[Z]=10      delta 0.1   inside       +0.0000  approx. share at n=1000 0.174, n=10000 0.421
+  intermittent p=0.5, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.730, n=10000 0.973
+  intermittent p=0.5, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.910, n=10000 1.000
+  intermittent p=0.6, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.848, n=10000 0.999
+  intermittent p=0.6, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.958, n=10000 1.000
+  intermittent p=0.7, E[Z]=10      delta 0.01  upper        +0.0100  approx. share at n=1000 0.623, n=10000 0.838
+  intermittent p=0.7, E[Z]=10      delta 0.1   upper        +0.1000  approx. share at n=1000 0.829, n=10000 0.999
+  intermittent p=0.8, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.861, n=10000 1.000
+  intermittent p=0.8, E[Z]=10      delta 0.1   inside       -0.0000  approx. share at n=1000 0.655, n=10000 0.962
+  intermittent p=0.9, E[Z]=10      delta 0.01  inside       -0.0000  approx. share at n=1000 0.584, n=10000 0.754
+  intermittent p=0.9, E[Z]=10      delta 0.1   lower        -0.1000  approx. share at n=1000 0.671, n=10000 0.919
+  intermittent p=1, E[Z]=10        delta 0.01  lower        -0.0100  approx. share at n=1000 0.982, n=10000 1.000
+  intermittent p=1, E[Z]=10        delta 0.1   lower        -0.1000  approx. share at n=1000 0.500, n=10000 0.501
