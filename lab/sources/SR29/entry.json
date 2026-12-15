@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000023@v2#C11",
+ "name": "Uniform outcomes: the target is the geometric mean of the endpoints",
+ "statement": "Let an [[D2:outcome]] $Y$ be uniform on $(a, b)$ with $0 < a < b$. Then $\\mathrm E[1/Y] = \\ln(b/a)/(b - a)$ is finite, and the [[D4:MAPE target]] is unique and equals the geometric mean of the endpoints, $\\sqrt{ab}$. With mean $\\mu$ and [[D6:coefficient of variation]] $c$, $a = \\mu(1 - c\\sqrt3)$ and $b = \\mu(1 + c\\sqrt3)$, so $a > 0$ means $c < 1/\\sqrt3$, and the target is $\\mu\\sqrt{1 - 3c^2}$: below the mean, which is also the median, for every $c \\in (0, 1/\\sqrt3)$, with a ratio to the mean that falls as $c$ grows. At $c = 1/\\sqrt3$, outside $0 < a < b$, $\\mathrm E[1/Y] = \\infty$ and the target is 0, the limit of the formula."
+}
