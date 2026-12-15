@@ -8,7 +8,7 @@ Q3  Question (confirmation): On n actuals simulated from known distributions, wh
 
 TM33  Term (population) simulation settings: The 56 distributions from which Q3 draws actuals, with mean 100 for the continuous families: normal and Laplace with coefficient of variation $c \in \{0.1, 0.25, 0.5, 1\}$ and uniform with the same $c$, negative actuals kept; lognormal with $c \in \{0.25, 0.75, 1, 1.5\}$; gamma and inverse Gaussian with $c \in \{0.25, 0.5, 1, 1.5\}$; the bimodal mixtures $0.5\,N(50, 15^2) + 0.5\,N(150, 15^2)$ and $0.7\,N(80, 10^2) + 0.3\,N(147, 15^2)$; and intermittent actuals $y = BZ$ with $B$ Bernoulli($p$), $p \in \{0.1, 0.2, \dots, 0.9, 1\}$, $Z = 1 + W$ and $W$ negative binomial with size 2, $\mathrm E[Z] \in \{2, 5, 10\}$.
 
-TM34  Term (design) draw: One set of $n$ actuals drawn independently from one of the [[TM33:simulation settings]], $n \in \{6, 12, 100, 1000, 10000\}$. $F_n$ is its distribution function (weight $1/n$ on each actual), $\bar y$ its mean and $I = [\bar y(1-\delta), \bar y(1+\delta)]$ its admissible interval. A draw whose actuals are all 0 is skipped and counted.
+TM34  Term (design) draw: One set of $n$ actuals drawn independently from one of the [[TM33:simulation settings]], $n \in \{6, 12, 100, 1000, 10000\}$. $F_n$ is its distribution function (weight $1/n$ on each actual), $\bar y$ its mean and $I = [\bar y(1-\delta), \bar y(1+\delta)]$ its admissible interval. A draw whose mean is not positive is skipped and counted: an all-zero draw of an intermittent setting, or a rare draw of normal, Laplace or uniform actuals with $c = 1$.
 
 TM35  Term (variable) statistic: The [[TM15:constrained target]] of a draw, $T_{M,\delta}(F_n)$, for a measure $M$ and tolerance $\delta$: what the measure, constrained by the tolerance, computes from the actuals. It is computed on a grid of candidate forecasts with spacing $h$ of one thousandth of the setting mean; the [[TM18:selected forecast]] is within $h$ of it for RMSE, MAE and MAPE.
 
@@ -33,7 +33,7 @@ H49  Hypothesis (from exploration, prompted by H41, H32; question Q3; rests on e
 H50  Hypothesis (from exploration, prompted by H11, H29, H37; question Q3; rests on exploration): On every draw, msMAPE behaves as Result 2.7 says: it selects what sMAPE selects when no actual is below $\nu$, differs from sMAPE by at most the share of actuals below $\nu$, and meets the weighted-quantile condition with the weight $a_\nu$.
 
 PL2  Plan (confirmatory), tests H42, H43, H44, H45
-    Design: Script claimset-code/zero-bias/simulation/part_a.py. For each of the 56 simulation settings (TM33) and each n in {6, 12, 100, 1000, 10000}, R = 1000 draws (TM34) with one fixed seed per setting, derived from its index. All-zero draws are skipped and counted. On each draw and for each tolerance delta in {0.01, 0.025, 0.05, 0.1}, the candidates are the grid {kh : k = 0, 1, ...} with h one thousandth of the setting mean; the candidates in the admissible interval I of the draw are kept, and the one with the lowest value of the measure on the actuals is selected, the lowest on a tie, for RMSE, MAE, MAPE (only on draws with no zero actual), sMAPE and msMAPE with nu in {0.1, 0.5, 1}. The same draws serve every tolerance and measure. The position of each setting value (TM36) is read from predictions.json, written beforehand by the exploratory run of predict.py, which computes it from the distribution by quadrature or exact sums.
+    Design: Script claimset-code/zero-bias/simulation/part_a.py. For each of the 56 simulation settings (TM33) and each n in {6, 12, 100, 1000, 10000}, R = 1000 draws (TM34) with one fixed seed per setting, derived from its index. Draws whose mean is not positive (all-zero draws of the intermittent settings, and rare draws of normal, Laplace and uniform actuals with c = 1) are skipped and counted. On each draw and for each tolerance delta in {0.01, 0.025, 0.05, 0.1}, the candidates are the grid {kh : k = 0, 1, ...} with h one thousandth of the setting mean; the candidates in the admissible interval I of the draw are kept, and the one with the lowest value of the measure on the actuals is selected, the lowest on a tie, for RMSE, MAE, MAPE (only on draws with no zero actual), sMAPE and msMAPE with nu in {0.1, 0.5, 1}. The same draws serve every tolerance and measure. The position of each setting value (TM36) is read from predictions.json, written beforehand by the exploratory run of predict.py, which computes it from the distribution by quadrature or exact sums.
     Analysis: For each setting, tolerance, n and measure, the share of draws whose selected forecast lies at the lower end of I (within h of it), inside, or at the upper end, with its Monte Carlo standard error. For each hypothesis, over the settings and tolerances where the setting value lies at an end or inside, and are not excluded: "minimum share at the predicted position", the smallest such share at n = 10000; and "maximum share at the opposite end", the largest share at the other end (for a setting value inside I, at either end) at n = 10000. msMAPE is pooled over nu.
     New data: Draws with fresh seeds from the simulation settings (TM33), none of which Q1 drew actuals from (NT26). The Q1 hypotheses that prompted these came from derivations and from computations on the exploration settings (TM19) and on lognormal actuals with c = 0.5, which the simulation settings do not contain.
     Setup, studied: TM6, TM15
@@ -62,13 +62,13 @@ PL2  Plan (confirmatory), tests H42, H43, H44, H45
     Otherwise: inconclusive.
     Each run reports: draws where the RMSE candidate is more than h from the mean of the draw
     Each run reports: draws whose admissible interval held no grid point
-    Each run reports: all-zero draws skipped
+    Each run reports: draws skipped for a mean that is not positive
     Each run reports: ties broken
     Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
     Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
     Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
-    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
-    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, draws whose mean is not positive: skipped and counted (all-zero draws agreed in conversation; the wider rule asked separately) (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from supervisor, approved with the draft, conversation 2026-12-15)
     Choice, repetitions: 1000 per setting and n (from supervisor, conversation 2026-12-15)
     Choice, msMAPE: computed on every draw with nonnegative actuals; reported apart where it differs from sMAPE (from supervisor, conversation 2026-12-15)
     Choice, decision rule: supported if every share at the predicted position is at least 0.9 at n = 10000; not supported if any share at the opposite end is at least 0.5 (from supervisor, conversation 2026-12-15)
@@ -77,7 +77,7 @@ PL2  Plan (confirmatory), tests H42, H43, H44, H45
 
 PL3  Plan (estimation), estimates for Q3
     Design: The runs of part_a.py, as in the confirmatory plan for H42 to H45: the same settings, draws, tolerances, candidates and measures.
-    Analysis: For each setting, tolerance, n and measure, with Monte Carlo standard errors: the shares of draws whose selected forecast lies at the lower end of I, inside and at the upper end; the mean relative bias of the selected forecast against the mean of the draw and against the setting mean; the ratio of its root mean squared error on the actuals to that of the mean of the draw; for msMAPE, the share of draws on which it selects what sMAPE selects; and the number of all-zero draws skipped. Where E[1/|y|] is infinite, the MAPE shares are reported as estimates only.
+    Analysis: For each setting, tolerance, n and measure, with Monte Carlo standard errors: the shares of draws whose selected forecast lies at the lower end of I, inside and at the upper end; the mean relative bias of the selected forecast against the mean of the draw and against the setting mean; the ratio of its root mean squared error on the actuals to that of the mean of the draw; for msMAPE, the share of draws on which it selects what sMAPE selects; and the number of draws skipped for a mean that is not positive. Where E[1/|y|] is infinite, the MAPE shares are reported as estimates only.
     Setup, studied: TM6, TM15
     Setup, cases: TM33
     Setup, procedure: TM34
@@ -89,12 +89,12 @@ PL3  Plan (estimation), estimates for Q3
     Estimand bias_setting: {"variable": "mean relative bias against the setting mean", "table": true}
     Estimand rmse_ratio: {"variable": "RMSE ratio to the mean of the draw", "table": true}
     Estimand msmape_same: {"variable": "share of draws where msMAPE selects what sMAPE selects", "table": true}
-    Estimand zero_draws: {"variable": "all-zero draws skipped", "table": true}
+    Estimand zero_draws: {"variable": "draws skipped for a mean that is not positive", "table": true}
     Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
     Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
     Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
-    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
-    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, draws whose mean is not positive: skipped and counted (all-zero draws agreed in conversation; the wider rule asked separately) (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from supervisor, approved with the draft, conversation 2026-12-15)
     Choice, repetitions: 1000 per setting and n (from supervisor, conversation 2026-12-15)
     Approval: required
 
@@ -124,17 +124,14 @@ PL4  Plan (confirmatory), tests H46, H47, H48, H49, H50
     H50: not supported if f50 > 0
     Otherwise: inconclusive.
     Each run reports: comparisons made
-    Each run reports: all-zero draws skipped
+    Each run reports: draws skipped for a mean that is not positive
     Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
     Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
     Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
-    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
-    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, draws whose mean is not positive: skipped and counted (all-zero draws agreed in conversation; the wider rule asked separately) (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from supervisor, approved with the draft, conversation 2026-12-15)
     Choice, draws: the first 100 of part A for each setting and n (from supervisor, conversation 2026-12-15)
     Choice, tolerance tau: 1e-4 (from supervisor, conversation 2026-12-15)
     Choice, figures: one draw of 100 actuals from five settings (from supervisor, conversation 2026-12-15)
     Choice, basis: exploration, prompted by the Q1 hypotheses (from supervisor, conversation 2026-12-15)
     Approval: required
-
-Chosen by the agent alone, to agree: PL2: candidate grid; PL3: candidate grid; PL4: candidate grid
-Warnings: PL2: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor); PL3: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor); PL4: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor)
