@@ -15,6 +15,8 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 > On $n$ actuals simulated from known distributions, where in the admissible interval does each measure's constrained
 > target lie, and does it reach the position derived in Q1 as $n$ grows?
 
+*Wording agreed by the supervisor ("And questions are right").*
+
 Q1, shortened at the supervisor's request (Q1.R2): *What does each of RMSE, MAE, MAPE, sMAPE and msMAPE minimise when
 the relative bias of the forecast may not exceed a tolerance $\delta$?*
 
