@@ -19,6 +19,7 @@ Usage: python3 -I part_a.py --predictions predictions.json [--settings simulatio
 """
 import argparse
 import csv
+import gzip
 import json
 import math
 import os
@@ -187,9 +188,12 @@ def main():
     a = ap.parse_args()
     ns = [int(x) for x in a.ns.split(",")]
     settings = get_settings(a.settings)
-    pred = json.load(open(a.predictions))
+    opener = gzip.open if a.predictions.endswith(".gz") else open
+    with opener(a.predictions, "rt") as fh:  # the run compresses a predictions.json over 1 MB to .gz
+        pred = json.load(fh)
     assert pred["settings"] == a.settings, "predictions.json was written for other settings"
     where = {(r["setting"], r["delta"], r["measure"]): r["position"] for r in pred["rows"]}
+    approx = {(r["setting"], r["delta"], r["measure"]): r.get("approximate_shares") for r in pred["rows"]}
 
     tasks = [(a.settings, i, n, a.reps) for i in range(len(settings)) for n in ns]
     tasks.sort(key=lambda t: -(t[2] * (1 if settings[t[1]].discrete else 50)))
@@ -217,6 +221,9 @@ def main():
                 done = p >= 0
                 m = int(done.sum())
                 row = dict(cond, draws=m, prediction=where.get((s.name, d, measure)))
+                ap = approx.get((s.name, d, measure))
+                if ap and str(b["n"]) in ap:
+                    row.update({f"approximate share {k}": v for k, v in ap[str(b["n"])].items()})
                 if m == 0:
                     rows.append(row)
                     continue
