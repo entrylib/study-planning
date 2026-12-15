@@ -4,7 +4,7 @@ Study `zero-bias`. This is a draft to agree with the supervisor before anything 
 written as a claimset draft (`--draft sim`: the question, its terms, the hypotheses and the plan), shown with
 `claimset lab draft show sim`, and recorded with the supervisor's words. Choices marked **[S]** are the supervisor's to
 make; each comes with a proposal. The rest are proposals that follow from the brief (NT1), the derivations (proofs.md,
-revision 9) or good practice, with the source named.
+revision 10) or good practice, with the source named.
 
 The structure follows ADEMP (aims, data-generating mechanisms, estimands, methods, performance measures), with the Monte
 Carlo standard error reported with each estimate (Morris, White and Crowther 2019; study-planning
@@ -14,28 +14,37 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 
 > On simulated test sets drawn from the distributions of the brief, where does the bias-first workflow put its selected
 > forecast for each of RMSE, MAE, MAPE, sMAPE and msMAPE: at the lower end of the admissible interval, inside it, or at
-> its upper end, and how often does that agree with the population constrained target derived in Q1, as the test set
-> grows?
+> its upper end, and how often does that agree with what the derivations of Q1 give for a long test set, as the test
+> set grows?
 
 Q1 stays in exploration: the derivations are its result. Q2 starts in confirmation because the derivations give its
 hypotheses a basis (PL1's analysis already says so). *Agreed by the supervisor.*
 
-Q2 has two parts. **Part A** (sections 3 to 8) simulates test sets and confirms the directions. **Part B** (section 9)
-confirms numerically, on the same distributions, the results that are proved but are not about directions: the
-regularisation forms, the paths and the weighted quantiles. Its figures are the ones the claims will show.
+Every claim is about test sets. A test set is a distribution (Result 1.10): its actuals, each with weight $1/n$, with
+mean $\bar y$. So every result of proofs.md holds on each test set, with $\bar y$ in place of $\mu$, the interval
+$I = [\bar y(1-\delta), \bar y(1+\delta)]$ in place of $A_\delta$, and the test-set values of the measures in place of
+$L_M$. The distributions of section 3 only generate the test sets. What the derivations give for the distribution is what
+a **long test set** gives: the *long-test-set target* $f^*_M(\delta)$ of a setting is the constrained target of the
+distribution that generates its test sets, which the test sets approach as they grow. *Agreed by the supervisor: "They
+should be all about test sets by design".*
+
+Q2 has two parts, both on the same simulated test sets. **Part A** (sections 3 to 8) confirms the directions: where the
+selected forecast lies in $I$, and how that depends on the test-set length. **Part B** (section 9) confirms numerically,
+on each test set, the results that are not about directions: the regularisation forms, the paths and the weighted
+quantiles. Its figures are the ones the claims will show.
 
 ## 2. Aims
 
-1. **Confirm the directions** that Section 2 of proofs.md derives for one distribution (Results 2.1 to 2.7, with the
-   small-tolerance result 1.6) on finite test sets, where the selected forecast is chosen on the test set, around
-   $\bar y$, not around $\mu$.
-2. **Estimate how fast** the test set reaches the population answer: the share of test sets that put the selected
-   forecast where the population constrained target lies, at each test-set length.
+1. **Confirm the directions** that Section 2 of proofs.md derives (Results 2.1 to 2.7, with the small-tolerance result
+   1.6) for each kind of actuals: on test sets of each length, where in $I$ the selected forecast lies.
+2. **Estimate how fast** short test sets reach what long ones select: the share of test sets that put the selected
+   forecast where the long-test-set target lies, at each test-set length.
 3. **Estimate MAPE where expected MAPE is infinite** (normal, Laplace, uniform with $c \ge 1/\sqrt3$, gamma with
-   $c \ge 1$): the population says nothing there, and Result 2.3 says the limit is slow. This is an estimate, not a test.
+   $c \ge 1$): there the long-test-set target is not defined, and Result 2.3 says the selection settles slowly. This is
+   an estimate, not a test.
 4. **Estimate the price in RMSE** of each measure's selected forecast (Result 1.7) on test sets.
 
-5. **Confirm numerically the proved results that part A does not test** (part B): the constrained target and its price
+5. **Confirm numerically, on each test set, the proved results that part A does not test** (part B): the constrained target and its price
    (Results 1.1, 1.6, 1.7), the penalised forms (1.2 to 1.5), the paths (1.8, 1.9), and the quantile forms of MAE, MAPE,
    sMAPE and msMAPE (2.2, 2.4, 2.6, 2.7), msMAPE beside sMAPE (Result 2.7, Lemma D), and draw the figures that illustrate them in the claims. The supervisor asked
    for this so that each of these claims is shown, not only proved.
@@ -55,7 +64,7 @@ continuous families. None of the exploration settings (TM19) is used, so every t
 | intermittent $y = BZ$ | $p \in \{0.1, \dots, 0.9, 1\}$; $Z = 1 + W$, $W$ negative binomial, size 2, $\mathrm E[Z] \in \{2, 5, 10\}$ | 30 |
 
 *Agreed by the supervisor ("Accept section 3").* The CV grids, and the two bimodal mixtures. The brief says only "bimodal". (a) is symmetric, so sMAPE should
-forecast above the mean (Result 2.5). (b) is asymmetric, with the population answer computed per measure. Both differ from
+forecast above the mean (Result 2.5). (b) is asymmetric, with the long-test-set target computed per measure. Both differ from
 the exploration mixture (means 60 and 140, sd 10).
 
 ## 4. Methods: the bias-first workflow on a test set
@@ -91,7 +100,7 @@ candidates. That is minutes to tens of minutes, vectorised.
 
 ## 5. The prediction, fixed before any test set is drawn
 
-For every setting, $\delta$ and measure, the population constrained target $f^*_M(\delta)$ is computed and written to
+For every setting, $\delta$ and measure, the long-test-set target $f^*_M(\delta)$ is computed and written to
 `predictions.json`, which the plan hashes as its data. It is computed by quadrature, or by exact sums for the
 intermittent settings. The file records its position: lower end of $A_\delta$, inside, or upper end. Where expected MAPE is
 infinite, it records "none". The computation uses the proved results only through the measures' definitions: it minimises
@@ -156,7 +165,7 @@ alternative is a frequentist rule on each share (a one-sided test that it exceed
 with the significance level yours to choose (study-planning `inference/analysis#significance-level`, `#multiple-tests`).
 
 Two cases are excluded from the decision, and the plan declares them as exclusions:
-- **Near-ties:** settings where the population target lies within $h$ of an end of $A_\delta$. There the position is not
+- **Near-ties:** settings where the long-test-set target lies within $h$ of an end of $A_\delta$. There the position is not
   determined at the grid's resolution, so the share there is not a test of the position.
 - **Settings outside a result's conditions:** for example MAPE with zeros, or msMAPE with negative actuals.
 
@@ -169,68 +178,60 @@ Two cases are excluded from the decision, and the plan declares them as exclusio
   computed);
 - the number of ties broken.
 
-## 9. Part B: numerical confirmation of the proved results, with the figures
+## 9. Part B: numerical confirmation on each test set, with the figures
 
-**What is computed.** For each setting of section 3 where a result's conditions hold, the population quantities each
-result describes are computed directly from the definitions: the measure $L_M$ by quadrature (exact sums for the
-intermittent settings), and each forecast by minimising over a fine grid and then refining with a bounded scalar
-minimiser, as `quantiles.py` does. Then each computed quantity is compared with what the result says. No formula from
-proofs.md enters the computation of the forecasts, only the comparison. No test set is drawn: these are properties of the
-distribution, so there is no Monte Carlo error.
+**What is computed.** On each test set, with its own $\bar y$ and $I$, the quantities each result describes are computed
+from the definitions alone: the test-set value of each measure at a forecast, and each forecast by minimising over a fine
+grid of forecasts and then refining with a bounded scalar minimiser, as `quantiles.py` does. Then each is compared with
+what the result says for that test set. No formula of proofs.md enters the computation of the forecasts, only the
+comparison. On a test set the distribution functions are step functions: the actuals' distribution function $F_n$, and
+$G_n$, the actuals weighted by $1/|y_t|$. A quantile at level $q$ is then any $f$ with $F_n(f^-) \le q \le F_n(f)$, and the
+comparisons use that form.
 
-**[S]** Also show each figure on one test set of length 1000, beside the population curve? Proposed: no. The proved
-results are about the distribution, and on a test set the weighted quantiles are of a step function, which shows ties
-and not the result. Result 1.10's statement for test sets is already checked in part A (the RMSE diagnostic).
+**Which test sets.** The first 100 test sets of part A in each setting and length: 28,000 test sets, each with the four
+tolerances and a grid of weights $\lambda$ for each penalty. **[S]** 100 per setting and length. They are drawn with
+fresh seeds from settings Q1 drew no test set from (NT26), so every comparison is on new data, and no setting is left out.
 
-| hypothesis | results | what is compared, in every setting where the conditions hold |
+| hypothesis | results | what is compared, on every test set where the conditions hold |
 |---|---|---|
-| **S5** constrained target | 1.1, 1.6, 1.7 | $f^*_M(\delta)$ exists and lies in $A_\delta$; at an end for every $\delta$ below the bound of Result 1.6; its RMSE price is at most $(\delta\mu)^2$ |
-| **S6** penalised forms | 1.2 to 1.5, 1.8 | for RMSE, MAE and MAPE: the L1 and squared forecasts equal $f^*$ at the weights of Results 1.2 and 1.3; for every measure: the dead-zone forecast equals $f^*$ for every $\lambda > \bar\lambda$; $R(f_\lambda)$ is nonincreasing in $\lambda$ for all three penalties |
-| **S7** MAE and MAPE quantiles | 2.2, 2.4, 1.9 | the forecast each problem selects equals the quantile the result names: of $F$ at level $\min\{q_+, F(\mu)\}$ (MAE); of $G$ at the level given by $\delta$, by $\lambda$ for the L1 penalty, and by $\lambda$ for the squared penalty (MAPE) |
-| **S8** sMAPE quantiles | 2.6, 1.9 | at the forecast each problem selects, $Q_f(f)$ equals the level the result names; and the condition is necessary, not sufficient: the figure also marks every other forecast that meets it |
+| **S5** constrained target | 1.1, 1.6, 1.7 | $f^*$ exists and lies in $I$; at the end of $I$ the sign of the test-set slope at $\bar y$ names, for every $\delta$ below that test set's bound of Result 1.6; its price in test-set mean squared error over $\bar y$ is at most $(\delta\bar y)^2$ |
+| **S6** penalised forms | 1.2 to 1.5, 1.8 | for RMSE, MAE and MAPE: $f^*$ minimises the L1 and squared penalised measures at the weights of Results 1.2 and 1.3 (one of the minimisers, Result 1.10); for every measure: the dead-zone forecast equals $f^*$ for every $\lambda > \bar\lambda$; $R(f_\lambda)$ is nonincreasing in $\lambda$ for all three penalties |
+| **S7** MAE and MAPE quantiles | 2.2, 2.4, 1.9 | the forecast each problem selects is the quantile the result names: of $F_n$ at level $\min\{q_+, F_n(\bar y)\}$ (MAE); of $G_n$ at the level given by $\delta$, by $\lambda$ for the L1 penalty, and by $\lambda$ for the squared penalty (MAPE) |
+| **S8** sMAPE quantiles | 2.6, 1.9 | at the forecast each problem selects, the weighted distribution function meets the level the result names; the condition is necessary, not sufficient: the figure also marks every other forecast that meets it |
+| **S9** msMAPE | 2.7, Lemma D, 1.4 | (a) on a test set with every actual at least $\nu$, the msMAPE forecasts equal the sMAPE forecasts under the rule and under each penalty; on every test set the two measures differ by at most the share of actuals below $\nu$, at every forecast; (b) intermittent, $\nu \le z_{\min}$: the target is at the end that the sign of Result 2.7's sum names, for $\delta$ below the bound of Result 1.6; (c) right-skewed, $\nu \le \bar y/3$: the lower end; (d) the weighted quantile with the weight $a_\nu$ (zeros included), as in S8; (e) the dead-zone penalty is exact above $\bar\lambda$ for each $\nu$ |
 
-| **S9** msMAPE | 2.7, Lemma D, 1.4 | (a) where $\mathrm P(y < \nu) = 0$ (intermittent with $p = 1$), the msMAPE forecasts equal the sMAPE forecasts under the rule and under each penalty; elsewhere $|L_\nu(f) - L_{\mathrm{sMAPE}}(f)| \le \mathrm P(y < \nu)$ at every forecast; (b) intermittent, $\nu \le z_{\min}$: the target is at the end that the sign of Result 2.7's sum names, for $\delta$ below the bound of Result 1.6; (c) right-skewed, $\nu \le \mu/3$: the lower end; (d) the weighted quantile with the weight $a_\nu$ (zeros included), as in S8; (e) the dead-zone penalty is exact above $\bar\lambda$ for each $\nu$ |
+Each has the same basis as S1 to S4. S9 runs on every test set with nonnegative actuals, for $\nu \in \{0.1, 0.5, 1\}$:
+on the test sets with every actual at least $\nu$ for (a), which records the equivalence the brief asks for (NT1 (6)),
+and on the others for (b) to (e).
 
-Each has the same basis as S1 to S4.
+**Decision rule.** **[S]** The tolerance $\tau$. Proposed: $\tau = 10^{-4}$, relative to $\bar y$ for forecasts and
+absolute for levels and shares. That is coarse enough for the refinement error, and fine enough that a wrong level would
+be seen (the levels in `quantiles.py` differ by at least $10^{-2}$). A hypothesis is supported if every comparison agrees
+within $\tau$ on every test set, and every inequality holds up to $\tau$. Otherwise it is not supported, and each test
+set where it fails is reported, as an error in a proof or in the code, to be found before anything else is reported.
 
-**Data part B reuses.** A deterministic computation run again is the same data as the run that suggested the
-hypothesis, whatever the seed (lab record, *New data*). Q1 computed the sign of the derivative at the mean, which is what
-S5 uses to place the target at an end, for gamma and inverse Gaussian at CVs 0.5 and 1, lognormal at CV 1 (checks 1 and
-2), and normal, Laplace and uniform at CV 1 (check 1; NT26). Those 8 settings are left out of S5's decision and reported
-as exploratory, and the claim says so (*agreed by the supervisor*). Every other comparison of part B (the weights of the penalties,
-$\bar\lambda$, the quantile levels, the msMAPE gap) was computed in Q1 only on the exploration settings and on lognormal
-at CV 0.5, which section 3 no longer contains, so it is new data. S9 runs on every setting with nonnegative actuals and
-$\mathrm P(y < \nu) > 0$, for $\nu \in \{0.1, 0.5, 1\}$, and on the intermittent settings with $p = 1$ for (a): the
-equivalence the brief asks to record (NT1 (6)) is then shown both on test sets (part A) and in the population.
+**The sMAPE jump** (Result 1.5): on which test sets the L1 path of sMAPE or msMAPE jumps is not known in advance. Part B
+counts them, per setting and length, and figure 3 shows one.
 
-**Decision rule.** **[S]** The tolerance $\tau$. Proposed: $\tau = 10^{-4}$, relative to $\mu$ for forecasts and absolute
-for levels and probabilities. That is coarse enough for quadrature and refinement errors, and fine enough that a wrong
-level would be seen (the levels in `quantiles.py` differ by at least $10^{-2}$). A hypothesis is supported if every
-comparison agrees within $\tau$, and every inequality holds up to $\tau$. Otherwise it is not supported, and the
-disagreement is reported as an error in a proof or in the code, to be found before anything else is reported.
+**The figures**: each from one test set of length 100 per family (lognormal $c = 1$, normal $c = 0.25$, uniform
+$c = 0.25$, bimodal (b) and intermittent $p = 0.3$, $\mathrm E[Z] = 5$, wherever the measure is defined), the first of
+the setting. **[S]** These settings and $n = 100$.
 
-**The sMAPE jump** (Result 1.5): on which of the brief's settings the L1 path of sMAPE or msMAPE jumps is not known in
-advance. Part B reports the settings where it does. If there are none, the figure uses the mixture of Result 1.5, labelled
-as an exploration setting (TM19). In that case it illustrates a proved result and is not new data.
-
-**The figures** (one panel per family: lognormal $c = 1$, normal $c = 0.25$, uniform $c = 0.25$, bimodal (b) and
-intermittent $p = 0.3$, $\mathrm E[Z] = 5$, wherever the measure is defined). **[S]** These representative settings.
-
-1. *Constrained target against $\delta$*: $f^*_M(\delta)/\mu - 1$ for the five measures, with the lines $\pm\delta$ (S5).
-2. *Price in RMSE against $\delta$*, with the bound $(\delta\mu)^2$ (S5).
+1. *Constrained target against $\delta$*: $f^*(\delta)/\bar y - 1$ for the five measures, with the lines $\pm\delta$ (S5).
+2. *Price in mean squared error against $\delta$*, with the bound $(\delta\bar y)^2$ (S5).
 3. *Penalised paths*: $R(f_\lambda)$ against $\lambda$ for the L1, squared and dead-zone penalties, with $\bar\lambda$
-   marked, for each measure (S6). The sMAPE panel shows the jump, if any.
-4. *MAPE as a weighted quantile*: the distribution function of $G$, with the forecasts the rule, the L1 penalty and the
-   squared penalty select marked at their levels, against $\delta$ or $\lambda$ (S7).
-5. *MAE as a quantile*: the same for $F$ (S7).
-6. *sMAPE as a weighted quantile*: $Q_f(f)$ and the named level against $f$. The curves cross at every forecast that
-   meets the condition, and the selected one is marked (S8).
-7. *msMAPE beside sMAPE on intermittent actuals*: $f^*(\delta)/\mu - 1$ against $p$, for sMAPE and msMAPE with
-   $\nu = 0.1, 0.5, 1$, at $\delta = 0.05$, one panel for each $\mathrm E[Z] \in \{2, 5, 10\}$. The $p$ at which the sign of
-   Result 2.7's sum changes is marked for each $\nu$: there the target moves from the upper end to the lower end. At
+   marked, for each measure (S6). The sMAPE panel shows a test set where the path jumps.
+4. *MAPE as a weighted quantile*: the step function $G_n$, with the forecasts the rule, the L1 penalty and the squared
+   penalty select marked at their levels (S7).
+5. *MAE as a quantile*: the same for $F_n$ (S7).
+6. *sMAPE as a weighted quantile*: the weighted distribution function at $f$ and the named level, against $f$. They meet at
+   every forecast that meets the condition, and the selected one is marked (S8).
+7. *msMAPE beside sMAPE on intermittent actuals*: the mean over the 100 test sets of $f^*(\delta)/\bar y - 1$ against $p$,
+   for sMAPE and msMAPE with $\nu = 0.1, 0.5, 1$, at $\delta = 0.05$ and $n = 100$, one panel for each
+   $\mathrm E[Z] \in \{2, 5, 10\}$. The $p$ at which the sign of Result 2.7's sum changes is marked for each $\nu$; at
    $p = 1$ the curves meet (S9 (a), (b)).
-8. *How far msMAPE is from sMAPE*: the largest $|L_\nu - L_{\mathrm{sMAPE}}|$ over $A_\delta$ against $\mathrm P(y < \nu)$, one
-   point for each setting and $\nu$, below the line of equality (S9 (a)).
+8. *How far msMAPE is from sMAPE*: on each test set, the largest gap between the two measures over $I$ against the share
+   of actuals below $\nu$, below the line of equality (S9 (a)).
 9. *msMAPE as a weighted quantile*: as figure 6, intermittent $p = 0.3$, $\mathrm E[Z] = 5$, for each $\nu$, with the weight
    the zeros carry shown (S9 (d)).
 
@@ -238,20 +239,11 @@ Figure 3 has an msMAPE panel for each $\nu$ (S9 (e)). Figure 1 shows msMAPE with
 
 ## 10. What Q1 has already seen of these distributions
 
-*Recorded, as agreed:* TM19 is corrected (TM19.R2), and NT26 lists what Q1 used of the brief's families and the
-consequence for this plan. What it says:
-
-- **Population computations on the brief's families:** checks 1 and 2 computed population signs for lognormal, gamma,
-  inverse Gaussian, normal, Laplace and uniform actuals at several CVs (`check-1/signs.py`, `check-2/signs_check.py`).
-  `regularisation.py` and `quantiles.py` used lognormal with $c = 0.5$. These are population values: the kind of thing
-  section 5's prediction file computes. They draw no test set, so they reveal nothing about part A's outcome. But part B
-  is a population computation, so for part B they are not new data. Section 3 shares the CVs 0.1, 0.5 and 1 with those
-  scripts. Part B is a check of proved identities, so this does not weaken it, but it should be stated.
-- **Test sets:** check 4 drew test sets of length 200 and 2000 from lognormal $c = 0.5$ and applied the workflow with
-  $\delta = 0.1$ (`check-4/testset.py`). Proposed: replace lognormal $c = 0.5$ in section 3 by $c = 0.75$, so part A draws
-  no test set from a distribution whose test-set outcome has been seen.
-
-Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
+*Recorded, as agreed:* TM19 is corrected (TM19.R2), and NT26 lists what Q1 used of the brief's families. Q1 drew test
+sets from one of them only: lognormal with $c = 0.5$ (check 4, `check-4/testset.py`, lengths 200 and 2000,
+$\delta = 0.1$). Section 3 therefore uses $c = 0.75$ in its place, and every test set of Q2 is new data. Q1 also computed
+values of the distributions themselves for several of the families (checks 1 and 2); those enter only the prediction file
+of section 5, which states what long test sets select.
 
 ## 11. Open decisions for the supervisor
 
@@ -261,10 +253,11 @@ Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
    all-zero test sets skipped.
 4. ~~$R = 1000$, and the msMAPE rule (section 4).~~ Agreed.
 5. ~~The basis of the hypotheses (section 6).~~ Agreed: `--basis exploration`, prompted by the Q1 hypotheses, with
-   `--new-data`; the 8 settings Q1 computed are left out of S5's decision.
+   `--new-data`. (The exclusion of 8 settings from S5 was dropped when part B moved onto test sets: every test set is
+   new data.)
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
-7. Part B: the tolerance $\tau$, population only or also one test set, the representative settings for the figures,
-   and the msMAPE demonstrations S9 and figures 7 to 9
+7. Part B: the tolerance $\tau$, 100 test sets per setting and length, and the figures' settings and $n = 100$
+   (section 9)
    (section 9).
 8. ~~The note on TM19's scope, and lognormal $c = 0.75$ in place of 0.5 (section 10).~~ Agreed and recorded (TM19.R2, NT26).
 

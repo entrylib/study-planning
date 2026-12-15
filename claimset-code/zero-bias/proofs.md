@@ -1,12 +1,12 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 9.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 10.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
 loss subject to a bound on a regulariser) and the penalised form (Tikhonov regularisation: minimise the loss plus a weight
 times a penalty). It says for which measures the two forms select the same forecasts, and what holds for every measure:
-the small-tolerance result, the price in squared error, forecast paths and test sets. Section 2 then says what the
+the small-tolerance result, the price in squared error, forecast paths and the grid of candidates. Section 2 then says what the
 regularised problem minimises, one measure at a time: RMSE, MAE, MAPE, sMAPE and msMAPE. The lemmas, which only serve the
 proofs, are in the appendix.
 
@@ -25,7 +25,9 @@ with a level on each side of the mean; and it corrects the numbers of the table 
 a rounding artefact in `regularisation.py`. The supervisor checked revision 8 and found the proofs fine. Revision 9 adds,
 at the supervisor's request, two results that state the weighted quantile explicitly: for MAPE (Result 2.4) and for sMAPE
 (Result 2.6), checked numerically in `quantiles.py`. The results after them are renumbered: revision 8's 2.4 and 2.5 are
-now 2.5 and 2.7.
+now 2.5 and 2.7. Revision 10, at the supervisor's request ("They should be all about test sets by design"), states
+that every result is about a test set (§0, *Actuals*): Result 1.10 says why that holds, and the wording that set a test
+set against "the population" is removed. No result changes.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
@@ -59,8 +61,11 @@ in entrylib:2026.000023@v2#C1 (E9, S3).
 
 One symbol for one idea throughout.
 
-- **Actuals.** $y$ is one actual with distribution function $F$ and mean $\mu = \mathrm E[y]$, finite and positive. In a
-  forecast path, $y_t$ has $F_t$ and $\mu_t$, $t = 1, \dots, n$.
+- **Actuals.** Every result is about the actuals of a test set. $y$ is one actual with distribution function $F$ and
+  mean $\mu = \mathrm E[y]$, finite and positive. On a test set of $n$ actuals, $F$ is its distribution function (each
+  actual with weight $1/n$) and $\mu = \bar y$, its mean (Result 1.10). $F$ may also be the distribution the actuals are
+  drawn from; it then states what a long test set gives. In a forecast path, $y_t$ has $F_t$ and $\mu_t$,
+  $t = 1, \dots, n$.
 - **Forecasts.** A forecast $f$ is a number $f \ge 0$; the set of forecasts is $[0, \infty)$. Its bias is $f - \mu$ and
   its relative bias $(f - \mu)/\mu$.
 - **Regulariser.** $R(f) = |f - \mu|/\mu$, the absolute relative bias.
@@ -428,12 +433,13 @@ median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v2#C1), and the median
 level set by one multiplier shared by all periods. For a single distribution the identity is only a restatement of the
 first-order condition; its content is the common multiplier across periods.
 
-### Result 1.10 (a test set)
+### Result 1.10 (every result holds on a test set; the grid of candidates)
 
 The test set is a distribution too: its actuals $y_1, \dots, y_n$, each with weight $1/n$, with mean $\bar y > 0$ and, for
 MAPE, every $y_t \ne 0$. The bias-first workflow on it is the constrained form of Result 1.1 with $\bar y$ in place of
 $\mu$, the interval $I = [\bar y(1-\delta), \bar y(1+\delta)]$ in place of $A_\delta$, and the test-set values of the
-measures in place of $L_M$. So Results 1.1 to 1.5 hold on a test set as they hold for one distribution. Over all positive
+measures in place of $L_M$. So every result holds on a test set: each is stated for a distribution $F$, and a test
+set is one. Over all positive
 forecasts, the bias-first workflow is the test-set measure regularised towards $\bar y$; it has the same minimisers as the
 dead-zone penalised test-set measure for a large enough weight; and for RMSE, MAE and MAPE (whose test-set values are
 convex, for MAPE by entrylib:2026.000023@v2#C10) every constrained target minimises the L1 penalised test-set measure at
@@ -455,10 +461,10 @@ it. The grid point $g'$ one step from $g$ towards $x$ lies strictly between $g$ 
 $g' = \theta g + (1-\theta)x$ with $\theta \in (0,1)$. By convexity, $\hat L(g') \le \theta\hat L(g) + (1-\theta)\hat L(x)$.
 Since $g \notin \mathcal X$, $\hat L(x) < \hat L(g)$, so $\hat L(g') < \hat L(g)$, and $g$ is not selected. $\square$
 
-The selected forecast is therefore, up to the grid spacing, the test-set target moved into the interval around $\bar y$. Its
-relative bias against $\mu$ differs from the population results of Section 2 for two reasons: the test-set target differs
-from the population target, and $\bar y$ differs from $\mu$. How fast the frequency of the predicted direction grows with
-$n$ is what the simulation tests.
+The selected forecast is therefore, up to the grid spacing, the test-set target moved into the interval around $\bar y$.
+Section 2 states the directions for each kind of actuals through the distribution the actuals are drawn from, which is
+what a long test set gives. A short test set can differ, because its distribution function differs from the one it is
+drawn from. How fast the frequency of the predicted direction grows with $n$ is what the simulation tests.
 
 sMAPE and msMAPE are outside the grid result, because their test-set values need not be convex in $g$.
 
@@ -576,8 +582,8 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
     (entrylib:2026.000023@v2#C11), so $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - \sqrt{1-3c^2}$.
   - *Density positive at 0* (normal, Laplace and logistic at every CV, and uniform with $c \ge 1/\sqrt3$):
     $\mathrm E[1/|y|] = \infty$, MAPE's target is the forecast 0 (entrylib:2026.000023@v2#C3), and every point of
-    $A_\delta$ ties at $\infty$. The population result says nothing; on test sets MAPE selects the lowest admissible
-    candidate (below).
+    $A_\delta$ ties at $\infty$. The distribution the actuals are drawn from then says nothing; each test set
+    still has a finite MAPE, and on long test sets MAPE selects the lowest admissible candidate (below).
 - **Paths.** Under the bias constraint, at a constrained target path with positive forecasts and continuous $G_t$,
   $G_t(f_t) = \tfrac12(1 - \kappa/\mathrm E[1/|y_t|])$ (Results 1.8 and 1.9): one multiplier, but a level that varies with
   $\mathrm E[1/|y_t|]$. The levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/|y_t|]$
