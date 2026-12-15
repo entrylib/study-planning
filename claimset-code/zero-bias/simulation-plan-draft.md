@@ -80,9 +80,9 @@ the exploration mixture (means 60 and 140, sd 10).
   are equal at every candidate (Lemma D (1)), so the selected forecast is the same. Proposal: compute msMAPE on every test
   set with nonnegative actuals, and report for each setting the share of test sets on which it equals sMAPE exactly (the
   equivalence the brief asks to record). Report msMAPE separately only where that share is below 1. In practice that is
-  the intermittent settings with $p < 1$, and right-skewed settings with a large CV. **[S]** Agree.
+  the intermittent settings with $p < 1$, and right-skewed settings with a large CV. *Agreed by the supervisor.*
 - **Repetitions:** $R = 1000$ test sets per setting and $n$. The largest Monte Carlo standard error of a share is
-  $\sqrt{0.25/1000} = 0.016$, and 0.0095 for a share of 0.9. **[S]** $R$; 1000 is proposed. The same test sets serve every
+  $\sqrt{0.25/1000} = 0.016$, and 0.0095 for a share of 0.9. *Agreed by the supervisor* ("Accept R and msMAPE"). The same test sets serve every
   $\delta$ and every measure (common random numbers), so differences between measures are not seed noise.
 - **Seeds:** one fixed seed per setting, derived from the setting's index, recorded in the plan.
 
@@ -240,7 +240,7 @@ Section 3's lognormal grid is now $\{0.25, 0.75, 1, 1.5\}$.
 2. ~~The CV grids and the two bimodal mixtures (section 3).~~ Agreed.
 3. ~~The test-set lengths $n$ and the tolerances $\delta$ (section 4).~~ Agreed: $n \in \{6, 12, 100, 1000, 10000\}$,
    all-zero test sets skipped.
-4. $R = 1000$, and the msMAPE rule (section 4).
+4. ~~$R = 1000$, and the msMAPE rule (section 4).~~ Agreed.
 5. The basis of the hypotheses (section 6).
 6. The decision rule: the deterministic 0.9 / 0.5 rule, or a frequentist test with your significance level (section 7).
 7. Part B: the tolerance $\tau$, population only or also one test set, the representative settings for the figures,
