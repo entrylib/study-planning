@@ -1,0 +1,5 @@
+{
+ "target": "entrylib:2026.000013@v7#C30",
+ "name": "msMAPE differs from sMAPE in expectation by at most the share of actuals below $\\nu$",
+ "statement": "For actuals $y \\ge 0$, a constant $\\nu > 0$ and every forecast $f \\ge 0$, the expected [[D33:msMAPE term]] and the expected [[D1:sMAPE term]] differ by at most the probability of an actual below $\\nu$: $|\\mathrm E[s_\\nu(y,f)] - \\mathrm E[s(y,f)]| \\le P(y < \\nu)$. The bound is on the expected terms, not on the forecasts that minimise them; those coincide when every actual is at least $\\nu$. It is not always small: for actuals with mean 100 and $\\nu = 1$, $P(y < 1)$ is 0.0100, 0.102, 0.247 and 0.496 for gamma actuals with coefficient of variation 1, 1.5, 2 and 3, while it is 0.0114 for lognormal and 0.00096 for inverse Gaussian actuals with coefficient of variation 3."
+}
