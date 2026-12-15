@@ -1,0 +1,3 @@
+Let the actual $y$ be positive and take no single value with positive probability. A forecast $f$ has the lowest expected sMAPE only if the actuals below $f$ and those above it carry equal total [[D5:weight]] $w(y,f) = \frac{y}{(y+f)^2}$:
+$$\mathrm E[w(y,f)\,\mathbf 1\{y<f\}] = \mathrm E[w(y,f)\,\mathbf 1\{y>f\}].$$
+So the [[D6:sMAPE target]] is a median of the actuals weighted by $w$, where the ordinary median gives every actual the same weight. An actual's weight is largest when it equals the forecast, is the same for $\frac{y}{f} = r$ and $\frac{1}{r}$, and falls as $\frac{y}{f}$ moves away from 1 in either direction.
