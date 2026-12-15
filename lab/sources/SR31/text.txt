@@ -1,0 +1,3 @@
+The contribution of one actual $y \ge 0$ and one forecast $f \ge 0$ to the sparse-proof sMAPE (msMAPE) of Smyl (2025), as Kolassa (2026, Definition 4) states it, for a small constant $\nu > 0$ (Kolassa writes it $m$, which is the median here):
+$$s_\nu(y,f) = \frac{|f-y|}{f+\max\{y, \nu\}},$$
+which is 0 when $y = f = 0$; msMAPE is 200 times its mean over a test set (Kolassa writes the factor 2 into the term). It replaces the actual in the denominator of the [[D1:sMAPE term]] by $\nu$ when the actual is below $\nu$.
