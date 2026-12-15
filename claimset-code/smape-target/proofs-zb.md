@@ -6,7 +6,7 @@ and msMAPE, and Lemma D (2) with its table). Notation as in proofs.md: $s$ is th
 weight (H5), and $s_\nu(y,f) = |f - y|/(f + \max\{y, \nu\})$ the msMAPE term of Smyl (2025) for $y \ge 0$, $f \ge 0$ and a
 constant $\nu > 0$ (C20, proved in the second proof of proof-suilin.md).
 
-## H57. Expected sMAPE and msMAPE have one-sided derivatives, with a kink at each atom of the actuals
+## H57. Expected sMAPE and msMAPE have one-sided derivatives, with a kink at each positive atom of the actuals
 
 *What it shows:* the derivative of expected sMAPE of H5 holds from each side at every positive forecast, also where the
 actuals have an atom at the forecast, as counts do, and for msMAPE too. An atom at the forecast puts an upward kink in the
@@ -28,9 +28,10 @@ Let $L(f) = \mathrm E[s(y,f)]$ and $L_\nu(f) = \mathrm E[s_\nu(y,f)]$ (expected 
   are continuous on $(0, \infty)$.
 - (d) Zero actuals put no kink in either on $(0, \infty)$. There they add the constant $P(y = 0)$ to $L$ (C27), and so
   nothing to its derivative, and add $P(y = 0)\,\nu/(f + \nu)^2$ to the derivative of $L_\nu$. They change the sMAPE
-  target only through the jump of $L$ at $f = 0$: $L(0) = 1 - P(y = 0)$, while $L(f) \to 1$ as $f \downarrow 0$. So the
-  sMAPE target is either the best positive forecast for the positive actuals alone, which zeros do not move, or 0, and
-  it switches to 0 when zeros are frequent enough (C7).
+  target only through the jump of $L$ at $f = 0$: $L(0) = 1 - P(y = 0)$, while $L(f) \to 1$ as $f \downarrow 0$. So for
+  actuals $y \ge 0$ the sMAPE target is either the best positive forecast for the positive actuals alone, which zeros
+  do not move, or 0, and it switches to 0 when zeros are frequent enough (C7; at shares of zeros from 0.343 to 0.468
+  on the distributions of C13).
 
 **Proof.** Fix $f > 0$ and $f_0 \in (0, f)$, and consider forecasts $g \ge f_0$. Write
 $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
@@ -72,11 +73,13 @@ $\operatorname{sgn}_g(y) = \mathbf 1\{y < g\} - \mathbf 1\{y > g\}$.
 8. *(d), at $f = 0$.* $s(y, 0) = 1$ for $y \ne 0$ and $s(0, 0) = 0$ (H1), so $L(0) = 1 - P(y = 0)$. As $f \downarrow 0$,
    $s(y, f) \to 1$ for every $y \ne 0$ (for $y > 0$, $|y - f|/(y + f) \to 1$; for $y < 0$ the term is 1, H56) and
    $s(0, f) = 1$ for $f > 0$; the terms lie in $[0, 1]$, so $L(f) \to 1$ by dominated convergence. So $L$ jumps down by
-   $P(y = 0)$ at $f = 0$. By step 7 the best positive forecast does not depend on the zeros, so the target is that
-   forecast or 0, whichever scores lower: 0 once the zeros are frequent enough, the condition of C7.
+   $P(y = 0)$ at $f = 0$. By step 7 the best positive forecast does not depend on the zeros. For actuals $y \ge 0$ no
+   negative forecast does better than 0 (a negative forecast scores 1 on every actual, C7), so the target is that
+   forecast or 0, whichever scores lower: 0 once the zeros are frequent enough, the condition of C7. With negative
+   actuals the target can be negative (C11), so this last sentence is for $y \ge 0$.
 
 So expected sMAPE and msMAPE have one-sided derivatives at every positive forecast, given by the weighted signs; they
-differ only by an upward kink at each atom of the actuals, and are continuous on the positive forecasts. Zero actuals
+differ only by an upward kink at each positive atom of the actuals, and are continuous on the positive forecasts. Zero actuals
 change the slope of msMAPE there and not of sMAPE, which they move only through its jump at the zero forecast. ∎
 
 ## H58. How far msMAPE can be from sMAPE

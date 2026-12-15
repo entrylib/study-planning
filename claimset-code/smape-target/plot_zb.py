@@ -6,7 +6,7 @@ laws, quadrature for gamma actuals).
 writes OUT_DIR/figures and OUT_DIR/zb_curves.csv:
 
 figures/kinks.png        H57 (a)-(c): zero-inflated counts. Left, expected sMAPE and msMAPE (nu = 1) against the
-                         forecast: continuous, with a kink at each atom. Right, their right and left derivatives: equal
+                         forecast: continuous, with a kink at each positive atom. Right, their right and left derivatives: equal
                          between the atoms, with an upward jump 2a(f,f)P(y = f) at each; the minimiser is the atom where
                          the derivative crosses zero.
 figures/zero_pull.png    H57 (d): the target (minimiser over f >= 0) against the share of zero actuals. On f > 0 zeros
@@ -114,7 +114,7 @@ def kinks(out, rows):
     ax2.set_title("Derivatives: left (open) and right (filled) differ only at atoms", fontsize=10, loc="left")
     style(ax2)
     fig.suptitle("H57. Zero-inflated counts (30% zeros, otherwise 1 + NB(2, 0.4)): one-sided derivatives with an "
-                 "upward jump at each atom", fontsize=10.5, x=0.01, ha="left")
+                 "upward jump at each positive atom", fontsize=10.5, x=0.01, ha="left")
     fig.tight_layout(); fig.savefig(os.path.join(out, "figures", "kinks.png"), dpi=160); plt.close(fig)
 
 
