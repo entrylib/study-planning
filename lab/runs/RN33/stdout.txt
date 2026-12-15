@@ -1,0 +1,65 @@
+H57: one-sided derivatives against one-sided finite differences (h = 1e-6)
+  Poisson(4), sMAPE, f=4: L'+ 0.0262673 (fd 0.0262673), L'- -0.0225744 (fd -0.0225744); jump 0.0488417 vs 2a(f,f)P(y=f) 0.0488417
+  Poisson(4), sMAPE, f=3.5: L'+ -0.0224752 (fd -0.0224752), L'- -0.0224752 (fd -0.0224752); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  Poisson(4), sMAPE, f=2: L'+ -0.1069419 (fd -0.1069419), L'- -0.1802045 (fd -0.1802045); jump 0.0732626 vs 2a(f,f)P(y=f) 0.0732626
+  Poisson(4), sMAPE, f=0.6: L'+ -0.4116377 (fd -0.4116376), L'- -0.4116377 (fd -0.4116378); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  Poisson(4), msMAPE nu=0.5, f=4: L'+ 0.0267195 (fd 0.0267195), L'- -0.0221222 (fd -0.0221222); jump 0.0488417 vs 2a(f,f)P(y=f) 0.0488417
+  Poisson(4), msMAPE nu=0.5, f=3.5: L'+ -0.0219029 (fd -0.0219029), L'- -0.0219029 (fd -0.0219029); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  Poisson(4), msMAPE nu=0.5, f=2: L'+ -0.1054767 (fd -0.1054767), L'- -0.1787392 (fd -0.1787393); jump 0.0732626 vs 2a(f,f)P(y=f) 0.0732626
+  Poisson(4), msMAPE nu=0.5, f=0.6: L'+ -0.4040692 (fd -0.4040691), L'- -0.4040692 (fd -0.4040694); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  Poisson(4), msMAPE nu=1.0, f=4: L'+ 0.0269999 (fd 0.0269999), L'- -0.0218418 (fd -0.0218418); jump 0.0488417 vs 2a(f,f)P(y=f) 0.0488417
+  Poisson(4), msMAPE nu=1.0, f=3.5: L'+ -0.0215708 (fd -0.0215708), L'- -0.0215708 (fd -0.0215708); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  Poisson(4), msMAPE nu=1.0, f=2: L'+ -0.1049069 (fd -0.1049069), L'- -0.1781694 (fd -0.1781695); jump 0.0732626 vs 2a(f,f)P(y=f) 0.0732626
+  Poisson(4), msMAPE nu=1.0, f=0.6: L'+ -0.4044831 (fd -0.4044830), L'- -0.4044831 (fd -0.4044833); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.3, sMAPE, f=1.2: L'+ -0.0543704 (fd -0.0543704), L'- -0.0543704 (fd -0.0543704); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.3, sMAPE, f=4: L'+ 0.0101422 (fd 0.0101422), L'- -0.0002258 (fd -0.0002258); jump 0.0103680 vs 2a(f,f)P(y=f) 0.0103680
+  zero-inflated, p=0.3, msMAPE nu=0.5, f=1.2: L'+ 0.0667368 (fd 0.0667368), L'- 0.0667368 (fd 0.0667369); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.3, msMAPE nu=0.5, f=4: L'+ 0.0274261 (fd 0.0274261), L'- 0.0170581 (fd 0.0170581); jump 0.0103680 vs 2a(f,f)P(y=f) 0.0103680
+  zero-inflated, p=0.3, msMAPE nu=1.0, f=1.2: L'+ 0.0902577 (fd 0.0902576), L'- 0.0902577 (fd 0.0902577); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.3, msMAPE nu=1.0, f=4: L'+ 0.0381422 (fd 0.0381422), L'- 0.0277742 (fd 0.0277742); jump 0.0103680 vs 2a(f,f)P(y=f) 0.0103680
+  zero-inflated, p=0.7, sMAPE, f=2.8: L'+ -0.0340839 (fd -0.0340839), L'- -0.0340839 (fd -0.0340839); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.7, sMAPE, f=4: L'+ 0.0236651 (fd 0.0236651), L'- -0.0005269 (fd -0.0005269); jump 0.0241920 vs 2a(f,f)P(y=f) 0.0241920
+  zero-inflated, p=0.7, msMAPE nu=0.5, f=2.8: L'+ -0.0203098 (fd -0.0203098), L'- -0.0203098 (fd -0.0203098); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.7, msMAPE nu=0.5, f=4: L'+ 0.0310725 (fd 0.0310725), L'- 0.0068805 (fd 0.0068805); jump 0.0241920 vs 2a(f,f)P(y=f) 0.0241920
+  zero-inflated, p=0.7, msMAPE nu=1.0, f=2.8: L'+ -0.0133083 (fd -0.0133083), L'- -0.0133083 (fd -0.0133083); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.7, msMAPE nu=1.0, f=4: L'+ 0.0356651 (fd 0.0356651), L'- 0.0114731 (fd 0.0114731); jump 0.0241920 vs 2a(f,f)P(y=f) 0.0241920
+  zero-inflated, p=0.9, sMAPE, f=3.6: L'+ 0.0021363 (fd 0.0021363), L'- 0.0021363 (fd 0.0021364); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.9, sMAPE, f=4: L'+ 0.0304266 (fd 0.0304266), L'- -0.0006774 (fd -0.0006774); jump 0.0311040 vs 2a(f,f)P(y=f) 0.0311040
+  zero-inflated, p=0.9, msMAPE nu=0.5, f=3.6: L'+ 0.0051108 (fd 0.0051108), L'- 0.0051108 (fd 0.0051108); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.9, msMAPE nu=0.5, f=4: L'+ 0.0328957 (fd 0.0328957), L'- 0.0017917 (fd 0.0017917); jump 0.0311040 vs 2a(f,f)P(y=f) 0.0311040
+  zero-inflated, p=0.9, msMAPE nu=1.0, f=3.6: L'+ 0.0068622 (fd 0.0068622), L'- 0.0068622 (fd 0.0068623); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+  zero-inflated, p=0.9, msMAPE nu=1.0, f=4: L'+ 0.0344266 (fd 0.0344266), L'- 0.0033226 (fd 0.0033226); jump 0.0311040 vs 2a(f,f)P(y=f) 0.0311040
+  both signs {-2, 0, 1, 3, 5}, sMAPE, f=3: L'+ 0.0354167 (fd 0.0354167), L'- -0.0479167 (fd -0.0479167); jump 0.0833333 vs 2a(f,f)P(y=f) 0.0833333
+  both signs {-2, 0, 1, 3, 5}, sMAPE, f=2: L'+ -0.0563719 (fd -0.0563719), L'- -0.0563719 (fd -0.0563719); jump 0.0000000 vs 2a(f,f)P(y=f) 0.0000000
+H57 (d): expected sMAPE at the zero forecast and just above it
+  Poisson(4): L(0) 0.981684361 vs 1 - P(y=0) 0.981684361; L(1e-9) 0.999999999
+  both signs {-2, 0, 1, 3, 5}: L(0) 0.800000000 vs 1 - P(y=0) 0.800000000; L(1e-9) 0.999999999
+  zero-inflated, p=0.3: L(0) 0.300000000 vs 1 - P(y=0) 0.300000000; L(1e-9) 1.000000000
+  zero-inflated, p=0.7: L(0) 0.700000000 vs 1 - P(y=0) 0.700000000; L(1e-9) 0.999999999
+  zero-inflated, p=0.9: L(0) 0.900000000 vs 1 - P(y=0) 0.900000000; L(1e-9) 0.999999999
+H57 (c): gamma, shape 2, mean 4
+  sMAPE, f=0.5: formula -0.44794086, central difference -0.44794086
+  sMAPE, f=3.0: formula -0.02027581, central difference -0.02027581
+  sMAPE, f=8.0: formula 0.03652129, central difference 0.03652129
+  msMAPE, f=0.5: formula -0.44568762, central difference -0.44568762
+  msMAPE, f=3.0: formula -0.01938962, central difference -0.01938962
+  msMAPE, f=8.0: formula 0.03683284, central difference 0.03683284
+H58: P(y < 1) for actuals with mean 100
+  c=0.5: gamma 1.03e-07, lognormal 9.29e-22, inverse Gaussian 2.95e-87
+  c=1.0: gamma 0.00995, lognormal 1.57e-07, inverse Gaussian 4.12e-23
+  c=1.5: gamma 0.102, lognormal 0.000108, inverse Gaussian 4.07e-11
+  c=2.0: gamma 0.247, lognormal 0.00137, inverse Gaussian 7.35e-07
+  c=3.0: gamma 0.496, lognormal 0.0114, inverse Gaussian 0.000959
+H58: |E s_nu - E s| against P(y < nu)
+  Poisson(0.5), nu=0.5: max |diff| 0.594638 <= P(y<nu) 0.606531
+  Poisson(0.5), nu=1.0: max |diff| 0.600525 <= P(y<nu) 0.606531
+  Poisson(0.5), nu=2.5: max |diff| 0.796712 <= P(y<nu) 0.985612
+  Poisson(4), nu=0.5: max |diff| 0.017957 <= P(y<nu) 0.018316
+  Poisson(4), nu=1.0: max |diff| 0.018134 <= P(y<nu) 0.018316
+  Poisson(4), nu=2.5: max |diff| 0.090056 <= P(y<nu) 0.238103
+  zero-inflated, p=0.3, nu=0.5: max |diff| 0.686275 <= P(y<nu) 0.700000
+  zero-inflated, p=0.3, nu=1.0: max |diff| 0.693069 <= P(y<nu) 0.700000
+  zero-inflated, p=0.3, nu=2.5: max |diff| 0.736688 <= P(y<nu) 0.805600
+  gamma CV 2.0, nu=1: max E|s_nu - s| 0.141855 <= P(y<1) 0.246574
+  gamma CV 3.0, nu=1: max E|s_nu - s| 0.354569 <= P(y<1) 0.495871
+quadrature warnings: 0
