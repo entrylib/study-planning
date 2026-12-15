@@ -16,6 +16,8 @@ scripts compute exactly and check on simulated test sets.
   uniform $Z$ (part `exact`: the roots of the equation against direct minimisation; part `simulate`: test-set minimisers
   and a first figure); `plot_cv_target.py`: the figure of PL25, redrawn from that run's `cv_target_simulate.csv`;
   `proofs-cv.md`: the proofs of its two results, before they join the proof document.
+- `zb_check.py`: the numerical checks of H57 (one-sided derivatives of expected sMAPE and msMAPE, atoms included) and
+  H58 (how far msMAPE can be from sMAPE); `proofs-zb.md`: their proofs, before they join the proof document.
 - `test_smape.py`, `test_cv_target.py`: checks against exact results (`python3 -m unittest test_smape test_cv_target`).
 
 Requirements: `pip install -r requirements.txt` (Python 3.10+).
