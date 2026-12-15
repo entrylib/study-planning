@@ -1,24 +1,29 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 5.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 6.
 Revision 1 was checked by an independent checker (check 1, `check-1/report.md`), and revision 2 corrected every gap and
 every false statement that check found. Revision 2 was checked by a second independent checker, with no access to the first
 report (check 2, `check-2/report.md`), and revision 3 corrected every gap and every false statement that check found. A
 third independent checker checked what revision 3 and the MAPE citations changed (check 3, `check-3/report.md`), and this
 revision 4 corrected every gap and every false statement that check found. Revision 5 removes what the sMAPE entry
-(entrylib:2026.000013@v6) and the MAPE entry (entrylib:2026.000023@v1) already prove, and cites their claims and proofs
+(entrylib:2026.000013@v7) and the MAPE entry (entrylib:2026.000023@v2) already prove, and cites their claims and proofs
 instead: the term derivatives and bounds of Lemma A for MAPE and sMAPE, Lemma A (5), Lemma C, Lemma D (1), and the MAPE
-targets of R3. The
+targets of R3. Revision 6 cites the claims those two entries added in their new versions for what this study had proved
+about the measures alone: entrylib:2026.000013@v7#C29 (the one-sided derivatives of expected sMAPE and msMAPE, with atoms)
+and C30 (how far msMAPE can be from sMAPE), and entrylib:2026.000023@v2#C11 (the uniform MAPE target) and C12 (the MAPE
+target over nonnegative forecasts). The
 results R1 to R10 (with Lemmas A, B and D to F) support the hypotheses H1 to H19, H29 and H33 of the record; the hypotheses that predict
 what a test set selects are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM20). The
 formulas are checked numerically by `explore.py`, on the exploration settings (TM19) only, in the exploratory runs RN3, RN4
 and RN6 of the record, and by the checkers' scripts in RN5, RN7 and RN8.
 
-What MAPE rewards is cited from Svetunkov (2026), *What does MAPE reward?*, entrylib:2026.000023@v1 (record sources SR16
-to SR20), and what sMAPE and msMAPE reward from Svetunkov (2026), *What does sMAPE reward?*, entrylib:2026.000013@v6. A
-citation of a step of a claim's proof names the claim and its evidence object, as in entrylib:2026.000023@v1#C1 (E9, S3).
-New here are the one-sided derivatives at atoms and for msMAPE below $\nu$, Lemmas B, D (2, 3), E and F, and the results
-R1 to R10.
+What MAPE rewards is cited from Svetunkov (2026), *What does MAPE reward?*, entrylib:2026.000023@v2 (record sources SR16
+to SR20 and SR22 to SR30), and what sMAPE and msMAPE reward from Svetunkov (2026), *What does sMAPE reward?*,
+entrylib:2026.000013@v7 (SR31 to SR38). A
+citation of a step of a claim's proof names the claim and its evidence object, as in entrylib:2026.000023@v2#C1 (E9, S3).
+New here, and about the bias constraint, are Lemma B and Lemma D (3) (the direction in which each measure pulls at the
+mean), Lemmas E and F (two facts of real analysis that R1 and R2 need), and the results R1 to R10. Lemmas A and D otherwise
+collect what the two entries prove.
 
 ## 0. Notation and standing assumptions
 
@@ -38,7 +43,7 @@ One symbol for one idea throughout.
     $\mathrm E[1/|y|] < \infty$.
   - $L_{\mathrm{sMAPE}}(f) = \mathrm E[s(y,f)]$, with the sMAPE term $s(y,f) = |y-f|/(|y|+|f|)$, set to 0 when $y = f = 0$.
   - $L_\nu(f) = \mathrm E[s_\nu(y,f)]$, for actuals $y \ge 0$ and a constant $\nu > 0$, with the msMAPE term
-    $s_\nu(y,f) = |f-y|/(f + \max\{y,\nu\})$ (entrylib:2026.000013@v6#D33, after Kolassa 2026, Definition 4).
+    $s_\nu(y,f) = |f-y|/(f + \max\{y,\nu\})$ (entrylib:2026.000013@v7#D33, after Kolassa 2026, Definition 4).
 
   The constant factors of MAPE, sMAPE and msMAPE (100 or 200) change no ranking and are left out. $M$ names any of the
   five.
@@ -48,7 +53,7 @@ One symbol for one idea throughout.
   - $a_{\mathrm{MAE}} = 1$;
   - $a_{\mathrm{MAPE}} = 1/|y|$;
   - $a_{\mathrm{sMAPE}} = 2w(y,f)$, with $w(y,f) = y/(y+f)^2$ for $y > 0$ and $w(y,f) = 0$ for $y \le 0$ (the weight of
-    entrylib:2026.000013@v6#C4);
+    entrylib:2026.000013@v7#C4);
   - $a_\nu = 2w(y,f)\mathbf 1\{y \ge \nu\} + (\nu+y)(f+\nu)^{-2}\mathbf 1\{y < \nu\}$.
 
   $\bar a_M(f) = \mathrm E[a_M(y,f)]$ is the expected weight.
@@ -76,51 +81,36 @@ Let $M \ne$ RMSE, $f > 0$, and $\mathrm E[1/|y|] < \infty$ when $M = $ MAPE.
 4. RMSE: $L_{\mathrm{RMSE}}(f) = \mathrm{Var}(y) + (f-\mu)^2$, with derivative $2(f - \mu)$, when $\mathrm E[y^2] < \infty$.
 5. MAPE at $f = 0$: with $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] < \infty$, (1) holds at $f = 0$ too, so
    $L_{\mathrm{MAPE},+}^{\prime}(0) = \mathrm E[\operatorname{sgn}^+_0(y)/|y|]$; for positive actuals it is $-\mathrm E[1/y]$.
-   This is entrylib:2026.000023@v1#C1 (E9, S3), which gives the one-sided derivatives of expected MAPE at every real
+   This is entrylib:2026.000023@v2#C1 (E9, S3), which gives the one-sided derivatives of expected MAPE at every real
    forecast.
 
 In particular, $L_{\mathrm{MAE}}^{\prime}(f) = 2F(f) - 1$, and
 $L_{\mathrm{MAPE}}^{\prime}(f) = \mathrm E[1/|y|]\,(2G(f) - 1)$, where $G$ is the distribution function of the actuals
-weighted by $1/|y|$ (entrylib:2026.000023@v1#C1, E9, S3). With $\mathrm P(y = 0) = 0$, the forecasts of all signs that minimise expected MAPE are exactly the
-medians of $G$ (entrylib:2026.000023@v1#C1). Forecasts here are $f \ge 0$, so MAPE's target is that set moved onto
-$[0, \infty)$: its nonnegative part, or 0 when every median of $G$ is negative. For example, with $y = -1$ or $10$ with
-probability 1/2 each, the median of $G$ is $-1$ and the target is 0 (`check-3/h1_mape_negative.py`, RN8). And
+weighted by $1/|y|$ (entrylib:2026.000023@v2#C1, E9, S3). With $\mathrm P(y = 0) = 0$, the forecasts of all signs that minimise expected MAPE are exactly the
+medians of $G$ (entrylib:2026.000023@v2#C1). Forecasts here are $f \ge 0$, so MAPE's target is that set moved onto
+$[0, \infty)$: its nonnegative part, or 0 when every median of $G$ is negative (entrylib:2026.000023@v2#C12). And
 $L_{\mathrm{sMAPE}}^{\prime}(f) = 2\,\mathrm E[w(y,f)\operatorname{sgn}_f(y)]$, whose zero is the first-order condition of
-entrylib:2026.000013@v6#C4; for positive actuals with no atom at $f$ this formula is that claim's proof (E22, S3).
+entrylib:2026.000013@v7#C4 (E22, S3).
 
-*Proof.* **MAPE** is entrylib:2026.000023@v1#C1 (E9): expected MAPE is finite (S1) and convex (S2) on all real forecasts,
+*Proof.* **MAPE** is entrylib:2026.000023@v2#C1 (E9): expected MAPE is finite (S1) and convex (S2) on all real forecasts,
 and its one-sided derivatives at every $f$, $f = 0$ included, are
 $W((-\infty, f]) - W((f, \infty))$ and $W((-\infty, f)) - W([f, \infty))$ with $W(A) = \mathrm E[\mathbf 1\{y \in A\}/|y|]$
 (S3). These are (1) and (5); they differ by $2\,\mathrm P(y = f)/|f|$. A finite convex function is continuous (3), and its
 one-sided derivatives tend to the derivative at a point where it is differentiable (2).
 
-For the other measures, fix $f_0 \in (0, f)$ and consider $g \ge f_0$. Each term is continuous in $g$, and for $g \ne y$ its
-derivative in $g$ is $a_M(y,g)\operatorname{sgn}_g(y)$, bounded uniformly in $g \ge f_0$ by an integrable function:
-- **MAE:** $\operatorname{sgn}_g(y)$, bounded by 1.
-- **sMAPE, $y > 0$:** $\pm2w(y,g)$, with $w(y,g) \le 1/(4g) \le 1/(4f_0)$ (entrylib:2026.000013@v6#C4, E22, S1 and S2).
-- **sMAPE, $y \le 0 < g$:** the term is 1 for every $g > 0$ (entrylib:2026.000013@v6#C27), so its derivative is 0.
-- **msMAPE, $y \ge \nu$:** the term is the sMAPE term (entrylib:2026.000013@v6#C20 (a)).
-- **msMAPE, $y < \nu$:** the term is $|g-y|/(g+\nu)$ (C20 (b)), with derivative $\pm(\nu+y)/(g+\nu)^2$, at most
-  $2\nu/\nu^2 = 2/\nu$ in size.
+**sMAPE and msMAPE** are entrylib:2026.000013@v7#C29: (a) gives (1) with the weights $a_{\mathrm{sMAPE}}$ and $a_\nu$ of §0,
+(b) the difference of the two sides, and (c) gives (2) and (3).
 
-At $g = y$ the two one-sided derivatives of the term are $\pm a_M(y,y)$. By the mean value theorem on each side of $y$, the
-difference quotients are bounded by the same integrable function.
-
-(1) Dominated convergence on the one-sided difference quotients gives the one-sided derivatives. Their difference is the
-contribution of $\{y = f\}$, where $\operatorname{sgn}^+_f - \operatorname{sgn}^-_f = 2$.
-
-(2) As $g \to f$, $a_M(y,g)\operatorname{sgn}^\pm_g(y) \to a_M(y,f)\operatorname{sgn}_f(y)$ for every $y \ne f$. That is
-almost surely when $\mathrm P(y=f) = 0$, under the same bound, so dominated convergence applies.
-
-(3) For MAE, each term is bounded by $|y| + g$; for sMAPE and msMAPE by 1 (entrylib:2026.000013@v6#C9 and C20 (c)).
-Dominated convergence gives continuity.
+**MAE.** Each term $|y - g|$ is continuous in $g$, with one-sided derivatives $\operatorname{sgn}^\pm_g(y)$ and difference
+quotients bounded by 1, and is bounded by $|y| + g$. Dominated convergence gives (1), (2) where $\mathrm P(y = f) = 0$, and
+(3).
 
 (4) The bias-variance identity. $\square$
 
-A positive atom $y = x$ puts an upward kink in $L_M$ at $f = x$ for MAE, MAPE, sMAPE and msMAPE: the derivative jumps by
-$2a_M(x,x)\mathrm P(y = x) > 0$. A zero actual puts no kink in $L_M$ on $(0,\infty)$: its sMAPE term is 1 and its msMAPE
-term $f/(f+\nu)$ is smooth there. Under msMAPE a zero actual pulls a positive forecast down, adding $\nu/(f+\nu)^2 > 0$ to the
-derivative. Under sMAPE it does not pull at all.
+So a positive atom $y = x$ puts an upward kink in $L_M$ at $f = x$, of size $2a_M(x,x)\mathrm P(y = x)$. Zero actuals put no
+kink in expected sMAPE or msMAPE on $(0, \infty)$; they add nothing to the derivative of expected sMAPE, and
+$\mathrm P(y = 0)\,\nu/(f+\nu)^2 > 0$ to that of expected msMAPE: under msMAPE they pull a positive forecast down
+(entrylib:2026.000013@v7#C29 (d)).
 
 ### Lemma B (actuals whose log ratio to the mean is heavier below)
 
@@ -151,25 +141,22 @@ In each, $r(t) > 1$ for every $t > 0$. $\square$
 ### Lemma C (withdrawn in revision 5)
 
 Lemma C compared the sMAPE weights of a pair of actuals symmetric about the forecast. It follows from the shape of the
-weight that entrylib:2026.000013@v6#C4 states and proves (E22, S5), and is now derived from it where it is used, in R4.
+weight that entrylib:2026.000013@v7#C4 states and proves (E22, S5), and is now derived from it where it is used, in R4.
 
 ### Lemma D (msMAPE beside sMAPE)
 
 Let $y \ge 0$.
 
-1. If $\mathrm P(y < \nu) = 0$, then $L_\nu(f) = L_{\mathrm{sMAPE}}(f)$ for every $f \ge 0$. So the two have the same target
-   and the same constrained target for every $\delta$ (entrylib:2026.000013@v6#C20 (a)).
-2. For every $f \ge 0$, $|L_\nu(f) - L_{\mathrm{sMAPE}}(f)| \le \mathrm P(y < \nu)$.
+1. If $\mathrm P(y < \nu) = 0$, then $L_\nu(f) = L_{\mathrm{sMAPE}}(f)$ for every $f \ge 0$ (entrylib:2026.000013@v7#C20 (a)).
+   So the two have the same minimisers over $A_\delta$ too: the same constrained target for every $\delta$.
+2. For every $f \ge 0$, $|L_\nu(f) - L_{\mathrm{sMAPE}}(f)| \le \mathrm P(y < \nu)$ (entrylib:2026.000013@v7#C30). The bound
+   is on the expected measures, not on their constrained targets, and it is not always small: with mean 100 and $\nu = 1$,
+   $\mathrm P(y < 1)$ is 0.10 for gamma actuals with CV 1.5 and 0.50 with CV 3 (C30). So msMAPE is not the same as sMAPE
+   on right-skewed actuals with a large CV, and where the simulation computes msMAPE is a choice of its plan.
 3. If $\nu \le \mu/3$ and $\mathrm P(y = \mu) = 0$, then $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu)$, with equality
    only when $\mathrm P(y < \nu) = 0$.
 
-*Proof.* (1) is entrylib:2026.000013@v6#C20 (a), with the constrained target added: the two functions are equal, so they
-have the same minimisers over $A_\delta$ too.
-
-(2): The two terms differ only where $y < \nu$ (C20 (a)), and both lie in $[0, 1]$ (C20 (c), and
-entrylib:2026.000013@v6#C9).
-
-(3): By Lemma A, $L_\nu^{\prime}(\mu) - L_{\mathrm{sMAPE}}^{\prime}(\mu) = \mathrm E[\mathbf 1\{y < \nu\}\,d(y)]$ with
+*Proof of (3).* By Lemma A, $L_\nu^{\prime}(\mu) - L_{\mathrm{sMAPE}}^{\prime}(\mu) = \mathrm E[\mathbf 1\{y < \nu\}\,d(y)]$ with
 $d(y) = (\nu+y)/(\mu+\nu)^2 - 2w(y, \mu)$, because actuals below $\nu \le \mu/3$ lie below $\mu$ and have sign $+1$.
 - For $y = 0$, $d(0) = \nu/(\mu+\nu)^2 > 0$.
 - For $0 < y < \nu$, over the positive denominator $(\mu+\nu)^2(y+\mu)^2$, the numerator of $d(y)$ is
@@ -178,20 +165,6 @@ $d(y) = (\nu+y)/(\mu+\nu)^2 - 2w(y, \mu)$, because actuals below $\nu \le \mu/3$
   negative on $[0,\nu)$.
 
 Hence $d > 0$ on $[0,\nu)$. $\square$
-
-Part 2 bounds the difference of the expected measures, not the difference of their constrained targets. The two coincide
-only under part 1.
-
-The bound is not always small. For the brief's distributions with mean 100 and $\nu = 1$:
-
-| actuals | CV 0.5 | CV 1 | CV 1.5 | CV 2 | CV 3 |
-|---|---|---|---|---|---|
-| gamma | $10^{-7}$ | 0.010 | 0.10 | 0.25 | 0.50 |
-| lognormal | $10^{-21}$ | $1.6\cdot10^{-7}$ | $1.1\cdot10^{-4}$ | 0.0014 | 0.011 |
-| inverse Gaussian | $<10^{-80}$ | $<10^{-20}$ | $4\cdot10^{-11}$ | $7\cdot10^{-7}$ | 0.001 |
-
-So msMAPE is not the same as sMAPE on right-skewed actuals with a large CV. Where the simulation computes msMAPE is a choice
-of its plan.
 
 ### Lemma E (a single local minimum gives a unimodal measure)
 
@@ -212,9 +185,9 @@ The condition at infinity holds for all five measures: $L \to \infty$ for RMSE, 
 $L \le 1$ with $L(f) \to 1$ as $f \to \infty$, since each term tends to 1.
 
 Continuity on $[0,\infty)$:
-- RMSE, MAE and msMAPE are continuous at 0 (for msMAPE, entrylib:2026.000013@v6#C20 (c)).
+- RMSE, MAE and msMAPE are continuous at 0 (for msMAPE, entrylib:2026.000013@v7#C20 (c)).
 - MAPE is continuous at 0 where $\mathrm E[1/|y|] < \infty$: it is finite and convex on all real forecasts
-  (entrylib:2026.000023@v1#C1, E9, S1 and S2).
+  (entrylib:2026.000023@v2#C1, E9, S1 and S2).
 - Expected sMAPE jumps at 0 when $\mathrm P(y = 0) > 0$: there $L(0) = \mathrm P(y \ne 0)$ and $L(0^+) = 1$.
 
 $A_\delta$ lies in $(0,\infty)$, so for R1 the measures are taken on $[0,\infty)$ with $L(0)$ replaced by $L(0^+)$, where
@@ -255,10 +228,10 @@ $A_\delta$, so its left end minimises; symmetrically for the right end. $\square
 - RMSE (with $\mathrm E[y^2] < \infty$): $L_{\mathrm{RMSE}}(f) = \mathrm{Var}(y) + (f-\mu)^2$ is minimised only at
   $\mu \in A_\delta$, so $f^*_{\mathrm{RMSE}}(\delta) = \mu$ for every $\delta$.
 - MAE, and MAPE with $\mathrm E[1/|y|] < \infty$: their expected values are finite on $[0,\infty)$ and convex (for MAPE,
-  entrylib:2026.000023@v1#C1, E9, S1 and S2). So they are nonincreasing before their set of minimisers, an
+  entrylib:2026.000023@v2#C1, E9, S1 and S2). So they are nonincreasing before their set of minimisers, an
   interval, and nondecreasing after it. R1 holds with $m_M$ the minimiser nearest to $A_\delta$. When
   $\mathrm E[1/|y|] = \infty$ and $\mathrm P(y = 0) = 0$, expected MAPE is infinite at every positive forecast and MAPE's
-  target is 0 (entrylib:2026.000023@v1#C3); every point of $A_\delta$ ties, and R1 says nothing. What a test set selects
+  target is 0 (entrylib:2026.000023@v2#C3); every point of $A_\delta$ ties, and R1 says nothing. What a test set selects
   then is R10. With $\mathrm P(y = 0) > 0$, the MAPE term of a zero actual divides by 0, and MAPE is undefined.
 - $\delta = 0$: $A_0 = \{\mu\}$, so every measure's constrained target is $\mu$, wherever $L_M(\mu)$ is finite.
 
@@ -303,7 +276,7 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
   $k > 1$, that is $c < 1$. The $1/y$-weighted median $m_{\mathrm{MAPE}}$ lies below $\mu$, and
   $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every $\delta \le 1 - m_{\mathrm{MAPE}}/\mu$. For the gamma with $k \le 1$,
   $\mathrm E[1/y] = \infty$: expected MAPE is infinite for every positive forecast and the target is 0
-  (entrylib:2026.000023@v1#C3), and on long test sets MAPE uses the whole tolerance downwards (R10).
+  (entrylib:2026.000023@v2#C3), and on long test sets MAPE uses the whole tolerance downwards (R10).
 - **sMAPE.** $L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$, so by R2 $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1-\delta)$ for
   $\delta < \delta_0$.
 - **msMAPE** with $\nu \le \mu/3$ (H29). By Lemma D (3), $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu) > 0$. So by R2
@@ -311,12 +284,12 @@ For lognormal, gamma and inverse Gaussian actuals, by Lemma B:
   the mean, not from msMAPE being equal to sMAPE, which Lemma D does not give.
 
 In the coefficient of variation $c$:
-- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$ and the MAPE target $\mu(1+c^2)^{-3/2}$ (entrylib:2026.000023@v1#C4). So the tolerances that MAE
+- **Lognormal.** The median is $\mu(1+c^2)^{-1/2}$ and the MAPE target $\mu(1+c^2)^{-3/2}$ (entrylib:2026.000023@v2#C4). So the tolerances that MAE
   and MAPE use in full, $1 - \text{median}/\mu$ and $1 - m_{\mathrm{MAPE}}/\mu$, grow with $c$. The sMAPE target is also
-  the median (entrylib:2026.000013@v6#C5), but that $L_{\mathrm{sMAPE}}$ is monotone between the median and $\mu$ is not
+  the median (entrylib:2026.000013@v7#C5), but that $L_{\mathrm{sMAPE}}$ is monotone between the median and $\mu$ is not
   shown. So for sMAPE only a small enough tolerance is shown to be used in full (R2).
 - **Gamma.** $k = 1/c^2$. The MAPE target is $\mu c^2 q_{1/2}(1/c^2 - 1)$ for $c < 1$, with $q_{1/2}(a)$ the median of the
-  gamma with shape $a$ and scale 1 (entrylib:2026.000023@v1#C4).
+  gamma with shape $a$ and scale 1 (entrylib:2026.000023@v2#C4).
 - **Inverse Gaussian.** $c^2 = 1/\phi$.
 
 For the gamma and the inverse Gaussian, the growth with $c$ is not shown here.
@@ -332,22 +305,19 @@ normal, Laplace, uniform and logistic distributions, and the symmetric mixture.
 - **sMAPE.** By symmetry, $\mathrm E[w(\mu+U,\mu)\mathbf 1\{U<0\}] = \mathrm E[w(\mu-U,\mu)\mathbf 1\{U>0\}]$, so
   $$L_{\mathrm{sMAPE}}^{\prime}(\mu) = 2\,\mathrm E\big[\big(w(\mu-U,\mu) - w(\mu+U,\mu)\big)\mathbf 1\{U>0\}\big] < 0$$
   since $\mathrm P(U > 0) = 1/2$ and $w(\mu - u, \mu) < w(\mu + u, \mu)$ for every $u > 0$. For $u \ge \mu$ the left side is
-  0, since actuals at or below 0 have weight 0 (entrylib:2026.000013@v6#C27). For $0 < u < \mu$, write the two actuals as
+  0, since actuals at or below 0 have weight 0 (entrylib:2026.000013@v7#C27). For $0 < u < \mu$, write the two actuals as
   ratios to the forecast, $r_- = 1 - u/\mu$ and $r_+ = 1 + u/\mu$. Then $1/r_- > r_+ > 1$, because $r_-r_+ < 1$. The weight
-  is the same for $r$ and $1/r$ and falls strictly as $r$ moves away from 1 (entrylib:2026.000013@v6#C4, E22, S5). So the
+  is the same for $r$ and $1/r$ and falls strictly as $r$ moves away from 1 (entrylib:2026.000013@v7#C4, E22, S5). So the
   weight at $r_-$, which equals the weight at $1/r_-$, is below the weight at $r_+$: $w(\mu - u, \mu) < w(\mu + u, \mu)$.
   By R2,
   $f^*_{\mathrm{sMAPE}}(\delta) = \mu(1+\delta)$ for $\delta < \delta_0$. sMAPE rewards a forecast above the mean on every
   symmetric distribution, at every CV.
-- **MAPE, uniform with $c < 1/\sqrt3$.** The support is $(\mu(1-\alpha), \mu(1+\alpha))$, $\alpha = c\sqrt3 < 1$, and
-  $G(f) = \ln\{f/(\mu(1-\alpha))\}/\ln\{(1+\alpha)/(1-\alpha)\}$. $G(\mu) > 1/2$, because $1/(1-\alpha) > 1+\alpha$. The
-  MAPE target is $\mu\sqrt{1-3c^2}$, and $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every
+- **MAPE, uniform with $c < 1/\sqrt3$.** The MAPE target is unique and equals $\mu\sqrt{1-3c^2}$, below $\mu$
+  (entrylib:2026.000023@v2#C11). Expected MAPE is convex (R1), so $f^*_{\mathrm{MAPE}}(\delta) = \mu(1-\delta)$ for every
   $\delta \le 1 - \sqrt{1-3c^2}$.
-  This agrees with entrylib:2026.000023@v1#C1 (the target is the $1/|y|$-weighted median) and with its C5 for small $c$:
-  $\sqrt{1-3c^2} = 1 - \tfrac32c^2 + O(c^4)$, its constant for the uniform being 3/2.
 - **MAPE, density positive at 0** (normal, Laplace and logistic at every CV, and uniform with $c \ge 1/\sqrt3$).
   $\mathrm E[1/|y|] = \infty$, so expected MAPE is infinite for every positive forecast, and MAPE's target is the forecast 0
-  (entrylib:2026.000023@v1#C3). Every point of $A_\delta$ ties at $\infty$, so the population result says nothing about the
+  (entrylib:2026.000023@v2#C3). Every point of $A_\delta$ ties at $\infty$, so the population result says nothing about the
   bias-first workflow. On test sets it does: by R10, with probability tending to 1 as the test set grows, MAPE selects the
   lowest admissible candidate, using the whole tolerance downwards, at every CV.
 - **msMAPE** is defined for $y \ge 0$ only, and is not applied where actuals can be negative. $\square$
@@ -499,8 +469,8 @@ $(1-\kappa)/2 = 0.3$ of $y_1$, which is $-0.786$.
 
 What this says:
 - **Without the constraint** ($\kappa = 0$), each forecast is a median of its period's weighted actuals: the median for MAE,
-  the median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v1#C1), and the median
-  weighted by $w(\cdot, f)$ for sMAPE (entrylib:2026.000013@v6#C4).
+  the median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v2#C1), and the median
+  weighted by $w(\cdot, f)$ for sMAPE (entrylib:2026.000013@v7#C4).
 - **With the constraint active**, each is a quantile of the same kind of weighted actuals, at a level set by one multiplier
   shared by all periods.
 - **MAE.** The level is the same in every period.
@@ -576,7 +546,7 @@ constant forecasts with spacing $h > 0$, and the admissible interval $I = [\bar 
 least one grid point.
 
 Let $\hat L$ be the test-set value of RMSE (its mean squared error), MAE or MAPE as a function of the forecast $g$. Each is
-convex (for MAPE, entrylib:2026.000023@v1#C10). Let $\mathcal X$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there,
+convex (for MAPE, entrylib:2026.000023@v2#C10). Let $\mathcal X$ be the set of minimisers of $\hat L$ over $I$: the minimisers of $\hat L$ in $I$ if any lie there,
 otherwise the end of $I$ nearest to them.
 
 Then every candidate the bias-first workflow can select, that is every grid point in $I$ minimising $\hat L$ among the grid
@@ -605,9 +575,9 @@ bias-first workflow under MAPE selects the smallest grid point in $I$: its relat
 $[-\delta, -\delta + h/\bar y)$.
 
 *Proof.* Let $f_1 = \mu(1-\delta)/2 > 0$ and $f_2 = f_1/2$. Write $\hat L_n$ for the test-set MAPE.
-- By entrylib:2026.000023@v1#C2, $\mathrm P(\hat L_n(f_2) < \hat L_n(f_1)) \to 1$.
+- By entrylib:2026.000023@v2#C2, $\mathrm P(\hat L_n(f_2) < \hat L_n(f_1)) \to 1$.
 - On that event, every minimiser $x$ of $\hat L_n$ is below $f_1$. Otherwise $f_2 < f_1 \le x$, and by convexity
-  (entrylib:2026.000023@v1#C10) $\hat L_n(f_1) \le \max\{\hat L_n(f_2), \hat L_n(x)\} = \hat L_n(f_2)$, since
+  (entrylib:2026.000023@v2#C10) $\hat L_n(f_1) \le \max\{\hat L_n(f_2), \hat L_n(x)\} = \hat L_n(f_2)$, since
   $\hat L_n(x) \le \hat L_n(f_2)$. This contradicts $\hat L_n(f_2) < \hat L_n(f_1)$.
 - By the strong law of large numbers, $\bar y \to \mu$ almost surely, so $\mathrm P(\bar y(1-\delta) > f_1) \to 1$, and
   $\mathrm P(2\delta\bar y > h) \to 1$, since $2\delta\mu > h$. A closed interval longer than $h$ contains a point of the
@@ -623,13 +593,13 @@ The grid condition is needed. With normal actuals, $\mu = 100$, $c = 0.5$, $\del
 selected (`check-3/h33_grid.py`, RN8).
 
 The limit can be slow. On normal and Laplace actuals with $c = 0.25$ or $0.33$, the median of the test-set MAPE minimiser
-over test sets of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v1#C9, simulated). On a
+over test sets of 10000 actuals is still between 0.79 and 0.94 of the mean (entrylib:2026.000023@v2#C9, simulated). On a
 test set whose minimiser $\hat m_n$ lies inside $I$, a tolerance $\delta > 1 - \hat m_n/\bar y$ is not used in full: by R9
 the selected forecast is $\hat m_n$, up to $h$. With the median minimiser at 0.79 to 0.94 of the mean, that happens for
 $\delta$ above about 0.06 to 0.21. Check 3 found the same on normal actuals with $c = 0.25$, $\delta = 0.1$ and $h = 1$
 (`check-3/h33_grid.py`, RN8): the share of test sets selecting the smallest grid point in $I$ was 0.175, 0.02 and 0.015 at
 $n = 100$, 1000 and 10000. The share first falls as $n$ grows, while the test-set minimiser settles near the weighted
-median of the actuals away from 0, which lies at about $\mu(1 - c^2)$ for normal actuals (entrylib:2026.000023@v1#C5,
+median of the actuals away from 0, which lies at about $\mu(1 - c^2)$ for normal actuals (entrylib:2026.000023@v2#C5,
 constant 1), inside $I$ when $c^2 < \delta$. It rises towards 1 only at test sets far larger than any in practice. How often
 the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
 
@@ -647,7 +617,7 @@ the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulatio
   https://web.stanford.edu/~boyd/cvxbook/
 - Kolassa, S. (2026). The symmetric mean absolute percentage error: unnecessary or dangerous. *Forecasting* 8(2), 24.
   doi:10.3390/forecast8020024 (Definition 4: msMAPE).
-- Svetunkov, I. (2026). What does sMAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000013@v6
-  (D33, C4 with its proof E22, C5, C9, C20, C27).
-- Svetunkov, I. (2026). What does MAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000023@v1
-  (C1 with its proof E9, C2, C3, C4, C5, C9, C10).
+- Svetunkov, I. (2026). What does sMAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000013@v7
+  (D33, C4 with its proof E22, C5, C9, C20, C27, C29, C30).
+- Svetunkov, I. (2026). What does MAPE reward? An analytical and simulation study. EntryLib, entrylib:2026.000023@v2
+  (C1 with its proof E9, C2, C3, C4, C5, C9, C10, C11, C12).
