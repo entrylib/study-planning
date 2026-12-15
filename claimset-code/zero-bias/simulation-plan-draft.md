@@ -12,11 +12,11 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 
 ## 1. The question (Q2, in confirmation)
 
-> For each measure $M$ and tolerance $\delta$, the bias-first workflow defines a functional $T_{M,\delta}$ of the
-> distribution function of the actuals: the minimiser of the expected measure $L_M$ over the forecasts within $\delta$ of the mean. On $n$
-> actuals drawn from the distributions of the brief, where does the statistic $T_{M,\delta}(F_n)$ lie in its admissible
-> interval (at the lower end, inside, or at the upper end), and how often is that where $T_{M,\delta}$ of the
-> distribution they are drawn from lies, as $n$ grows?
+> On $n$ actuals simulated from known distributions, where in the admissible interval does each measure's constrained
+> target lie, and does it reach the position derived in Q1 as $n$ grows?
+
+Q1, shortened at the supervisor's request (Q1.R2): *What does each of RMSE, MAE, MAPE, sMAPE and msMAPE minimise when
+the relative bias of the forecast may not exceed a tolerance $\delta$?*
 
 Q1 stays in exploration: the derivations are its result. Q2 starts in confirmation because the derivations give its
 hypotheses a basis (PL1's analysis already says so). *Agreed by the supervisor.*
