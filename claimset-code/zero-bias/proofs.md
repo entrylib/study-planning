@@ -1,6 +1,6 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 8.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 9.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
@@ -22,15 +22,18 @@ and that a dead-zone penalty is exact for every measure (Result 1.4). It checks 
 proved, one direction each way (Results 1.2, 1.3 and 1.10); it no longer says that the constrained target reaches the
 measure's target when that lies $\mu$ or more away from $\mu$ (Result 1.1 (4)); it states the pinball forms of Section 2
 with a level on each side of the mean; and it corrects the numbers of the table of Result 1.4 that came from a scan and
-a rounding artefact in `regularisation.py`.
+a rounding artefact in `regularisation.py`. The supervisor checked revision 8 and found the proofs fine. Revision 9 adds,
+at the supervisor's request, two results that state the weighted quantile explicitly: for MAPE (Result 2.4) and for sMAPE
+(Result 2.6), checked numerically in `quantiles.py`. The results after them are renumbered: revision 8's 2.4 and 2.5 are
+now 2.5 and 2.7.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
-| revision 6 | revisions 7 and 8 |
+| revision 6 | revisions 7 to 9 |
 |---|---|
 | R1 | Result 1.1, items (2), (4) and (5) and the paragraphs after its proof |
 | R2 | Result 1.6 |
-| R3, R4, R5 | split by measure: Results 2.2 to 2.5, under "By actuals" |
+| R3, R4, R5 | split by measure: Results 2.2, 2.3, 2.5 and 2.7, under "By actuals" |
 | R6 | Result 1.7 |
 | R7 | Result 1.8; its cases (a) to (e) in Section 2, under "Paths" |
 | R8 (main part, L1 penalty) | Result 1.2 |
@@ -303,8 +306,8 @@ With $u = y - f$ and $q_\pm = (1 \pm \lambda/\mu)/2$:
 |---|---|---|
 | RMSE | $\mathrm E[(y-f)^2]$ | any of the three penalties, any weight: the target $\mu$ is unchanged (Result 2.1) |
 | MAE | $\mathrm E\lvert y-f\rvert$ | $\mathrm E\lvert y-f\rvert + \lambda R(f)$, equal for $f \le \mu$ to $2\,\mathrm E\rho_{q_+}(u)$ and for $f \ge \mu$ to $2\,\mathrm E\rho_{q_-}(u)$: a pinball loss on each side of $\mu$, at two levels (Result 2.2); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
-| MAPE, $\mathrm E[1/\lvert y\rvert] < \infty$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert]$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert] + \lambda R(f)$, minimised at a quantile of the actuals weighted by $1/\lvert y\rvert$ (Result 2.3); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
-| sMAPE | $\mathrm E[s(y,f)]$ | $\mathrm E[s(y,f)] + \lambda(R(f)-\delta)_+$ for a large weight; the L1 and squared penalties need not work (Result 1.5) |
+| MAPE, $\mathrm E[1/\lvert y\rvert] < \infty$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert]$ | $\mathrm E[\lvert y-f\rvert/\lvert y\rvert] + \lambda R(f)$, minimised at a quantile of the actuals weighted by $1/\lvert y\rvert$ (Result 2.4); also $\lambda R^2$ for $\delta > 0$, and $\lambda(R-\delta)_+$ |
+| sMAPE | $\mathrm E[s(y,f)]$ | $\mathrm E[s(y,f)] + \lambda(R(f)-\delta)_+$ for a large weight; the L1 and squared penalties need not work (Result 1.5); every selected forecast is a quantile of the actuals weighted at the forecast itself (Result 2.6) |
 | msMAPE | $\mathrm E[s_\nu(y,f)]$ | as sMAPE |
 
 ### Result 1.6 (a small tolerance is used in full)
@@ -540,8 +543,8 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
   $L_{\mathrm{MAPE}} + \lambda R$. Where $\mathrm P(y = f) = 0$ and $f \ne \mu$, its derivative is
   $\mathrm E[1/|y|](2G(f) - 1) \pm \lambda/\mu$ (upper sign for $f > \mu$). So a minimiser $f$ that is positive, differs
   from $\mu$ and has $\mathrm P(y = f) = 0$ satisfies $G(f) = \tfrac12\big(1 \mp \lambda/(\mu\,\mathrm E[1/|y|])\big)$: a
-  quantile of the actuals weighted by $1/|y|$. For $\lambda \ge \mu|L_{\mathrm{MAPE}}^{\prime}(\mu)|$ the minimiser is
-  $\mu$ itself (Result 1.2). The penalty
+  quantile of the actuals weighted by $1/|y|$ (Result 2.4 states this in full). For
+  $\lambda \ge \mu|L_{\mathrm{MAPE}}^{\prime}(\mu)|$ the minimiser is $\mu$ itself (Result 1.2). The penalty
   is not weighted by $1/|y|$ as the measure is, so the regularised MAPE is not itself a pinball loss.
 - **Penalised form, percentage bias.** For positive actuals with $\mathrm E[1/y] < \infty$ and $G$ continuous at the
   forecasts considered:
@@ -639,7 +642,62 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
   (entrylib:2026.000023@v2#C5, constant 1), inside $I$ when $c^2 < \delta$. It rises towards 1 only at test sets far larger
   than any in practice. How often the full tolerance is used at a given $n$, $c$ and $\delta$ is for the simulation.
 
-### Result 2.4 (sMAPE: regularised only by the dead-zone penalty in general)
+### Result 2.4 (MAPE: the selected forecast is a quantile of the actuals weighted by $1/|y|$)
+
+Let $\mathrm P(y = 0) = 0$ and $e = \mathrm E[1/|y|] < \infty$, and let $G$ be the distribution function of the actuals
+weighted by $1/|y|$: $G(x) = \mathrm E[\mathbf 1\{y \le x\}/|y|]/e$. These weights do not depend on the forecast, so $G$ is
+one fixed distribution: the actuals with the small ones counted more. Every forecast that MAPE selects, with or without the
+bias tolerance and under each penalty, is a quantile of $G$. The tolerance and the penalties change only the level.
+
+1. **No tolerance.** The targets are the medians of $G$, level $1/2$ (entrylib:2026.000023@v2#C1), moved onto
+   $[0,\infty)$ (C12).
+2. **Under the bias tolerance.** Let the constraint be active at a constrained target $f^* > 0$ with
+   $\mathrm P(y = f^*) = 0$, and let $\kappa = \mu|L_{\mathrm{MAPE}}^{\prime}(f^*)| \ge 0$ be its multiplier (Result 1.2).
+   Then $f^*$ is a quantile of $G$ at level $G(f^*) = \tfrac12\big(1 + \kappa/(\mu e)\big)$ at the lower end,
+   $f^* = \mu(1-\delta)$, and $\tfrac12\big(1 - \kappa/(\mu e)\big)$ at the upper end. When the medians of $G$ lie below
+   $\mu(1-\delta)$ (the right-skewed actuals of Result 2.3), the constrained target is the quantile of $G$ at level
+   $G(\mu(1-\delta))$, above $1/2$.
+3. **L1 penalty.** A minimiser $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$ is a quantile of $G$ at level
+   $\tfrac12\big(1 \mp \lambda/(\mu e)\big)$, the upper sign when $f > \mu$. Let $G$ be continuous and strictly increasing on
+   $(0, \mu]$, with median $m_G \in (0, \mu)$. Then the minimiser is unique and equals
+   $$f_\lambda = \min\{G^{-1}(q_\lambda),\ \mu\}, \qquad q_\lambda = \tfrac12\big(1 + \lambda/(\mu e)\big):$$
+   the level rises linearly with the weight, from $1/2$, and the forecast reaches $\mu$ at
+   $\lambda = \mu e\,(2G(\mu) - 1) = \mu L_{\mathrm{MAPE}}^{\prime}(\mu)$ and stays there.
+4. **Squared penalty.** A minimiser $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$ is a quantile of $G$ at level
+   $\tfrac12\big(1 - 2\lambda(f - \mu)/(\mu^2 e)\big)$. The level depends on how far the forecast is from the mean, so
+   under the conditions of (3) the minimiser is the unique solution in $(m_G, \mu)$ of that equation; it rises towards
+   $\mu$ as $\lambda$ grows and reaches it only in the limit.
+5. **Dead-zone penalty.** Inside $A_\delta$ the penalty is zero, so a median of $G$ inside $A_\delta$ is selected; above
+   the weight $\bar\lambda$ of Result 1.4 the selected forecast is the constrained target of (2).
+6. **Percentage-bias penalty** (positive actuals). The level is $\tfrac12(1 \mp \lambda)$ (Result 2.3): it depends neither
+   on the forecast nor on $e$, and on a path it is the same in every period.
+
+*Proof.* (1) is cited. In (2) to (4), $L_{\mathrm{MAPE}}$ is differentiable at $f$ with
+$L_{\mathrm{MAPE}}^{\prime}(f) = e\,(2G(f) - 1)$ (entrylib:2026.000023@v2#C1, E9, S3). At an active lower end the
+constrained target needs $L_{\mathrm{MAPE}}^{\prime}(f^*) \ge 0$, and $\kappa/\mu = L_{\mathrm{MAPE}}^{\prime}(f^*)$ gives
+the level; the upper end is symmetric. A minimiser of a penalised measure with $f \ne \mu$ has derivative zero: with the L1
+penalty $e(2G(f) - 1) \pm \lambda/\mu = 0$, and with the squared penalty $e(2G(f) - 1) + 2\lambda(f - \mu)/\mu^2 = 0$.
+For the unique minimiser in (3): the penalised measure is convex; on $(0, \mu)$ its derivative $e(2G(f) - 1) - \lambda/\mu$
+is strictly increasing, and it is zero at $G^{-1}(q_\lambda)$ if that is below $\mu$; above $\mu$ its derivative is at least
+$e(2G(\mu) - 1) > 0$, since $G(\mu) > G(m_G) = 1/2$. So the minimiser is $G^{-1}(q_\lambda)$ when $q_\lambda < G(\mu)$, and
+the kink $\mu$ otherwise. In (4), the derivative $e(2G(f) - 1) - 2\lambda(\mu - f)/\mu^2$ is strictly increasing on
+$(0, \mu]$, negative at $m_G$ and equal to $e(2G(\mu) - 1) > 0$ at $\mu$, so it has one zero in $(m_G, \mu)$, which tends
+to $\mu$ as $\lambda \to \infty$ and never reaches it. (5) is Result 1.4. (6) is Result 2.3. $\square$
+
+So for MAPE the bias tolerance never changes what is being estimated, the distribution of the actuals weighted by
+$1/|y|$; it only moves the forecast up that distribution, from its median towards the level at which it reaches the mean.
+
+Numerically (`quantiles.py`), lognormal actuals with $\mu = 100$ and $c = 0.5$: $e = 0.0125$, the median of $G$ is 71.55
+and $G(\mu) = 0.761$.
+- Under the tolerance, $\delta$ = 0.05, 0.1 and 0.2 give $f^*$ = 95, 90 and 80, quantiles of $G$ at levels 0.726, 0.686
+  and 0.593, with $\kappa$ = 0.564, 0.466 and 0.233; from $\delta = 0.285$ the median of $G$, 71.55, is admissible and is
+  selected.
+- With the L1 penalty, weights 0.2, 0.466 and 0.6 select 78.71, 90.00 and 96.97, the quantiles of $G$ at the levels 0.58,
+  0.686 and 0.74 that (3) predicts; from the weight $\mu e(2G(\mu) - 1) = 0.652$ the forecast is the mean.
+- With the squared penalty, weights 0.5, 2.33, 10 and 100 select 79.07, 90.00, 97.00 and 99.68, at levels 0.584, 0.686,
+  0.740 and 0.759, each the solution of (4).
+
+### Result 2.5 (sMAPE: regularised only by the dead-zone penalty in general)
 
 - **Constrained form.** Expected sMAPE need not be convex or unimodal, so the constrained target is the best of the local
   minima inside $A_\delta$ and the ends of $A_\delta$ (Result 1.1). For a small tolerance it is $\mu(1 - \varsigma\delta)$,
@@ -672,16 +730,67 @@ nonnegative forecasts, their nonnegative part, or 0 when every median of $G$ is 
 - **Paths.** At a local minimum with positive forecasts and no atom at $f_t$, $L_{\mathrm{sMAPE},t}^{\prime}(f_t) = -\kappa$
   for every $t$ (Result 1.8), and each forecast is a quantile of its period's actuals weighted by $w(\cdot, f_t)$ at level
   $\tfrac12(1 - \kappa/\bar a_{\mathrm{sMAPE},t}(f_t))$ (Result 1.9). The weights are evaluated at the forecast itself, so the
-  condition is a fixed point, and it is necessary but not sufficient, since sMAPE is not convex.
+  condition is a fixed point, and it is necessary but not sufficient, since sMAPE is not convex. Result 2.6 gives the same
+  form for one distribution, under the tolerance and under each penalty.
 - **Test sets.** The test-set sMAPE need not be convex, so the grid result of Result 1.10 does not apply; the dead-zone
   equivalence of Result 1.4 does, over all positive forecasts.
 
-### Result 2.5 (msMAPE: as sMAPE, with the zeros pulling down)
+### Result 2.6 (sMAPE: the selected forecast is a quantile of the actuals weighted at the forecast itself)
+
+For a forecast $f > 0$, weight each actual by $w(y,f) = y/(y+f)^2$ for $y > 0$ and 0 for $y \le 0$ (the weight of
+entrylib:2026.000013@v7#C4), let $Q_f(x) = \mathrm E[w(y,f)\mathbf 1\{y \le x\}]/\mathrm E[w(y,f)]$ be the distribution
+function of the actuals so weighted, and $\bar a(f) = 2\,\mathrm E[w(y,f)]$, assuming $\mathrm P(y > 0) > 0$. The weight is
+largest for actuals equal to the forecast and falls as they move away from it, by the same factor for an actual $r$ times
+the forecast and one $1/r$ times it; actuals at or below 0 get none. By Lemma A, where $\mathrm P(y = f) = 0$,
+$$L_{\mathrm{sMAPE}}^{\prime}(f) = \bar a(f)\,\big(2Q_f(f) - 1\big).$$
+Every forecast $f > 0$ with $\mathrm P(y = f) = 0$ that sMAPE selects is a quantile of $Q_f$, the actuals weighted at that
+forecast:
+
+1. **No tolerance.** Every target, and every local minimum, satisfies $Q_f(f) = 1/2$: it is a median of the actuals
+   weighted at itself (entrylib:2026.000013@v7#C4).
+2. **Under the bias tolerance.** Let the constraint be active at a constrained target $f^*$ and let
+   $\kappa = \mu|L_{\mathrm{sMAPE}}^{\prime}(f^*)| \ge 0$. Then $Q_{f^*}(f^*) = \tfrac12\big(1 - \kappa/(\mu\bar a(f^*))\big)$
+   at the upper end $f^* = \mu(1+\delta)$ and $\tfrac12\big(1 + \kappa/(\mu\bar a(f^*))\big)$ at the lower end. At the upper
+   end, where sMAPE would go higher (symmetric and intermittent actuals, Result 2.5), the forecast lies below its own
+   weighted median.
+3. **L1 penalty.** A minimiser $f \ne \mu$ satisfies $Q_f(f) = \tfrac12\big(1 \mp \lambda/(\mu\bar a(f))\big)$, the upper
+   sign when $f > \mu$.
+4. **Squared penalty.** A minimiser $f \ne \mu$ satisfies $Q_f(f) = \tfrac12\big(1 - 2\lambda(f - \mu)/(\mu^2\bar a(f))\big)$.
+5. **Dead-zone penalty.** Inside $A_\delta$, a minimiser is a local minimum of $L_{\mathrm{sMAPE}}$, so (1) holds, or an end
+   of $A_\delta$, so (2) holds for it; above the weight $\bar\lambda$ of Result 1.4 the selected forecast is the
+   constrained target of (2).
+
+*Proof.* Each is the first-order condition at $f$: in (1) $L_{\mathrm{sMAPE}}^{\prime}(f) = 0$; in (2) the one-sided
+condition at an active end, with $\kappa/\mu = |L_{\mathrm{sMAPE}}^{\prime}(f^*)|$ and the sign of the end; in (3) and (4)
+the derivative of the penalised measure is zero, $\bar a(f)(2Q_f(f) - 1) \pm \lambda/\mu = 0$ and
+$\bar a(f)(2Q_f(f) - 1) + 2\lambda(f - \mu)/\mu^2 = 0$. (5) is Result 1.4 with (1) and (2). $\square$
+
+Three things separate this from MAPE (Result 2.4):
+- **The weights move with the forecast.** $Q_f$ is a different distribution at each forecast, so the condition is a fixed
+  point, $f$ at a given level of the actuals weighted at $f$, not a quantile read off one distribution.
+- **The condition is necessary, not sufficient.** sMAPE need not be convex, so several forecasts can meet the same
+  condition, and the one selected is the best of them. This is how the penalised forecast jumps: with the L1 penalty it
+  stays near sMAPE's own target and then moves to the mean at once (Result 1.5).
+- **The quantile is local.** Actuals far from the forecast, or at or below 0, count little or nothing, so the level is a
+  level among the actuals near the forecast.
+
+Numerically (`quantiles.py`), on the mixture of Result 1.5 ($\mu = 5.05$):
+- Without the tolerance the target is 1.028, at level 0.500 of the actuals weighted at it.
+- Under the tolerance, $\delta$ = 0.05, 0.1 and 0.3 select the upper end, 5.301, 5.555 and 6.563, at levels 0.419, 0.408
+  and 0.370, below 1/2, with $\kappa$ = 0.054, 0.059 and 0.069.
+- With the L1 penalty, weights 0.03 to 0.16 select 1.030 to 1.040, at levels 0.509 to 0.547, each equal to the level (3)
+  predicts; from 0.17 the forecast is the mean.
+- With the squared penalty, weight 0.1 selects 1.040 (level 0.547); weights 0.293, 0.5 and 1.5 select 5.555, 5.327 and
+  5.136, at levels 0.408, 0.418 and 0.426, each equal to the level (4) predicts.
+- At the L1 weight 0.0586, the constrained target 5.555 meets the condition of (3) (level 0.4075, predicted 0.4076), but
+  its penalised value, 0.516, is above that of the selected forecast 1.032, 0.427.
+
+### Result 2.7 (msMAPE: as sMAPE, with the zeros pulling down)
 
 msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be negative.
 
 - **Relation to sMAPE** (Lemma D). If $\mathrm P(y < \nu) = 0$, msMAPE equals sMAPE at every forecast, and everything in
-  Result 2.4 holds for it. Otherwise the two expected measures differ by at most $\mathrm P(y < \nu)$, which is not always
+  Results 2.5 and 2.6 hold for it. Otherwise the two expected measures differ by at most $\mathrm P(y < \nu)$, which is not always
   small, and the direction at the mean can differ.
 - **Constrained and penalised forms.** As sMAPE: not convex in general; the dead-zone penalty is exact (Result 1.4), the
   L1 penalty can fail (Result 1.5: the mixture example for $\nu \le 0.9$, and Bernoulli(0.3) on the exploration settings).
@@ -695,6 +804,8 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
     holds, for small $\delta$. *Proof.* By Lemma A: the positive actuals are at least $z_{\min} \ge \nu$, so their weight is
     the sMAPE weight; a zero actual lies below $\mu$ and has weight $\nu/(\mu+\nu)^2$. The direction follows from Result
     1.6. $\square$ (With $p = 1$ there are no zeros, $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
+- **Weighted quantile.** As Result 2.6, with the weight $a_\nu$ of §0 in place of $2w$: actuals below $\nu$, zeros
+  included, count with weight $(\nu + y)/(f + \nu)^2$, so zeros enter the weighted actuals and pull the quantile down.
 - **Paths and test sets.** As sMAPE, with the weight $a_\nu$.
 
 ## 3. Summary
@@ -705,7 +816,7 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 |---|---|---|---|---|---|
 | right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on long test sets | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ |
 | symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on long test sets | $\mu(1+\delta)$ | not defined for negative actuals |
-| intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of the sum in Result 2.5, for $\nu \le z_{\min}$ |
+| intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of the sum in Result 2.7, for $\nu \le z_{\min}$ |
 
 ### Results and the hypotheses they support
 
@@ -722,8 +833,10 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 | 1.10 | H28 |
 | 2.2 | H3, H9, H22, H31 (MAE paths) |
 | 2.3 | H4, H8, H27, H31 (MAPE paths), H34 |
-| 2.4 | H5, H7, H10 |
-| 2.5 | H11, H29 |
+| 2.4 | H40 |
+| 2.5 | H5, H7, H10 |
+| 2.6 | H41 |
+| 2.7 | H11, H29 |
 
 ## Appendix: lemmas
 
@@ -796,7 +909,7 @@ In each, $r(t) > 1$ for every $t > 0$. $\square$
 
 Lemma C compared the sMAPE weights of a pair of actuals symmetric about the forecast. It follows from the shape of the
 weight that entrylib:2026.000013@v7#C4 states and proves (E22, S5), and is now derived from it where it is used, in
-Result 2.4.
+Result 2.5.
 
 ### Lemma D (msMAPE beside sMAPE)
 
