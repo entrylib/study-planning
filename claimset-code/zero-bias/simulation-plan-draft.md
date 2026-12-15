@@ -10,7 +10,7 @@ The structure follows ADEMP (aims, data-generating mechanisms, estimands, method
 Carlo standard error reported with each estimate (Morris, White and Crowther 2019; study-planning
 `inference/design#simulation-studies`).
 
-## 1. The question (Q2, in confirmation)
+## 1. The question (Q3, in confirmation)
 
 > On $n$ actuals simulated from known distributions, where in the admissible interval does each measure's constrained
 > target lie, and does it reach the position derived in Q1 as $n$ grows?
@@ -20,7 +20,7 @@ Carlo standard error reported with each estimate (Morris, White and Crowther 201
 Q1, shortened at the supervisor's request (Q1.R2): *What does each of RMSE, MAE, MAPE, sMAPE and msMAPE minimise when
 the relative bias of the forecast may not exceed a tolerance $\delta$?*
 
-Q1 stays in exploration: the derivations are its result. Q2 starts in confirmation because the derivations give its
+Q1 stays in exploration: the derivations are its result. Q3 starts in confirmation because the derivations give its
 hypotheses a basis (PL1's analysis already says so). *Agreed by the supervisor.*
 
 **Terms.** Every result of proofs.md is about a distribution function of the actuals (TM1) and the constrained target
@@ -41,7 +41,7 @@ computes from the actuals, and where that statistic lies.
 *Agreed by the supervisor: no separate notion of a test set ("You don't need to mention the
 term "test set" at all").*
 
-Q2 has two parts, both on the same draws. **Part A** (sections 3 to 8) confirms the directions: where the statistic lies
+Q3 has two parts, both on the same draws. **Part A** (sections 3 to 8) confirms the directions: where the statistic lies
 in $I$, and how that depends on $n$. **Part B** (section 9) confirms numerically, on each draw, the results
 that are not about directions: the regularisation forms, the paths and the weighted quantiles. Its figures are the ones
 the claims will show.
@@ -130,12 +130,12 @@ For each family, what proofs.md predicts at small $\delta$, and the file checks 
 | intermittent, $p < 1$ | inside | lower end if $p < 1/2$, else from the file | undefined | upper end | sign of Result 2.7's sum |
 | bimodal | inside | from the file | from the file | from the file | where $y \ge 0$, from the file |
 
-## 6. Hypotheses (Q2)
+## 6. Hypotheses (Q3)
 
 *Agreed by the supervisor:* each is recorded with `--basis exploration`, `--prompted-by` the Q1 hypotheses it restates
 (for S1: H3, H9, H22; S2: H4, H8, H34; S3: H5, H7, H10; S4: H11, H29; S5 to S9: the Q1 hypotheses of the results named),
 and `--new-data` saying what is new: draws with fresh seeds, from settings Q1 never drew actuals from (NT26). The
-derivations are the exploration, and the simulations are the confirmation; the claimset shows the chain from Q1 to Q2.
+derivations are the exploration, and the simulations are the confirmation; the claimset shows the chain from Q1 to Q3.
 
 S1 to S4 each say the same thing for one measure: *in every setting where the prediction file places the setting's value
 at an end of its admissible interval, the statistic lies at that end of $I$ on a share of draws that rises towards 1 as
@@ -246,13 +246,13 @@ Figure 3 has an msMAPE panel for each $\nu$ (S9 (e)). Figure 1 shows msMAPE with
 
 *Recorded, as agreed:* TM19 is corrected, and NT26 lists what Q1 used of the brief's families. Q1 drew actuals from one
 of them only: lognormal with $c = 0.5$ (check 4, `check-4/testset.py`, 200 and 2000 actuals, $\delta = 0.1$). Section 3
-therefore uses $c = 0.75$ in its place, and every draw of Q2 is new data. Q1 also computed values of the distributions
+therefore uses $c = 0.75$ in its place, and every draw of Q3 is new data. Q1 also computed values of the distributions
 themselves for several of the families (checks 1 and 2); those enter only the prediction file of section 5, which states
 the settings' values.
 
 ## 11. Open decisions for the supervisor
 
-1. ~~Q2 starts in confirmation (section 1).~~ Agreed. Part B is added (section 9).
+1. ~~Q3 starts in confirmation (section 1).~~ Agreed. Part B is added (section 9).
 2. ~~The CV grids and the two bimodal mixtures (section 3).~~ Agreed.
 3. ~~The numbers of actuals $n$ and the tolerances $\delta$ (section 4).~~ Agreed: $n \in \{6, 12, 100, 1000, 10000\}$,
    all-zero draws skipped.

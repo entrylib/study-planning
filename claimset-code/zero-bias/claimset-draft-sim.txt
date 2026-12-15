@@ -1,0 +1,140 @@
+Draft 'sim' of study zero-bias: 17 events, not recorded. The IDs are those the record would give them now; recording may change them.
+
+Stages proposed, to confirm or change in one reply:
+  confirmation (tested by planned tests, on what its hypotheses rest on):
+    Q3 On n actuals simulated from known distributions, where in the admissible interval does each measure's constrained target lie, and does it reach the position derived in Q1 as n grows? (rests on H42: exploration; H43: exploration; H44: exploration; H45: exploration; H46: exploration; H47: exploration; H48: exploration; H49: exploration; H50: exploration)
+
+Q3  Question (confirmation): On n actuals simulated from known distributions, where in the admissible interval does each measure's constrained target lie, and does it reach the position derived in Q1 as n grows?
+
+TM33  Term (population) simulation settings: The 56 distributions from which Q3 draws actuals, with mean 100 for the continuous families: normal and Laplace with coefficient of variation $c \in \{0.1, 0.25, 0.5, 1\}$ and uniform with the same $c$, negative actuals kept; lognormal with $c \in \{0.25, 0.75, 1, 1.5\}$; gamma and inverse Gaussian with $c \in \{0.25, 0.5, 1, 1.5\}$; the bimodal mixtures $0.5\,N(50, 15^2) + 0.5\,N(150, 15^2)$ and $0.7\,N(80, 10^2) + 0.3\,N(147, 15^2)$; and intermittent actuals $y = BZ$ with $B$ Bernoulli($p$), $p \in \{0.1, 0.2, \dots, 0.9, 1\}$, $Z = 1 + W$ and $W$ negative binomial with size 2, $\mathrm E[Z] \in \{2, 5, 10\}$.
+
+TM34  Term (design) draw: One set of $n$ actuals drawn independently from one of the [[TM33:simulation settings]], $n \in \{6, 12, 100, 1000, 10000\}$. $F_n$ is its distribution function (weight $1/n$ on each actual), $\bar y$ its mean and $I = [\bar y(1-\delta), \bar y(1+\delta)]$ its admissible interval. A draw whose actuals are all 0 is skipped and counted.
+
+TM35  Term (variable) statistic: The [[TM15:constrained target]] of a draw, $T_{M,\delta}(F_n)$, for a measure $M$ and tolerance $\delta$: what the measure, constrained by the tolerance, computes from the actuals. It is computed on a grid of candidate forecasts with spacing $h$ of one thousandth of the setting mean; the [[TM18:selected forecast]] is within $h$ of it for RMSE, MAE and MAPE.
+
+TM36  Term (variable) setting value: The [[TM15:constrained target]] of the distribution of a simulation setting, $T_{M,\delta}(F)$, computed from the distribution by quadrature or exact sums. Its position in the admissible interval (lower end, inside, upper end) is the one the derivations of Q1 give.
+
+H42  Hypothesis (from exploration, prompted by H3, H9, H22; question Q3; rests on exploration): The constrained MAE target of a draw lies where Q1 places it for the setting (right-skewed: lower end; symmetric: inside; intermittent: per Result 2.2) on a share of draws that rises towards 1 as $n$ grows.
+
+H43  Hypothesis (from exploration, prompted by H4, H8, H34; question Q3; rests on exploration): Where $\mathrm E[1/|y|]$ is finite, the constrained MAPE target of a draw lies at the lower end of the admissible interval for right-skewed actuals and for uniform actuals with $c < 1/\sqrt3$, on a share of draws that rises towards 1 as $n$ grows.
+
+H44  Hypothesis (from exploration, prompted by H5, H7, H10; question Q3; rests on exploration): The constrained sMAPE target of a draw lies at the lower end of the admissible interval for right-skewed actuals and at the upper end for symmetric and intermittent actuals, on a share of draws that rises towards 1 as $n$ grows.
+
+H45  Hypothesis (from exploration, prompted by H11, H29; question Q3; rests on exploration): The constrained msMAPE target of a draw lies at the lower end for right-skewed actuals with $\nu$ at most a third of the mean, and for intermittent actuals at the end that the sign of the sum in Result 2.7 names, on a share of draws that rises towards 1 as $n$ grows.
+
+H46  Hypothesis (from exploration, prompted by H30, H39, H21, H23; question Q3; rests on exploration): On every draw, the constrained target of each measure lies in the admissible interval, at the end Result 1.6 names for tolerances below its bound, and costs at most $(\delta\bar y)^2$ in mean squared error over $\bar y$.
+
+H47  Hypothesis (from exploration, prompted by H38, H37, H18, H31; question Q3; rests on exploration): On every draw, the penalised forms select what Results 1.2 to 1.5 say: for RMSE, MAE and MAPE the L1 and squared penalties give the constrained target at their weights; for every measure the dead-zone penalty gives it for every weight above $\bar\lambda$; and the absolute relative bias never increases with the weight.
+
+H48  Hypothesis (from exploration, prompted by H40, H32, H22; question Q3; rests on exploration): On every draw, the constrained and penalised targets of MAE and MAPE are the quantiles Results 2.2 and 2.4 name: of the actuals for MAE, and of the actuals weighted by $1/|y|$ for MAPE.
+
+H49  Hypothesis (from exploration, prompted by H41, H32; question Q3; rests on exploration): On every draw, the constrained and penalised targets of sMAPE meet the weighted-quantile condition of Result 2.6.
+
+H50  Hypothesis (from exploration, prompted by H11, H29, H37; question Q3; rests on exploration): On every draw, msMAPE behaves as Result 2.7 says: it selects what sMAPE selects when no actual is below $\nu$, differs from sMAPE by at most the share of actuals below $\nu$, and meets the weighted-quantile condition with the weight $a_\nu$.
+
+PL2  Plan (confirmatory), tests H42, H43, H44, H45
+    Design: Script claimset-code/zero-bias/simulation/part_a.py. For each of the 56 simulation settings (TM33) and each n in {6, 12, 100, 1000, 10000}, R = 1000 draws (TM34) with one fixed seed per setting, derived from its index. All-zero draws are skipped and counted. On each draw and for each tolerance delta in {0.01, 0.025, 0.05, 0.1}, the candidates are the grid {kh : k = 0, 1, ...} with h one thousandth of the setting mean; the candidates in the admissible interval I of the draw are kept, and the one with the lowest value of the measure on the actuals is selected, the lowest on a tie, for RMSE, MAE, MAPE (only on draws with no zero actual), sMAPE and msMAPE with nu in {0.1, 0.5, 1}. The same draws serve every tolerance and measure. The position of each setting value (TM36) is read from predictions.json, written beforehand by the exploratory run of predict.py, which computes it from the distribution by quadrature or exact sums.
+    Analysis: For each setting, tolerance, n and measure, the share of draws whose selected forecast lies at the lower end of I (within h of it), inside, or at the upper end, with its Monte Carlo standard error. For each hypothesis, over the settings and tolerances where the setting value lies at an end or inside, and are not excluded: "minimum share at the predicted position", the smallest such share at n = 10000; and "maximum share at the opposite end", the largest share at the other end (for a setting value inside I, at either end) at n = 10000. msMAPE is pooled over nu.
+    New data: Draws with fresh seeds from the simulation settings (TM33), none of which Q1 drew actuals from (NT26). The Q1 hypotheses that prompted these came from derivations and from computations on the exploration settings (TM19) and on lognormal actuals with c = 0.5, which the simulation settings do not contain.
+    Setup, studied: TM6, TM15
+    Setup, cases: TM33
+    Setup, procedure: TM34
+    Setup, lens: TM7, TM8, TM9, TM10, TM11
+    Exclusion near_tie: settings and tolerances whose setting value lies within h of an end of the admissible interval
+    Exclusion outside_conditions: settings outside the conditions of the hypothesis: MAPE with zero actuals or infinite E[1/|y|], msMAPE with negative actuals or with nu above a third of the mean for right-skewed actuals
+    Framework: deterministic; threshold_supported = 0.9, threshold_not_supported = 0.5, n_decision = 10000, repetitions = 1000
+    Quantity mae_min: {"variable": "minimum share at the predicted position", "conditions": {"measure": "MAE"}}
+    Quantity mae_opp: {"variable": "maximum share at the opposite end", "conditions": {"measure": "MAE"}}
+    Quantity mape_min: {"variable": "minimum share at the predicted position", "conditions": {"measure": "MAPE"}}
+    Quantity mape_opp: {"variable": "maximum share at the opposite end", "conditions": {"measure": "MAPE"}}
+    Quantity smape_min: {"variable": "minimum share at the predicted position", "conditions": {"measure": "sMAPE"}}
+    Quantity smape_opp: {"variable": "maximum share at the opposite end", "conditions": {"measure": "sMAPE"}}
+    Quantity msmape_min: {"variable": "minimum share at the predicted position", "conditions": {"measure": "msMAPE"}}
+    Quantity msmape_opp: {"variable": "maximum share at the opposite end", "conditions": {"measure": "msMAPE"}}
+    H42: supported if mae_min >= 0.9
+    H42: not supported if mae_opp >= 0.5
+    H43: supported if mape_min >= 0.9
+    H43: not supported if mape_opp >= 0.5
+    H44: supported if smape_min >= 0.9
+    H44: not supported if smape_opp >= 0.5
+    H45: supported if msmape_min >= 0.9
+    H45: not supported if msmape_opp >= 0.5
+    Otherwise: inconclusive.
+    Each run reports: draws where the RMSE candidate is more than h from the mean of the draw
+    Each run reports: draws whose admissible interval held no grid point
+    Each run reports: all-zero draws skipped
+    Each run reports: ties broken
+    Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
+    Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
+    Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
+    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, repetitions: 1000 per setting and n (from supervisor, conversation 2026-12-15)
+    Choice, msMAPE: computed on every draw with nonnegative actuals; reported apart where it differs from sMAPE (from supervisor, conversation 2026-12-15)
+    Choice, decision rule: supported if every share at the predicted position is at least 0.9 at n = 10000; not supported if any share at the opposite end is at least 0.5 (from supervisor, conversation 2026-12-15)
+    Choice, basis: exploration, prompted by the Q1 hypotheses (from supervisor, conversation 2026-12-15)
+    Approval: required
+
+PL3  Plan (estimation), estimates for Q3
+    Design: The runs of part_a.py, as in the confirmatory plan for H42 to H45: the same settings, draws, tolerances, candidates and measures.
+    Analysis: For each setting, tolerance, n and measure, with Monte Carlo standard errors: the shares of draws whose selected forecast lies at the lower end of I, inside and at the upper end; the mean relative bias of the selected forecast against the mean of the draw and against the setting mean; the ratio of its root mean squared error on the actuals to that of the mean of the draw; for msMAPE, the share of draws on which it selects what sMAPE selects; and the number of all-zero draws skipped. Where E[1/|y|] is infinite, the MAPE shares are reported as estimates only.
+    Setup, studied: TM6, TM15
+    Setup, cases: TM33
+    Setup, procedure: TM34
+    Setup, lens: TM7, TM8, TM9, TM10, TM11
+    Estimand share_lower: {"variable": "share at the lower end", "table": true}
+    Estimand share_inside: {"variable": "share inside", "table": true}
+    Estimand share_upper: {"variable": "share at the upper end", "table": true}
+    Estimand bias_draw: {"variable": "mean relative bias against the mean of the draw", "table": true}
+    Estimand bias_setting: {"variable": "mean relative bias against the setting mean", "table": true}
+    Estimand rmse_ratio: {"variable": "RMSE ratio to the mean of the draw", "table": true}
+    Estimand msmape_same: {"variable": "share of draws where msMAPE selects what sMAPE selects", "table": true}
+    Estimand zero_draws: {"variable": "all-zero draws skipped", "table": true}
+    Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
+    Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
+    Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
+    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, repetitions: 1000 per setting and n (from supervisor, conversation 2026-12-15)
+    Approval: required
+
+PL4  Plan (confirmatory), tests H46, H47, H48, H49, H50
+    Design: Script claimset-code/zero-bias/simulation/part_b.py, on the first 100 draws of part_a.py for each setting and n (28,000 draws, the same seeds). On each draw, for each tolerance and for each measure where the result applies, the forecasts are computed from the definitions alone, by minimising over a fine grid of forecasts and refining with a bounded scalar minimiser: the constrained target; the L1, squared and dead-zone penalised targets over a grid of weights; and the level of each target in the distribution function of the actuals (MAE), of the actuals weighted by 1/|y| (MAPE), and of the actuals weighted by the sMAPE or msMAPE weight at the target (sMAPE, msMAPE), as a quantile of a step function: any f with F(f-) <= q <= F(f). The same script draws the figures 1 to 9 of section 9 of simulation-plan-draft.md, each from the first draw of 100 actuals of lognormal c = 1, normal c = 0.25, uniform c = 0.25, the second bimodal mixture and intermittent p = 0.3, E[Z] = 5.
+    Analysis: Each computed quantity is compared with what the result says for that draw, within the tolerance tau = 1e-4 (relative to the mean of the draw for forecasts, absolute for levels and shares). For each check, "comparisons failing" counts the comparisons outside tau over all draws, and "comparisons made" counts them all. Checks: constrained target (Results 1.1, 1.6, 1.7), penalised forms (1.2 to 1.5, 1.8), MAE and MAPE quantiles (2.2, 2.4, 1.9), sMAPE quantiles (2.6, 1.9), msMAPE (2.7, Lemma D). Each failing draw is listed. The draws where the L1 path of sMAPE or msMAPE jumps are counted per setting and n.
+    New data: Draws with fresh seeds from the simulation settings (TM33), none of which Q1 drew actuals from (NT26). The Q1 hypotheses that prompted these came from derivations and from computations on the exploration settings (TM19) and on lognormal actuals with c = 0.5, which the simulation settings do not contain.
+    Setup, studied: TM6, TM15
+    Setup, cases: TM33
+    Setup, procedure: TM34
+    Setup, lens: TM7, TM8, TM9, TM10, TM11
+    Framework: deterministic; tau = 0.0001, draws_per_setting_and_n = 100
+    Quantity f46: {"variable": "comparisons failing", "conditions": {"check": "constrained target"}}
+    Quantity f47: {"variable": "comparisons failing", "conditions": {"check": "penalised forms"}}
+    Quantity f48: {"variable": "comparisons failing", "conditions": {"check": "MAE and MAPE quantiles"}}
+    Quantity f49: {"variable": "comparisons failing", "conditions": {"check": "sMAPE quantiles"}}
+    Quantity f50: {"variable": "comparisons failing", "conditions": {"check": "msMAPE"}}
+    H46: supported if f46 == 0
+    H46: not supported if f46 > 0
+    H47: supported if f47 == 0
+    H47: not supported if f47 > 0
+    H48: supported if f48 == 0
+    H48: not supported if f48 > 0
+    H49: supported if f49 == 0
+    H49: not supported if f49 > 0
+    H50: supported if f50 == 0
+    H50: not supported if f50 > 0
+    Otherwise: inconclusive.
+    Each run reports: comparisons made
+    Each run reports: all-zero draws skipped
+    Choice, simulation settings: section 3 of simulation-plan-draft.md (from supervisor, conversation 2026-12-15)
+    Choice, n: 6, 12, 100, 1000, 10000 (from supervisor, conversation 2026-12-15)
+    Choice, tolerances: 0.01, 0.025, 0.05, 0.1 (from supervisor, conversation 2026-12-15)
+    Choice, all-zero draws: skipped and counted (from supervisor, conversation 2026-12-15)
+    Choice, candidate grid: spacing h of one thousandth of the setting mean (from agent, Result 2.3 needs h below twice delta times the mean)
+    Choice, draws: the first 100 of part A for each setting and n (from supervisor, conversation 2026-12-15)
+    Choice, tolerance tau: 1e-4 (from supervisor, conversation 2026-12-15)
+    Choice, figures: one draw of 100 actuals from five settings (from supervisor, conversation 2026-12-15)
+    Choice, basis: exploration, prompted by the Q1 hypotheses (from supervisor, conversation 2026-12-15)
+    Approval: required
+
+Chosen by the agent alone, to agree: PL2: candidate grid; PL3: candidate grid; PL4: candidate grid
+Warnings: PL2: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor); PL3: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor); PL4: chosen by you alone, not yet agreed: candidate grid. Ask the supervisor about each before the plan is approved, and record their answer as the source (supervisor)
