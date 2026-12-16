@@ -1,0 +1,36 @@
+constrained target       made   1906170  failing       0
+penalised forms          made  12192878  failing       0
+MAE and MAPE quantiles   made   3236459  failing       0
+sMAPE quantiles          made   1861056  failing      11
+msMAPE                   made   2608017  failing      71
+draws skipped 414
+   {"check": "sMAPE quantiles", "setting": "gamma c=1", "n": 10000, "draw": 36, "measure": "sMAPE", "problem": "squared", "lam": 0.00827655232445916, "delta": null, "f": 79.15441695520558, "q": 0.5036002996436229, "levels": [0.503418097988461, 0.503418097988461]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 2, "measure": "msMAPE (nu = 0.1)", "problem": "L1", "lam": 0.003991897079187506, "delta": null, "f": 67.50356659129714, "q": 0.5044628144281215, "levels": [0.5041532719359786, 0.5041532719359786]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 2, "measure": "msMAPE (nu = 0.5)", "problem": "dead-zone", "lam": 0.004394883776759696, "delta": 0.1, "f": 67.50356659129714, "q": 0.5049076739780664, "levels": [0.5047251573023076, 0.5047251573023076]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 5, "measure": "msMAPE (nu = 0.5)", "problem": "L1", "lam": 0.008552529702595166, "delta": null, "f": 71.52175389677629, "q": 0.5099450851722493, "levels": [0.5100651613794132, 0.5103926566616344]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 6, "measure": "msMAPE (nu = 1)", "problem": "dead-zone", "lam": 0.0039613352318868264, "delta": 0.01, "f": 69.29104217033613, "q": 0.5044728841381222, "levels": [0.5043162132485058, 0.5043162132485058]}
+   {"check": "sMAPE quantiles", "setting": "gamma c=1.5", "n": 10000, "draw": 31, "measure": "sMAPE", "problem": "dead-zone", "lam": 0.0320687081205697, "delta": 0.01, "f": 80.14105003910694, "q": 0.5422191472914899, "levels": [0.5419208212131952, 0.5419208212131952]}
+   {"check": "sMAPE quantiles", "setting": "gamma c=1.5", "n": 10000, "draw": 31, "measure": "sMAPE", "problem": "dead-zone", "lam": 0.035275578932626665, "delta": 0.1, "f": 83.57566646935439, "q": 0.5485694310096517, "levels": [0.5488071487947426, 0.5488071487947426]}
+   {"check": "sMAPE quantiles", "setting": "gamma c=1.5", "n": 10000, "draw": 33, "measure": "sMAPE", "problem": "L1", "lam": 0.0186513719385033, "delta": null, "f": 77.91710290300958, "q": 0.5237531120226694, "levels": [0.5234424587616608, 0.5236069806421747]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 42, "measure": "msMAPE (nu = 0.1)", "problem": "L1", "lam": 0.003991935349268673, "delta": null, "f": 70.03015690200182, "q": 0.504613249466324, "levels": [0.5049180549285517, 0.5050814226579702]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 42, "measure": "msMAPE (nu = 0.5)", "problem": "dead-zone", "lam": 0.004395115721357497, "delta": 0.1, "f": 70.03015690200182, "q": 0.5050740046743786, "levels": [0.505422680880714, 0.5055858820930602]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 54, "measure": "msMAPE (nu = 0.5)", "problem": "L1", "lam": 0.00396120722193099, "delta": null, "f": 71.84734378108708, "q": 0.5046021929259671, "levels": [0.5050117926889437, 0.5050117926889437]}
+   {"check": "sMAPE quantiles", "setting": "gamma c=1.5", "n": 10000, "draw": 76, "measure": "sMAPE", "problem": "L1", "lam": 0.005877906712682274, "delta": null, "f": 70.83851390208862, "q": 0.5068562946689018, "levels": [0.507000720692103, 0.507000720692103]}
+   {"check": "msMAPE", "setting": "gamma c=1.5", "n": 10000, "draw": 84, "measure": "msMAPE (nu = 1)", "problem": "dead-zone", "lam": 0.03143316687854445, "delta": 0.01, "f": 82.53717623117218, "q": 0.5431225450195976, "levels": [0.5423854960667757, 0.5425515716706251]}
+   {"check": "sMAPE quantiles", "setting": "inverse Gaussian c=1.5", "n": 10000, "draw": 21, "measure": "sMAPE", "problem": "L1", "lam": 0.12779806315970502, "delta": null, "f": 76.45358659838537, "q": 0.6280048795479096, "levels": [0.6281762896501566, 0.6281762896501566]}
+   {"check": "msMAPE", "setting": "intermittent p=0.1, E[Z]=2", "n": 6, "draw": 31, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.1, E[Z]=2", "n": 6, "draw": 94, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "sMAPE quantiles", "setting": "intermittent p=0.1, E[Z]=2", "n": 100, "draw": 54, "measure": "sMAPE", "problem": "squared", "lam": 5.753799553150652, "delta": null, "f": 0.190266, "q": 0.00013522643953844948, "levels": [0.0, 0.0]}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 6, "draw": 25, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 6, "draw": 41, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 6, "draw": 88, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 6, "draw": 97, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 12, "draw": 7, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.2, E[Z]=2", "n": 12, "draw": 19, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 6, "draw": 21, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 6, "draw": 39, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 6, "draw": 59, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 6, "draw": 72, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 6, "draw": 94, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.3, E[Z]=2", "n": 12, "draw": 7, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
+   {"check": "msMAPE", "setting": "intermittent p=0.4, E[Z]=2", "n": 6, "draw": 1, "measure": "msMAPE (nu = 1)", "what": "Result 2.7 sum", "dn": 2.0816681711721685e-17, "sum": 0.0}
