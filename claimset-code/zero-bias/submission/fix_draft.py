@@ -83,6 +83,7 @@ humans = [p for p in d["contributors"] if p["type"] == "human"]
 assert [p["orcid"] for p in humans] == ["0000-0001-7826-0281"], humans
 humans[0]["positions"] = ["guarantor", "supervisor"]
 d["study"]["licence"] = "CC-BY-4.0"
+d["study"]["title"] = "What error measures reward among forecasts that pass a bias check"  # chosen 2026-12-16
 d["study"].setdefault("declarations", {})["funding"] = []
 d["study"]["declarations"]["competing_interests"] = (
     "Ivan Svetunkov, the guarantor, runs EntryLib, the registry to which this claimset is submitted."
