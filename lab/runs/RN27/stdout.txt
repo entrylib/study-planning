@@ -1,0 +1,12 @@
+--- figure 6
+MAE L1 path: R at lambda = 1.01 mu|L'(mu)|: 2.622e-10  {'figure': 'q1_fig6_l1_path'}
+MAE L1 path: largest step in R between neighbouring weights, over R of the target: 0.03472  {'figure': 'q1_fig6_l1_path'}
+MAPE L1 path: R at lambda = 1.01 mu|L'(mu)|: 2.622e-10  {'figure': 'q1_fig6_l1_path'}
+MAPE L1 path: largest step in R between neighbouring weights, over R of the target: 0.05514  {'figure': 'q1_fig6_l1_path'}
+sMAPE L1 path: band of R skipped, lower: 1.513e-10  {'figure': 'q1_fig6_l1_path'}
+sMAPE L1 path: band of R skipped, upper: 0.794  {'figure': 'q1_fig6_l1_path'}
+sMAPE: R of the constrained target at delta in the band: 0.397  {'figure': 'q1_fig6_l1_path', 'delta': 0.396983785002452}
+sMAPE dead-zone path above lambda-bar: largest |R - R(f*)|: 1.721e-08  {'figure': 'q1_fig6_l1_path', 'delta': 0.396983785002452}
+--- figure 8
+path: largest |Q_t(f_t) - 1/2 (1 - kappa / E[a_M(y_t, f_t)])|: 6.444e-09  {'figure': 'q1_fig8_path_quantiles', 'measure': 'sMAPE'}
+path: largest |Q_t(f_t) - 1/2 (1 - kappa / E[a_M(y_t, f_t)])|: 4.198e-09  {'figure': 'q1_fig8_path_quantiles', 'measure': 'msMAPE nu=40.0'}

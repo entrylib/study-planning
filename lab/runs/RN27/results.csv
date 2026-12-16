@@ -1,0 +1,11 @@
+variable,value,unit,interval,uncertainty,conditions
+MAE L1 path: R at lambda = 1.01 mu|L'(mu)|,2.6221044890917253e-10,,,,"{""figure"":""q1_fig6_l1_path""}"
+"MAE L1 path: largest step in R between neighbouring weights, over R of the target",0.03471766043416247,,,,"{""figure"":""q1_fig6_l1_path""}"
+MAPE L1 path: R at lambda = 1.01 mu|L'(mu)|,2.6221044890917253e-10,,,,"{""figure"":""q1_fig6_l1_path""}"
+"MAPE L1 path: largest step in R between neighbouring weights, over R of the target",0.05514431476551684,,,,"{""figure"":""q1_fig6_l1_path""}"
+"sMAPE L1 path: band of R skipped, lower",1.5127120678194427e-10,,,,"{""figure"":""q1_fig6_l1_path""}"
+"sMAPE L1 path: band of R skipped, upper",0.7939675698536328,,,,"{""figure"":""q1_fig6_l1_path""}"
+sMAPE: R of the constrained target at delta in the band,0.39698378500245207,,,,"{""delta"":0.396983785002452,""figure"":""q1_fig6_l1_path""}"
+sMAPE dead-zone path above lambda-bar: largest |R - R(f*)|,1.720518078007771e-08,,,,"{""delta"":0.396983785002452,""figure"":""q1_fig6_l1_path""}"
+"path: largest |Q_t(f_t) - 1/2 (1 - kappa / E[a_M(y_t, f_t)])|",6.443833910907415e-09,,,,"{""figure"":""q1_fig8_path_quantiles"",""measure"":""sMAPE""}"
+"path: largest |Q_t(f_t) - 1/2 (1 - kappa / E[a_M(y_t, f_t)])|",4.197657332838389e-09,,,,"{""figure"":""q1_fig8_path_quantiles"",""measure"":""msMAPE nu=40.0""}"
