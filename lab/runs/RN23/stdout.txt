@@ -1,0 +1,60 @@
+sMAPE quantiles  failing level comparisons examined: 11
+sMAPE quantiles  of which the level holds at the exact minimiser: 11
+sMAPE quantiles  of which the exact minimiser is lower than part B's forecast: 11
+sMAPE quantiles  of which the exact minimiser is no higher than the minimum on the coarse grid: 11
+sMAPE quantiles  largest distance from part B's forecast to the exact minimiser, relative to the mean: 0.0008892735857909871
+sMAPE quantiles  failing comparisons of the Result 2.7 sum examined: 0
+sMAPE quantiles  largest difference in the Result 2.7 sum, relative to the size of its terms: 0.0
+msMAPE           failing level comparisons examined: 35
+msMAPE           of which the level holds at the exact minimiser: 35
+msMAPE           of which the exact minimiser is lower than part B's forecast: 35
+msMAPE           of which the exact minimiser is no higher than the minimum on the coarse grid: 35
+msMAPE           largest distance from part B's forecast to the exact minimiser, relative to the mean: 0.0005872763512896244
+msMAPE           failing comparisons of the Result 2.7 sum examined: 36
+msMAPE           largest difference in the Result 2.7 sum, relative to the size of its terms: 5.551115123125783e-17
+  sMAPE quantiles gamma c=1                     n=10000 sMAPE             squared   dist=2.10e-04 impr=9.53e-08 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.1) L1        dist=3.97e-04 impr=1.14e-07 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.5) dead-zone dist=1.66e-04 impr=5.54e-08 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.5) L1        dist=5.87e-04 impr=1.31e-07 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 1)   dead-zone dist=3.37e-04 impr=7.97e-08 below_grid=True passes=True
+  sMAPE quantiles gamma c=1.5                   n=10000 sMAPE             dead-zone dist=8.89e-04 impr=2.78e-07 below_grid=True passes=True
+  sMAPE quantiles gamma c=1.5                   n=10000 sMAPE             dead-zone dist=6.74e-04 impr=1.54e-07 below_grid=True passes=True
+  sMAPE quantiles gamma c=1.5                   n=10000 sMAPE             L1        dist=3.54e-04 impr=9.26e-08 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.1) L1        dist=2.52e-04 impr=1.07e-07 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.5) dead-zone dist=2.52e-04 impr=1.25e-07 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 0.5) L1        dist=1.70e-04 impr=1.09e-07 below_grid=True passes=True
+  sMAPE quantiles gamma c=1.5                   n=10000 sMAPE             L1        dist=4.36e-04 impr=1.25e-07 below_grid=True passes=True
+  msMAPE          gamma c=1.5                   n=10000 msMAPE (nu = 1)   dead-zone dist=5.83e-04 impr=2.33e-07 below_grid=True passes=True
+  sMAPE quantiles inverse Gaussian c=1.5        n=10000 sMAPE             L1        dist=7.08e-04 impr=3.59e-07 below_grid=True passes=True
+  sMAPE quantiles intermittent p=0.1, E[Z]=2    n=100   sMAPE             squared   dist=3.79e-07 impr=8.41e-13 below_grid=True passes=True
+  sMAPE quantiles intermittent p=0.5, E[Z]=2    n=10000 sMAPE             squared   dist=1.31e-08 impr=5.33e-13 below_grid=True passes=True
+  sMAPE quantiles intermittent p=0.5, E[Z]=2    n=10000 sMAPE             squared   dist=6.32e-09 impr=2.58e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.4, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.4, E[Z]=5    n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  sMAPE quantiles intermittent p=0.8, E[Z]=5    n=100   sMAPE             squared   dist=9.78e-09 impr=8.85e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.1, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  sMAPE quantiles intermittent p=0.1, E[Z]=10   n=10000 sMAPE             squared   dist=1.05e-07 impr=5.80e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=12    msMAPE (nu = 0.1) squared   dist=1.50e-08 impr=8.91e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.2, E[Z]=10   n=100   msMAPE (nu = 0.1) squared   dist=1.37e-08 impr=7.74e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=1.65e-08 impr=5.24e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=6     msMAPE (nu = 0.1) squared   dist=7.99e-09 impr=2.53e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=100   msMAPE (nu = 0.5) squared   dist=1.80e-08 impr=6.45e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=100   msMAPE (nu = 0.5) squared   dist=8.70e-09 impr=3.12e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.3, E[Z]=10   n=10000 msMAPE (nu = 0.5) squared   dist=1.36e-08 impr=7.57e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.4, E[Z]=10   n=100   msMAPE (nu = 0.5) squared   dist=1.51e-08 impr=9.49e-13 below_grid=True passes=True
+  msMAPE          intermittent p=0.8, E[Z]=10   n=10000 msMAPE (nu = 0.1) squared   dist=1.02e-08 impr=9.58e-13 below_grid=True passes=True
