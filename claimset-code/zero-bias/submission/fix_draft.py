@@ -78,11 +78,14 @@ for n in d["study"]["exploration"]["not_claimed"]:
     assert len(n["statement"]) <= 200, (n["lab_event"], len(n["statement"]))
 
 # 5. what the guarantor decided (2026-12-16): Ivan Svetunkov is guarantor and supervisor,
-# no other contributors, licence CC-BY-4.0, no funding. Competing interests: not yet answered.
+# no other contributors, licence CC-BY-4.0, no funding; competing interests: he runs EntryLib.
 humans = [p for p in d["contributors"] if p["type"] == "human"]
 assert [p["orcid"] for p in humans] == ["0000-0001-7826-0281"], humans
 humans[0]["positions"] = ["guarantor", "supervisor"]
 d["study"]["licence"] = "CC-BY-4.0"
 d["study"].setdefault("declarations", {})["funding"] = []
+d["study"]["declarations"]["competing_interests"] = (
+    "Ivan Svetunkov, the guarantor, runs EntryLib, the registry to which this claimset is submitted."
+)
 
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
