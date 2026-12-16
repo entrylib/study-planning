@@ -162,9 +162,9 @@ def covered(setting, measure):
     return (kind == "right-skewed" and nu_of(measure) <= setting.mean / 3) or kind == "intermittent"
 
 
-def precise(approx, atom_sd, position, n, share_min=0.95):
+def precise(approx, atom_sd, position, n, share_min=0.99):
     """The exclusion for precision: n actuals can be expected to show the limit when the normal approximation of
-    predict.py gives a share of at least 0.95 at the position of the setting value. (atom_sd is reported, not used.)"""
+    predict.py gives a share of at least 0.99 at the position of the setting value. (atom_sd is reported, not used.)"""
     if approx is None or str(n) not in approx:
         return False
     return approx[str(n)][position] >= share_min
