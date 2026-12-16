@@ -4,7 +4,8 @@ On the first 100 draws of part A for each setting and n (the same seeds), with m
 I = [ybar(1 - delta), ybar(1 + delta)] of the draw, each forecast is computed from the definitions alone: the value of
 each measure on the actuals, minimised over a set of candidate forecasts (a grid over [0, fmax], a fine grid near ybar,
 the ends of I, ybar and the actuals) and refined with a bounded scalar minimiser between the neighbours of each local
-minimum. The problems are the constrained one (over I, for each delta), and the penalised ones over all forecasts f >= 0:
+minimum, then descended from the selected forecast to where the one-sided derivative of the objective (Lemma A plus
+the penalty's) changes sign, located to 1e-15 ybar. The problems are the constrained one (over I, for each delta), and the penalised ones over all forecasts f >= 0:
 the L1 penalty lambda R and the squared penalty lambda R^2 over grids of weights, and the dead-zone penalty
 lambda (R - delta)_+ over a grid of weights that includes 1.01 and 10 times the bound lambda-bar of Result 1.4.
 
@@ -31,7 +32,7 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
-from scipy.optimize import minimize_scalar
+from scipy.optimize import brentq, minimize_scalar
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DELTAS, MEASURES, NS, compress, draws, get_settings, nu_of, term, weight  # noqa: E402
@@ -114,6 +115,40 @@ class Draw:
         return float(aw[self.v <= x].sum() / tot) if tot > 0 else float("nan")
 
 
+# ------------------------------------------------------------------ penalties
+class Pen:
+    """A penalty of the forecast: its value, and its one-sided derivative (side +1 right, -1 left)."""
+
+    def __init__(self, kind, lam=0.0, yb=1.0, lo=None, hi=None):
+        self.kind, self.lam, self.yb, self.lo, self.hi = kind, lam, yb, lo, hi
+
+    def __call__(self, f):
+        f = np.asarray(f, float)
+        lam, yb = self.lam, self.yb
+        if self.kind == "zero":
+            return np.zeros_like(f)
+        if self.kind == "L1":
+            return lam * np.abs(f - yb) / yb
+        if self.kind == "squared":
+            return lam * ((f - yb) / yb) ** 2
+        return lam * np.maximum(np.maximum(self.lo - f, f - self.hi), 0.0) / yb  # dead-zone
+
+    def d(self, x, side):
+        lam, yb = self.lam, self.yb
+        if self.kind == "zero":
+            return 0.0
+        if self.kind == "L1":
+            up = x > yb or (x == yb and side > 0)
+            return lam / yb * (1.0 if up else -1.0)
+        if self.kind == "squared":
+            return 2.0 * lam * (x - yb) / yb ** 2
+        if x > self.hi or (x == self.hi and side > 0):
+            return lam / yb
+        if x < self.lo or (x == self.lo and side < 0):
+            return -lam / yb
+        return 0.0
+
+
 # ------------------------------------------------------------------ minimisation over candidates
 class Engine:
     """Minimises L_M + penalty over [lo, hi] for one draw and measure; L_M on the candidates is computed once."""
@@ -139,6 +174,53 @@ class Engine:
 
     def f1(self, f, pen):
         return float(self.d.L(self.m, [f])[0] + pen(np.array([f]))[0])
+
+    def D(self, x, side, pen):
+        """One-sided derivative of the objective at x: Lemma A for the measure, plus the penalty's."""
+        return float(self.d.deriv(self.m, [x], side)[0]) + pen.d(x, side)
+
+    def polish(self, f, pen, lo, hi):
+        """From f, descend to where the one-sided derivative of the objective changes sign (a local minimum, at a kink
+        or where the derivative is 0), located to 1e-15 ybar: a minimiser of values alone places a flat minimum only
+        to about 1e-8 ybar. The bracket is found by steps growing from 1e-10 ybar."""
+        yb = self.d.ybar
+        # a derivative within 1e-12 of its scale (the mean weight, plus the penalty's slope) is 0 up to rounding
+        scale = (2.0 * yb if self.m == "RMSE" else self.d.abar(self.m, f)) + abs(pen.d(f, +1)) + abs(pen.d(f, -1))
+        z = 1e-12 * scale
+        dr, dl = self.D(f, +1, pen), self.D(f, -1, pen)
+        if dr >= -z and dl <= z:
+            return f
+        right = dr < -z
+        g = (lambda x: self.D(x, +1, pen) + z) if right else (lambda x: z - self.D(x, -1, pen))
+        end = hi if right else lo
+        x1, step = f, 1e-10 * yb
+        for _ in range(60):
+            x2 = min(f + step, end) if right else max(f - step, end)
+            g2 = g(x2)
+            if g2 >= 0:
+                if g2 == 0:
+                    return x2
+                a, b = (x1, x2) if right else (x2, x1)
+                try:
+                    r = brentq(g, a, b, xtol=1e-15 * yb, rtol=4 * np.finfo(float).eps, maxiter=200)
+                except RuntimeError:  # a jump that brentq does not close in: bisection
+                    for _ in range(200):
+                        mid = 0.5 * (a + b)
+                        if b - a <= 1e-15 * yb or not a < mid < b:
+                            break
+                        if g(mid) < 0:
+                            a = mid
+                        else:
+                            b = mid
+                    r = b
+                # the sign change lies within 1e-15 ybar of r: take the point near it where the objective is lowest
+                cands = [r, np.nextafter(r, -np.inf), np.nextafter(r, np.inf)]
+                cands = [c for c in cands if lo <= c <= hi]
+                return min(cands, key=lambda c: self.f1(c, pen))
+            if x2 == end:
+                return end
+            x1, step = x2, step * 4
+        return f
 
     def solve(self, pen, lo=0.0, hi=None):
         """(forecast, value): a global minimiser over [lo, hi]; among ties, the one nearest ybar."""
@@ -170,6 +252,10 @@ class Engine:
         tol = TIE * max(abs(vmin), 1e-300)
         tied = list(c[vals <= vmin + tol]) + [x for v, x in refined if v <= vmin + tol]
         f = float(min(tied, key=lambda x: (abs(x - d.ybar), x)))
+        if isinstance(pen, Pen):
+            fp = float(self.polish(f, pen, lo, hi))
+            if self.f1(fp, pen) <= self.f1(f, pen):
+                f = fp
         # snap to an actual when within 1e-7 ybar (a kink), if no worse
         j = np.searchsorted(d.v, f)
         for k in (j - 1, j):
@@ -329,7 +415,7 @@ def run_draw(T, d, setting, info, lam_counts):
             continue
         E = Engine(d, m, setting.discrete)
         engines[m] = E
-        zero = lambda f: np.zeros_like(np.asarray(f, float))  # noqa: E731
+        zero = Pen("zero", yb=yb)
         res = dict(fstar={}, L1={}, sq={}, dz={})
         dz0 = delta0(d, m) if m != "RMSE" else None
         for de in DELTAS:
@@ -385,10 +471,7 @@ def run_draw(T, d, setting, info, lam_counts):
         def path(lams, kind):
             out = []
             for lam in lams:
-                if kind == "L1":
-                    pen = lambda f, lam=lam: lam * np.abs(np.asarray(f) - yb) / yb  # noqa: E731
-                else:
-                    pen = lambda f, lam=lam: lam * ((np.asarray(f) - yb) / yb) ** 2  # noqa: E731
+                pen = Pen("L1" if kind == "L1" else "squared", lam, yb)
                 f, val = E.solve(pen)
                 out.append((lam, f, val))
                 check_levels(T, d, m, f, kind if kind == "L1" else "squared", lam, None, info)
@@ -411,10 +494,7 @@ def run_draw(T, d, setting, info, lam_counts):
             for de in DELTAS:
                 fs_, vs_ = res["fstar"][de]
                 for kind, lam in (("L1", mult[de][0]), ("squared", mult[de][1])):
-                    if kind == "L1":
-                        pen = lambda f, lam=lam: lam * np.abs(np.asarray(f) - yb) / yb  # noqa: E731
-                    else:
-                        pen = lambda f, lam=lam: lam * ((np.asarray(f) - yb) / yb) ** 2  # noqa: E731
+                    pen = Pen(kind, lam, yb)
                     fg, vg = E.solve(pen)
                     vf = E.f1(fs_, pen)
                     T("penalised forms", vf <= vg + TAU * abs(vg) + 1e-14, **info, measure=m, problem=kind, delta=de,
@@ -427,7 +507,7 @@ def run_draw(T, d, setting, info, lam_counts):
                     a_, b_, fa_, fb_ = la, lb, fa, fb
                     for _ in range(30):
                         mid = 0.5 * (a_ + b_)
-                        fm, _v = E.solve(lambda f, lam=mid: lam * np.abs(np.asarray(f) - yb) / yb)
+                        fm, _v = E.solve(Pen("L1", mid, yb))
                         if abs(fm - fa_) <= abs(fm - fb_):
                             a_, fa_ = mid, fm
                         else:
@@ -446,8 +526,7 @@ def run_draw(T, d, setting, info, lam_counts):
             lams = list(lb * np.geomspace(1e-3, 0.5, 4)) + [1.01 * lb, 10 * lb]
             prev = None
             for lam in lams:
-                pen = lambda f, lam=lam, lo=lo, hi=hi: lam * np.maximum(np.maximum(lo - np.asarray(f), np.asarray(f) - hi),  # noqa: E731
-                                                                      0.0) / yb
+                pen = Pen("dead-zone", lam, yb, lo, hi)
                 f, val = E.solve(pen)
                 check_levels(T, d, m, f, "dead-zone", lam, de, info)
                 if prev is not None:
@@ -499,8 +578,10 @@ def run_draw(T, d, setting, info, lam_counts):
                 pos = d.v[d.v > 0]
                 if setting.kind == "intermittent" and (len(pos) == 0 or pos.min() >= nu):
                     zeros = float(d.w[d.v == 0].sum())
-                    s = ds + zeros * nu / (yb + nu) ** 2
-                    T("msMAPE", abs(dn - s) <= TAU * max(abs(dn), abs(s), 1e-300), **info, measure=m,
+                    zt = zeros * nu / (yb + nu) ** 2
+                    s = ds + zt
+                    # within tau of the size of the terms summed, so that a side that is 0 leaves room for rounding
+                    T("msMAPE", abs(dn - s) <= TAU * max(abs(dn), abs(ds), zt, 1e-300), **info, measure=m,
                       what="Result 2.7 sum", dn=dn, sum=s)
     return sol
 
