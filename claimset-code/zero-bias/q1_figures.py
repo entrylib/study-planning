@@ -10,8 +10,9 @@ a sample. Each figure draws what was computed (markers or solid lines) beside wh
   q1_fig3_intermittent  H9, H10, H11                   the end the target takes, against p, y = B Z
   q1_fig4_gain_price    H13                            what the measure gains and squared error pays at the end
   q1_fig5_paths         H14, H17                       forecast paths: the level of each period's forecast
-  q1_fig6_l1_path       H15, H18, H37                  L1 and dead-zone penalised paths: MAE, and sMAPE with a jump
+  q1_fig6_l1_path       H15, H18, H37                  L1 and dead-zone penalised paths: MAE and MAPE, and sMAPE with a jump
   q1_fig7_samples       H19, H33                       grid search on a sample; MAPE when E[1/|y|] is infinite
+  q1_fig8_path_quantiles H16                           forecast paths: sMAPE and msMAPE levels as weighted quantiles
 
 Writes the figures to $CLAIMSET_RUN_DIR/figures, and the largest gaps between computed and claimed values to
 $CLAIMSET_RESULTS (when set).
@@ -374,23 +375,28 @@ def pen_path(Lf, mu, lams, kind, delta=0.0, key=None):
 
 def fig6():
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
-    # (a) MAE on lognormal: the L1 path reaches every tolerance, and the mean at lambda = mu |L'(mu)|
+    # (a) MAE and MAPE on lognormal: the L1 path reaches every tolerance, and the mean at lambda = mu |L'(mu)|
     D = lognormal(0.75)
-    Lf = lambda x: X.L(D, "MAE", x)
-    thr = D.mu * abs(X.dL(D, "MAE", D.mu))
-    r = np.linspace(0.02, 1.2, 40)
-    R = pen_path(Lf, D.mu, r * thr, "L1", key="MAE")
-    m = target(D, "MAE")
     ax = axes[0]
-    ax.plot(r, R, "o-", color=SLOT[1], ms=3, lw=1.0, mfc="none", label="L1 penalty: R(f_λ)")
+    r = np.linspace(0.02, 1.2, 40)
+    for j, M in ((1, "MAE"), (2, "MAPE")):
+        Lf = lambda x, M=M: X.L(D, M, x)
+        thr = D.mu * abs(X.dL(D, M, D.mu))
+        R = pen_path(Lf, D.mu, r * thr, "L1", key=M)
+        m = target(D, M)
+        ax.plot(r, R / (abs(m - D.mu) / D.mu), "o-", color=SLOT[j], ms=3, lw=1.0, mfc="none",
+                label=f"{M}: target at R = {abs(m - D.mu) / D.mu:.3f}")
+        put(f"{M} L1 path: R at lambda = 1.01 mu|L'(mu)|", pen_path(Lf, D.mu, [1.01 * thr], "L1", key=M)[0],
+            figure="q1_fig6_l1_path")
+        put(f"{M} L1 path: largest step in R between neighbouring weights, over R of the target",
+            np.max(np.abs(np.diff(R))) / (abs(m - D.mu) / D.mu), figure="q1_fig6_l1_path")
     ax.axvline(1.0, color=TEXT2, ls=":", lw=0.9)
-    ax.text(1.0, abs(m - D.mu) / D.mu * 0.95, " λ = μ|L′(μ)|", fontsize=7.5, color=TEXT2, va="top")
-    ax.axhline(abs(m - D.mu) / D.mu, color=TEXT2, ls="--", lw=0.8)
-    ax.set_title("MAE, lognormal c=0.75 (H15): the L1 path passes every δ\nbetween the target (dashed) and the mean", fontsize=9)
+    ax.text(1.0, 0.95, " λ = μ|L′(μ)|", fontsize=7.5, color=TEXT2, va="top")
+    ax.axhline(1.0, color=TEXT2, ls="--", lw=0.8)
+    ax.set_title("MAE and MAPE, lognormal c=0.75 (H15): the L1 path passes every δ\nbetween the target (dashed) and the mean", fontsize=9)
     ax.set_xlabel("weight λ / μ|L′(μ)|")
-    ax.set_ylabel("absolute relative bias R(f_λ) = |f_λ − μ|/μ")
-    put("MAE L1 path: R at lambda = 1.01 mu|L'(mu)|", pen_path(Lf, D.mu, [1.01 * thr], "L1", key="MAE")[0], figure="q1_fig6_l1_path")
-    put("MAE L1 path: largest step in R between neighbouring weights", np.max(np.abs(np.diff(R))), figure="q1_fig6_l1_path")
+    ax.set_ylabel("R(f_λ) / R(target), R(f) = |f − μ|/μ")
+    ax.legend(fontsize=7.5, loc="lower left")
     # (b) sMAPE on the mixture of Result 1.5: the L1 path jumps over a band of tolerances (H18); the dead-zone penalty
     # reaches a tolerance inside that band above lambda-bar (H37)
     mu = MIX_MU
@@ -517,7 +523,40 @@ def fig7(seed=20261216):
     save(fig, "q1_fig7_samples")
 
 
-FIGS = {"1": fig1, "2": fig2, "3": fig3, "4": fig4, "5": fig5, "6": fig6, "7": fig7}
+# ------------------------------------------------------------------ figure 8: weighted quantiles on paths (H16)
+def fig8():
+    P = [lognormal(0.5), gamma(0.75, 200.0), invgauss(0.5, 50.0)]
+    names = ["lognormal c=0.5, μ=100", "gamma c=0.75, μ=200", "inverse Gaussian c=0.5, μ=50"]
+    deltas = np.round(np.linspace(0, 0.2, 11), 3)
+    panels = [("sMAPE", "sMAPE"), ("msMAPE nu=40.0", "msMAPE, ν = 40")]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    for ax, (M, lab) in zip(axes, panels):
+        Q, pred = [], []
+        for de in deltas:
+            f, _, _ = X.solve_path(P, M, de)
+            kappa = float(np.mean([-X.dL(D, M, x) for D, x in zip(P, f)]))
+            A = np.array([D.expect(lambda y, x=x: X.weight(M, y, x), X.cuts(M, x)) for D, x in zip(P, f)])
+            Qt = np.array([D.expect(lambda y, x=x: X.weight(M, y, x) * (y <= x), X.cuts(M, x)) for D, x in zip(P, f)]) / A
+            Q.append(Qt)
+            pred.append(0.5 * (1 - kappa / A))
+        Q, pred = np.array(Q), np.array(pred)
+        for t in range(3):
+            ax.plot(deltas, pred[:, t], color=SLOT[t], lw=1.0)
+            ax.plot(deltas, Q[:, t], "o", color=SLOT[t], ms=3.6, mfc="none", mew=0.9, label=names[t])
+        put("path: largest |Q_t(f_t) - 1/2 (1 - kappa / E[a_M(y_t, f_t)])|", np.max(np.abs(Q - pred)),
+            figure="q1_fig8_path_quantiles", measure=M)
+        ax.set_title(f"{lab}, average bias constrained (H16)", fontsize=9)
+        ax.set_xlabel("tolerance δ")
+    axes[0].set_ylabel("level Q_t(f_t) of each period's forecast")
+    axes[0].legend(fontsize=7.5)
+    fig.suptitle("Q1 figure 8. A forecast path of three periods: each period's forecast is a weighted quantile at "
+                 "½(1 − κ/E[a_M]) with one κ\n(markers computed, lines the claimed level; MAE and MAPE in figure 5)",
+                 fontsize=10)
+    fig.tight_layout()
+    save(fig, "q1_fig8_path_quantiles")
+
+
+FIGS = {"1": fig1, "2": fig2, "3": fig3, "4": fig4, "5": fig5, "6": fig6, "7": fig7, "8": fig8}
 
 
 def main():
