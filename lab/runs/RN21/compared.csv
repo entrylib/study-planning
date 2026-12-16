@@ -1,0 +1,873 @@
+group,setting,delta,measure,prediction,share_predicted,share_opposite
+MAE,normal c=0.1,0.01,MAE,inside,1.0,0.0
+MAE,normal c=0.1,0.025,MAE,inside,1.0,0.0
+MAE,normal c=0.1,0.05,MAE,inside,1.0,0.0
+MAE,normal c=0.1,0.1,MAE,inside,1.0,0.0
+MAE,normal c=0.25,0.01,MAE,inside,1.0,0.0
+MAE,normal c=0.25,0.025,MAE,inside,1.0,0.0
+MAE,normal c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,normal c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,normal c=0.5,0.01,MAE,inside,0.976,0.016
+MAE,normal c=0.5,0.025,MAE,inside,1.0,0.0
+MAE,normal c=0.5,0.05,MAE,inside,1.0,0.0
+MAE,normal c=0.5,0.1,MAE,inside,1.0,0.0
+MAE,normal c=1,0.025,MAE,inside,0.998,0.001
+MAE,normal c=1,0.05,MAE,inside,1.0,0.0
+MAE,normal c=1,0.1,MAE,inside,1.0,0.0
+MAE,Laplace c=0.1,0.01,MAE,inside,1.0,0.0
+MAE,Laplace c=0.1,0.025,MAE,inside,1.0,0.0
+MAE,Laplace c=0.1,0.05,MAE,inside,1.0,0.0
+MAE,Laplace c=0.1,0.1,MAE,inside,1.0,0.0
+MAE,Laplace c=0.25,0.01,MAE,inside,1.0,0.0
+MAE,Laplace c=0.25,0.025,MAE,inside,1.0,0.0
+MAE,Laplace c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,Laplace c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,Laplace c=0.5,0.01,MAE,inside,0.991,0.006
+MAE,Laplace c=0.5,0.025,MAE,inside,1.0,0.0
+MAE,Laplace c=0.5,0.05,MAE,inside,1.0,0.0
+MAE,Laplace c=0.5,0.1,MAE,inside,1.0,0.0
+MAE,Laplace c=1,0.025,MAE,inside,1.0,0.0
+MAE,Laplace c=1,0.05,MAE,inside,1.0,0.0
+MAE,Laplace c=1,0.1,MAE,inside,1.0,0.0
+MAE,uniform c=0.1,0.01,MAE,inside,1.0,0.0
+MAE,uniform c=0.1,0.025,MAE,inside,1.0,0.0
+MAE,uniform c=0.1,0.05,MAE,inside,1.0,0.0
+MAE,uniform c=0.1,0.1,MAE,inside,1.0,0.0
+MAE,uniform c=0.25,0.01,MAE,inside,1.0,0.0
+MAE,uniform c=0.25,0.025,MAE,inside,1.0,0.0
+MAE,uniform c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,uniform c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,uniform c=0.5,0.025,MAE,inside,1.0,0.0
+MAE,uniform c=0.5,0.05,MAE,inside,1.0,0.0
+MAE,uniform c=0.5,0.1,MAE,inside,1.0,0.0
+MAE,uniform c=1,0.05,MAE,inside,1.0,0.0
+MAE,uniform c=1,0.1,MAE,inside,1.0,0.0
+MAE,lognormal c=0.25,0.01,MAE,lower,1.0,0.0
+MAE,lognormal c=0.25,0.025,MAE,lower,0.999,0.0
+MAE,lognormal c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,lognormal c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,lognormal c=0.75,0.01,MAE,lower,1.0,0.0
+MAE,lognormal c=0.75,0.025,MAE,lower,1.0,0.0
+MAE,lognormal c=0.75,0.05,MAE,lower,1.0,0.0
+MAE,lognormal c=0.75,0.1,MAE,lower,1.0,0.0
+MAE,lognormal c=1,0.01,MAE,lower,1.0,0.0
+MAE,lognormal c=1,0.025,MAE,lower,1.0,0.0
+MAE,lognormal c=1,0.05,MAE,lower,1.0,0.0
+MAE,lognormal c=1,0.1,MAE,lower,1.0,0.0
+MAE,lognormal c=1.5,0.01,MAE,lower,1.0,0.0
+MAE,lognormal c=1.5,0.025,MAE,lower,1.0,0.0
+MAE,lognormal c=1.5,0.05,MAE,lower,1.0,0.0
+MAE,lognormal c=1.5,0.1,MAE,lower,1.0,0.0
+MAE,gamma c=0.25,0.01,MAE,lower,1.0,0.0
+MAE,gamma c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,gamma c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,gamma c=0.5,0.01,MAE,lower,1.0,0.0
+MAE,gamma c=0.5,0.025,MAE,lower,1.0,0.0
+MAE,gamma c=0.5,0.05,MAE,lower,1.0,0.0
+MAE,gamma c=0.5,0.1,MAE,inside,1.0,0.0
+MAE,gamma c=1,0.01,MAE,lower,1.0,0.0
+MAE,gamma c=1,0.025,MAE,lower,1.0,0.0
+MAE,gamma c=1,0.05,MAE,lower,1.0,0.0
+MAE,gamma c=1,0.1,MAE,lower,1.0,0.0
+MAE,gamma c=1.5,0.01,MAE,lower,1.0,0.0
+MAE,gamma c=1.5,0.025,MAE,lower,1.0,0.0
+MAE,gamma c=1.5,0.05,MAE,lower,1.0,0.0
+MAE,gamma c=1.5,0.1,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=0.25,0.01,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=0.25,0.025,MAE,lower,0.999,0.0
+MAE,inverse Gaussian c=0.25,0.05,MAE,inside,1.0,0.0
+MAE,inverse Gaussian c=0.25,0.1,MAE,inside,1.0,0.0
+MAE,inverse Gaussian c=0.5,0.01,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=0.5,0.025,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=0.5,0.05,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=0.5,0.1,MAE,lower,0.999,0.0
+MAE,inverse Gaussian c=1,0.01,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1,0.025,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1,0.05,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1,0.1,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1.5,0.01,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1.5,0.025,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1.5,0.05,MAE,lower,1.0,0.0
+MAE,inverse Gaussian c=1.5,0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=2",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=2",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=2",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=2",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=2",0.025,MAE,inside,1.0,0.0
+MAE,"intermittent p=1, E[Z]=2",0.05,MAE,inside,1.0,0.0
+MAE,"intermittent p=1, E[Z]=2",0.1,MAE,inside,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=5",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=5",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=5",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=5",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.1, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.2, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.3, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.4, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.5, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.6, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.7, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.8, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=0.9, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=10",0.01,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=10",0.025,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=10",0.05,MAE,lower,1.0,0.0
+MAE,"intermittent p=1, E[Z]=10",0.1,MAE,lower,1.0,0.0
+MAPE,uniform c=0.1,0.01,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.1,0.025,MAPE,inside,1.0,0.0
+MAPE,uniform c=0.1,0.05,MAPE,inside,1.0,0.0
+MAPE,uniform c=0.1,0.1,MAPE,inside,1.0,0.0
+MAPE,uniform c=0.25,0.01,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.25,0.025,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.25,0.05,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.5,0.01,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.5,0.025,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.5,0.05,MAPE,lower,1.0,0.0
+MAPE,uniform c=0.5,0.1,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.25,0.01,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.25,0.025,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.25,0.05,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.25,0.1,MAPE,inside,1.0,0.0
+MAPE,lognormal c=0.75,0.01,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.75,0.025,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.75,0.05,MAPE,lower,1.0,0.0
+MAPE,lognormal c=0.75,0.1,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1,0.01,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1,0.025,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1,0.05,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1,0.1,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1.5,0.01,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1.5,0.025,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1.5,0.05,MAPE,lower,1.0,0.0
+MAPE,lognormal c=1.5,0.1,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.25,0.01,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.25,0.025,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.25,0.05,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.25,0.1,MAPE,inside,1.0,0.0
+MAPE,gamma c=0.5,0.01,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.5,0.025,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.5,0.05,MAPE,lower,1.0,0.0
+MAPE,gamma c=0.5,0.1,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.25,0.01,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.25,0.025,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.25,0.05,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.25,0.1,MAPE,inside,1.0,0.0
+MAPE,inverse Gaussian c=0.5,0.01,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.5,0.025,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.5,0.05,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=0.5,0.1,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1,0.01,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1,0.025,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1,0.05,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1,0.1,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1.5,0.01,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1.5,0.025,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1.5,0.05,MAPE,lower,1.0,0.0
+MAPE,inverse Gaussian c=1.5,0.1,MAPE,lower,1.0,0.0
+sMAPE,normal c=0.1,0.01,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.1,0.025,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.1,0.05,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.1,0.1,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.25,0.01,sMAPE,inside,0.998,0.002
+sMAPE,normal c=0.25,0.025,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,normal c=0.5,0.01,sMAPE,upper,1.0,0.0
+sMAPE,normal c=0.5,0.025,sMAPE,upper,1.0,0.0
+sMAPE,normal c=0.5,0.1,sMAPE,inside,1.0,0.0
+sMAPE,normal c=1,0.01,sMAPE,upper,1.0,0.0
+sMAPE,normal c=1,0.025,sMAPE,upper,1.0,0.0
+sMAPE,normal c=1,0.05,sMAPE,upper,1.0,0.0
+sMAPE,normal c=1,0.1,sMAPE,upper,1.0,0.0
+sMAPE,Laplace c=0.1,0.01,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.1,0.025,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.1,0.05,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.1,0.1,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.25,0.01,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.25,0.025,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.5,0.01,sMAPE,upper,0.997,0.0
+sMAPE,Laplace c=0.5,0.05,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=0.5,0.1,sMAPE,inside,1.0,0.0
+sMAPE,Laplace c=1,0.01,sMAPE,upper,1.0,0.0
+sMAPE,Laplace c=1,0.025,sMAPE,upper,1.0,0.0
+sMAPE,Laplace c=1,0.05,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=0.1,0.01,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.1,0.025,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.1,0.05,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.1,0.1,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.25,0.01,sMAPE,inside,0.998,0.002
+sMAPE,uniform c=0.25,0.025,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=0.5,0.01,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=0.5,0.025,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=0.5,0.1,sMAPE,inside,1.0,0.0
+sMAPE,uniform c=1,0.01,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=1,0.025,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=1,0.05,sMAPE,upper,1.0,0.0
+sMAPE,uniform c=1,0.1,sMAPE,upper,1.0,0.0
+sMAPE,lognormal c=0.25,0.01,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=0.25,0.025,sMAPE,lower,0.998,0.0
+sMAPE,lognormal c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,lognormal c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,lognormal c=0.75,0.01,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=0.75,0.025,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=0.75,0.05,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=0.75,0.1,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1,0.01,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1,0.025,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1,0.05,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1,0.1,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,lognormal c=1.5,0.1,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=0.25,0.01,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=0.25,0.025,sMAPE,inside,0.981,0.019
+sMAPE,gamma c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,gamma c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,gamma c=0.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=0.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=0.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=0.5,0.1,sMAPE,inside,1.0,0.0
+sMAPE,gamma c=1,0.01,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1,0.025,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1,0.05,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1,0.1,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,gamma c=1.5,0.1,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=0.25,0.01,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=0.25,0.025,sMAPE,lower,0.999,0.0
+sMAPE,inverse Gaussian c=0.25,0.05,sMAPE,inside,1.0,0.0
+sMAPE,inverse Gaussian c=0.25,0.1,sMAPE,inside,1.0,0.0
+sMAPE,inverse Gaussian c=0.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=0.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=0.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=0.5,0.1,sMAPE,lower,0.999,0.0
+sMAPE,inverse Gaussian c=1,0.01,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1,0.025,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1,0.05,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1,0.1,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1.5,0.01,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1.5,0.025,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1.5,0.05,sMAPE,lower,1.0,0.0
+sMAPE,inverse Gaussian c=1.5,0.1,sMAPE,lower,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=2",0.01,sMAPE,upper,0.99,0.01
+sMAPE,"intermittent p=0.6, E[Z]=2",0.025,sMAPE,upper,0.99,0.01
+sMAPE,"intermittent p=0.6, E[Z]=2",0.05,sMAPE,upper,0.99,0.01
+sMAPE,"intermittent p=0.6, E[Z]=2",0.1,sMAPE,upper,0.989,0.011
+sMAPE,"intermittent p=0.7, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=2",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.9, E[Z]=2",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.9, E[Z]=2",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.9, E[Z]=2",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=2",0.025,sMAPE,inside,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=2",0.05,sMAPE,inside,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=2",0.1,sMAPE,inside,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=5",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=5",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=5",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=5",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=5",0.025,sMAPE,inside,0.984,0.009
+sMAPE,"intermittent p=0.8, E[Z]=5",0.05,sMAPE,inside,1.0,0.0
+sMAPE,"intermittent p=0.8, E[Z]=5",0.1,sMAPE,inside,1.0,0.0
+sMAPE,"intermittent p=0.9, E[Z]=5",0.01,sMAPE,lower,0.999,0.001
+sMAPE,"intermittent p=0.9, E[Z]=5",0.025,sMAPE,lower,0.999,0.001
+sMAPE,"intermittent p=0.9, E[Z]=5",0.05,sMAPE,lower,0.999,0.001
+sMAPE,"intermittent p=1, E[Z]=5",0.01,sMAPE,lower,0.994,0.0
+sMAPE,"intermittent p=1, E[Z]=5",0.05,sMAPE,lower,0.992,0.0
+sMAPE,"intermittent p=1, E[Z]=5",0.1,sMAPE,lower,0.999,0.0
+sMAPE,"intermittent p=0.1, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.1, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.2, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.3, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.4, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.5, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.6, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=10",0.01,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=10",0.025,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=10",0.05,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=0.7, E[Z]=10",0.1,sMAPE,upper,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=10",0.01,sMAPE,lower,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=10",0.025,sMAPE,lower,1.0,0.0
+sMAPE,"intermittent p=1, E[Z]=10",0.05,sMAPE,lower,1.0,0.0
+msMAPE,lognormal c=0.25,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=0.25,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=0.25,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=0.25,0.025,msMAPE (nu = 0.1),lower,0.998,0.0
+msMAPE,lognormal c=0.25,0.025,msMAPE (nu = 0.5),lower,0.998,0.0
+msMAPE,lognormal c=0.25,0.025,msMAPE (nu = 1),lower,0.998,0.0
+msMAPE,lognormal c=0.25,0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,lognormal c=0.25,0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,lognormal c=0.25,0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,lognormal c=0.25,0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,lognormal c=0.25,0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,lognormal c=0.25,0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,lognormal c=0.75,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=0.75,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,lognormal c=1.5,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=0.25,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=0.25,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=0.25,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=0.25,0.025,msMAPE (nu = 0.1),inside,0.981,0.019
+msMAPE,gamma c=0.25,0.025,msMAPE (nu = 0.5),inside,0.981,0.019
+msMAPE,gamma c=0.25,0.025,msMAPE (nu = 1),inside,0.981,0.019
+msMAPE,gamma c=0.25,0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,gamma c=0.25,0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,gamma c=0.25,0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,gamma c=0.25,0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,gamma c=0.25,0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,gamma c=0.25,0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,gamma c=0.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=0.5,0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,gamma c=0.5,0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,gamma c=0.5,0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,gamma c=1,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,gamma c=1.5,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.025,msMAPE (nu = 0.1),lower,0.999,0.0
+msMAPE,inverse Gaussian c=0.25,0.025,msMAPE (nu = 0.5),lower,0.999,0.0
+msMAPE,inverse Gaussian c=0.25,0.025,msMAPE (nu = 1),lower,0.999,0.0
+msMAPE,inverse Gaussian c=0.25,0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.25,0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=0.5,0.1,msMAPE (nu = 0.1),lower,0.999,0.0
+msMAPE,inverse Gaussian c=0.5,0.1,msMAPE (nu = 0.5),lower,0.999,0.0
+msMAPE,inverse Gaussian c=0.5,0.1,msMAPE (nu = 1),lower,0.999,0.0
+msMAPE,inverse Gaussian c=1,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,inverse Gaussian c=1.5,0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=2",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=2",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=2",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.01,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.025,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.05,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=2",0.1,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=2",0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=2",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.1,msMAPE (nu = 0.1),upper,0.73,0.27
+msMAPE,"intermittent p=0.7, E[Z]=2",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=2",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=2",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=2",0.01,msMAPE (nu = 1),lower,0.986,0.014
+msMAPE,"intermittent p=0.8, E[Z]=2",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=2",0.025,msMAPE (nu = 1),lower,0.986,0.014
+msMAPE,"intermittent p=0.8, E[Z]=2",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=2",0.05,msMAPE (nu = 1),lower,0.986,0.014
+msMAPE,"intermittent p=0.8, E[Z]=2",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=2",0.1,msMAPE (nu = 1),lower,0.988,0.012
+msMAPE,"intermittent p=0.9, E[Z]=2",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.01,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.025,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=2",0.05,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.025,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.025,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.025,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=2",0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=5",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.01,msMAPE (nu = 0.1),lower,0.995,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.025,msMAPE (nu = 0.1),lower,0.993,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=5",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=5",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.05,msMAPE (nu = 0.5),inside,0.997,0.002
+msMAPE,"intermittent p=0.4, E[Z]=5",0.05,msMAPE (nu = 1),lower,0.999,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=5",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.05,msMAPE (nu = 1),lower,0.933,0.067
+msMAPE,"intermittent p=0.5, E[Z]=5",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=5",0.1,msMAPE (nu = 1),lower,0.946,0.054
+msMAPE,"intermittent p=0.6, E[Z]=5",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=5",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=5",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=5",0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=5",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=5",0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.05,msMAPE (nu = 1),upper,0.892,0.108
+msMAPE,"intermittent p=0.7, E[Z]=5",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=5",0.1,msMAPE (nu = 1),upper,0.876,0.124
+msMAPE,"intermittent p=0.8, E[Z]=5",0.025,msMAPE (nu = 0.1),inside,0.984,0.009
+msMAPE,"intermittent p=0.8, E[Z]=5",0.025,msMAPE (nu = 0.5),inside,0.984,0.009
+msMAPE,"intermittent p=0.8, E[Z]=5",0.025,msMAPE (nu = 1),inside,0.984,0.009
+msMAPE,"intermittent p=0.8, E[Z]=5",0.05,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=5",0.05,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=5",0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=5",0.1,msMAPE (nu = 0.1),inside,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=5",0.1,msMAPE (nu = 0.5),inside,1.0,0.0
+msMAPE,"intermittent p=0.8, E[Z]=5",0.1,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.9, E[Z]=5",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.01,msMAPE (nu = 0.1),lower,0.994,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.01,msMAPE (nu = 0.5),lower,0.994,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.01,msMAPE (nu = 1),lower,0.994,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.05,msMAPE (nu = 0.1),lower,0.992,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.05,msMAPE (nu = 0.5),lower,0.992,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.05,msMAPE (nu = 1),lower,0.992,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.1,msMAPE (nu = 0.1),lower,0.999,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.1,msMAPE (nu = 0.5),lower,0.999,0.0
+msMAPE,"intermittent p=1, E[Z]=5",0.1,msMAPE (nu = 1),lower,0.999,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.1,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.1, E[Z]=10",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.1,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=0.2, E[Z]=10",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.05,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.3, E[Z]=10",0.1,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.4, E[Z]=10",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.01,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.025,msMAPE (nu = 1),upper,0.997,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.05,msMAPE (nu = 1),upper,0.997,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.5, E[Z]=10",0.1,msMAPE (nu = 1),upper,0.999,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.01,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.025,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.05,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.6, E[Z]=10",0.1,msMAPE (nu = 1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.01,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.01,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.025,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.025,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.05,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.05,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.1,msMAPE (nu = 0.1),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.1,msMAPE (nu = 0.5),upper,1.0,0.0
+msMAPE,"intermittent p=0.7, E[Z]=10",0.1,msMAPE (nu = 1),upper,0.982,0.0
+msMAPE,"intermittent p=0.8, E[Z]=10",0.025,msMAPE (nu = 1),inside,0.99,0.007
+msMAPE,"intermittent p=0.8, E[Z]=10",0.05,msMAPE (nu = 1),inside,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.01,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.01,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.01,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.025,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.025,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.025,msMAPE (nu = 1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.05,msMAPE (nu = 0.1),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.05,msMAPE (nu = 0.5),lower,1.0,0.0
+msMAPE,"intermittent p=1, E[Z]=10",0.05,msMAPE (nu = 1),lower,1.0,0.0
