@@ -88,5 +88,7 @@ d["study"].setdefault("declarations", {})["funding"] = []
 d["study"]["declarations"]["competing_interests"] = (
     "Ivan Svetunkov, the guarantor, runs EntryLib, the registry to which this claimset is submitted."
 )
+d["study"].setdefault("classification", {})["subfield"] = "openalex:subfields/2613"  # Statistics and Probability
+d["study"]["summary"] = open(__file__.rsplit("/", 1)[0] + "/summary.txt").read().strip()  # the guarantor's text
 
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
