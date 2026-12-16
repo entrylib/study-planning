@@ -1,0 +1,6 @@
+constrained target       made   1906170  failing       0
+penalised forms          made  12192878  failing       0
+MAE and MAPE quantiles   made   3236459  failing       0
+sMAPE quantiles          made   1861203  failing       0
+msMAPE                   made   2608017  failing       0
+draws skipped 414
