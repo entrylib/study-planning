@@ -1,0 +1,30 @@
+988 in scope; 8 with both ends local minima of the expected measure over A
+  msMAPE (nu = 0.5) intermittent p=0.8, E[Z]=2    d=0.01  upper  gap=0.0000 approx=0.607 share n=1000 0.506 n=10000 0.504
+  msMAPE (nu = 0.5) intermittent p=0.8, E[Z]=2    d=0.025 upper  gap=0.0000 approx=0.720 share n=1000 0.506 n=10000 0.5
+  msMAPE (nu = 0.5) intermittent p=0.8, E[Z]=2    d=0.05  upper  gap=0.0000 approx=0.864 share n=1000 0.503 n=10000 0.497
+  msMAPE (nu = 0.5) intermittent p=0.8, E[Z]=2    d=0.1   lower  gap=0.0001 approx=0.984 share n=1000 0.51 n=10000 0.532
+  msMAPE (nu = 0.1) intermittent p=0.7, E[Z]=2    d=0.05  upper  gap=0.0007 approx=0.961 share n=1000 0.567 n=10000 0.758
+  msMAPE (nu = 0.1) intermittent p=0.7, E[Z]=2    d=0.1   upper  gap=0.0013 approx=0.997 share n=1000 0.562 n=10000 0.73
+  msMAPE (nu = 1)   intermittent p=0.7, E[Z]=5    d=0.1   upper  gap=0.0027 approx=1.000 share n=1000 0.55 n=10000 0.876
+  msMAPE (nu = 1)   intermittent p=0.5, E[Z]=5    d=0.1   lower  gap=0.0028 approx=1.000 share n=1000 0.684 n=10000 0.946
+shares below 0.99 at n = 10000 where the approximation gave at least 0.99:
+  MAE               normal c=0.5                  d=0.01  inside both=False gap=0.0000 share=0.976
+  sMAPE             gamma c=0.25                  d=0.025 inside both=False gap=0.0154 share=0.981
+  msMAPE (nu = 0.1) gamma c=0.25                  d=0.025 inside both=False gap=0.0154 share=0.981
+  msMAPE (nu = 0.5) gamma c=0.25                  d=0.025 inside both=False gap=0.0154 share=0.981
+  msMAPE (nu = 1)   gamma c=0.25                  d=0.025 inside both=False gap=0.0154 share=0.981
+  sMAPE             intermittent p=0.6, E[Z]=2    d=0.1   upper  both=False gap=0.0033 share=0.989
+  msMAPE (nu = 0.1) intermittent p=0.7, E[Z]=2    d=0.1   upper  both=True gap=0.0013 share=0.73
+  msMAPE (nu = 1)   intermittent p=0.8, E[Z]=2    d=0.01  lower  both=False gap=0.0007 share=0.986
+  msMAPE (nu = 1)   intermittent p=0.8, E[Z]=2    d=0.025 lower  both=False gap=0.0017 share=0.986
+  msMAPE (nu = 1)   intermittent p=0.8, E[Z]=2    d=0.05  lower  both=False gap=0.0035 share=0.986
+  msMAPE (nu = 1)   intermittent p=0.8, E[Z]=2    d=0.1   lower  both=False gap=0.0073 share=0.988
+  msMAPE (nu = 1)   intermittent p=0.5, E[Z]=5    d=0.05  lower  both=False gap=0.0013 share=0.933
+  msMAPE (nu = 1)   intermittent p=0.5, E[Z]=5    d=0.1   lower  both=True gap=0.0028 share=0.946
+  msMAPE (nu = 1)   intermittent p=0.7, E[Z]=5    d=0.05  upper  both=False gap=0.0014 share=0.892
+  msMAPE (nu = 1)   intermittent p=0.7, E[Z]=5    d=0.1   upper  both=True gap=0.0027 share=0.876
+  sMAPE             intermittent p=0.8, E[Z]=5    d=0.025 inside both=False gap=0.0032 share=0.984
+  msMAPE (nu = 0.1) intermittent p=0.8, E[Z]=5    d=0.025 inside both=False gap=0.0026 share=0.984
+  msMAPE (nu = 0.5) intermittent p=0.8, E[Z]=5    d=0.025 inside both=False gap=0.0009 share=0.984
+  msMAPE (nu = 1)   intermittent p=0.8, E[Z]=5    d=0.025 inside both=False gap=0.0007 share=0.984
+  msMAPE (nu = 1)   intermittent p=0.7, E[Z]=10   d=0.1   upper  both=False gap=0.0123 share=0.982
