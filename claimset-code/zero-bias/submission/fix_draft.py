@@ -48,6 +48,10 @@ def walk(o):
 
 d = walk(d)
 
+# a lab term named in plain text, not as a marker
+for x in d["definitions"]:
+    x["definition"] = x["definition"].replace("the bias (TM3)", f"the [[{by_term['bias']}:bias]]")
+
 # 2. and 3. setups
 for e in d["evidence"]:
     s = e.get("setup")
@@ -90,5 +94,39 @@ d["study"]["declarations"]["competing_interests"] = (
 )
 d["study"].setdefault("classification", {})["subfield"] = "openalex:subfields/2613"  # Statistics and Probability
 d["study"]["summary"] = open(__file__.rsplit("/", 1)[0] + "/summary.txt").read().strip()  # the guarantor's text
+
+# 6. the study's own files carry the study's licence (the guarantor's decision, 2026-12-16);
+# captured pages of other works (artefacts naming a reference) keep their own and get none.
+for a in d["artefacts"]:
+    own = a.get("uri", "").startswith("files/") or a.get("kind") == "lab_record"
+    if own and not a.get("reference"):
+        a.setdefault("licence", "CC-BY-4.0")
+
+# 7. the three works read as web pages are cited by their DOIs (each checked on Crossref,
+# 2026-12-16: title, first author and year match); the captured pages stay as artefacts A1-A3.
+dois = {
+    "https://arxiv.org/abs/0912.0902": "10.1198/jasa.2011.r10138",  # Gneiting (2011), JASA
+    "https://www.mdpi.com/2571-9394/8/2/24": "10.3390/forecast8020024",  # Kolassa (2026), Forecasting
+    "https://ideas.repec.org/a/pal/jorsoc/v66y2015i8p1352-1362.html": "10.1057/jors.2014.103",  # Tofallis (2015), JORS
+}
+for r in d["references"]:
+    if r.get("id_type") == "url" and r["target"] in dois:
+        r["target"], r["id_type"] = dois[r["target"]], "doi"
+
+# 8. claims that rest on a published claim name it (spec 0.50 §3.15); its words are left out,
+# for EntryLib to copy from the cited version.
+rests_on = {
+    "C6": "entrylib:2026.000013@v7#C8",  # MAE targets a median; here the median is the mean
+    "C8": "entrylib:2026.000023@v2#C11",  # uniform actuals: the MAPE target is mu sqrt(1 - 3c^2)
+}
+cited = d.setdefault("cited_claims", [])
+for c in d["claims"]:
+    if c["id"] in rests_on:
+        t = rests_on[c["id"]]
+        c.setdefault("depends_on", [])
+        if t not in c["depends_on"]:
+            c["depends_on"].append(t)
+        if t not in [x["target"] for x in cited]:
+            cited.append({"target": t})
 
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
