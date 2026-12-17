@@ -318,7 +318,8 @@ def fig9(which, run_dir):
     F.headline(fig, "msMAPE on a draw: the selected forecast meets the weighted-quantile condition with msMAPE's own "
                     "weights",
                f"One draw of {N_FIG} actuals ({plain(s.name)}), δ = 0.05, for three values of ν. Grey band: the "
-               "admissible forecasts, where the derived level is 1/2. The filled dot is the forecast selected.",
+               "admissible forecasts. A forecast selected inside the band has level 1/2 (dashed); one at the band's "
+               "lower end has a level of at least 1/2, one at its upper end at most 1/2.",
                key, 3)
     save(fig, run_dir, "draw_msmape_condition.png")
 

@@ -74,10 +74,10 @@ def cone(ax, dmax, label_ends=True):
         ax.plot(d, [0, s * dmax], color=TEXT2, lw=1.0, zorder=1)
     if label_ends:
         lo, hi = ax.get_ylim()
-        if -dmax >= lo:
-            ax.text(dmax, -dmax, " lower end, −δ", ha="left", va="center", fontsize=8.5, color=TEXT2, clip_on=False)
-        if dmax <= hi:
-            ax.text(dmax, dmax, " upper end, +δ", ha="left", va="center", fontsize=8.5, color=TEXT2, clip_on=False)
+        for end, text in ((-dmax, "lower end, −δ"), (dmax, "upper end, +δ")):
+            if lo <= end <= hi:  # clear of a marker drawn at the end itself
+                ax.annotate(text, (dmax, end), xytext=(9, 0), textcoords="offset points", ha="left", va="center",
+                            fontsize=8.5, color=TEXT2, annotation_clip=False)
 
 
 def band_key(label="admissible forecasts"):
@@ -116,7 +116,9 @@ def headline(fig, title, sub=None, key=None, ncol=None):
         ncol = ncol or max(1, min(len(key), int(w // 2.3)))
         rows = [key[i:i + ncol] for i in range(0, len(key), ncol)]
         bottom = 0.14 + sum(0.07 + 0.17 * max(k.get_label().count("\n") + 1 for k in r) for r in rows)
-    fig.tight_layout(rect=(0, bottom / h, 1, 1 - top / h))
+    rect = (0, bottom / h, 1, 1 - top / h)
+    fig.tight_layout(rect=rect)
+    _fit_ylabels(fig, rect)
     if key:
         fig.legend(handles=key, loc="lower left", bbox_to_anchor=(0.012, 0.02 / h), ncol=ncol, fontsize=8.5,
                    frameon=False, columnspacing=1.8, handlelength=1.9, borderaxespad=0, borderpad=0)
@@ -124,6 +126,29 @@ def headline(fig, title, sub=None, key=None, ncol=None):
     if s:
         fig.text(0.012, 1 - (0.08 + 0.20 * nt + 0.07) / h, s, ha="left", va="top", fontsize=9, color=TEXT2,
                  linespacing=1.3)
+
+
+def _fit_ylabels(fig, rect):
+    """A label of the vertical axis taller than its axes is put on two lines; if one still reaches above the room
+    the axes have, the axes are lowered by as much. tight_layout does neither."""
+    r = fig.canvas.get_renderer()
+    wrapped = False
+    for ax in fig.axes:
+        lab = ax.yaxis.label
+        txt = lab.get_text()
+        if txt and "\n" not in txt and lab.get_window_extent(r).height > 0.98 * ax.get_window_extent(r).height:
+            words = txt.split(" ")
+            k = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(txt) / 2))
+            lab.set_text(" ".join(words[:k]) + "\n" + " ".join(words[k:]))
+            wrapped = True
+    if wrapped:
+        fig.tight_layout(rect=rect)
+    H = fig.bbox.height
+    over = max((ax.yaxis.label.get_window_extent(r).y1 / H for ax in fig.axes if ax.yaxis.label.get_text()),
+               default=0) - rect[3]
+    if over > 0:
+        sp = fig.subplotpars
+        fig.subplots_adjust(top=sp.top - over - 0.01)
 
 
 def handles(ax):

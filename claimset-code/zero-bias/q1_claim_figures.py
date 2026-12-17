@@ -125,7 +125,8 @@ def targets_on_distributions():
                 y = len(lanes) - 1 - k
                 ax.axhline(y, color=F.GRID, lw=0.8, zorder=0.2)
                 if M not in tg:
-                    ax.text(D.mu, y, "not defined here", ha="center", va="center", fontsize=8, color=TEXT2,
+                    ax.text(0.04, y, "not defined on these actuals", ha="left", va="center", fontsize=8,
+                            color=TEXT2, transform=ax.get_yaxis_transform(),
                             bbox=dict(facecolor=F.SURFACE, edgecolor="none", pad=1.5))
                     continue
                 m, f = tg[M], cons(D, M, de)
@@ -231,8 +232,8 @@ def slope_at_mean(delta=0.03):
     finish(fig, name, "For a small tolerance, the constrained target sits at the downhill end of the admissible "
                       "forecasts",
            f"Curve: the expected measure near the mean. Grey band: the admissible forecasts at δ = {delta}. Dot: the "
-           "constrained target. Where the curve rises through the mean the dot is at the lower end, where it falls at "
-           "the upper end; RMSE is lowest at the mean and stays there.")
+           "constrained target, at the lower end where the curve rises through the mean and at the upper end where "
+           "it falls. RMSE is lowest at the mean.")
 
 
 # ------------------------------------------------------------------ one measure on right-skewed actuals
@@ -493,16 +494,17 @@ def gain_price():
             put("largest distance of the scaled price from the squared tolerance, over the squared tolerance",
                 np.max(np.abs(price - deltas ** 2) / deltas ** 2), figure=name, setting=D.name, measure=M)
     axes[0].set_title("What the measure gains")
-    axes[0].set_ylabel("fall in the expected measure, ÷ μ|L′(μ)|")
+    axes[0].set_ylabel("gain: fall in the expected measure, scaled")
     axes[1].set_title("What squared error pays")
-    axes[1].set_ylabel("rise in the expected squared error, ÷ μ²")
+    axes[1].set_ylabel("price: rise in the expected squared error, scaled")
     for ax in axes:
         ax.set_xlabel(F.TOL)
     finish(fig, name, "At the end of the admissible forecasts, the measure gains in proportion to δ and squared error "
                       "pays δ²",
            "The constrained target compared with the mean, on lognormal and gamma actuals with coefficient of "
-           "variation 0.75. Left: the gain is δ to first order and falls slightly below it as δ grows. Right: the "
-           "price is δ² exactly, for every measure. Lines: derived. Markers: computed.", F.handles(axes[0]), 3)
+           "variation 0.75. The gain is divided by μ|L′(μ)|, the mean times the slope of the expected measure at "
+           "the mean, and the price by μ². Left: the gain is δ to first order. Right: the price is δ² exactly. "
+           "Lines: derived. Markers: computed.", F.handles(axes[0]), 3)
 
 
 # ------------------------------------------------------------------ forecast paths
@@ -633,7 +635,7 @@ def DEAD(mu, delta):
     return lambda x, lam: lam * np.maximum(0.0, np.abs(x - mu) / mu - delta)
 
 
-WSCALED = "penalty weight λ, in units of μ|L′(μ)|"
+WSCALED = "penalty weight λ, scaled"
 
 
 def penalties_mae_mape():
@@ -658,8 +660,7 @@ def penalties_mae_mape():
         put("squared penalty: smallest distance of the minimiser from the mean, over the target's distance",
             np.min(R2) / Rm, figure=name, measure=M)
     F.reference(axes[0], x=1.0)
-    axes[0].text(1.0, axes[0].get_ylim()[1] * 0.97, " λ = μ|L′(μ)|", ha="left", va="top", fontsize=8.5, color=TEXT2)
-    axes[0].set_title("L1 penalty: reaches the mean at λ = μ|L′(μ)|")
+    axes[0].set_title("L1 penalty: reaches the mean at scaled weight 1")
     axes[1].set_title("Squared penalty: approaches the mean, never reaches it")
     axes[1].set_xscale("log")
     for ax in axes:
@@ -669,7 +670,8 @@ def penalties_mae_mape():
                       "constrained target",
            "Lognormal actuals, coefficient of variation 0.75. Each path starts at the measure's target and moves to "
            "the mean without a jump, so every absolute relative bias in between, which is a tolerance δ, is the "
-           "minimiser at some weight.", F.handles(axes[0]), 2)
+           "minimiser at some weight. Weights are divided by μ|L′(μ)|, the mean times the slope of the expected "
+           "measure at the mean.", F.handles(axes[0]), 2)
 
 
 MIXDATA = {}
@@ -754,8 +756,9 @@ def dead_zone(delta=0.1):
     finish(fig, name, "With a large enough weight, the dead-zone penalty selects the constrained target, for every "
                       "measure",
            "The dead-zone penalty is zero for admissible forecasts and grows with the distance outside them. Each "
-           "path settles on the constrained target (dashed) and stays there as the weight grows. Right: actuals "
-           "for which no L1 penalty selects the constrained target.", F.handles(axes[0]) + F.handles(axes[1]), 4)
+           "path settles on the constrained target (dashed) and stays there. Left: weights divided by μ|L′(μ)|, the "
+           "mean times the slope of the expected measure at the mean. Right: actuals for which no L1 penalty selects "
+           "the constrained target.", F.handles(axes[0]) + F.handles(axes[1]), 4)
 
 
 # ------------------------------------------------------------------ weighted-quantile conditions
@@ -781,7 +784,7 @@ def mape_penalised_quantile():
     F.derived(axes[0], r, pred, col)
     F.computed(axes[0], r, Gs, col)
     F.reference(axes[0], y=G_mu, label="the level of the mean")
-    axes[0].set_title("L1 penalty: level ½(1 + λ/(μe))")
+    axes[0].set_title("L1 penalty")
     put("L1 penalty: largest distance of the minimiser from the closed form, over the mean",
         np.max(np.abs(comp - closed)), figure=name, setting=D.name)
     put("L1 penalty: largest distance of the minimiser's weighted level from the claimed level",
@@ -796,17 +799,17 @@ def mape_penalised_quantile():
     F.computed(axes[1], lam / (D.mu * e), Gs, col)
     F.reference(axes[1], y=G_mu)
     axes[1].set_xscale("log")
-    axes[1].set_title("Squared penalty: level ½(1 − 2λ(f − μ)/(μ²e))")
+    axes[1].set_title("Squared penalty")
     for ax in axes:
-        ax.set_xlabel("penalty weight λ, in units of μe")
+        ax.set_xlabel(WSCALED)
     axes[0].set_ylabel("quantile level of the penalised minimiser\namong the actuals weighted by 1/y")
     put("squared penalty: largest distance of the weighted level from the claimed level",
         np.max(np.abs(np.array(Gs) - np.array(pred))), figure=name, setting=D.name)
     finish(fig, name, "MAPE: every penalised minimiser is a quantile of the actuals weighted by 1/y, at the level the "
                       "claim gives",
-           "Lognormal actuals, coefficient of variation 0.75; e is the mean of 1/y. The level starts at 1/2, the "
-           "weighted median that is MAPE's target, and rises with the weight towards the level of the mean.",
-           F.marks_key() + F.handles(axes[0]), 3)
+           "Lognormal actuals, coefficient of variation 0.75. The level starts at 1/2, the weighted median that is "
+           "MAPE's target, and rises with the weight to the level of the mean. Weights are divided by the mean "
+           "times the mean of 1/y.", F.marks_key("derived: the level the claim gives") + F.handles(axes[0]), 3)
 
 
 def smape_penalised_quantile():
@@ -847,7 +850,9 @@ def smape_penalised_quantile():
     finish(fig, name, "sMAPE: every penalised minimiser meets the weighted-quantile condition, at the level the claim "
                       "gives",
            "Lognormal actuals, coefficient of variation 0.75. The weights y/(y + f)² depend on the forecast f itself, "
-           "so the condition is checked at each minimiser with its own weights.", F.marks_key(), 2)
+           "so the condition is checked at each minimiser with its own weights. Penalty weights are divided by "
+           "μ|L′(μ)|, the mean times the slope of the expected measure at the mean.",
+           F.marks_key("derived: the level the claim gives"), 2)
 
 
 # ------------------------------------------------------------------ samples of actuals
@@ -938,17 +943,37 @@ FIGS = [targets_on_distributions, regularisation_path, slope_at_mean, mae_skewed
         grid_selection, mape_infinite_lower_end]
 
 
+SAME_STREAM = ("grid_selection", "mape_infinite_lower_end")  # they draw from RNG one after the other
+
+
+def group(fnames):
+    """Draw figures one after another in one process and hand back what they recorded."""
+    Q.results.clear()
+    for fname in fnames:
+        print(f"--- {fname}", flush=True)
+        globals()[fname]()
+    return list(Q.results)
+
+
 def main():
-    which = set(sys.argv[1:])
-    for fn in FIGS:
-        if which and fn.__name__ not in which:
-            continue
-        print(f"--- {fn.__name__}", flush=True)
-        fn()
+    args = sys.argv[1:]
+    jobs = int(args.pop(args.index("--jobs") + 1)) if "--jobs" in args else 1
+    which = set(a for a in args if a != "--jobs")
+    names = [fn.__name__ for fn in FIGS if not which or fn.__name__ in which]
+    if jobs > 1:
+        # one process for each figure, but one for the two that share a stream of random numbers, so that they draw
+        # the samples they draw when run one after the other
+        tasks = [[n] for n in names if n not in SAME_STREAM] + [[n for n in names if n in SAME_STREAM]]
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("fork")) as pool:
+            parts = list(pool.map(group, [t for t in tasks if t]))  # in the order of tasks
+    else:
+        parts = [group(names)]
     path = os.environ.get("CLAIMSET_RESULTS")
     if path:
         with open(path, "w") as fh:
-            json.dump(Q.results, fh)
+            json.dump([r for part in parts for r in part], fh)
 
 
 if __name__ == "__main__":
