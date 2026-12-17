@@ -1,25 +1,25 @@
 """One figure for each claim of Q1 (study zero-bias), each drawing only what its claim states.
 
-q1_figures.py drew eight figures, several of them shared by up to seven claims. This script draws a figure of its own for
-each of Q1's claims, on the distributions themselves, with the engine of explore.py and the helpers of q1_figures.py:
-every expected measure is computed by quadrature, or by exact sums for discrete actuals; nothing is sampled except for
-the two claims about samples. Each figure draws what was computed (markers) beside what the claim says (lines). Titles
-name no hypothesis or result: a figure is read beside its claim.
+Every expected measure is computed on the distribution itself, by quadrature, or by exact sums for discrete actuals,
+with the engine of explore.py and the helpers of q1_figures.py; nothing is sampled except for the two claims about
+samples. The figures share one look and one vocabulary (figstyle.py): a line is what the derivations give, a hollow
+marker what was computed, the grey band the admissible forecasts; a measure keeps its colour; the headline states what
+the figure shows, in the words of its claim.
 
-  clamp_parity            the constrained target is the target clamped to the admissible interval
-  regularisation_path     the constrained target moves from the mean to the target as the tolerance grows
-  slope_sign              small tolerances: the end is set by the sign of the slope at the mean
+  targets_on_distributions   the constrained target is the target moved to the nearest admissible forecast
+  regularisation_path        the constrained target moves from the mean to the target as the tolerance grows
+  slope_at_mean              small tolerances: the end is the downhill end of the admissible interval
   mae_skewed, mape_skewed, smape_skewed, msmape_skewed     right-skewed actuals, one measure each
   mae_symmetric, smape_symmetric, mape_uniform               symmetric and uniform actuals
   mae_intermittent, smape_intermittent, msmape_intermittent  intermittent actuals
-  gain_price              what the end gains in the measure and pays in squared error
+  gain_price                 what the end gains in the measure and pays in squared error
   paths_mae_mape, paths_weighted_quantiles, paths_percentage_bias   forecast paths
   penalties_mae_mape, smape_l1_jump, dead_zone                      penalised measures
   mape_penalised_quantile, smape_penalised_quantile                 weighted-quantile conditions
   grid_selection, mape_infinite_lower_end                           samples of actuals
 
-Writes the figures to $CLAIMSET_RUN_DIR/figures, and the largest gaps between computed and claimed values to
-$CLAIMSET_RESULTS (when set).
+Writes the figures to $CLAIMSET_RUN_DIR/figures, and the values each figure shows, with the largest gaps between
+computed and derived values, to $CLAIMSET_RESULTS (when set).
 """
 import json
 import math
@@ -33,14 +33,17 @@ from scipy import optimize  # noqa: E402
 
 import explore as X  # noqa: E402
 import q1_figures as Q  # noqa: E402
+import figstyle as F  # noqa: E402
 
+F.use()
 plt = Q.plt
-SLOT, TEXT2, MU = Q.SLOT, Q.TEXT2, Q.MU
+SLOT, TEXT, TEXT2, MU = F.SLOT, F.TEXT, F.TEXT2, Q.MU
 put, save = Q.put, Q.save
 NU3 = f"msMAPE nu={MU / 3}"
-MLAB = {"RMSE": "RMSE", "MAE": "MAE", "MAPE": "MAPE", "sMAPE": "sMAPE", NU3: "msMAPE, ν = μ/3"}
-MCOL = {"RMSE": SLOT[0], "MAE": SLOT[1], "MAPE": SLOT[2], "sMAPE": SLOT[3], NU3: SLOT[4]}
-DMARK = ["o", "s", "^", "D", "v", "P"]
+NU10 = f"msMAPE nu={MU / 10}"
+MLAB = {"RMSE": "RMSE", "MAE": "MAE", "MAPE": "MAPE", "sMAPE": "sMAPE", NU3: "msMAPE (ν = mean/3)"}
+MCOL = {M: F.colour(M) for M in MLAB}
+DMARK = F.MARKS
 
 CACHE = {}
 
@@ -73,115 +76,161 @@ def symmetric(c=0.3):
     return [Q.normal(c), Q.laplace(c), Q.uniform(c)]
 
 
-def finish(fig, name, title):
-    fig.suptitle(title, fontsize=10)
-    fig.tight_layout()
+def plain(D):
+    """'lognormal c=0.75' as a reader says it: 'lognormal, CV 0.75'."""
+    return D.name.replace(" c=", ", CV ")
+
+
+def finish(fig, name, title, sub=None):
+    F.headline(fig, title, sub)
     save(fig, name)
 
 
 # ------------------------------------------------------------------ the constrained target in general
-def clamp_parity():
-    fig, ax = plt.subplots(figsize=(5.4, 5.0))
-    lim = 0.62
-    ax.plot([-lim, lim], [-lim, lim], color=TEXT2, lw=0.9)
-    cases = [(D, list(MLAB), np.linspace(0, 0.6, 13)) for D in skewed()] + \
-            [(D, ["RMSE", "MAE", "MAPE", "sMAPE"], np.linspace(0, 0.3, 13)) for D in symmetric()]
-    seen = set()
-    for k, (D, Ms, deltas) in enumerate(cases):
-        for M in Ms:
-            if M == "MAPE" and not D.mape_finite:
-                continue
-            m = target(D, M)
-            pred = np.array([Q.clamp_rel(m, D.mu, de) for de in deltas])
-            comp = np.array([rel(D, cons(D, M, de)) for de in deltas])
-            lab = MLAB[M] if M not in seen else None
-            seen.add(M)
-            ax.plot(pred, comp, DMARK[k], color=MCOL[M], ms=4, mfc="none", mew=0.9, label=lab)
-            put("largest distance of the computed relative bias of the constrained target from the clamp",
-                np.max(np.abs(comp - pred)), figure="clamp_parity", setting=D.name, measure=M)
-    for k, (D, _, _) in enumerate(cases):
-        ax.plot([], [], DMARK[k], color=TEXT2, mfc="none", label=D.name)
-    ax.set_xlabel("relative bias of the measure's target clamped to the interval")
-    ax.set_ylabel("relative bias of the computed constrained target")
-    ax.legend(fontsize=7, ncol=2, loc="upper left")
-    finish(fig, "clamp_parity", "The constrained target is the measure's target clamped to the admissible interval\n"
-                                "five measures, six distributions with mean μ = 100, tolerances up to 0.6 (skewed) and "
-                                "0.3 (symmetric)")
+def defined(D, M):
+    if M == "MAPE":
+        return D.mape_finite
+    if M.startswith("msMAPE"):
+        return D.nonneg
+    return True
+
+
+def targets_on_distributions():
+    """Each measure's target and constrained target on the distribution of the actuals, at two tolerances."""
+    name = "targets_on_distributions"
+    Ds = [Q.lognormal(0.75), Q.gamma(0.75), Q.uniform(0.5), Q.normal(0.6)]
+    shown = (0.1, 0.3)
+    grid = np.round(np.linspace(0, 0.6, 13), 3)  # holds the two tolerances shown
+    lanes = list(MLAB)
+    fig, axes = plt.subplots(len(shown), len(Ds), figsize=(12.6, 6.6), sharex=True, sharey=True)
+    xs = np.linspace(-45, 265, 621)
+    for c, D in enumerate(Ds):
+        pdf = D.dist.pdf(xs)
+        pdf = pdf / pdf.max()
+        tg = {M: target(D, M) for M in lanes if defined(D, M)}
+        for M, m in tg.items():
+            pred = np.array([Q.clamp_rel(m, D.mu, de) for de in grid])
+            comp = np.array([rel(D, cons(D, M, de)) for de in grid])
+            put("relative bias of the measure's target", rel(D, m), figure=name, setting=D.name, measure=M)
+            put("largest distance of the constrained target from the admissible forecast nearest the target, over the "
+                "mean, at 13 tolerances up to 0.6", np.max(np.abs(comp - pred)), figure=name, setting=D.name, measure=M)
+        for r, de in enumerate(shown):
+            ax = axes[r][c]
+            ax.grid(False)
+            ax.axvspan(D.mu * (1 - de), D.mu * (1 + de), color=F.BAND, alpha=0.16, lw=0, zorder=0.5)
+            ax.axvline(D.mu, color=TEXT2, lw=1.2, ls=(0, (4, 3)), zorder=1)
+            ax.fill_between(xs, 5.3, 5.3 + 2.1 * pdf, color=F.BAND, alpha=0.22, lw=0)
+            ax.plot(xs, 5.3 + 2.1 * pdf, color=TEXT2, lw=1.0)
+            for k, M in enumerate(lanes):
+                y = len(lanes) - 1 - k
+                ax.axhline(y, color=F.GRID, lw=0.8, zorder=0.2)
+                if M not in tg:
+                    ax.text(D.mu, y, "not defined here", ha="center", va="center", fontsize=8, color=TEXT2,
+                            bbox=dict(facecolor=F.SURFACE, edgecolor="none", pad=1.5))
+                    continue
+                m, f = tg[M], cons(D, M, de)
+                if abs(f - m) > 1.5:
+                    ax.annotate("", xy=(f, y), xytext=(m, y), zorder=2,
+                                arrowprops=dict(arrowstyle="-|>", color=TEXT2, lw=1.0, shrinkA=5, shrinkB=5))
+                ax.plot(m, y, "x", color=MCOL[M], ms=7.5, mew=2.2, zorder=3)
+                ax.plot(f, y, "o", color=MCOL[M], ms=7.5, mec=F.SURFACE, mew=1.2, zorder=4)
+                put("relative bias of the constrained target", rel(D, f), figure=name, setting=D.name, measure=M,
+                    delta=de)
+            if r == 0:
+                ax.set_title(plain(D) + " actuals")
+            if r == len(shown) - 1:
+                ax.set_xlabel("actuals and forecasts (the mean is 100)")
+        axes[0][c].set_xlim(xs[0], xs[-1])
+    for r, de in enumerate(shown):
+        axes[r][0].set_yticks(list(range(len(lanes) - 1, -1, -1)) + [6.3])
+        axes[r][0].set_yticklabels([MLAB[M] for M in lanes] + ["density of\nthe actuals"])
+        axes[r][0].set_ylim(-0.7, 7.7)
+        axes[r][0].set_ylabel(f"δ = {de}", fontsize=11, fontweight="bold")
+    finish(fig, name, "The bias tolerance moves each measure's target to the nearest admissible forecast",
+           "Cross: the measure's target. Dot: its constrained target. Grey band: the admissible forecasts, within δ of "
+           "the mean (dashed). A target outside the band is moved to the band's nearer end; a target inside stays.")
 
 
 def regularisation_path():
+    name = "regularisation_path"
     D = Q.gamma(0.75)  # the targets of MAE, sMAPE and msMAPE lie apart here (on lognormal actuals they nearly coincide)
     deltas = np.round(np.linspace(0, 0.9, 19), 3)
-    fig, ax = plt.subplots(figsize=(6.2, 4.2))
-    ax.plot(deltas, deltas, "--", color=TEXT2, lw=0.9, label="largest distance the tolerance allows, δ")
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    ax.set_ylim(-0.97, 0.22)
+    F.cone(ax, deltas[-1])
     for M in MLAB:
         m = target(D, M)
         dist_m = abs(m - D.mu) / D.mu
-        comp = np.array([abs(rel(D, cons(D, M, de))) for de in deltas])
-        pred = np.minimum(deltas, dist_m)
-        ax.plot(deltas, pred, color=MCOL[M], lw=1.1)
-        ax.plot(deltas, comp, "o", color=MCOL[M], ms=3.6, mfc="none", mew=0.9, label=MLAB[M])
-        if 0 < dist_m < deltas[-1]:
-            ax.axvline(dist_m, color=MCOL[M], lw=0.7, ls=":")
-        put("distance of the measure's target from the mean, over the mean", dist_m, figure="regularisation_path",
-            setting=D.name, measure=M)
+        comp = np.array([rel(D, cons(D, M, de)) for de in deltas])
+        pred = np.sign(m - D.mu) * np.minimum(deltas, dist_m)
+        F.derived(ax, deltas, pred, MCOL[M])
+        F.computed(ax, deltas, comp, MCOL[M], label=MLAB[M])
+        put("distance of the measure's target from the mean, over the mean", dist_m, figure=name, setting=D.name,
+            measure=M)
         put("largest distance of the computed constrained target from the claimed path, over the mean",
-            np.max(np.abs(comp - pred)), figure="regularisation_path", setting=D.name, measure=M)
-    ax.set_xlabel("tolerance δ")
-    ax.set_ylabel("distance of the constrained target from the mean, |f* − μ|/μ")
-    ax.legend(fontsize=7.5)
-    finish(fig, "regularisation_path", "The constrained target moves from the mean towards the measure's target as δ "
-                                       "grows,\nand reaches it at δ = |m − μ|/μ (dotted); gamma actuals, c = 0.75")
+            np.max(np.abs(comp - pred)), figure=name, setting=D.name, measure=M)
+    ax.set_xlabel(F.TOL)
+    ax.set_ylabel(F.RB)
+    ax.legend(handles=ax.get_legend_handles_labels()[0] + [F.band_key()], loc="lower left")
+    finish(fig, name, "As the tolerance grows, each constrained target moves from the mean to the measure's own target",
+           "Gamma actuals, coefficient of variation 0.75. Each measure follows the lower end of the admissible "
+           "forecasts until it reaches its target, then stays there. Lines: derived. Markers: computed.")
 
 
-def slope_sign():
-    """Each case at a tolerance small enough for it: half the distance of the measure's target from the mean (a fixed
-    tolerance of 0.005 is not small enough for sMAPE on symmetric actuals with little spread, whose target lies closer
-    to the mean)."""
-    cases = [(D, ["MAE", "MAPE", "sMAPE", NU3], SLOT[0]) for D in skewed()] + \
-            [(D, ["MAE", "MAPE", "sMAPE"], SLOT[2]) for D in symmetric()] + \
-            [(Q.intermittent(p), ["MAE", "sMAPE", "msMAPE nu=1.0"], SLOT[3]) for p in (0.3, 0.7)]
-    marks = {"MAE": "o", "MAPE": "s", "sMAPE": "^", NU3: "D", "msMAPE nu=1.0": "D"}
-    fig, ax = plt.subplots(figsize=(6.6, 4.2))
-    xs, gaps = [], []
-    for D, Ms, col in cases:
+def slope_at_mean(delta=0.03):
+    """The expected measure near the mean for six cases, with the constrained target at one small tolerance; and, not
+    drawn, the same check for every measure on eight distributions, each at half the distance of its target from the
+    mean (a tolerance small enough for that case)."""
+    name = "slope_at_mean"
+    shown = [("MAE", Q.lognormal(0.75), "lognormal, CV 0.75"), ("MAPE", Q.gamma(0.75), "gamma, CV 0.75"),
+             ("sMAPE", Q.lognormal(0.75), "lognormal, CV 0.75"), ("sMAPE", Q.normal(0.6), "normal, CV 0.6"),
+             ("MAE", Q.intermittent(0.7), "intermittent, 70% nonzero"), ("RMSE", Q.lognormal(0.75), "lognormal, CV 0.75")]
+    fig, axes = plt.subplots(2, 3, figsize=(11.2, 6.2))
+    xs = np.linspace(-2.5 * delta, 2.5 * delta, 51)
+    for ax, (M, D, lab) in zip(axes.ravel(), shown):
+        L0 = X.L(D, M, D.mu)
+        ys = np.array([100 * (X.L(D, M, D.mu * (1 + x)) / L0 - 1) for x in xs])
+        s = D.mu * X.dL(D, M, D.mu) if M != "RMSE" else 0.0
+        f = cons(D, M, delta)
+        r = rel(D, f)
+        ax.axvspan(-delta, delta, color=F.BAND, alpha=0.16, lw=0, zorder=0.5)
+        ax.axvline(0, color=TEXT2, lw=1.2, ls=(0, (4, 3)), zorder=1)
+        F.derived(ax, xs, ys, MCOL[M])
+        ax.plot(r, 100 * (X.L(D, M, f) / L0 - 1), "o", color=MCOL[M], ms=8.5, mec=F.SURFACE, mew=1.3, zorder=4)
+        where = "the lower end" if r < -delta / 2 else ("the upper end" if r > delta / 2 else "the mean")
+        how = "rises" if s > 1e-9 else ("falls" if s < -1e-9 else "is lowest")
+        ax.set_title(f"{MLAB[M]}, {lab}\n{how} at the mean: {where}")
+        ax.set_xticks([-delta, 0, delta])
+        ax.set_xticklabels(["−δ", "0 (the mean)", "+δ"])
+        ax.set_xlim(xs[0], xs[-1])
+        put("slope of the expected measure at the mean, times the mean", s, figure=name, setting=D.name, measure=M)
+        put("relative bias of the constrained target over the tolerance", r / delta, figure=name, setting=D.name,
+            measure=M, delta=delta)
+    for ax in axes[1]:
+        ax.set_xlabel("relative bias of the forecast")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("expected measure,\n% above its value at the mean")
+    cases = [(D, ["MAE", "MAPE", "sMAPE", NU3]) for D in skewed()] + \
+            [(D, ["MAE", "MAPE", "sMAPE"]) for D in symmetric()] + \
+            [(Q.intermittent(p), ["MAE", "sMAPE", "msMAPE nu=1.0"]) for p in (0.3, 0.7)]
+    gaps = []
+    for D, Ms in cases:
         for M in Ms:
             if M == "MAPE" and not D.mape_finite:
                 continue
             s = D.mu * X.dL(D, M, D.mu)
             if abs(s) < 1e-9:
                 continue  # the claim needs a slope that is not zero
-            delta = abs(target(D, M) - D.mu) / D.mu / 2
-            y = rel(D, cons(D, M, delta)) / delta
-            ax.plot(s, y, marks[M], color=col, ms=5, mfc="none", mew=1.0)
-            xs.append(s)
-            gaps.append(abs(y + np.sign(s)))
-            put("relative bias of the constrained target over the tolerance", y, figure="slope_sign", setting=D.name,
-                measure=M, delta=delta)
-            put("slope of the expected measure at the mean, times the mean", s, figure="slope_sign", setting=D.name,
-                measure=M)
-        y = rel(D, cons(D, "RMSE", 0.05)) / 0.05
-        ax.plot(0, y, "x", color=MCOL["RMSE"], ms=6)
-        put("relative bias of the constrained target over the tolerance", y, figure="slope_sign", setting=D.name,
-            measure="RMSE", delta=0.05)
-    put("largest distance of the relative bias over the tolerance from minus the sign of the slope", max(gaps),
-        figure="slope_sign")
-    w = max(abs(v) for v in xs) * 1.3
-    ax.plot([-w, 0], [1, 1], color=TEXT2, lw=1.0)
-    ax.plot([0, w], [-1, -1], color=TEXT2, lw=1.0)
-    ax.set_xscale("symlog", linthresh=1e-3)
-    ax.set_xlabel("slope of the expected measure at the mean, μ L′_M(μ)")
-    ax.set_ylabel("relative bias of f*, over δ")
-    for lab, col in (("right-skewed", SLOT[0]), ("symmetric", SLOT[2]), ("intermittent", SLOT[3])):
-        ax.plot([], [], "o", color=col, mfc="none", label=lab + " actuals")
-    for M, mk in (("MAE", "o"), ("MAPE", "s"), ("sMAPE", "^"), ("msMAPE", "D")):
-        ax.plot([], [], mk, color=TEXT2, mfc="none", label=M)
-    ax.plot([], [], "x", color=MCOL["RMSE"], label="RMSE (slope 0): the mean")
-    ax.legend(fontsize=7, ncol=2)
-    ax.set_ylim(-1.4, 1.4)
-    finish(fig, "slope_sign", "Small tolerances: the constrained target lies at −δ when the slope at the mean is "
-                              "positive,\nat +δ when it is negative (lines); δ is half the distance of each target from "
-                              "the mean")
+            de = abs(target(D, M) - D.mu) / D.mu / 2
+            gaps.append(abs(rel(D, cons(D, M, de)) / de + np.sign(s)))
+    put("largest distance of the relative bias over the tolerance from minus the sign of the slope, over the cases "
+        "checked", max(gaps), figure=name)
+    put("cases checked, each at half the distance of its target from the mean", len(gaps), figure=name)
+    finish(fig, name, "For a small tolerance, the constrained target sits at the downhill end of the admissible "
+                      "forecasts",
+           f"Curve: the expected measure near the mean. Grey band: the admissible forecasts at δ = {delta}. Dot: the "
+           "constrained target. Where the curve rises through the mean the dot is at the lower end, where it falls at "
+           "the upper end; RMSE is lowest at the mean and stays there.")
 
 
 # ------------------------------------------------------------------ one measure on right-skewed actuals
@@ -189,135 +238,168 @@ def weighted_median(D):
     return optimize.brentq(lambda x: Q.G_level(D, x) - 0.5, 1e-6 * D.mu, D.mu * 0.999999)
 
 
-def one_measure_skewed(M, name, title, bound_of, bound_label, Ds=None, deltas=np.linspace(0, 0.6, 25)):
-    Ds = Ds or [(D, M) for D in skewed()]
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    ax.plot(deltas, -deltas, "--", color=TEXT2, lw=0.9, label="−δ")
-    for k, (D, Mk) in enumerate(Ds):
-        col = SLOT[k + 1]
-        b = bound_of(D, Mk)
-        comp = np.array([rel(D, cons(D, Mk, de)) for de in deltas])
-        lab = D.name if Mk == M else f"{D.name}, {MLAB.get(Mk, Mk.replace('msMAPE nu=', 'msMAPE, ν = '))}"
-        ax.plot(deltas, comp, DMARK[k], color=col, ms=3.6, mfc="none", mew=0.9, label=lab)
-        ax.axvline(b, color=col, lw=0.8, ls=":")
+def lower_end_panel(ax, name, series, bound_of, bound_label, deltas, last=True):
+    """Relative bias of the constrained target against the tolerance, for series (D, measure, label): on the lower end
+    of the admissible forecasts up to each series' bound (dotted)."""
+    ax.set_ylim(-deltas[-1] * 1.08, deltas[-1] * 0.22)
+    F.cone(ax, deltas[-1], label_ends=last)
+    for k, (D, M, lab) in enumerate(series):
+        col = SLOT[k + 5]
+        b = bound_of(D, M)
+        comp = np.array([rel(D, cons(D, M, de)) for de in deltas])
+        ax.axvline(b, color=col, lw=1.3, ls=":", zorder=1.2)
+        F.computed(ax, deltas, comp, col, label=lab, marker=DMARK[k])
         inside = deltas <= b
         put(f"largest distance of the relative bias from minus the tolerance, for tolerances up to the {bound_label}",
-            np.max(np.abs(comp[inside] + deltas[inside])), figure=name, setting=D.name, measure=Mk)
-        put(f"the {bound_label}", b, figure=name, setting=D.name, measure=Mk)
-    ax.set_xlabel("tolerance δ")
-    ax.set_ylabel("relative bias of the constrained target")
-    ax.legend(fontsize=7.5, loc="lower left")
-    finish(fig, name, title)
+            np.max(np.abs(comp[inside] + deltas[inside])), figure=name, setting=D.name, measure=M)
+        put(f"the {bound_label}", b, figure=name, setting=D.name, measure=M)
+    ax.set_xlabel(F.TOL)
+
+
+def one_measure_skewed(M, name, title, sub, bound_of, bound_label, dotted):
+    deltas = np.linspace(0, 0.6, 25)
+    fig, ax = plt.subplots(figsize=(7.2, 4.5))
+    lower_end_panel(ax, name, [(D, M, plain(D)) for D in skewed()], bound_of, bound_label, deltas)
+    ax.set_ylabel(F.RB)
+    h = ax.get_legend_handles_labels()[0]
+    ax.legend(handles=h + [F.band_key(), F.Line2D([], [], color=TEXT2, lw=1.3, ls=":", label=dotted)],
+              loc="lower left")
+    finish(fig, name, title, sub)
 
 
 def mae_skewed():
     one_measure_skewed("MAE", "mae_skewed",
-                       "MAE on right-skewed actuals (c = 0.75): the constrained target is at −δ\nfor every δ up to "
-                       "1 − median/μ (dotted)",
-                       lambda D, M: 1 - float(D.dist.ppf(0.5)) / D.mu, "bound one minus the median over the mean")
+                       "MAE on right-skewed actuals: the constrained target sits at the lower end of the admissible "
+                       "forecasts",
+                       "Lognormal, gamma and inverse Gaussian actuals with coefficient of variation 0.75. The markers "
+                       "follow the lower end for every tolerance up to 1 − median/mean (dotted), where the tolerance "
+                       "reaches the median.",
+                       lambda D, M: 1 - float(D.dist.ppf(0.5)) / D.mu, "bound one minus the median over the mean",
+                       "1 − median/mean")
 
 
 def mape_skewed():
     one_measure_skewed("MAPE", "mape_skewed",
-                       "MAPE on right-skewed actuals (c = 0.75): the constrained target is at −δ\nfor every δ up to "
-                       "1 − m/μ, m the median weighted by 1/y (dotted)",
+                       "MAPE on right-skewed actuals: the constrained target sits at the lower end of the admissible "
+                       "forecasts",
+                       "Lognormal, gamma and inverse Gaussian actuals with coefficient of variation 0.75. The markers "
+                       "follow the lower end for every tolerance up to 1 − m/mean (dotted), m the median of the "
+                       "actuals weighted by 1/y.",
                        lambda D, M: 1 - weighted_median(D) / D.mu,
-                       "bound one minus the weighted median over the mean")
+                       "bound one minus the weighted median over the mean", "1 − m/mean")
 
 
 def smape_skewed():
     one_measure_skewed("sMAPE", "smape_skewed",
-                       "sMAPE on right-skewed actuals (c = 0.75): the constrained target is at −δ for small δ\n"
-                       "(dotted: the distance of sMAPE's target from the mean)",
-                       lambda D, M: abs(target(D, M) - D.mu) / D.mu, "distance of the target from the mean")
+                       "sMAPE on right-skewed actuals: the constrained target sits at the lower end for small "
+                       "tolerances",
+                       "Lognormal, gamma and inverse Gaussian actuals with coefficient of variation 0.75. The markers "
+                       "follow the lower end until the tolerance reaches sMAPE's own target (dotted).",
+                       lambda D, M: abs(target(D, M) - D.mu) / D.mu, "distance of the target from the mean",
+                       "the tolerance that reaches sMAPE's target")
 
 
 def msmape_skewed():
-    Ds = [(D, M) for M in (NU3, f"msMAPE nu={MU / 10}") for D in skewed()]
-    one_measure_skewed(NU3, "msmape_skewed",
-                       "msMAPE on right-skewed actuals (c = 0.75), ν = μ/3 and μ/10: the constrained target is at −δ "
-                       "for small δ\n(dotted: the distance of msMAPE's target from the mean)",
-                       lambda D, M: abs(target(D, M) - D.mu) / D.mu, "distance of the target from the mean", Ds=Ds)
+    name = "msmape_skewed"
+    deltas = np.linspace(0, 0.6, 25)
+    fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.5), sharey=True)
+    for ax, M, lab in zip(axes, (NU3, NU10), ("ν = mean/3", "ν = mean/10")):
+        lower_end_panel(ax, name, [(D, M, plain(D)) for D in skewed()],
+                        lambda D, M: abs(target(D, M) - D.mu) / D.mu, "distance of the target from the mean", deltas,
+                        last=ax is axes[1])
+        ax.set_title(lab)
+    axes[0].set_ylabel(F.RB)
+    h = axes[0].get_legend_handles_labels()[0]
+    axes[0].legend(handles=h + [F.band_key(), F.Line2D([], [], color=TEXT2, lw=1.3, ls=":",
+                                                       label="the tolerance that reaches msMAPE's target")],
+                   loc="lower left")
+    finish(fig, name, "msMAPE on right-skewed actuals: the constrained target sits at the lower end for small "
+                      "tolerances",
+           "Lognormal, gamma and inverse Gaussian actuals with coefficient of variation 0.75, for two values of "
+           "msMAPE's ν. The markers follow the lower end until the tolerance reaches msMAPE's own target (dotted).")
 
 
 # ------------------------------------------------------------------ symmetric and uniform actuals
 def mae_symmetric():
+    name = "mae_symmetric"
     deltas = np.linspace(0, 0.5, 11)
-    fig, ax = plt.subplots(figsize=(6.2, 4.0))
-    ax.plot(deltas, deltas, "--", color=TEXT2, lw=0.9)
-    ax.plot(deltas, -deltas, "--", color=TEXT2, lw=0.9, label="±δ, the ends of the interval")
-    k = 0
-    for j, maker in enumerate((Q.normal, Q.laplace, Q.uniform)):
+    fig, axes = plt.subplots(1, 3, figsize=(11.6, 4.1), sharey=True)
+    for j, (ax, maker, fam) in enumerate(zip(axes, (Q.normal, Q.laplace, Q.uniform), ("normal", "Laplace", "uniform"))):
+        ax.set_ylim(-0.56, 0.56)
+        F.cone(ax, deltas[-1], label_ends=j == 2)
+        F.derived(ax, deltas, 0 * deltas, MCOL["MAE"])
         for i, c in enumerate((0.1, 0.3, 0.5)):
             D = maker(c)
             comp = np.array([rel(D, cons(D, "MAE", de)) for de in deltas])
-            ax.plot(deltas + 0.004 * (i - 1), comp, DMARK[i], color=SLOT[j + 1], ms=3.6, mfc="none", mew=0.9,
-                    label=D.name)
-            put("largest absolute relative bias of the constrained MAE target", np.max(np.abs(comp)),
-                figure="mae_symmetric", setting=D.name)
-            k += 1
-    ax.set_xlabel("tolerance δ (markers moved slightly apart)")
-    ax.set_ylabel("relative bias of the constrained MAE target")
-    ax.legend(fontsize=7, ncol=2, loc="lower left")
-    finish(fig, "mae_symmetric", "MAE on symmetric actuals: the constrained target is the mean\nfor every δ and every "
-                                 "coefficient of variation")
+            F.computed(ax, deltas, comp, MCOL["MAE"], label=f"CV {c}", marker=DMARK[i], ms=8.5 - 2.5 * i)
+            put("largest absolute relative bias of the constrained MAE target", np.max(np.abs(comp)), figure=name,
+                setting=D.name)
+        ax.set_title(fam + " actuals")
+        ax.set_xlabel(F.TOL)
+    axes[0].set_ylabel(F.RB)
+    axes[0].legend(handles=axes[0].get_legend_handles_labels()[0] + [F.band_key()], loc="lower left")
+    finish(fig, name, "MAE on symmetric actuals: the constrained target stays at the mean, whatever the tolerance",
+           "Normal, Laplace and uniform actuals at three coefficients of variation (CV). The markers of the three lie "
+           "on one another, at relative bias 0. Line: derived. Markers: computed.")
 
 
 def smape_symmetric():
-    """For each coefficient of variation, tolerances up to twice the distance d of sMAPE's target from the mean: the
-    claim's small enough tolerances are those below d, where the constrained target is at +delta."""
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.9))
-    r = np.linspace(0.1, 2.0, 12)
-    ax = axes[0]
-    ax.plot(r, np.where(r <= 1, 1.0, 1 / r), color=TEXT2, lw=1.0, label="+δ up to d, then the target")
-    k = 0
-    for j, maker in enumerate((Q.normal, Q.laplace, Q.uniform)):
-        ds = []
-        for i, c in enumerate((0.1, 0.3, 0.6, 1.0)):
-            D = maker(c)
-            d = (target(D, "sMAPE") - D.mu) / D.mu
-            ds.append(d)
-            put("relative bias of sMAPE's target", d, figure="smape_symmetric", setting=D.name)
-            ys = np.array([rel(D, cons(D, "sMAPE", x * abs(d))) / (x * abs(d)) for x in r])
-            ax.plot(r, ys, DMARK[i], color=SLOT[j + 1], ms=3.6, mfc="none", mew=0.9,
-                    label=D.name if j == 0 or i == 0 else None)
-            inside = r <= 1
-            put("largest distance of the relative bias over the tolerance from one, for tolerances up to the target's "
-                "distance", np.max(np.abs(ys[inside] - 1)), figure="smape_symmetric", setting=D.name)
-        axes[1].plot((0.1, 0.3, 0.6, 1.0), ds, "o-", color=SLOT[j + 1], ms=4, lw=0.9, mfc="none",
-                     label=maker(0.5).name.split(" c=")[0])
-    ax.set_xlabel("tolerance δ over the distance d of sMAPE's target from the mean")
-    ax.set_ylabel("relative bias of f*, over δ")
-    ax.set_ylim(0, 1.15)
-    ax.legend(fontsize=6.5, ncol=2, loc="lower left")
-    axes[1].set_xlabel("coefficient of variation c")
-    axes[1].set_ylabel("relative bias of sMAPE's target, d")
-    axes[1].set_yscale("log")
-    axes[1].set_title("d is positive at every c: the target lies above the mean", fontsize=9)
-    axes[1].legend(fontsize=7.5)
-    finish(fig, "smape_symmetric", "sMAPE on normal, Laplace and uniform actuals: the constrained target is at +δ for "
-                                   "every δ below d,\nat every coefficient of variation (negative actuals from "
-                                   "c ≈ 0.4 on normal and Laplace)")
+    """One panel for each coefficient of variation, with tolerances up to about twice the largest distance of sMAPE's
+    target from the mean: that distance shrinks fast with the coefficient of variation, so the axes differ."""
+    name = "smape_symmetric"
+    cs = (0.3, 0.6, 1.0)
+    fig, axes = plt.subplots(1, 3, figsize=(12.2, 4.3))
+    for j, (ax, c) in enumerate(zip(axes, cs)):
+        Ds = [Q.normal(c), Q.laplace(c), Q.uniform(c)]
+        ds = [rel(D, target(D, "sMAPE")) for D in Ds]
+        dmax = min(0.9, 1.9 * max(ds))
+        deltas = np.linspace(0, dmax, 13)
+        ax.set_ylim(-0.22 * dmax, 1.08 * dmax)
+        F.cone(ax, dmax, label_ends=False)
+        for k, (D, d, fam) in enumerate(zip(Ds, ds, ("normal", "Laplace", "uniform"))):
+            col = SLOT[k + 5]
+            comp = np.array([rel(D, cons(D, "sMAPE", de)) for de in deltas])
+            F.derived(ax, deltas, np.minimum(deltas, d), col, lw=1.6)
+            F.computed(ax, deltas, comp, col, label=fam, marker=DMARK[k])
+            inside = deltas <= d
+            put("relative bias of sMAPE's target", d, figure=name, setting=D.name)
+            put("largest distance of the relative bias from the tolerance, for tolerances up to the target's relative "
+                "bias", np.max(np.abs(comp[inside] - deltas[inside])), figure=name, setting=D.name)
+        ax.set_title(f"coefficient of variation {c}")
+        ax.set_xlabel(F.TOL)
+        ax.text(dmax, dmax, "upper end, +δ ", ha="right", va="bottom", fontsize=8.5, color=TEXT2)
+    axes[0].set_ylabel(F.RB)
+    axes[0].legend(handles=axes[0].get_legend_handles_labels()[0] + [F.band_key()], loc="upper left")
+    finish(fig, name, "sMAPE on symmetric actuals: the constrained target sits at the upper end for small tolerances",
+           "Normal, Laplace and uniform actuals. The markers follow the upper end of the admissible forecasts until "
+           "the tolerance reaches sMAPE's own target, which lies above the mean at every coefficient of variation "
+           "(note the different axis ranges). Lines: derived. Markers: computed.")
 
 
 def mape_uniform():
+    name = "mape_uniform"
     deltas = np.linspace(0, 0.5, 21)
-    fig, ax = plt.subplots(figsize=(6.2, 4.0))
-    ax.plot(deltas, -deltas, "--", color=TEXT2, lw=0.9, label="−δ")
+    fig, ax = plt.subplots(figsize=(7.2, 4.5))
+    ax.set_ylim(-0.54, 0.11)
+    F.cone(ax, deltas[-1])
     for j, c in enumerate((0.2, 0.3, 0.4, 0.5)):
         D = Q.uniform(c)
         b = 1 - math.sqrt(1 - 3 * c * c)
         comp = np.array([rel(D, cons(D, "MAPE", de)) for de in deltas])
-        ax.plot(deltas, comp, DMARK[j], color=SLOT[j + 1], ms=3.6, mfc="none", mew=0.9, label=f"c = {c}")
-        ax.axvline(b, color=SLOT[j + 1], lw=0.8, ls=":")
+        ax.axvline(b, color=SLOT[j + 4], lw=1.3, ls=":", zorder=1.2)
+        F.computed(ax, deltas, comp, SLOT[j + 4], label=f"CV {c}", marker=DMARK[j])
         inside = deltas <= b
         put("largest distance of the relative bias from minus the tolerance, for tolerances up to the bound",
-            np.max(np.abs(comp[inside] + deltas[inside])), figure="mape_uniform", setting=D.name)
-    ax.set_xlabel("tolerance δ")
-    ax.set_ylabel("relative bias of the constrained MAPE target")
-    ax.legend(fontsize=7.5, loc="lower left")
-    finish(fig, "mape_uniform", "MAPE on uniform actuals: the constrained target is at −δ\nfor every δ up to "
-                                "1 − √(1 − 3c²) (dotted)")
+            np.max(np.abs(comp[inside] + deltas[inside])), figure=name, setting=D.name)
+    ax.set_xlabel(F.TOL)
+    ax.set_ylabel(F.RB)
+    h = ax.get_legend_handles_labels()[0]
+    ax.legend(handles=h + [F.band_key(), F.Line2D([], [], color=TEXT2, lw=1.3, ls=":", label="1 − √(1 − 3·CV²)")],
+              loc="lower left")
+    finish(fig, name, "MAPE on uniform actuals: the constrained target sits at the lower end of the admissible "
+                      "forecasts",
+           "Uniform actuals at four coefficients of variation (CV). The markers follow the lower end for every "
+           "tolerance up to 1 − √(1 − 3·CV²) (dotted).")
 
 
 # ------------------------------------------------------------------ intermittent actuals
@@ -347,50 +429,56 @@ def intermittent(delta=0.02):
     return INTER
 
 
-def draw_intermittent(Ms, name, title, labels):
+INTER_SUB = ("Actuals are zero with probability 1 − p and otherwise 10 plus a Poisson count with mean 2; δ = 0.02. "
+             "Line: derived. Markers: computed, for 40 values of p.")
+
+
+def draw_intermittent(Ms, name, title, labels, sub=INTER_SUB):
     I = intermittent()
-    fig, axes = plt.subplots(1, len(Ms), figsize=(4.6 * len(Ms), 3.6), squeeze=False)
+    fig, axes = plt.subplots(1, len(Ms), figsize=(1.6 + 5.2 * len(Ms), 4.0), squeeze=False, sharey=True)
     for ax, M, lab in zip(axes[0], Ms, labels):
-        col = MCOL.get(M, SLOT[5])
-        ax.step(I["ps"], I["pred"][M], where="mid", color=col, lw=1.2, label="claimed")
-        ax.plot(I["ps"], I["comp"][M], "o", color=col, ms=3.6, mfc="none", mew=0.9, label="computed")
-        ax.set_ylim(-1.3, 1.3)
-        ax.set_title(lab, fontsize=9)
-        ax.set_xlabel("share of non-zero actuals p")
-        ax.set_ylabel("relative bias of f*, over δ")
+        col = F.colour(M)
+        ax.step(I["ps"], I["pred"][M], where="mid", color=col, lw=2.0, zorder=2)
+        F.computed(ax, I["ps"], I["comp"][M], col, ms=5)
+        if lab:
+            ax.set_title(lab)
+        ax.set_xlabel("probability of a nonzero actual, p")
         n_off = int(np.sum(np.abs(np.array(I["comp"][M]) - np.array(I["pred"][M])) > 1e-6))
         put("values of p where the computed end differs from the claimed end", n_off, figure=name, measure=M,
             delta=I["delta"])
-    axes[0][0].legend(fontsize=7.5, loc="center left")
-    finish(fig, name, title)
+    F.ends_axis(axes[0][0])
+    for ax in axes[0][1:]:
+        ax.set_ylabel("")
+    finish(fig, name, title, sub)
 
 
 def mae_intermittent():
     draw_intermittent(["MAE"], "mae_intermittent",
-                      "MAE on intermittent actuals y = B·Z, Z = 10 + Poisson(2), δ = 0.02:\nthe lower end when p < 1/2, "
-                      "the upper end when p > 1/2", ["MAE"])
+                      "MAE on intermittent actuals: the lower end when fewer than half the actuals are nonzero, the "
+                      "upper end when more than half are", [None])
 
 
 def smape_intermittent():
     draw_intermittent(["sMAPE"], "smape_intermittent",
-                      "sMAPE on intermittent actuals y = B·Z, Z = 10 + Poisson(2), δ = 0.02:\nthe upper end whatever p",
-                      ["sMAPE"])
+                      "sMAPE on intermittent actuals: the constrained target sits at the upper end, however often an "
+                      "actual is nonzero", [None])
 
 
 def msmape_intermittent():
     draw_intermittent(["msMAPE nu=1.0", "msMAPE nu=5.0"], "msmape_intermittent",
-                      "msMAPE on intermittent actuals y = B·Z, Z = 10 + Poisson(2), δ = 0.02: the end is set by the "
-                      "sign of\nL′_sMAPE(μ) + (1 − p)ν/(μ + ν)² (claimed, line)", ["msMAPE, ν = 1", "msMAPE, ν = 5"])
+                      "msMAPE on intermittent actuals: the end changes with how often an actual is nonzero, and with ν",
+                      ["msMAPE with ν = 1", "msMAPE with ν = 5"],
+                      INTER_SUB.replace("Line: derived.", "Line: derived, from the sign of the sum the claim names."))
 
 
 # ------------------------------------------------------------------ gain and price
 def gain_price():
-    deltas = np.linspace(0.0025, 0.1, 20)
-    fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.6))
-    axes[0].plot(deltas, deltas, color=TEXT2, lw=1.0, label="δ (first order)")
-    axes[1].plot(deltas, deltas ** 2, color=TEXT2, lw=1.0, label="δ² (exact)")
-    j = 0
-    for D in (Q.lognormal(0.75), Q.gamma(0.75)):
+    name = "gain_price"
+    deltas = np.linspace(0.005, 0.1, 12)
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.3))
+    F.derived(axes[0], deltas, deltas, TEXT2, label="δ")
+    F.derived(axes[1], deltas, deltas ** 2, TEXT2, label="δ²")
+    for D, mk, ms in ((Q.lognormal(0.75), "o", 7.5), (Q.gamma(0.75), "s", 4.5)):
         for M in ("MAE", "MAPE", "sMAPE"):
             d0 = X.dL(D, M, D.mu)
             L0 = X.L(D, M, D.mu)
@@ -400,27 +488,31 @@ def gain_price():
                 gain.append((L0 - X.L(D, M, f)) / (D.mu * abs(d0)))
                 price.append((X.L(D, "RMSE", f) - X.L(D, "RMSE", D.mu)) / D.mu ** 2)
             gain, price = np.array(gain), np.array(price)
-            mk = "o" if D.name.startswith("log") else "s"
-            axes[0].plot(deltas, gain, mk, color=SLOT[j], ms=3.2, mfc="none", mew=0.9, label=f"{M}, {D.name}")
-            axes[1].plot(deltas, price, mk, color=SLOT[j], ms=3.2, mfc="none", mew=0.9)
+            F.computed(axes[0], deltas, gain, MCOL[M], label=f"{M}, {plain(D)}", marker=mk, ms=ms)
+            F.computed(axes[1], deltas, price, MCOL[M], marker=mk, ms=ms)
             put("largest distance of the scaled gain from the tolerance, over the squared tolerance",
-                np.max(np.abs(gain - deltas) / deltas ** 2), figure="gain_price", setting=D.name, measure=M)
+                np.max(np.abs(gain - deltas) / deltas ** 2), figure=name, setting=D.name, measure=M)
             put("largest distance of the scaled price from the squared tolerance, over the squared tolerance",
-                np.max(np.abs(price - deltas ** 2) / deltas ** 2), figure="gain_price", setting=D.name, measure=M)
-            j += 1
-    axes[0].set_title("expected measure: gain over the mean, / μ|L′(μ)|", fontsize=9)
-    axes[1].set_title("expected squared error: price over the mean, / μ²", fontsize=9)
+                np.max(np.abs(price - deltas ** 2) / deltas ** 2), figure=name, setting=D.name, measure=M)
+    axes[0].set_title("What the measure gains")
+    axes[0].set_ylabel("fall in the expected measure, ÷ μ|L′(μ)|")
+    axes[1].set_title("What squared error pays")
+    axes[1].set_ylabel("rise in the expected squared error, ÷ μ²")
     for ax in axes:
-        ax.set_xlabel("tolerance δ")
-    axes[0].legend(fontsize=7)
-    finish(fig, "gain_price", "At the end of the interval the measure gains in proportion to δ and squared error pays "
-                              "δ²\n(mean μ = 100, c = 0.75)")
+        ax.set_xlabel(F.TOL)
+        ax.legend(loc="upper left")
+    finish(fig, name, "At the end of the admissible forecasts, the measure gains in proportion to δ and squared error "
+                      "pays δ²",
+           "The constrained target compared with the mean, on lognormal and gamma actuals with coefficient of "
+           "variation 0.75. Left: the gain is δ to first order and falls slightly below it as δ grows. Right: the "
+           "price is δ² exactly, for every measure. Lines: derived. Markers: computed.")
 
 
 # ------------------------------------------------------------------ forecast paths
 PATH = [Q.lognormal(0.5), Q.gamma(0.75, 200.0), Q.invgauss(0.5, 50.0)]
-PNAMES = ["lognormal c=0.5, μ=100", "gamma c=0.75, μ=200", "inverse Gaussian c=0.5, μ=50"]
+PNAMES = ["period 1: lognormal, mean 100", "period 2: gamma, mean 200", "period 3: inverse Gaussian, mean 50"]
 PDELTAS = np.round(np.linspace(0, 0.2, 11), 3)
+PSUB = "A path of three periods whose actuals differ in distribution and mean. "
 LEV = {}
 
 
@@ -445,44 +537,51 @@ def path_levels():
 def draw_levels(ax, k, kp, title):
     lev = path_levels()
     for t in range(3):
-        ax.plot(PDELTAS, lev[k][:, t], "o", color=SLOT[t], ms=3.6, mfc="none", mew=0.9, label=PNAMES[t])
-        ax.plot(PDELTAS, lev[kp][:, t] if kp else lev[k][:, t], color=SLOT[t], lw=1.0 if kp else 0.8,
-                alpha=1.0 if kp else 0.6)
-    ax.set_title(title, fontsize=9)
-    ax.set_xlabel("tolerance δ")
+        if kp:
+            F.derived(ax, PDELTAS, lev[kp][:, t], SLOT[t + 5], lw=1.6)
+        F.computed(ax, PDELTAS, lev[k][:, t], SLOT[t + 5], label=PNAMES[t], marker=DMARK[t], ms=8.5 - 2.5 * t)
+    ax.set_title(title)
+    ax.set_xlabel(F.TOL)
 
 
 def paths_mae_mape():
+    name = "paths_mae_mape"
     lev = path_levels()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
-    draw_levels(axes[0], "MAE", None, "MAE: F_t(f_t), one common level (the three coincide)")
-    draw_levels(axes[1], "MAPE", "MAPE pred", "MAPE: G_t(f_t), at ½(1 − κ/E[1/y_t]) (lines), differing")
-    axes[0].set_ylabel("level of each period's forecast")
-    axes[0].legend(fontsize=7.5)
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3))
+    draw_levels(axes[0], "MAE", None, "MAE: one level for the three periods")
+    draw_levels(axes[1], "MAPE", "MAPE pred", "MAPE: a different level in each period")
+    axes[0].set_ylabel("quantile level of each period's forecast\namong that period's actuals")
+    axes[1].set_ylabel("quantile level of each period's forecast\namong that period's actuals weighted by 1/y")
+    axes[0].legend(loc="upper right")
     for k in ("MAE", "MAPE"):
         put("largest spread of the levels over periods", np.max(lev[k].max(axis=1) - lev[k].min(axis=1)),
-            figure="paths_mae_mape", measure=k)
+            figure=name, measure=k)
     put("largest distance of the MAPE levels from the claimed levels", np.max(np.abs(lev["MAPE"] - lev["MAPE pred"])),
-        figure="paths_mae_mape")
-    finish(fig, "paths_mae_mape", "A forecast path of three periods, average bias constrained: MAE gives quantiles at "
-                                  "one level,\nMAPE weighted quantiles at levels that differ between periods")
+        figure=name)
+    finish(fig, name, "Forecast paths under the bias tolerance: MAE gives quantiles at one level, MAPE at levels that "
+                      "differ between periods",
+           PSUB + "The tolerance bounds the average bias of the path. Left: the three periods' markers lie on one "
+           "another. Right: lines derived, markers computed.")
 
 
 def paths_percentage_bias():
+    name = "paths_percentage_bias"
     lev = path_levels()
-    fig, ax = plt.subplots(figsize=(5.6, 3.8))
-    draw_levels(ax, "pct", None, "MAPE, average percentage bias constrained: G_t(f_t)")
-    ax.set_ylabel("level of each period's forecast")
-    ax.legend(fontsize=7.5)
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    draw_levels(ax, "pct", None, None)
+    ax.set_xlabel("tolerance on the average percentage bias")
+    ax.set_ylabel("quantile level of each period's forecast\namong that period's actuals weighted by 1/y")
+    ax.legend(loc="upper right")
     put("largest spread of the levels over periods", np.max(lev["pct"].max(axis=1) - lev["pct"].min(axis=1)),
-        figure="paths_percentage_bias", measure="MAPE")
-    finish(fig, "paths_percentage_bias", "A constraint on percentage bias makes the MAPE path\nweighted quantiles at one "
-                                         "common level (the three periods coincide)")
+        figure=name, measure="MAPE")
+    finish(fig, name, "With the percentage bias constrained, MAPE gives every period a quantile at one common level",
+           PSUB + "The markers of the three periods lie on one another at every tolerance.")
 
 
 def paths_weighted_quantiles():
-    panels = [("sMAPE", "sMAPE"), ("msMAPE nu=40.0", "msMAPE, ν = 40")]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    name = "paths_weighted_quantiles"
+    panels = [("sMAPE", "sMAPE"), ("msMAPE nu=40.0", "msMAPE with ν = 40")]
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), sharey=True)
     for ax, (M, lab) in zip(axes, panels):
         Qs, pred = [], []
         for de in PDELTAS:
@@ -495,17 +594,18 @@ def paths_weighted_quantiles():
             pred.append(0.5 * (1 - kappa / A))
         Qs, pred = np.array(Qs), np.array(pred)
         for t in range(3):
-            ax.plot(PDELTAS, pred[:, t], color=SLOT[t], lw=1.0)
-            ax.plot(PDELTAS, Qs[:, t], "o", color=SLOT[t], ms=3.6, mfc="none", mew=0.9, label=PNAMES[t])
+            F.derived(ax, PDELTAS, pred[:, t], SLOT[t + 5], lw=1.6)
+            F.computed(ax, PDELTAS, Qs[:, t], SLOT[t + 5], label=PNAMES[t], marker=DMARK[t])
         put("largest distance of the weighted level from the claimed level", np.max(np.abs(Qs - pred)),
-            figure="paths_weighted_quantiles", measure=M)
-        ax.set_title(lab, fontsize=9)
-        ax.set_xlabel("tolerance δ")
-    axes[0].set_ylabel("level Q_t(f_t) of each period's forecast")
-    axes[0].legend(fontsize=7.5)
-    finish(fig, "paths_weighted_quantiles", "A forecast path of three periods, average bias constrained: each period's "
-                                            "forecast is a weighted quantile\nat ½(1 − κ/E[a_M]) with one κ (markers "
-                                            "computed, lines claimed)")
+            figure=name, measure=M)
+        ax.set_title(lab)
+        ax.set_xlabel(F.TOL)
+    axes[0].set_ylabel("quantile level of each period's forecast\namong that period's weighted actuals")
+    axes[0].legend(loc="upper right")
+    finish(fig, name, "Forecast paths under the bias tolerance: each period's forecast is a weighted quantile at the "
+                      "level the claim gives",
+           PSUB + "The levels differ between periods and meet at 1/2 once the tolerance no longer binds. Lines: the "
+           "derived levels, with one κ shared by the periods. Markers: computed.")
 
 
 # ------------------------------------------------------------------ penalised measures
@@ -538,36 +638,44 @@ def DEAD(mu, delta):
     return lambda x, lam: lam * np.maximum(0.0, np.abs(x - mu) / mu - delta)
 
 
+WSCALED = "penalty weight λ, in units of μ|L′(μ)|"
+
+
 def penalties_mae_mape():
+    name = "penalties_mae_mape"
     D = Q.lognormal(0.75)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), sharey=True)
     r = np.linspace(0.02, 1.2, 40)
     lam_sq = np.geomspace(0.01, 1000, 40)
-    for j, M in ((1, "MAE"), (2, "MAPE")):
+    for M in ("MAE", "MAPE"):
         Lf = lambda x, M=M: X.L(D, M, x)
         thr = D.mu * abs(X.dL(D, M, D.mu))
         Rm = abs(target(D, M) - D.mu) / D.mu
         R1 = np.array([abs(pen_min(Lf, D.mu, lam, L1(D.mu), M) - D.mu) / D.mu for lam in r * thr])
         R2 = np.array([abs(pen_min(Lf, D.mu, lam, SQ(D.mu), M) - D.mu) / D.mu for lam in lam_sq * thr])
-        axes[0].plot(r, R1 / Rm, "o-", color=SLOT[j], ms=3, lw=1.0, mfc="none", label=M)
-        axes[1].plot(lam_sq, R2 / Rm, "o-", color=SLOT[j], ms=3, lw=1.0, mfc="none", label=M)
+        for ax, x, R in ((axes[0], r, R1), (axes[1], lam_sq, R2)):
+            ax.plot(x, R, "-", color=MCOL[M], lw=1.4, zorder=2)
+            F.computed(ax, x, R, MCOL[M], label=M, ms=4.5)
         put("L1 penalty: distance of the minimiser from the mean at weight 1.01 times the threshold",
-            abs(pen_min(Lf, D.mu, 1.01 * thr, L1(D.mu), M) - D.mu) / D.mu, figure="penalties_mae_mape", measure=M)
+            abs(pen_min(Lf, D.mu, 1.01 * thr, L1(D.mu), M) - D.mu) / D.mu, figure=name, measure=M)
         put("L1 penalty: largest step in the distance between neighbouring weights, over the target's distance",
-            np.max(np.abs(np.diff(R1))) / Rm, figure="penalties_mae_mape", measure=M)
+            np.max(np.abs(np.diff(R1))) / Rm, figure=name, measure=M)
         put("squared penalty: smallest distance of the minimiser from the mean, over the target's distance",
-            np.min(R2) / Rm, figure="penalties_mae_mape", measure=M)
-    axes[0].axvline(1.0, color=TEXT2, ls=":", lw=0.9)
-    axes[0].set_title("L1 penalty: the path passes every distance and reaches the mean\nat λ = μ|L′(μ)| (dotted)",
-                      fontsize=9)
-    axes[0].set_xlabel("weight λ / μ|L′(μ)|")
+            np.min(R2) / Rm, figure=name, measure=M)
+    F.reference(axes[0], x=1.0)
+    axes[0].text(1.0, axes[0].get_ylim()[1] * 0.97, " λ = μ|L′(μ)|", ha="left", va="top", fontsize=8.5, color=TEXT2)
+    axes[0].set_title("L1 penalty: reaches the mean at λ = μ|L′(μ)|")
+    axes[1].set_title("Squared penalty: approaches the mean, never reaches it")
     axes[1].set_xscale("log")
-    axes[1].set_title("squared penalty: the path passes every distance\nbut never reaches the mean", fontsize=9)
-    axes[1].set_xlabel("weight λ / μ|L′(μ)|")
-    axes[0].set_ylabel("|f_λ − μ| / |target − μ|")
-    axes[0].legend(fontsize=7.5)
-    finish(fig, "penalties_mae_mape", "MAE and MAPE on lognormal actuals (c = 0.75): every constrained target "
-                                      "minimises a penalised measure")
+    for ax in axes:
+        ax.set_xlabel(WSCALED)
+    axes[0].set_ylabel(F.ARB + " of the penalised minimiser")
+    axes[0].legend(loc="upper right")
+    finish(fig, name, "MAE and MAPE: as the penalty weight grows, the penalised minimiser passes through every "
+                      "constrained target",
+           "Lognormal actuals, coefficient of variation 0.75. Each path starts at the measure's target and moves to "
+           "the mean without a jump, so every absolute relative bias in between, which is a tolerance δ, is the "
+           "minimiser at some weight.")
 
 
 MIXDATA = {}
@@ -589,27 +697,36 @@ def mixture():
     return MIXDATA
 
 
+MIXSUB = "Actuals from a mixture of two uniform distributions, on 0.9 to 1.1 (weight 0.55) and on 9 to 11 (weight 0.45). "
+
+
 def smape_l1_jump():
+    name = "smape_l1_jump"
     m = mixture()
-    fig, ax = plt.subplots(figsize=(6.2, 3.9))
-    ax.axhspan(m["lo"], m["hi"], color=SLOT[3], alpha=0.1, lw=0, label="distances the L1 path never takes")
-    ax.plot(m["lams"], m["R1"], "o-", color=SLOT[3], ms=3, lw=1.0, mfc="none", label="L1 penalised minimiser")
-    ax.axhline(m["Rstar"], color=TEXT2, ls="--", lw=0.9, label=f"constrained target at δ = {m['delta']:.3f}")
+    fig, ax = plt.subplots(figsize=(7.4, 4.5))
+    ax.axhspan(m["lo"], m["hi"], color=F.BAND, alpha=0.14, lw=0)
+    ax.plot(m["lams"], m["R1"], "-", color=MCOL["sMAPE"], lw=1.4, zorder=2)
+    F.computed(ax, m["lams"], m["R1"], MCOL["sMAPE"], label="L1 penalised minimiser", ms=4.5)
+    F.reference(ax, y=m["Rstar"], label=f"constrained target at δ = {m['delta']:.2f}")
     ax.set_xscale("log")
-    ax.set_xlabel("weight λ")
-    ax.set_ylabel("|f_λ − μ|/μ")
-    ax.legend(fontsize=7.5)
-    put("L1 path: lower edge of the band of distances skipped", m["lo"], figure="smape_l1_jump")
-    put("L1 path: upper edge of the band of distances skipped", m["hi"], figure="smape_l1_jump")
+    ax.set_xlabel(F.WEIGHT)
+    ax.set_ylabel(F.ARB)
+    h = ax.get_legend_handles_labels()[0]
+    ax.legend(handles=h + [F.band_key("never selected, at any weight")], loc="center left")
+    put("L1 path: lower edge of the band of distances skipped", m["lo"], figure=name)
+    put("L1 path: upper edge of the band of distances skipped", m["hi"], figure=name)
     put("distance of the constrained target from the mean at the tolerance in the band", m["Rstar"],
-        figure="smape_l1_jump", delta=float(m["delta"]))
-    finish(fig, "smape_l1_jump", "sMAPE on a two-component uniform mixture: the L1 path jumps from the target to the "
-                                 "mean,\nso no L1 weight gives the constrained target inside the band")
+        figure=name, delta=float(m["delta"]))
+    finish(fig, name, "sMAPE: the L1 penalised minimiser jumps from the target to the mean, over the constrained "
+                      "target",
+           MIXSUB + "No L1 penalty weight selects a forecast with an absolute relative bias in the grey band, where "
+           "the constrained target lies.")
 
 
 def dead_zone(delta=0.1):
+    name = "dead_zone"
     D = Q.lognormal(0.75)
-    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8))
+    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.4))
     lam = np.geomspace(0.01, 100, 45)
     ax = axes[0]
     for M in ("MAE", "MAPE", "sMAPE", NU3):
@@ -617,88 +734,105 @@ def dead_zone(delta=0.1):
         thr = D.mu * abs(X.dL(D, M, D.mu))
         R = np.array([abs(pen_min(Lf, D.mu, l * thr, DEAD(D.mu, delta), M) - D.mu) / D.mu for l in lam])
         Rs = abs(cons(D, M, delta) - D.mu) / D.mu
-        ax.plot(lam, R, "o-", color=MCOL[M], ms=2.8, lw=0.9, mfc="none", label=MLAB[M])
-        ax.axhline(Rs, color=MCOL[M], ls="--", lw=0.7)
+        ax.plot(lam, R, "-", color=MCOL[M], lw=1.4, zorder=2)
+        F.computed(ax, lam, R, MCOL[M], label=MLAB[M], ms=4.5)
+        put("absolute relative bias of the constrained target", Rs, figure=name, setting=D.name, measure=M, delta=delta)
         put("distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean",
-            abs(R[-1] - Rs), figure="dead_zone", setting=D.name, measure=M, delta=delta)
+            abs(R[-1] - Rs), figure=name, setting=D.name, measure=M, delta=delta)
+    F.reference(ax, y=delta, label=f"constrained target, at δ = {delta}")
     ax.set_xscale("log")
-    ax.set_xlabel("weight λ / μ|L′(μ)|")
-    ax.set_ylabel("|f_λ − μ|/μ")
-    ax.set_title(f"lognormal c = 0.75, δ = {delta}: the paths settle on the constrained\ntarget (dashed); RMSE's is "
-                 "the mean for every λ", fontsize=9)
-    ax.legend(fontsize=7.5)
+    ax.set_xlabel(WSCALED)
+    ax.set_ylabel(F.ARB + " of the penalised minimiser")
+    ax.set_title(f"Four measures on lognormal actuals (CV 0.75), δ = {delta}")
+    ax.legend(loc="upper right")
     m = mixture()
     lams = m["lams"] * m["lam_bar"] / m["lams"][-1] * 10
     Rd = np.array([abs(pen_min(Q.smape_mix, m["mu"], l, DEAD(m["mu"], m["delta"]), "mix") - m["mu"]) / m["mu"]
                    for l in lams])
     ax = axes[1]
-    ax.plot(lams, Rd, "s-", color=SLOT[7], ms=2.6, lw=0.8, mfc="none", label="dead-zone penalised minimiser")
-    ax.axhline(m["Rstar"], color=TEXT2, ls="--", lw=0.8, label="constrained target")
-    ax.axvline(m["lam_bar"], color=TEXT2, ls=":", lw=0.9)
-    ax.text(m["lam_bar"], 0.05, r" $\bar\lambda$", fontsize=9, color=TEXT2)
+    ax.plot(lams, Rd, "-", color=MCOL["sMAPE"], lw=1.4, zorder=2)
+    F.computed(ax, lams, Rd, MCOL["sMAPE"], label="sMAPE", ms=4.5)
+    F.reference(ax, y=m["Rstar"], label=f"constrained target, at δ = {m['delta']:.2f}")
+    ax.axvline(m["lam_bar"], color=TEXT2, lw=1.3, ls=":", label="the weight λ̄ the claim gives")
     ax.set_xscale("log")
-    ax.set_xlabel("weight λ")
-    ax.set_title(f"sMAPE on the mixture, δ = {m['delta']:.3f}, inside the band\nthe L1 path skips", fontsize=9)
-    ax.legend(fontsize=7.5)
+    ax.set_xlabel(F.WEIGHT)
+    ax.set_title("sMAPE on the mixture of two uniforms, where the L1 penalty fails")
+    ax.legend(loc="upper right")
     above = Rd[lams > m["lam_bar"]]
     put("sMAPE on the mixture: largest distance of the dead-zone minimiser above the bound weight from the constrained "
-        "target, over the mean", np.max(np.abs(above - m["Rstar"])), figure="dead_zone", delta=float(m["delta"]))
-    finish(fig, "dead_zone", "A large enough dead-zone penalty gives the constrained target for every measure")
+        "target, over the mean", np.max(np.abs(above - m["Rstar"])), figure=name, delta=float(m["delta"]))
+    finish(fig, name, "With a large enough weight, the dead-zone penalty selects the constrained target, for every "
+                      "measure",
+           "The dead-zone penalty is zero for admissible forecasts and grows with the distance outside them. Each "
+           "path settles on the constrained target (dashed) and stays there as the weight grows.")
 
 
 # ------------------------------------------------------------------ weighted-quantile conditions
 def mape_penalised_quantile():
+    name = "mape_penalised_quantile"
     D = Q.lognormal(0.75)
     e = D.expect(lambda y: 1 / y)
     Lf = lambda x: X.L(D, "MAPE", x)
     G_mu = Q.G_level(D, D.mu)
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    col = MCOL["MAPE"]
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), sharey=True)
     r = np.linspace(0.0, 1.2 * (2 * G_mu - 1), 30)
-    comp, closed = [], []
+    comp, closed, Gs = [], [], []
     for x in r:
-        comp.append(pen_min(Lf, D.mu, x * D.mu * e, L1(D.mu), "MAPE") / D.mu)
+        f = pen_min(Lf, D.mu, x * D.mu * e, L1(D.mu), "MAPE")
+        comp.append(f / D.mu)
         lev = 0.5 * (1 + x)
         q = optimize.brentq(lambda f: Q.G_level(D, f) - lev, 1e-6 * D.mu, 5 * D.mu) if lev < G_mu else D.mu
         closed.append(min(q, D.mu) / D.mu)
-    comp, closed = np.array(comp), np.array(closed)
-    axes[0].plot(r, closed, color=SLOT[2], lw=1.1, label="min{G⁻¹(½(1 + λ/(μe))), μ} / μ")
-    axes[0].plot(r, comp, "o", color=SLOT[2], ms=3.6, mfc="none", mew=0.9, label="computed minimiser / μ")
-    axes[0].set_xlabel("λ / (μe)")
-    axes[0].set_ylabel("f_λ / μ")
-    axes[0].set_title("L1 penalty: the minimiser is the weighted quantile, up to μ", fontsize=9)
-    axes[0].legend(fontsize=7.5)
+        Gs.append(Q.G_level(D, f))
+    comp, closed, Gs = np.array(comp), np.array(closed), np.array(Gs)
+    pred = np.minimum(0.5 * (1 + r), G_mu)
+    F.derived(axes[0], r, pred, col, label="derived: ½(1 + λ/(μe)), up to the level of the mean")
+    F.computed(axes[0], r, Gs, col, label="computed")
+    F.reference(axes[0], y=G_mu)
+    axes[0].text(r[0], G_mu, "the mean ", ha="left", va="bottom", fontsize=8.5, color=TEXT2)
+    axes[0].set_title("L1 penalty")
+    axes[0].legend(loc="lower right")
     put("L1 penalty: largest distance of the minimiser from the closed form, over the mean",
-        np.max(np.abs(comp - closed)), figure="mape_penalised_quantile", setting=D.name)
+        np.max(np.abs(comp - closed)), figure=name, setting=D.name)
+    put("L1 penalty: largest distance of the minimiser's weighted level from the claimed level",
+        np.max(np.abs(Gs - pred)), figure=name, setting=D.name)
     lam = np.geomspace(0.01, 100, 30) * D.mu * e
     Gs, pred = [], []
     for l in lam:
         f = pen_min(Lf, D.mu, l, SQ(D.mu), "MAPE")
         Gs.append(Q.G_level(D, f))
         pred.append(0.5 * (1 - 2 * l * (f - D.mu) / (D.mu ** 2 * e)))
-    axes[1].plot(lam / (D.mu * e), pred, color=SLOT[2], lw=1.1, label="½(1 − 2λ(f − μ)/(μ²e))")
-    axes[1].plot(lam / (D.mu * e), Gs, "o", color=SLOT[2], ms=3.6, mfc="none", mew=0.9, label="G(f_λ), computed")
+    F.derived(axes[1], lam / (D.mu * e), pred, col, label="derived: ½(1 − 2λ(f − μ)/(μ²e))")
+    F.computed(axes[1], lam / (D.mu * e), Gs, col, label="computed")
+    F.reference(axes[1], y=G_mu)
     axes[1].set_xscale("log")
-    axes[1].set_xlabel("λ / (μe)")
-    axes[1].set_ylabel("level of the minimiser")
-    axes[1].set_title("squared penalty: the minimiser is the weighted quantile at the claimed level", fontsize=9)
-    axes[1].legend(fontsize=7.5)
+    axes[1].set_title("Squared penalty")
+    axes[1].legend(loc="lower right")
+    for ax in axes:
+        ax.set_xlabel("penalty weight λ, in units of μe")
+    axes[0].set_ylabel("quantile level of the penalised minimiser\namong the actuals weighted by 1/y")
     put("squared penalty: largest distance of the weighted level from the claimed level",
-        np.max(np.abs(np.array(Gs) - np.array(pred))), figure="mape_penalised_quantile", setting=D.name)
-    finish(fig, "mape_penalised_quantile", "MAPE on lognormal actuals (c = 0.75): penalised minimisers are quantiles of "
-                                           "the actuals weighted by 1/y\n(G their distribution function, e = E[1/y])")
+        np.max(np.abs(np.array(Gs) - np.array(pred))), figure=name, setting=D.name)
+    finish(fig, name, "MAPE: every penalised minimiser is a quantile of the actuals weighted by 1/y, at the level the "
+                      "claim gives",
+           "Lognormal actuals, coefficient of variation 0.75; e is the mean of 1/y. The level starts at 1/2, the "
+           "weighted median that is MAPE's target, and rises with the weight towards the level of the mean (dashed).")
 
 
 def smape_penalised_quantile():
+    name = "smape_penalised_quantile"
     D = Q.lognormal(0.75)
     M = "sMAPE"
     Lf = lambda x: X.L(D, M, x)
     thr = D.mu * abs(X.dL(D, M, D.mu))
+    col = MCOL[M]
 
     def level(f):
         A = D.expect(lambda y: X.weight(M, y, f), X.cuts(M, f))
         return D.expect(lambda y: X.weight(M, y, f) * (y <= f), X.cuts(M, f)) / A, A
 
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.7))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.3), sharey=True)
     for ax, lams, pen, kind in ((axes[0], np.linspace(0.02, 0.98, 25) * thr, L1(D.mu), "L1"),
                                 (axes[1], np.geomspace(0.01, 100, 25) * thr, SQ(D.mu), "squared")):
         Qs, pred, xs = [], [], []
@@ -712,19 +846,20 @@ def smape_penalised_quantile():
                         0.5 * (1 - 2 * l * (f - D.mu) / (D.mu ** 2 * A)))
             Qs.append(q)
             xs.append(l / thr)
-        ax.plot(xs, pred, color=SLOT[3], lw=1.1, label="claimed level at the minimiser")
-        ax.plot(xs, Qs, "o", color=SLOT[3], ms=3.6, mfc="none", mew=0.9, label="Q_f(f) computed")
-        ax.set_xlabel("weight λ / μ|L′(μ)|")
-        ax.set_title(f"{kind} penalty", fontsize=9)
+        F.derived(ax, xs, pred, col, label="derived")
+        F.computed(ax, xs, Qs, col, label="computed")
+        ax.set_xlabel(WSCALED)
+        ax.set_title(f"{kind[0].upper() + kind[1:]} penalty")
         if kind == "squared":
             ax.set_xscale("log")
         put("largest distance of the level at the forecast from the claimed level", np.max(np.abs(np.array(Qs) -
-            np.array(pred))), figure="smape_penalised_quantile", setting=D.name, penalty=kind)
-    axes[0].set_ylabel("level of the minimiser among the actuals\nweighted at the forecast itself")
-    axes[0].legend(fontsize=7.5)
-    finish(fig, "smape_penalised_quantile", "sMAPE on lognormal actuals (c = 0.75): every penalised minimiser meets the "
-                                            "weighted-quantile condition,\nwith weights y/(y + f)² taken at the forecast "
-                                            "itself")
+            np.array(pred))), figure=name, setting=D.name, penalty=kind)
+    axes[0].set_ylabel("quantile level of the penalised minimiser\namong the actuals weighted at that forecast")
+    axes[0].legend(loc="upper left")
+    finish(fig, name, "sMAPE: every penalised minimiser meets the weighted-quantile condition, at the level the claim "
+                      "gives",
+           "Lognormal actuals, coefficient of variation 0.75. The weights y/(y + f)² depend on the forecast f itself, "
+           "so the condition is checked at each minimiser with its own weights.")
 
 
 # ------------------------------------------------------------------ samples of actuals
@@ -732,14 +867,17 @@ RNG = np.random.default_rng(20261216)  # q1_figures.py's seed, drawn in the same
 
 
 def grid_selection():
+    name = "grid_selection"
     D = Q.lognormal(0.75)
     ys = D.dist.rvs(size=100, random_state=RNG)
     yb = ys.mean()
     h = 0.007 * yb
     grid = np.arange(h, 3 * yb, h)
     deltas = np.linspace(0.01, 0.6, 40)
-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
-    for j, M in enumerate(("RMSE", "MAE", "MAPE")):
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    ax.set_ylim(-0.66, 0.12)
+    F.cone(ax, deltas[-1])
+    for M in ("RMSE", "MAE", "MAPE"):
         vals = Q.sample_measure(ys, M, grid)
         xs = np.linspace(0.02 * yb, 3 * yb, 6001)
         vx = Q.sample_measure(ys, M, xs)
@@ -754,23 +892,28 @@ def grid_selection():
             sel.append(g[int(np.argmin(vals[inI]))])
             clamp.append(min(max(m, yb * (1 - de)), yb * (1 + de)))
         sel, clamp = np.array(sel), np.array(clamp)
-        ax.plot(deltas, clamp / yb - 1, color=SLOT[j], lw=1.2, label=f"{M}: minimiser moved into the interval")
-        ax.plot(deltas, sel / yb - 1, "o", color=SLOT[j], ms=3, mfc="none", mew=0.9, label=f"{M}: selected on the grid")
+        F.derived(ax, deltas, clamp / yb - 1, MCOL[M])
+        F.computed(ax, deltas, sel / yb - 1, MCOL[M], label=M, ms=4.5)
         put("largest distance of the selected forecast from the clamped minimiser, over the grid spacing",
-            np.max(np.abs(sel - clamp)) / h, figure="grid_selection", measure=M)
-    ax.set_xlabel("tolerance δ")
-    ax.set_ylabel("relative bias against the sample mean, f/ȳ − 1")
-    ax.legend(fontsize=7)
-    finish(fig, "grid_selection", f"On 100 lognormal actuals (c = 0.75), a grid of spacing {h / yb:.3f}·ȳ selects the "
-                                  "constrained minimiser\nto within the grid spacing")
+            np.max(np.abs(sel - clamp)) / h, figure=name, measure=M)
+    ax.set_xlabel(F.TOL)
+    ax.set_ylabel("relative bias of the selected forecast")
+    h_ = ax.get_legend_handles_labels()[0]
+    ax.legend(handles=h_ + F.marks_key("the measure's minimiser on these actuals,\nmoved to the nearest admissible "
+                                       "forecast", "selected on the grid") + [F.band_key()], loc="lower left")
+    finish(fig, name, "On actuals, the bias-first workflow selects the constrained minimiser, to within the grid "
+                      "spacing",
+           f"100 lognormal actuals, coefficient of variation 0.75; candidate forecasts on a grid with spacing "
+           f"{h / yb:.3f} of the mean of the actuals. Relative bias is against that mean.")
 
 
 def mape_infinite_lower_end(delta=0.25, hrel=1e-3, reps=400):
+    name = "mape_infinite_lower_end"
     ns = [10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000]
-    cases = [(Q.normal(0.5), "normal c=0.5 (E[1/|y|] = ∞)"), (Q.laplace(0.5), "Laplace c=0.5 (∞)"),
-             (Q.gamma(1.5), "gamma c=1.5 (∞)"), (Q.uniform(0.3), "uniform c=0.3 (finite)")]
-    fig, ax = plt.subplots(figsize=(6.4, 4.0))
-    for j, (D, lab) in enumerate(cases):
+    cases = [(Q.gamma(1.5), "gamma, CV 1.5", True), (Q.normal(0.5), "normal, CV 0.5", True),
+             (Q.laplace(0.5), "Laplace, CV 0.5", True), (Q.uniform(0.3), "uniform, CV 0.3: E[1/|y|] finite", False)]
+    fig, ax = plt.subplots(figsize=(7.4, 4.5))
+    for j, (D, lab, infinite) in enumerate(cases):
         shares = []
         for n in ns:
             hit = 0
@@ -786,23 +929,27 @@ def mape_infinite_lower_end(delta=0.25, hrel=1e-3, reps=400):
                 hit += int(np.argmin(Q.mape_on_grid(y, W, S, g)) == 0)
             shares.append(hit / reps)
             put("share of samples where MAPE selects the smallest grid point in the interval", hit / reps,
-                figure="mape_infinite_lower_end", setting=D.name, n=n, delta=delta, reps=reps)
-        ax.plot(ns, shares, "o-", color=SLOT[j + 3], ms=3.4, lw=1.0, mfc="none", label=lab)
+                figure=name, setting=D.name, n=n, delta=delta, reps=reps)
+        col = SLOT[j + 4]
+        ax.plot(ns, shares, ls="-" if infinite else (0, (4, 3)), color=col, lw=1.6, zorder=2)
+        F.computed(ax, ns, shares, col, label=lab, marker=DMARK[j])
     ax.set_xscale("log")
-    ax.set_ylim(-0.03, 1.03)
-    ax.set_xlabel("number of actuals n")
-    ax.set_ylabel("share of samples at the lowest grid point")
-    ax.legend(fontsize=7.5)
-    finish(fig, "mape_infinite_lower_end", f"Where E[1/|y|] is infinite, MAPE selects the lowest admissible grid point "
-                                           f"on more samples as n grows\n(δ = {delta}, grid spacing 0.001·μ, {reps} "
-                                           "samples per n; uniform actuals, with E[1/|y|] finite, for contrast)")
+    ax.set_ylim(-0.04, 1.04)
+    ax.set_xlabel(F.N)
+    ax.set_ylabel("share of samples where MAPE selects\nthe lowest admissible candidate")
+    ax.legend(loc="center right")
+    finish(fig, name, "Where E[1/|y|] is infinite, MAPE selects the lowest admissible candidate on more samples as n "
+                      "grows",
+           f"{reps} samples of n actuals for each n; δ = {delta}; candidate forecasts on a grid with spacing 0.001 of "
+           "the mean. E[1/|y|] is infinite for the gamma, normal and Laplace actuals; uniform actuals, where it is "
+           "finite, are shown for contrast (dashed).")
 
 
-FIGS = [clamp_parity, regularisation_path, slope_sign, mae_skewed, mape_skewed, smape_skewed, msmape_skewed,
-        mae_symmetric, smape_symmetric, mape_uniform, mae_intermittent, smape_intermittent, msmape_intermittent,
-        gain_price, paths_mae_mape, paths_percentage_bias, paths_weighted_quantiles, penalties_mae_mape,
-        smape_l1_jump, dead_zone, mape_penalised_quantile, smape_penalised_quantile, grid_selection,
-        mape_infinite_lower_end]
+FIGS = [targets_on_distributions, regularisation_path, slope_at_mean, mae_skewed, mape_skewed, smape_skewed,
+        msmape_skewed, mae_symmetric, smape_symmetric, mape_uniform, mae_intermittent, smape_intermittent,
+        msmape_intermittent, gain_price, paths_mae_mape, paths_percentage_bias, paths_weighted_quantiles,
+        penalties_mae_mape, smape_l1_jump, dead_zone, mape_penalised_quantile, smape_penalised_quantile,
+        grid_selection, mape_infinite_lower_end]
 
 
 def main():

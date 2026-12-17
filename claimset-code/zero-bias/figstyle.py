@@ -1,0 +1,117 @@
+"""One look and one vocabulary for the figures of study zero-bias.
+
+Every figure script of the study draws with these colours, marks and labels, so that a reader who has read one figure
+can read the next: a measure keeps its colour, a line is what the derivations give and a hollow marker what was
+computed, the grey band is the set of admissible forecasts, and the axes are named with the terms the claims define
+(bias tolerance, relative bias, constrained target, penalty weight). A headline states what the figure shows in one
+sentence; the line under it says what the marks are.
+"""
+import textwrap
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.patches import Patch  # noqa: E402
+
+# categorical slots of the reference palette, in fixed order
+SLOT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+TEXT, TEXT2, GRID, SURFACE = "#191919", "#666666", "#e7e7e7", "#ffffff"
+BAND = "#8a8a8a"  # the admissible forecasts, drawn as a wash
+MEASURE_COLOUR = {"RMSE": SLOT[0], "MAE": SLOT[1], "MAPE": SLOT[2], "sMAPE": SLOT[3], "msMAPE": SLOT[4]}
+LOWER_UPPER = LinearSegmentedColormap.from_list("lower_upper", [SLOT[0], "#efefef", SLOT[7]])  # diverging: blue, red
+
+# the vocabulary of the axes
+TOL = "bias tolerance δ"
+RB = "relative bias of the constrained target"
+ARB = "absolute relative bias"
+POSITION = "where the constrained target lies"
+WEIGHT = "penalty weight λ"
+N = "number of actuals n"
+MARKS = ["o", "s", "^", "D", "v", "P"]
+
+
+def use():
+    plt.rcParams.update({
+        "font.size": 9.5, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "axes.labelsize": 9.5,
+        "xtick.color": TEXT2, "ytick.color": TEXT2, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.7, "axes.axisbelow": True,
+        "axes.spines.top": False, "axes.spines.right": False, "axes.titlesize": 9.5, "axes.titlelocation": "left",
+        "lines.linewidth": 2.0, "lines.solid_capstyle": "round", "legend.frameon": False, "legend.fontsize": 8.5,
+        "figure.dpi": 100, "text.color": TEXT,
+    })
+
+
+def colour(measure):
+    """A measure keeps its colour in every figure (msMAPE whatever its nu)."""
+    return MEASURE_COLOUR["msMAPE" if measure.startswith("msMAPE") else measure]
+
+
+def computed(ax, x, y, color, label=None, marker="o", ms=5.5, **kw):
+    """What was computed: hollow markers."""
+    return ax.plot(x, y, marker, ls="none", color=color, mfc=SURFACE, mew=1.5, ms=ms, label=label, zorder=3, **kw)[0]
+
+
+def derived(ax, x, y, color, label=None, lw=2.0, **kw):
+    """What the derivations give: a line."""
+    return ax.plot(x, y, "-", color=color, lw=lw, label=label, zorder=2, **kw)[0]
+
+
+def reference(ax, y=None, x=None, label=None, **kw):
+    """A reference line (the mean, a threshold): dashed, in the secondary text colour."""
+    style = dict(color=TEXT2, lw=1.5, ls=(0, (4, 3)), zorder=1.5, label=label)
+    style.update(kw)
+    return ax.axhline(y, **style) if x is None else ax.axvline(x, **style)
+
+
+def cone(ax, dmax, label_ends=True):
+    """The admissible forecasts against the tolerance: relative bias between -delta and +delta."""
+    d = [0, dmax]
+    ax.fill_between(d, [0, -dmax], [0, dmax], color=BAND, alpha=0.14, lw=0, zorder=0.5)
+    for s in (-1, 1):
+        ax.plot(d, [0, s * dmax], color=TEXT2, lw=1.0, zorder=1)
+    if label_ends:
+        lo, hi = ax.get_ylim()
+        if -dmax >= lo:
+            ax.text(dmax, -dmax, " lower end, −δ", ha="left", va="center", fontsize=8.5, color=TEXT2, clip_on=False)
+        if dmax <= hi:
+            ax.text(dmax, dmax, " upper end, +δ", ha="left", va="center", fontsize=8.5, color=TEXT2, clip_on=False)
+
+
+def band_key(label="admissible forecasts"):
+    return Patch(facecolor=BAND, alpha=0.14, edgecolor="none", label=label)
+
+
+def marks_key(derived_label="derived", computed_label="computed"):
+    """Legend entries that say what a line and a marker are."""
+    out = []
+    if derived_label:
+        out.append(Line2D([], [], color=TEXT2, lw=2, label=derived_label))
+    if computed_label:
+        out.append(Line2D([], [], color=TEXT2, marker="o", ls="none", mfc=SURFACE, mew=1.5, ms=5.5,
+                          label=computed_label))
+    return out
+
+
+def ends_axis(ax, lim=1.45):
+    """A vertical axis that reads as a position in the admissible interval: lower end, the mean, upper end."""
+    ax.set_ylim(-lim, lim)
+    ax.set_yticks([-1, 0, 1])
+    ax.set_yticklabels(["lower end\n(relative bias −δ)", "the mean", "upper end\n(relative bias +δ)"])
+    ax.set_ylabel(POSITION)
+
+
+def headline(fig, title, sub=None):
+    """The figure's message in one sentence, and under it what the marks are. Call after the axes are drawn."""
+    w, h = fig.get_size_inches()
+    t = textwrap.fill(title, max(30, int(w * 9.6)))
+    s = textwrap.fill(sub, max(40, int(w * 13.8))) if sub else None
+    nt, ns = t.count("\n") + 1, (s.count("\n") + 1 if s else 0)
+    top = 0.10 + 0.20 * nt + (0.06 + 0.165 * ns if s else 0) + 0.12
+    fig.tight_layout(rect=(0, 0, 1, 1 - top / h))
+    fig.text(0.012, 1 - 0.08 / h, t, ha="left", va="top", fontsize=11, fontweight="bold", linespacing=1.25)
+    if s:
+        fig.text(0.012, 1 - (0.08 + 0.20 * nt + 0.07) / h, s, ha="left", va="top", fontsize=9, color=TEXT2,
+                 linespacing=1.3)

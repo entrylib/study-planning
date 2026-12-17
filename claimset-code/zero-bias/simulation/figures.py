@@ -1,32 +1,36 @@
-"""Figures 1 to 9 of Q3 (study zero-bias, simulation-plan-draft.md section 9), drawn by part_b.py --figures.
+"""The nine figures of part B of Q3 (study zero-bias), drawn by part_b.py --figures, or alone by this script.
 
 Each figure is computed on draws of part A (the same seeds), with the engine of part_b.py: nothing here is a formula of
-proofs.md except the levels the results name, drawn for comparison. Static PNG images for a light background.
+proofs.md except the levels the derivations give, drawn for comparison. The figures use the look and the vocabulary of
+figstyle.py: a headline says what the figure shows, the line under it what the marks are.
+
+Usage: python3 -I figures.py [--settings simulation]     (writes to $CLAIMSET_RUN_DIR/figures)
 """
 import os
+import sys
 
-import matplotlib
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
+import figstyle as F  # noqa: E402
 from common import NS, NUS, draws, get_settings, nu_of  # noqa: E402
 import part_b as B  # noqa: E402
 
-# categorical slots of the reference palette, in fixed order
-SLOT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
-MCOL = {"RMSE": SLOT[0], "MAE": SLOT[1], "MAPE": SLOT[2], "sMAPE": SLOT[3], "msMAPE (nu = 1)": SLOT[4]}
-NUCOL = {0.1: SLOT[0], 0.5: SLOT[1], 1.0: SLOT[2]}
-SMAPE_COL = SLOT[3]
+F.use()
+plt = F.plt
+SLOT, TEXT, TEXT2, GRID = F.SLOT, F.TEXT, F.TEXT2, F.GRID
+MCOL = {m: F.colour(m) for m in ("RMSE", "MAE", "MAPE", "sMAPE", "msMAPE (nu = 1)")}
+NUCOL = {0.1: SLOT[5], 0.5: SLOT[6], 1.0: SLOT[4]}  # msMAPE keeps its colour at nu = 1, as in the other figures
+SMAPE_COL = F.colour("sMAPE")
 N_FIG = 100
 
-plt.rcParams.update({
-    "font.size": 9, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2, "ytick.color": TEXT2,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.spines.top": False,
-    "axes.spines.right": False, "lines.linewidth": 2.0, "legend.frameon": False, "figure.dpi": 100,
-})
+
+def plain(name):
+    """A setting's name as a reader says it."""
+    return name.replace(" c=", ", CV ").replace("E[Z]=", "mean size ")
 
 
 def pick(which):
@@ -72,8 +76,11 @@ def label_end(ax, x, y, text, color):
 def fig12(which, run_dir):
     sets = pick(which)
     dgrid = np.linspace(0, 0.2, 81)
-    fig1, ax1 = plt.subplots(1, len(sets), figsize=(3.0 * len(sets), 3.0), sharey=True)
-    fig2, ax2 = plt.subplots(1, len(sets), figsize=(3.0 * len(sets), 3.0), sharey=True)
+    fig1, ax1 = plt.subplots(1, len(sets), figsize=(2.9 * len(sets), 3.9), sharey=True)
+    fig2, ax2 = plt.subplots(1, len(sets), figsize=(2.9 * len(sets), 3.9), sharey=True)
+    for k in range(len(sets)):
+        ax1[k].set_ylim(-0.225, 0.225)
+        F.cone(ax1[k], dgrid[-1], label_ends=k == len(sets) - 1)
     for k, (idx, s) in enumerate(sets):
         y = first_draws(s, idx)[0]
         d = B.Draw(y, s.discrete)
@@ -84,25 +91,27 @@ def fig12(which, run_dir):
             fs = np.array([E.solve(zero, yb * (1 - de), yb * (1 + de))[0] if de > 0 else yb for de in dgrid])
             rb = fs / yb - 1
             price = (d.L("RMSE", fs) - d.var) / yb ** 2
-            lab = m.replace("msMAPE (nu = 1)", "msMAPE, ν = 1")
+            lab = m.replace("msMAPE (nu = 1)", "msMAPE (ν = 1)")
             ax1[k].plot(dgrid, rb, color=MCOL[m], label=lab)
             ax2[k].plot(dgrid, price, color=MCOL[m], label=lab)
-        for sgn in (-1, 1):
-            ax1[k].plot(dgrid, sgn * dgrid, color=TEXT2, lw=1, ls="--")
-        ax2[k].plot(dgrid, dgrid ** 2, color=TEXT2, lw=1, ls="--", label="bound δ²")
+        ax2[k].plot(dgrid, dgrid ** 2, color=TEXT2, lw=1.5, ls=(0, (4, 3)), label="δ², the most it can cost")
         for ax in (ax1[k], ax2[k]):
-            ax.set_title(s.name, fontsize=9, color=TEXT)
-            ax.set_xlabel("tolerance δ")
-    ax1[0].set_ylabel("relative bias of the constrained target, f*/$\\bar y$ − 1")
-    ax2[0].set_ylabel("price in mean squared error / $\\bar y$²")
-    ax1[0].legend(fontsize=8, loc="lower left")
-    ax2[0].legend(fontsize=8, loc="upper left")
-    fig1.suptitle(f"Figure 1. Constrained target against the tolerance, one draw of {N_FIG} actuals per setting "
-                  "(dashed: ±δ)", fontsize=10, color=TEXT, y=1.06)
-    fig2.suptitle("Figure 2. Its price in mean squared error over $\\bar y$, with the bound (δ$\\bar y$)² of Result 1.7",
-                  fontsize=10, color=TEXT, y=1.06)
-    save(fig1, run_dir, "fig1_constrained_target.png")
-    save(fig2, run_dir, "fig2_price.png")
+            ax.set_title(plain(s.name))
+            ax.set_xlabel(F.TOL)
+    ax1[0].set_ylabel(F.RB)
+    ax2[0].set_ylabel("rise in mean squared error, ÷ ȳ²")
+    ax1[0].legend(handles=ax1[0].get_legend_handles_labels()[0] + [F.band_key()], loc="lower left", fontsize=7.5)
+    ax2[0].legend(loc="upper left", fontsize=7.5)
+    sub = f"One draw of {N_FIG} actuals from each of five settings; relative bias is against the mean ȳ of the draw. "
+    F.headline(fig1, "On a draw, each constrained target stays among the admissible forecasts, at the end the "
+                     "derivations name",
+               sub + "A line on the edge of the grey band is at an end; where it leaves the edge, the tolerance has "
+               "reached that measure's minimiser on the draw. Lines of several measures can lie on one another.")
+    F.headline(fig2, "On a draw, the constrained target costs at most δ² in mean squared error",
+               sub + "The mean squared error of the constrained target above that of ȳ, divided by ȳ². Lines of "
+               "several measures can lie on one another.")
+    save(fig1, run_dir, "draw_constrained_target.png")
+    save(fig2, run_dir, "draw_price.png")
 
 
 # ------------------------------------------------------------------ figure 3
@@ -141,7 +150,7 @@ def fig3(which, run_dir, delta=0.05):
     ms = [m for m in ("RMSE", "MAE", "MAPE", "sMAPE") if not (m == "MAPE" and np.any(d.v == 0))]
     if d.v[0] >= 0:
         ms += [f"msMAPE (nu = {nu:g})" for nu in NUS]
-    fig, axes = plt.subplots(1, len(ms), figsize=(2.6 * len(ms), 2.9), sharey=True)
+    fig, axes = plt.subplots(1, len(ms), figsize=(2.5 * len(ms), 3.9), sharey=True)
     pcol = {"L1": SLOT[5], "squared": SLOT[6], "dead-zone": SLOT[7]}
     for ax, m in zip(axes, ms):
         E = B.Engine(d, m, s.discrete)
@@ -151,22 +160,24 @@ def fig3(which, run_dir, delta=0.05):
         lams = lb * np.geomspace(1e-4, 10, 60)
         for name, mk in penalties(yb, lo, hi).items():
             R = [d.R(E.solve(mk(lam))[0]) for lam in lams]
-            ax.plot(lams / lb, R, color=pcol[name], label=name, drawstyle="default")
-        ax.axvline(1.0, color=TEXT2, lw=1, ls=":")
-        ax.axhline(delta, color=TEXT2, lw=1, ls="--")
+            ax.plot(lams / lb, R, color=pcol[name], label=name + " penalty", drawstyle="default")
+        ax.axvline(1.0, color=TEXT2, lw=1.3, ls=":")
+        F.reference(ax, y=delta)
         ax.set_xscale("log")
-        ax.set_title(m.replace("msMAPE (nu = ", "msMAPE, ν = ").rstrip(")") if m.startswith("msMAPE") else m,
-                     fontsize=9, color=TEXT)
-        ax.set_xlabel("weight λ / $\\bar\\lambda$")
-    axes[0].set_ylabel("absolute relative bias R(f_λ)")
-    axes[0].legend(fontsize=8)
-    fig.suptitle(f"Figure 3. Penalised paths on one draw of {N_FIG} actuals ({s.name}, draw {r + 1}), δ = {delta}: "
-                 "$\\bar\\lambda$ of Result 1.4 dotted, δ dashed", fontsize=10, color=TEXT, y=1.06)
-    save(fig, run_dir, "fig3_penalised_paths.png")
+        ax.set_title(m.replace("msMAPE (nu = ", "msMAPE (ν = ") if m.startswith("msMAPE") else m)
+        ax.set_xlabel("penalty weight λ,\nin units of λ̄")
+    axes[0].set_ylabel(F.ARB + "\nof the penalised minimiser")
+    axes[-1].legend(loc="upper right", fontsize=7.5)
+    F.headline(fig, "On a draw, the absolute relative bias of each penalised minimiser falls as the weight grows; the "
+                    "dead-zone penalty stops at the constrained target",
+               f"One draw of {N_FIG} actuals ({plain(s.name)}), δ = {delta}. Dashed: the tolerance δ, where the "
+               "constrained target lies. Dotted: the weight λ̄ above which the dead-zone penalty gives the constrained "
+               "target.")
+    save(fig, run_dir, "draw_penalised_paths.png")
 
 
 # ------------------------------------------------------------------ figures 4 and 5
-def step_quantile_fig(which, run_dir, measure, fname, title):
+def step_quantile_fig(which, run_dir, measure, fname):
     idx, s = pick(which)[0]
     y = first_draws(s, idx)[0]
     d = B.Draw(y, s.discrete)
@@ -175,9 +186,9 @@ def step_quantile_fig(which, run_dir, measure, fname, title):
     xs = np.linspace(d.v[0] * 0.9, min(d.v[-1], 2.5 * yb), 2000)
     Q = np.array([d.Q(measure, yb, x) for x in xs])
     ab = d.abar(measure, yb)
-    fig, ax = plt.subplots(figsize=(7.0, 4.2))
-    ax.plot(xs, Q, color=TEXT2, lw=1.2, drawstyle="steps-post",
-            label="actuals weighted by 1/|y| (G)" if measure == "MAPE" else "actuals (F)")
+    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    among = "the actuals weighted by 1/|y|" if measure == "MAPE" else "the actuals"
+    ax.plot(xs, Q, color=TEXT2, lw=1.4, drawstyle="steps-post", label="distribution function of " + among)
     zero = lambda f: np.zeros_like(np.asarray(f, float))  # noqa: E731
     pts = []
     for de in (0.02, 0.05, 0.1):
@@ -196,19 +207,24 @@ def step_quantile_fig(which, run_dir, measure, fname, title):
         pts.append(("squared", f"λ = {lam:.3g}", f, q, SLOT[2]))
     seen = set()
     shape = {"rule": "o", "L1": "s", "squared": "D"}
-    names = {"rule": "tolerance δ = 0.02, 0.05, 0.1", "L1": "L1 penalty, three weights",
+    names = {"rule": "bias tolerance δ = 0.02, 0.05, 0.1", "L1": "L1 penalty, three weights",
              "squared": "squared penalty, three weights"}
     for kind, lab, f, q, col in pts:
-        ax.plot([f], [q], shape[kind], ms=7, color=col, mec="white", mew=1.5,
+        if abs(f - yb) < 1e-9 * yb:
+            continue  # the derived level is for a forecast off the mean of the draw
+        ax.plot([f], [q], shape[kind], ms=8, color=col, mec=F.SURFACE, mew=1.5,
                 label=names[kind] if kind not in seen else None)
         seen.add(kind)
-    ax.axvline(yb, color=TEXT2, lw=1, ls="--")
-    ax.annotate("$\\bar y$", (yb, 0.02), xytext=(3, 0), textcoords="offset points", fontsize=8, color=TEXT)
-    ax.set_xlabel("forecast f")
-    ax.set_ylabel("level")
-    ax.legend(fontsize=8, loc="lower right")
-    ax.set_title(f"{title} ({s.name}, one draw of {N_FIG} actuals): each selected forecast at the level the result "
-                 "names", fontsize=9, color=TEXT)
+    F.reference(ax, x=yb)
+    ax.annotate("mean of the draw", (yb, 0.02), xytext=(4, 0), textcoords="offset points", fontsize=8.5, color=TEXT2)
+    ax.set_xlabel("forecast")
+    ax.set_ylabel("quantile level")
+    ax.legend(loc="lower right")
+    F.headline(fig, f"{measure} on a draw: each selected forecast is a quantile of {among}, at the level the "
+                    "derivations give",
+               f"One draw of {N_FIG} actuals ({plain(s.name)}). Each marker is a forecast selected under a tolerance or "
+               "a penalty, placed at its derived level: a marker on the curve is the quantile at that level. A "
+               "selected forecast equal to the mean of the draw is left out.")
     save(fig, run_dir, fname)
 
 
@@ -224,7 +240,7 @@ def fixed_point_panel(ax, d, measure, kind, lam, delta, col):
     if kind == "none":
         q = np.full_like(xs, 0.5)
         f, _ = E.solve(lambda g: np.zeros_like(np.asarray(g, float)))
-        lab = "no tolerance: level 1/2"
+        lab = "No tolerance: level 1/2"
     elif kind == "L1":
         q = np.where(xs < yb, 0.5 * (1 + lam / (yb * ab)), 0.5 * (1 - lam / (yb * ab)))
         f, _ = E.solve(lambda g: lam * np.abs(np.asarray(g) - yb) / yb)
@@ -232,22 +248,22 @@ def fixed_point_panel(ax, d, measure, kind, lam, delta, col):
     elif kind == "squared":
         q = 0.5 * (1 - 2 * lam * (xs - yb) / (yb ** 2 * ab))
         f, _ = E.solve(lambda g: lam * ((np.asarray(g) - yb) / yb) ** 2)
-        lab = f"squared penalty, λ = {lam:.3g}"
+        lab = f"Squared penalty, λ = {lam:.3g}"
     else:
         q = np.where((xs >= lo) & (xs <= hi), 0.5, np.nan)
         f, _ = E.solve(lambda g: np.zeros_like(np.asarray(g, float)), lo, hi)
-        lab = f"tolerance δ = {delta}: level 1/2 inside I;\nat its lower end $Q_f(f) \\geq$ 1/2, upper end $\\leq$ 1/2"
-        ax.axvspan(lo, hi, color=GRID, lw=0)
-    ax.plot(xs, Qf, color=col, lw=1.6, label="Q_f(f): actuals weighted at f")
-    ax.plot(xs, np.clip(q, -0.05, 1.05), color=TEXT2, lw=1.2, ls="--", label="level the result names")
+        lab = f"Tolerance δ = {delta}: level 1/2 inside the band,\nat least 1/2 at its lower end, at most at its upper"
+        ax.axvspan(lo, hi, color=F.BAND, alpha=0.16, lw=0)
+    ax.plot(xs, Qf, color=col, lw=2.0, label="level of a forecast among the\nactuals weighted at that forecast")
+    ax.plot(xs, np.clip(q, -0.05, 1.05), color=TEXT2, lw=1.5, ls=(0, (4, 3)), label="derived level")
     sg = np.sign(Qf - q)
     cross = np.flatnonzero((sg[:-1] != sg[1:]) & np.isfinite(sg[:-1]) & np.isfinite(sg[1:]))
-    ax.plot(xs[cross], Qf[cross], "o", ms=4, mfc="white", mec=TEXT2, label="forecasts meeting the condition")
-    ax.plot([f], [d.Q(measure, f, f)], "o", ms=7, color=col, mec="white", mew=1.5, label="selected")
-    ax.axvline(yb, color=TEXT2, lw=0.8, ls=":")
+    ax.plot(xs[cross], Qf[cross], "o", ms=5.5, mfc=F.SURFACE, mec=TEXT2, mew=1.3, label="meets the condition")
+    ax.plot([f], [d.Q(measure, f, f)], "o", ms=8.5, color=col, mec=F.SURFACE, mew=1.5, label="selected")
+    ax.axvline(yb, color=TEXT2, lw=1.0, ls=":")
     ax.set_ylim(-0.05, 1.05)
-    ax.set_title(lab, fontsize=9, color=TEXT)
-    ax.set_xlabel("forecast f")
+    ax.set_title(lab)
+    ax.set_xlabel("forecast")
     return f
 
 
@@ -256,16 +272,18 @@ def fig6(which, run_dir):
     y = first_draws(s, idx)[0]
     d = B.Draw(y, s.discrete)
     lb0 = B.lam_bar(d, "sMAPE", 0.0, float(d.L("sMAPE", [d.ybar])[0]))
-    fig, axes = plt.subplots(1, 4, figsize=(12, 3.2), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(13.2, 4.2), sharey=True)
     fixed_point_panel(axes[0], d, "sMAPE", "none", 0, 0, SMAPE_COL)
     fixed_point_panel(axes[1], d, "sMAPE", "rule", 0, 0.05, SMAPE_COL)
     fixed_point_panel(axes[2], d, "sMAPE", "L1", 0.05 * lb0, 0, SMAPE_COL)
     fixed_point_panel(axes[3], d, "sMAPE", "squared", 0.5 * lb0, 0, SMAPE_COL)
-    axes[0].set_ylabel("level")
-    axes[0].legend(fontsize=7, loc="upper left")
-    fig.suptitle(f"Figure 6. sMAPE as a weighted quantile ({s.name}, one draw of {N_FIG} actuals): the condition of "
-                 "Result 2.6 is necessary, not sufficient", fontsize=10, color=TEXT, y=1.06)
-    save(fig, run_dir, "fig6_smape_quantile.png")
+    axes[0].set_ylabel("quantile level")
+    axes[0].legend(fontsize=7.5, loc="upper left")
+    F.headline(fig, "sMAPE on a draw: the selected forecast meets the weighted-quantile condition",
+               f"One draw of {N_FIG} actuals ({plain(s.name)}). The condition holds where the curve crosses the dashed "
+               "level; the filled dot is the forecast selected. More than one forecast can meet the condition, so it "
+               "is necessary, not sufficient. Dotted: the mean of the draw.")
+    save(fig, run_dir, "draw_smape_condition.png")
 
 
 def fig9(which, run_dir):
@@ -274,19 +292,20 @@ def fig9(which, run_dir):
     if not y.mean() > 0:
         return
     d = B.Draw(y, s.discrete)
-    fig, axes = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 4.2), sharey=True)
     for ax, nu in zip(axes, NUS):
         m = f"msMAPE (nu = {nu:g})"
         f = fixed_point_panel(ax, d, m, "rule", 0, 0.05, NUCOL[nu])
         aw = d.a(m, f)[0] * d.w
         share = aw[d.v == 0].sum() / aw.sum()
-        ax.set_title(f"ν = {nu:g}, δ = 0.05: zeros carry {share:.0%}\nof the weight at the selected forecast",
-                     fontsize=9, color=TEXT)
-    axes[0].set_ylabel("level")
-    axes[0].legend(fontsize=7, loc="upper left")
-    fig.suptitle(f"Figure 9. msMAPE as a weighted quantile with the weight a_ν ({s.name}, one draw of {N_FIG} actuals)",
-                 fontsize=10, color=TEXT, y=1.06)
-    save(fig, run_dir, "fig9_msmape_quantile.png")
+        ax.set_title(f"ν = {nu:g}: zeros carry {share:.0%} of the weight\nat the selected forecast")
+    axes[0].set_ylabel("quantile level")
+    axes[-1].legend(fontsize=7.5, loc="lower right")
+    F.headline(fig, "msMAPE on a draw: the selected forecast meets the weighted-quantile condition with msMAPE's own "
+                    "weights",
+               f"One draw of {N_FIG} actuals ({plain(s.name)}), δ = 0.05, for three values of ν. Grey band: the "
+               "admissible forecasts, where the derived level is 1/2. The filled dot is the forecast selected.")
+    save(fig, run_dir, "draw_msmape_condition.png")
 
 
 # ------------------------------------------------------------------ figures 7 and 8
@@ -297,7 +316,7 @@ def fig7(which, run_dir, delta=0.05, ndraws=100):
     for i, s in inter:
         key = s.name.split("E[Z]=")[1] if "E[Z]=" in s.name else "1 + Poisson(3)"
         groups.setdefault(key, []).append((i, s))
-    fig, axes = plt.subplots(1, len(groups), figsize=(3.4 * len(groups), 3.2), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(groups), figsize=(3.9 * len(groups), 4.2), sharey=True, squeeze=False)
     for ax, (key, members) in zip(axes[0], groups.items()):
         members.sort(key=lambda t: t[1].p)
         ps = [s.p for _, s in members]
@@ -317,7 +336,7 @@ def fig7(which, run_dir, delta=0.05, ndraws=100):
                 curves[m].append(np.mean(acc[m]))
         ax.plot(ps, curves["sMAPE"], color=SMAPE_COL, label="sMAPE")
         for nu in NUS:
-            ax.plot(ps, curves[f"msMAPE (nu = {nu:g})"], color=NUCOL[nu], label=f"msMAPE, ν = {nu:g}")
+            ax.plot(ps, curves[f"msMAPE (nu = {nu:g})"], color=NUCOL[nu], label=f"msMAPE (ν = {nu:g})")
             # where the sign of the sum of Result 2.7 changes, from the distributions
             sums = []
             for i, s in members:
@@ -330,21 +349,25 @@ def fig7(which, run_dir, delta=0.05, ndraws=100):
             for a_, b_, pa, pb in zip(sums[:-1], sums[1:], ps[:-1], ps[1:]):
                 if np.sign(a_) != np.sign(b_):
                     pc = pa + (pb - pa) * a_ / (a_ - b_)
-                    ax.axvline(pc, color=NUCOL[nu], lw=1, ls=":")
-        ax.axhline(delta, color=TEXT2, lw=1, ls="--")
-        ax.axhline(-delta, color=TEXT2, lw=1, ls="--")
-        ax.set_title(f"E[Z] = {key}", fontsize=9, color=TEXT)
+                    ax.axvline(pc, color=NUCOL[nu], lw=1.3, ls=":")
+        ax.axhspan(-delta, delta, color=F.BAND, alpha=0.14, lw=0)
+        ax.set_title(f"Mean size of a nonzero actual: {key}")
         ax.set_xlabel("probability of a nonzero actual, p")
-    axes[0][0].set_ylabel(f"mean of f*/$\\bar y$ − 1 over {ndraws} draws")
-    axes[0][0].legend(fontsize=7)
-    fig.suptitle(f"Figure 7. msMAPE beside sMAPE on intermittent actuals, δ = {delta}, n = {N_FIG}: dotted, where the "
-                 "sign of the sum of Result 2.7 changes", fontsize=10, color=TEXT, y=1.06)
-    save(fig, run_dir, "fig7_msmape_intermittent.png")
+    axes[0][0].set_yticks([-delta, 0, delta])
+    axes[0][0].set_yticklabels(["lower end, −δ", "0", "upper end, +δ"])
+    axes[0][0].set_ylabel("mean relative bias of the constrained target")
+    axes[0][-1].legend(fontsize=7.5, loc="lower center")
+    F.headline(fig, "On intermittent actuals msMAPE parts from sMAPE: where zeros are frequent it selects the lower "
+                    "end, sMAPE the upper end",
+               f"Mean over {ndraws} draws of {N_FIG} actuals, δ = {delta}. Grey band: the admissible forecasts. Dotted, "
+               "in each msMAPE's colour: where the sum that decides its end changes sign for the setting's "
+               "distribution.")
+    save(fig, run_dir, "draw_msmape_intermittent.png")
 
 
 def fig8(which, run_dir, ndraws=20, delta=0.1):
     st = get_settings(which)
-    fig, ax = plt.subplots(figsize=(5.2, 4.2))
+    fig, ax = plt.subplots(figsize=(7.2, 4.8))
     top = 0.0
     for nu in NUS:
         xs, ys = [], []
@@ -360,23 +383,31 @@ def fig8(which, run_dir, ndraws=20, delta=0.1):
                 gap = float(np.max(np.abs(d.L(m, fs) - d.L("sMAPE", fs))))
                 xs.append(float(d.w[d.v < nu].sum()))
                 ys.append(gap)
-        ax.plot(xs, ys, "o", ms=4, color=NUCOL[nu], alpha=0.8, mec="white", mew=0.5, label=f"ν = {nu:g}")
+        ax.plot(xs, ys, "o", ms=5, color=NUCOL[nu], alpha=0.85, mec=F.SURFACE, mew=0.6, label=f"ν = {nu:g}")
         top = max(top, max(xs + [0]))
-    ax.plot([0, top], [0, top], color=TEXT2, lw=1, ls="--", label="equality (Lemma D (2) bound)")
+    ax.plot([0, top], [0, top], color=TEXT2, lw=1.5, ls=(0, (4, 3)), label="the bound: the share itself")
     ax.set_xlabel("share of actuals below ν")
-    ax.set_ylabel("largest gap |msMAPE − sMAPE| over I")
-    ax.legend(fontsize=8)
-    ax.set_title(f"Figure 8. How far msMAPE is from sMAPE: {ndraws} draws of {N_FIG} actuals per setting "
-                 f"with no negative actual, δ = {delta}", fontsize=9, color=TEXT)
-    save(fig, run_dir, "fig8_msmape_gap.png")
+    ax.set_ylabel("largest difference between msMAPE and sMAPE\namong the admissible forecasts")
+    ax.legend(loc="upper left")
+    F.headline(fig, "msMAPE differs from sMAPE by less than the share of actuals below ν",
+               f"Each dot is one draw of {N_FIG} actuals, δ = {delta}: {ndraws} draws from each setting that has no "
+               "negative actual. Every dot lies below the dashed line.")
+    save(fig, run_dir, "draw_msmape_gap.png")
 
 
 def draw_all(which, run_dir):
     fig12(which, run_dir)
     fig3(which, run_dir)
-    step_quantile_fig(which, run_dir, "MAPE", "fig4_mape_quantile.png", "Figure 4. MAPE as a weighted quantile")
-    step_quantile_fig(which, run_dir, "MAE", "fig5_mae_quantile.png", "Figure 5. MAE as a quantile")
+    step_quantile_fig(which, run_dir, "MAPE", "draw_mape_quantile.png")
+    step_quantile_fig(which, run_dir, "MAE", "draw_mae_quantile.png")
     fig6(which, run_dir)
     fig7(which, run_dir)
     fig8(which, run_dir)
     fig9(which, run_dir)
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--settings", default="simulation", choices=["simulation", "exploration"])
+    draw_all(ap.parse_args().settings, os.environ.get("CLAIMSET_RUN_DIR", "."))
