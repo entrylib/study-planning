@@ -8,7 +8,7 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 2. Long formulas in claims and definitions are set on lines of their own ($$...$$), with \frac for ratios.
 3. Mathematics the scripts wrote as plain text (table columns, labels, settings, descriptions) is put in $...$.
 4. The figures the runs drew are attached as artefacts and shown under the claims they illustrate; the tables of
-   the figures run (RN37) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
+   the figures run (RN42) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
    checks of part B (RN25) to that claim's check.
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
@@ -393,15 +393,15 @@ for n in d["study"]["exploration"].get("not_claimed", []):
     n["why"] = tex_text(n["why"])
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
-FIG_RUN = "RN37"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
+FIG_RUN = "RN42"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
 FIG_RUNS = (FIG_RUN,)
-SIM_RUN = "RN39"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
+SIM_RUN = "RN40"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
 # and the settings of the map counted by the position nearest their mean relative bias
-DRAW_RUN = "RN38"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
-Q1 = "Drawn by `q1_claim_figures.py` at commit 25b60ec."
+DRAW_RUN = "RN41"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
+Q1 = "Drawn by `q1_claim_figures.py` at commit 15d9114."
 SIM = ("Drawn from the simulation's recorded predictions and tables by `simulation/sim_claim_figures.py` at commit "
-       "1319ecd.")
-DRAW = "Drawn by `simulation/figures.py` at commit 25b60ec, on draws of the simulation (the same seeds)."
+       "15d9114.")
+DRAW = "Drawn by `simulation/figures.py` at commit 15d9114, on draws of the simulation (the same seeds)."
 C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
 INT = "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$"
 PATH = "A forecast path of three periods whose actuals differ in distribution and mean"
@@ -449,13 +449,15 @@ FIGS = [
      f"(dotted). {Q1}"),
     (FIG_RUN, "mae_intermittent.png", ["C9"],
      f"{INT}: the end of the admissible forecasts at which the constrained MAE target lies, against the probability "
-     f"$p$ of a nonzero actual: the lower end for $p < 1/2$, the upper end for $p > 1/2$. {Q1}"),
+     f"$p$ of a nonzero actual: the lower end for $p < 1/2$, the upper end for $p > 1/2$. The grey area holds the "
+     f"admissible forecasts. {Q1}"),
     (FIG_RUN, "smape_intermittent.png", ["C10"],
      f"{INT}: the constrained sMAPE target lies at the upper end of the admissible forecasts for every probability "
-     f"$p$ of a nonzero actual. {Q1}"),
+     f"$p$ of a nonzero actual. The grey area holds the admissible forecasts. {Q1}"),
     (FIG_RUN, "msmape_intermittent.png", ["C11"],
      f"{INT}: the end of the admissible forecasts at which the constrained msMAPE target lies, with $\\nu = 1$ and "
-     f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives. {Q1}"),
+     f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives; the grey "
+     f"area holds the admissible forecasts. {Q1}"),
     (FIG_RUN, "gain_price.png", ["C12"],
      "What the constrained target at the end of the admissible forecasts gains in the expected measure, over "
      "$\\mu|L_M^{\\prime}(\\mu)|$ (left), and pays in expected squared error, over $\\mu^2$ (right), against $\\delta$: "
@@ -476,8 +478,8 @@ FIGS = [
      f"it. {Q1}"),
     (FIG_RUN, "smape_l1_jump.png", ["C17"],
      "sMAPE on a mixture of two uniform distributions: the absolute relative bias of the L1 penalised minimiser "
-     "against the weight. It jumps from the target to the mean and skips the grey band, which holds the constrained "
-     f"target at $\\delta = 0.397$ (dashed). {Q1}"),
+     "against the weight. It jumps from the target to the mean and skips the shaded band, which holds the "
+     f"constrained target at $\\delta = 0.397$ (dashed). {Q1}"),
     (FIG_RUN, "dead_zone.png", ["C22"],
      "The absolute relative bias of the dead-zone penalised minimiser against the weight: for MAE, MAPE, sMAPE and "
      "msMAPE on lognormal actuals with $\\delta = 0.1$ (left), and for sMAPE on the mixture with $\\delta = 0.397$ "
@@ -536,7 +538,7 @@ FIGS = [
     (DRAW_RUN, "draw_msmape_intermittent.png", ["C33"],
      "msMAPE beside sMAPE on intermittent actuals: the mean relative bias of the constrained target over 100 draws of "
      "100 actuals, against the probability of a nonzero actual, with (dotted) where the sum that decides msMAPE's end "
-     f"changes sign. {DRAW}"),
+     f"changes sign. The grey area holds the admissible forecasts. {DRAW}"),
     (DRAW_RUN, "draw_msmape_gap.png", ["C33"],
      "The largest difference between msMAPE and sMAPE among the admissible forecasts on draws of 100 actuals, against "
      f"the share of actuals below $\\nu$, its bound (dashed). {DRAW}"),
@@ -673,7 +675,7 @@ for a in gone:
     os.remove(os.path.join(base, artefacts[a]["uri"]))
 d["artefacts"] = [a for a in d["artefacts"] if a["id"] not in gone]
 
-# the map of the simulation in numbers (RN39): the table the statement of C34 quotes, and a check of each number quoted
+# the map of the simulation in numbers (SIM_RUN): the table the statement of C34 quotes, and a check of each number quoted
 MAP_VARS = ["settings with a value", "settings nearest the lower end", "settings nearest the mean of the draw",
             "settings nearest the upper end"]
 MAP_DESC = (f"{', '.join(MAP_VARS)} by measure, kind of actuals; $\\delta$: 0.05, $n$: 10000 (lab runs {SIM_RUN})")
