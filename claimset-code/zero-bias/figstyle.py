@@ -103,15 +103,31 @@ def ends_axis(ax, lim=1.45):
     ax.set_ylabel(POSITION)
 
 
-def headline(fig, title, sub=None):
-    """The figure's message in one sentence, and under it what the marks are. Call after the axes are drawn."""
+def headline(fig, title, sub=None, key=None, ncol=None):
+    """The figure's message in one sentence, under it what the marks are, and the legend (key: handles) in rows below
+    the axes, where it covers no data. Call after the axes are drawn."""
     w, h = fig.get_size_inches()
     t = textwrap.fill(title, max(30, int(w * 9.6)))
     s = textwrap.fill(sub, max(40, int(w * 13.8))) if sub else None
     nt, ns = t.count("\n") + 1, (s.count("\n") + 1 if s else 0)
     top = 0.10 + 0.20 * nt + (0.06 + 0.165 * ns if s else 0) + 0.12
-    fig.tight_layout(rect=(0, 0, 1, 1 - top / h))
+    bottom = 0.0
+    if key:
+        ncol = ncol or max(1, min(len(key), int(w // 2.3)))
+        rows = [key[i:i + ncol] for i in range(0, len(key), ncol)]
+        bottom = 0.14 + sum(0.07 + 0.17 * max(k.get_label().count("\n") + 1 for k in r) for r in rows)
+    fig.tight_layout(rect=(0, bottom / h, 1, 1 - top / h))
+    if key:
+        fig.legend(handles=key, loc="lower left", bbox_to_anchor=(0.012, 0.02 / h), ncol=ncol, fontsize=8.5,
+                   frameon=False, columnspacing=1.8, handlelength=1.9, borderaxespad=0, borderpad=0)
     fig.text(0.012, 1 - 0.08 / h, t, ha="left", va="top", fontsize=11, fontweight="bold", linespacing=1.25)
     if s:
         fig.text(0.012, 1 - (0.08 + 0.20 * nt + 0.07) / h, s, ha="left", va="top", fontsize=9, color=TEXT2,
                  linespacing=1.3)
+
+
+def handles(ax):
+    return ax.get_legend_handles_labels()[0]
+
+
+WIDE = 9.6  # the widest a figure is drawn, in inches: wider ones are shrunk on a page until their text is too small

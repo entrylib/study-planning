@@ -94,7 +94,8 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
     kinds = [k for k in ("right-skewed", "symmetric", "uniform", "intermittent") if any(l["kind"] == k for l in lines)]
     col = F.colour(g)
     x = np.arange(len(NS))
-    fig, axes = plt.subplots(1, len(kinds), figsize=(1.2 + 4.3 * len(kinds), 4.4), sharey=True, squeeze=False)
+    fig, axes = plt.subplots(1, len(kinds), figsize=(F.WIDE if len(kinds) > 2 else 8.2, 4.9), sharey=True,
+                             squeeze=False)
     n_exc = sum(not l["compared"] for l in lines)
     n_both = sum(l["both"] and l["compared"] for l in lines)
     for ax, k in zip(axes[0], kinds):
@@ -102,10 +103,10 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
         comp = [l for l in ls if l["compared"]]
         for l in ls:
             if not l["compared"]:
-                ax.plot(x, l["shares"], color=F.TEXT2, lw=0.9, ls=(0, (3, 2)), alpha=0.75, zorder=1.5)
+                ax.plot(x, l["shares"], color=F.TEXT2, lw=0.8, ls=(0, (3, 2)), alpha=0.45, zorder=1.5)
         for l in comp:
             if not l["both"]:
-                ax.plot(x, l["shares"], color=col, lw=0.9, alpha=0.35, zorder=2)
+                ax.plot(x, l["shares"], color=col, lw=0.9, alpha=0.3, zorder=2)
         for l in comp:
             if l["both"]:
                 ax.plot(x, l["shares"], color=F.SLOT[6], lw=1.6, zorder=2.5)
@@ -119,9 +120,9 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
                     min(l["shares"][i] for l in comp), figure=name, kind=k, n=n)
         put("settings and tolerances drawn as compared", len(comp), figure=name, kind=k)
         put("settings and tolerances drawn as excluded for precision", len(ls) - len(comp), figure=name, kind=k)
-        ends = sorted({l["position"] for l in comp})
-        named = {"lower": "the lower end", "inside": "inside", "upper": "the upper end"}
-        ax.set_title(f"{KIND[k]}\n{len(comp)} lines; position: " + ", ".join(named[e] for e in ends))
+        named = {"lower": "lower end", "inside": "inside", "upper": "upper end"}
+        ends = [named[e] for e in ("lower", "inside", "upper") if any(l["position"] == e for l in comp)]
+        ax.set_title(f"{KIND[k]}\n{len(comp)} lines; derived position:\n" + " or ".join(ends))
         ax.set_xticks(x)
         ax.set_xticklabels([NLAB[n] for n in NS])
         ax.set_xlabel(F.N + " in a draw")
@@ -135,13 +136,17 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
     if n_exc:
         key.append(F.Line2D([], [], color=F.TEXT2, lw=0.9, ls=(0, (3, 2)),
                             label=f"set aside by the plan: 10,000 actuals too few ({n_exc})"))
-    axes[0][-1].legend(handles=key, loc="lower right")
     put("settings and tolerances with both ends local minima among those compared", n_both, figure=name)
-    F.headline(fig, f"{MNAME[g]}: as the number of actuals grows, more draws have their constrained target where the "
-                    "derivations place it",
-               "1,000 draws for each setting, tolerance (0.01 to 0.1) and number of actuals. The position is that of "
-               "the constrained target of the setting's distribution: the lower end, inside or the upper end of the "
-               "admissible forecasts.")
+    low = min(l["shares"][-1] for l in lines if l["compared"])
+    title = (f"{MNAME[g]}: as the number of actuals grows, more draws have their constrained target where the "
+             "derivations place it")
+    if low < 0.9:
+        title = (f"{MNAME[g]}: the share of draws at the derived position grows with the number of actuals, but in "
+                 f"some intermittent settings it is still as low as {low:.2f} at 10,000")
+    F.headline(fig, title,
+               "1,000 draws for each setting, tolerance (0.01 to 0.1) and number of actuals. The derived position is "
+               "that of the constrained target of the setting's distribution: the lower end, inside or the upper end "
+               "of the admissible forecasts.", key, 2)
     save(fig, name)
 
 
@@ -159,7 +164,7 @@ def where_selected(settings, tab, delta=0.05):
                 r = tab.get((s.name, round(delta, 6), m, n))
                 if r is not None and r.get(var) not in (None, ""):
                     Z[i, j * len(NS) + k] = float(r[var]) / delta
-    fig, ax = plt.subplots(figsize=(12.4, 12.6))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 11.8))
     ax.grid(False)
     cmap = F.LOWER_UPPER.copy()
     cmap.set_bad(F.SURFACE)
@@ -167,16 +172,16 @@ def where_selected(settings, tab, delta=0.05):
                        vmin=-1, vmax=1, edgecolors=F.SURFACE, linewidth=0.6)
     ax.invert_yaxis()
     ax.set_yticks(np.arange(len(rows)) + 0.5)
-    ax.set_yticklabels([s.name.replace(" c=", ", CV ").replace("E[Z]=", "mean size ") for s in rows], fontsize=7.8)
+    ax.set_yticklabels([s.name.replace(" c=", ", CV ").replace("E[Z]=", "mean size ") for s in rows], fontsize=7.5)
     ax.set_xticks(np.arange(Z.shape[1]) + 0.5)
-    ax.set_xticklabels([NLAB[n] for _ in MEASURES for n in NS], rotation=90, fontsize=7.5)
+    ax.set_xticklabels([NLAB[n] for _ in MEASURES for n in NS], rotation=90, fontsize=7)
     ax.set_xlabel(F.N + " in a draw")
     ax.tick_params(length=0)
     for sp in ax.spines.values():
         sp.set_visible(False)
     for j, m in enumerate(MEASURES):
         ax.text(j * len(NS) + len(NS) / 2, -0.6, m.replace("msMAPE (nu = ", "msMAPE\nν = ").rstrip(")"), ha="center",
-                va="bottom", fontsize=9.5, fontweight="bold")
+                va="bottom", fontsize=9, fontweight="bold")
         if j:
             ax.axvline(j * len(NS), color=F.SURFACE, lw=5)
     start = 0
@@ -196,7 +201,8 @@ def where_selected(settings, tab, delta=0.05):
     F.headline(fig, "Simulation: where each measure's selected forecast lies, for every setting and number of actuals",
                f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}. Blue: the bias-first workflow "
                "selects forecasts at the lower end of the admissible forecasts; red: at the upper end; grey: near the "
-               "mean of the draw. Blank: the measure is not defined on those actuals.")
+               "mean of the draw. Blank: the measure is not defined on those actuals (MAPE with a zero actual, "
+               "msMAPE with a negative one).")
     save(fig, name)
 
 
