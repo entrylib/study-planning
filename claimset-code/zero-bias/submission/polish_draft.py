@@ -67,13 +67,13 @@ NAMES = {
     "C25": "Simulation: MAE selects where the derivations place it, more often as $n$ grows",
     "C26": "Simulation: MAPE selects where the derivations place it, more often as $n$ grows",
     "C27": "Simulation: sMAPE selects where the derivations place it, more often as $n$ grows",
-    "C28": "Simulation: msMAPE selects where the derivations place it, more often as $n$ grows",
+    "C28": "Simulation: msMAPE nears its derived position as $n$ grows, slowly in some intermittent settings",
     "C29": "On every draw, the constrained target lies where the derivations place it",
     "C30": "On every draw, the penalised measures select what the derivations say",
     "C31": "On every draw, the MAE and MAPE targets are the quantiles the derivations name",
     "C32": "On every draw, the sMAPE targets meet the weighted-quantile condition",
     "C33": "On every draw, msMAPE behaves as the derivations say",
-    "C34": "Simulation: shares at each position, relative biases and RMSE ratios, by setting",
+    "C34": "Simulation: sMAPE and msMAPE select the lower end on some actuals, the upper end on others",
 }
 for cid, name in NAMES.items():
     claims[cid]["name"] = name
@@ -153,12 +153,12 @@ is a [[D9:constrained target]] for every [[D5:bias tolerance]] $\delta$. It is t
     "C2": r"""Let the measure be «MAE», «MAPE» with $\mathrm E[1/|y|] < \infty$, «SM» or «MS» with $y \ge 0$. Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0, and the [[D7:expected measure]] has derivative $L_M^{\prime}(\mu) \ne 0$. Then for every small enough [[D5:bias tolerance]] $\delta > 0$ the [[D9:constrained target]] is unique. Its [[D4:relative bias]] is $-\delta\operatorname{sgn}L_M^{\prime}(\mu)$. Under «RMSE», with $\mathrm E[y^2] < \infty$, the constrained target is $\mu$ for every $\delta$.""",
     "C4": r"""Let the actuals be lognormal, inverse Gaussian, or gamma with «CV» below 1. Then the [[D9:constrained target]] of «MAPE» has [[D4:relative bias]] $-\delta$ for every [[D5:bias tolerance]] $\delta \le 1 - m/\mu$. Here $m$ is the median of the actuals weighted by $1/y$.""",
     "C6": r"""Let a continuous [[D1:actual]] be symmetric about its mean $\mu$, and let $\mu$ be its only median, that is $F(\mu - \varepsilon) < 1/2 < F(\mu + \varepsilon)$ for every $\varepsilon > 0$. Normal, Laplace and uniform actuals are examples. Then the [[D9:constrained target]] of «MAE» is $\mu$ for every [[D5:bias tolerance]] and every «CV».""",
-    "C7": r"""Let a continuous [[D1:actual]] be symmetric about its mean, negative actuals included. Then the [[D9:constrained target]] of «SM» has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds at every «CV».""",
+    "C7": r"""Let a continuous [[D1:actual]] be symmetric about its mean, negative actuals included. Take «SM», a forecast at the mean, and two actuals equally far from the mean, one above it and one below. A small rise of the forecast lowers the sMAPE term of the actual above by more than it raises the term of the actual below. Then the [[D9:constrained target]] has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds at every «CV».""",
     "C9": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$) independent of $Z \ge z_{\min} > 0$, and mean $\mu < z_{\min}$. Take a small enough [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] of «MAE» has [[D4:relative bias]] $-\delta$ when $p < 1/2$, and $+\delta$ when $p > 1/2$.""",
-    "C10": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$), $0 < p < 1$, independent of $Z \ge z_{\min} > 0$, and mean $\mu < z_{\min}$. Then the [[D9:constrained target]] of «SM» has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds whatever $p$.""",
+    "C10": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$), $0 < p < 1$, independent of $Z \ge z_{\min} > 0$, and mean $\mu < z_{\min}$. Take «SM». A zero actual gives the sMAPE term the value 1 at every positive forecast, so the zero actuals do not change which forecast has the lower sMAPE. Every nonzero actual lies above the mean. Then the [[D9:constrained target]] has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds whatever $p$.""",
     "C11": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$) independent of $Z \ge z_{\min} > 0$, and $\mathrm P(Z = \mu) = 0$. Let the measure be «MS» with $\nu \le z_{\min}$. Take a small enough [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] has [[D4:relative bias]]
 @F1@
-This holds whenever the sum in brackets is not zero.""",
+This holds whenever the sum in brackets is not zero. The first term of the sum is the slope of expected sMAPE at the mean, which only the nonzero actuals give. The second term comes from the zero actuals: a zero actual gives the msMAPE term the value $\frac{f}{f+\nu}$, which rises with the forecast $f$. The second term is positive, so the zero actuals pull the constrained target towards the lower end. The constrained target lies at the upper end only when the first term is negative and larger in size than the second.""",
     "C12": r"""Let the [[D5:bias tolerance]] $\delta$ be small enough that the [[D9:constrained target]] $f^*$ has [[D4:relative bias]] $\pm\delta$. Let the derivative of the [[D7:expected measure]] be Lipschitz near the mean $\mu$. Then the expected measure at $f^*$ is lower than at $\mu$ by
 @F1@
 The expected squared error at $f^*$ is higher by exactly $(\delta\mu)^2$, when $\mathrm E[y^2] < \infty$. Without the Lipschitz condition, the gain is $\delta\mu|L_M^{\prime}(\mu)| + o(\delta)$.""",
@@ -187,15 +187,16 @@ The upper sign applies when $f > \mu$. Suppose further that $G$ is continuous an
     "C24": r"""Take «SM» and a [[D2:forecast]] $f > 0$. Let $Q_f$ be the distribution function of the [[D1:actual]]s weighted by $w(y,f) = \frac{y}{(y+f)^2}$ for $y > 0$ and 0 for $y \le 0$. Let $\bar a(f) = 2\,\mathrm E[w(y,f)] > 0$. Consider a forecast $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$. Suppose it is a [[D9:constrained target]] at an active [[D5:bias tolerance]] with multiplier $\kappa \ge 0$, or a minimiser of the [[D11:penalised measure]] with weight $\lambda$. Then it satisfies
 @F1@
 The upper sign applies when $f > \mu$. So the forecast is a quantile of the actuals weighted at the forecast itself. This condition is necessary but not sufficient: a forecast can meet it without being selected.""",
-    "C25": r"""On a share of draws, the constrained MAE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals and the mean for symmetric actuals. For intermittent actuals, it is the end Result 2.2 names.""",
+    "C25": r"""On a share of draws, the constrained MAE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals and the mean for symmetric actuals. For intermittent actuals, it is the lower end when more than half of the actuals lie below the mean, and the upper end when fewer than half do.""",
     "C26": r"""Let $\mathrm E[1/|y|]$ be finite. On a share of draws, the constrained MAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end, for right-skewed actuals and for uniform actuals with $c < 1/\sqrt3$.""",
     "C27": r"""On a share of draws, the constrained sMAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals. It is the upper end for symmetric actuals, and for intermittent actuals whose mean is below their smallest nonzero value.""",
-    "C28": r"""On a share of draws, the constrained msMAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals with $\nu$ at most a third of the mean. For intermittent actuals, it is the end that the sign of the sum in Result 2.7 names.""",
-    "C29": r"""On every draw, the constrained target of each measure lies in the admissible interval. For tolerances below the bound of Result 1.6, it lies at the end that result names. It costs at most $(\delta\bar y)^2$ in mean squared error over $\bar y$.""",
-    "C30": r"""On every draw, the penalised forms select what Results 1.2 to 1.5 say. For RMSE, MAE and MAPE, the L1 and squared penalties give the constrained target at their weights. For every measure, the dead-zone penalty gives it for every weight above $\bar\lambda$. The absolute relative bias never increases with the weight.""",
-    "C31": r"""On every draw, the constrained and penalised targets of MAE and MAPE are the quantiles Results 2.2 and 2.4 name. For MAE they are quantiles of the actuals. For MAPE they are quantiles of the actuals weighted by $1/|y|$.""",
-    "C33": r"""On every draw, msMAPE behaves as Result 2.7 says. It selects what sMAPE selects when no actual is below $\nu$. It differs from sMAPE by at most the share of actuals below $\nu$. It meets the weighted-quantile condition with the weight $a_\nu$.""",
-    "C34": r"""Under plan PL3, the simulation gives eight tables. Six of them have 7264 values each. They give the shares of draws at the lower end, inside and at the upper end, the mean relative bias against the mean of the draw and against the setting mean, and the RMSE ratio to the mean of the draw. The share of draws where msMAPE selects what sMAPE selects has 3192 values. The draws skipped for a mean that is not positive number 281.""",
+    "C28": r"""On a share of draws, the constrained msMAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals with $\nu$ at most a third of the mean. For intermittent actuals, it is the lower end when the sum $L_{\mathrm{sMAPE}}^{\prime}(\mu) + \frac{(1-p)\nu}{(\mu+\nu)^2}$ is positive, and the upper end when it is negative. Here $L_{\mathrm{sMAPE}}^{\prime}(\mu)$ is the slope of expected sMAPE at the mean $\mu$, and $p$ is the probability of a nonzero actual.""",
+    "C29": r"""On every draw, the constrained target of each measure lies in the admissible interval. For tolerances below a bound computed on the draw, it lies at the end that the slope of the measure at the mean of the draw points to: the lower end when that slope is positive, the upper end when it is negative. It costs at most $(\delta\bar y)^2$ in mean squared error over $\bar y$.""",
+    "C30": r"""On every draw, the penalised measures select as follows. For RMSE, MAE and MAPE, the L1 and squared penalties give the constrained target at their weights. For every measure, the dead-zone penalty gives it for every weight above $\bar\lambda$. The absolute relative bias never increases with the weight.""",
+    "C31": r"""On every draw, the constrained and penalised targets of MAE and MAPE are quantiles, at the level that the multiplier of the tolerance or the weight of the penalty gives. For MAE they are quantiles of the actuals. For MAPE they are quantiles of the actuals weighted by $1/|y|$.""",
+    "C32": r"""On every draw, the constrained and penalised targets of sMAPE meet the weighted-quantile condition. Each is a quantile of the actuals weighted at the target itself, with weight $w(y,f) = \frac{y}{(y+f)^2}$ for an actual $y > 0$ at the target $f$ and weight 0 for $y \le 0$. Its level is the one that the multiplier of the tolerance or the weight of the penalty gives.""",
+    "C33": r"""On every draw, msMAPE compares with sMAPE as follows. It selects what sMAPE selects when no actual is below $\nu$. It differs from sMAPE by at most the share of actuals below $\nu$. It meets the weighted-quantile condition with its own weight $a_\nu$ in place of the weight of sMAPE.""",
+    "C34": r"""In the simulation, take the [[D5:bias tolerance]] $\delta = 0.05$ and $n = 10000$ actuals. Class each of the [[D15:simulation settings]] by the position nearest to the mean [[D4:relative bias]] of the [[D12:selected forecast]]: the lower end of the admissible interval, the mean of the draw, or the upper end. Under RMSE, every setting is nearest the mean of the draw. Under MAE and MAPE, no setting is nearest the upper end. Under sMAPE, most right-skewed settings are nearest the lower end, most intermittent settings are nearest the upper end, and no symmetric setting is nearest the lower end. Under msMAPE, some intermittent settings are nearest the lower end and others nearest the upper end, and more of them are nearest the lower end the larger $\nu$ is.""",
 }
 
 
@@ -394,11 +395,12 @@ for n in d["study"]["exploration"].get("not_claimed", []):
 # 4. figures ---------------------------------------------------------------------------------------------------------
 FIG_RUN = "RN37"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
 FIG_RUNS = (FIG_RUN,)
-SIM_RUN = "RN34"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files
+SIM_RUN = "RN39"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
+# and the settings of the map counted by the position nearest their mean relative bias
 DRAW_RUN = "RN38"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
 Q1 = "Drawn by `q1_claim_figures.py` at commit 25b60ec."
 SIM = ("Drawn from the simulation's recorded predictions and tables by `simulation/sim_claim_figures.py` at commit "
-       "c62b368.")
+       "1319ecd.")
 DRAW = "Drawn by `simulation/figures.py` at commit 25b60ec, on draws of the simulation (the same seeds)."
 C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
 INT = "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$"
@@ -507,7 +509,11 @@ FIGS = [
      "The simulation at $\\delta = 0.05$: the mean relative bias of the selected forecast over 1,000 draws, as a "
      "share of $\\delta$, for each setting (rows) and each measure and number of actuals (columns). Blue: the lower "
      "end of the admissible forecasts; red: the upper end; grey: near the mean of the draw; blank: the measure is not "
-     f"defined on those actuals. {SIM}"),
+     "defined on those actuals. At 10,000 actuals, the mean relative bias under sMAPE is nearest the lower end in 11 "
+     "of the 12 right-skewed settings, and nearest the upper end in 5 of the 12 symmetric "
+     "and 24 of the 30 intermittent settings. Under msMAPE with $\\nu = 0.1$, 0.5 and 1, it is nearest the lower "
+     "end in 9, 14 and 17 of the 30 intermittent settings and nearest the upper end in 17, 8 and 6. Under RMSE it "
+     f"is nearest the mean of the draw in all 56 settings. {SIM}"),
     (DRAW_RUN, "draw_constrained_target.png", ["C29"],
      "The relative bias of each measure's constrained target against $\\delta$ on one draw of 100 actuals from each "
      f"of five settings, inside the admissible forecasts (grey). {DRAW}"),
@@ -667,6 +673,43 @@ for a in gone:
     os.remove(os.path.join(base, artefacts[a]["uri"]))
 d["artefacts"] = [a for a in d["artefacts"] if a["id"] not in gone]
 
+# the map of the simulation in numbers (RN39): the table the statement of C34 quotes, and a check of each number quoted
+MAP_VARS = ["settings with a value", "settings nearest the lower end", "settings nearest the mean of the draw",
+            "settings nearest the upper end"]
+MAP_DESC = (f"{', '.join(MAP_VARS)} by measure, kind of actuals; $\\delta$: 0.05, $n$: 10000 (lab runs {SIM_RUN})")
+MAP_NOTE = (f" Lab run {SIM_RUN} counts, from the table of mean relative biases of RN21, the settings of each kind of "
+            "actuals by the position nearest their mean relative bias against the mean of the draw: the lower end "
+            "(below $-\\delta/2$), the mean of the draw, or the upper end (above $\\delta/2$). These bounds were "
+            "chosen after the estimates were seen.")
+counts = {}
+with open(os.path.join(runs_dir, SIM_RUN, "results.csv"), newline="") as f:
+    for r in csv.DictReader(f):
+        cond = json.loads(r["conditions"])
+        if cond.get("figure") == "where_selected" and cond.get("n") == 10000 and "kind" in cond:
+            counts.setdefault((cond["measure"], cond["kind"]), {})[r["variable"]] = int(float(r["value"]))
+lower, mean, upper = MAP_VARS[1:]
+kinds = ["right-skewed", "symmetric", "bimodal", "intermittent"]
+ms = ["msMAPE (nu = 0.1)", "msMAPE (nu = 0.5)", "msMAPE (nu = 1)"]
+# what the statement of C34 says, checked on the counts
+assert all(counts[("RMSE", k)][mean] == counts[("RMSE", k)][MAP_VARS[0]] for k in kinds)
+assert sum(counts[("RMSE", k)][MAP_VARS[0]] for k in kinds) == 56
+assert all(counts[(m, k)][upper] == 0 for m in ("MAE", "MAPE") for k in kinds)
+assert counts[("sMAPE", "right-skewed")][lower] == 11 and counts[("sMAPE", "right-skewed")][MAP_VARS[0]] == 12
+assert counts[("sMAPE", "intermittent")][upper] == 24 and counts[("sMAPE", "intermittent")][MAP_VARS[0]] == 30
+assert counts[("sMAPE", "symmetric")][lower] == 0 and counts[("sMAPE", "symmetric")][upper] == 5
+assert [counts[(m, "intermittent")][lower] for m in ms] == [9, 14, 17]
+assert [counts[(m, "intermittent")][upper] for m in ms] == [17, 8, 6]
+e34 = evidence[claims["C34"]["support"][0]["evidence"]]
+if not any(t["description"] == MAP_DESC for t in e34["tables"]):
+    tid = f"T{max(int(t['id'][1:]) for t in e34['tables']) + 1}"
+    rows = [{"id": f"r{i}", "label": [tex_value(m), k], "values": [v[x] for x in MAP_VARS]}
+            for i, ((m, k), v) in enumerate(counts.items(), 1)]
+    e34["tables"].append({"id": tid, "description": MAP_DESC, "conditions": {"$\\delta$": 0.05, "$n$": 10000},
+                          "row_labels": ["measure", "kind of actuals"], "columns": MAP_VARS, "rows": rows})
+    claims["C34"]["support"][0]["results"].append(f"{e34['id']}.{tid}")
+    e34["lab_runs"].append(SIM_RUN)
+    e34["description"] += MAP_NOTE
+
 # attach the figures
 os.makedirs(os.path.join(base, "files", "figures"), exist_ok=True)
 next_id = max(int(a["id"][1:]) for a in d["artefacts"]) + 1
@@ -688,6 +731,42 @@ for run, fname, cids, caption in FIGS:
                 s["artefacts"].append(a["id"])
     a.update({"description": caption, "shows": shows, "version": sha(os.path.join(base, uri)),
               "licence": "CC-BY-4.0", "availability": {"level": "public"}})
+
+# 4b. the derivations -----------------------------------------------------------------------------------------------
+# proofs.md is packaged with the entry; the evidence of each claim of the derivations names the result that derives it
+PROOF_OF = {
+    "C1": "Result 1.1", "C2": "Result 1.6", "C3": "Result 2.2", "C4": "Result 2.3", "C5": "Result 2.5",
+    "C6": "Result 2.2", "C7": "Result 2.5", "C8": "Result 2.3", "C9": "Result 2.2", "C10": "Result 2.5",
+    "C11": "Result 2.7", "C12": "Result 1.7", "C13": "Result 1.8", "C14": "Results 1.2 and 1.3", "C15": "Result 1.9",
+    "C16": "Result 2.3", "C17": "Result 1.5", "C18": "Result 1.10", "C19": "Result 2.7", "C20": "Result 2.3",
+    "C21": "Result 1.1", "C22": "Result 1.4", "C23": "Result 2.4", "C24": "Result 2.6",
+}
+proof_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "proofs.md")
+proof_uri = "files/proofs.md"
+shutil.copyfile(proof_src, os.path.join(base, proof_uri))
+pa = existing.get(proof_uri)
+if pa is None:
+    pa = {"id": f"A{next_id}", "kind": "proof", "uri": proof_uri}
+    d["artefacts"].append(pa)
+pa.update({
+    "version": sha(os.path.join(base, proof_uri)), "licence": "CC-BY-4.0", "availability": {"level": "public"},
+    "description": "The derivations of the study (revision 11): Results 1.1 to 1.10 and 2.1 to 2.7 with their proofs, "
+                   "and Lemmas A to F. They were written in the exploration and revised after four checks by agents "
+                   "that had not written them. No plan decided them as formal proofs: the claims they derive are "
+                   "exploratory, and the lab runs show each numerically at chosen settings.",
+})
+seen_ev = set()
+for cid, res in PROOF_OF.items():
+    e = evidence[claims[cid]["support"][0]["evidence"]]
+    assert e["id"] not in seen_ev, e["id"]
+    seen_ev.add(e["id"])
+    lead = f"Derived in {res} of {pa['id']}. The lab runs show it numerically at chosen settings. "
+    if not e["description"].startswith("Derived in "):
+        e["description"] = lead + e["description"]
+# every evidence whose text names a result or a lemma of the derivations lists them
+for e in d["evidence"]:
+    if (e["id"] in seen_ev or re.search(r"Result \d|Lemma [A-F]", e["description"])) and pa["id"] not in e["artefacts"]:
+        e["artefacts"].append(pa["id"])
 
 # 5. sections (proposed to the guarantor): theory first, then the simulations ----------------------------------------
 SECTIONS = [
