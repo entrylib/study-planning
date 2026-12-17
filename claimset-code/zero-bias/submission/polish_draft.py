@@ -851,12 +851,12 @@ NEW_LIMITATIONS = [
     {"category": "sampling",
      "statement": "The claim is stated for every distribution that meets its conditions. That generality rests on a "
                   "written derivation, the proof document of the claimset. Independent AI checkers checked its "
-                  "revisions 1, 2, 3 and 7, and the supervisor read revision 8. The two results added in revision 9, "
+                  "revisions 1, 2, 3 and 7, and the supervisor checked revision 8. The two results added in revision 9, "
                   "on weighted quantiles, were checked numerically only. No proof assistant checked any of it. The "
-                  "lab runs compute the claim at a few distributions, which the authors chose after the derivation "
-                  "was written, under no plan fixed in advance. An error in the derivation could leave distributions "
-                  "within the claim's conditions for which the claim fails. The simulation's checks on every draw "
-                  "from 56 further distributions, planned in advance, found no failing comparison.",
+                  "lab runs compute the claim at a few distributions chosen by the authors. They are exploration: "
+                  "no test of the claim was planned in advance. An error in the derivation could leave distributions "
+                  "within the claim's conditions for which the claim fails. The simulation's planned checks, on "
+                  "28,000 draws from its 56 distributions, found no failing comparison.",
      "affects": DERIVED, "impact": "reduces_transferability", "mitigation": "partial", "mitigation_evidence": "E29"},
     {"category": "other",
      "statement": "The claim holds for bias tolerances below a bound and gives no value for the bound, which depends "
