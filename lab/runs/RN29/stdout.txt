@@ -1,0 +1,90 @@
+--- regularisation_path
+distance of the measure's target from the mean, over the mean: 1.421e-15  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 3.699e-14  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+distance of the measure's target from the mean, over the mean: 0.18  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 2.584e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+distance of the measure's target from the mean, over the mean: 0.7298  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.23e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+distance of the measure's target from the mean, over the mean: 0.1414  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.465e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+distance of the measure's target from the mean, over the mean: 0.1528  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.893e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+--- slope_sign
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.09999999422218459}
+slope of the expected measure at the mean, times the mean: 26.16  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.24399999946405507}
+slope of the expected measure at the mean, times the mean: 1.068  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.10000000152849829}
+slope of the expected measure at the mean, times the mean: 0.1074  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.10051550393429352}
+slope of the expected measure at the mean, times the mean: 0.1086  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_sign', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'MAE', 'delta': 0.08998655177437356}
+slope of the expected measure at the mean, times the mean: 19.93  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.3649067590404128}
+slope of the expected measure at the mean, times the mean: 1.761  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'sMAPE', 'delta': 0.07069717704015879}
+slope of the expected measure at the mean, times the mean: 0.05984  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.07640595421987996}
+slope of the expected measure at the mean, times the mean: 0.06565  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_sign', 'setting': 'gamma c=0.75', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAE', 'delta': 0.10724409565648202}
+slope of the expected measure at the mean, times the mean: 26.82  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAPE', 'delta': 0.2488798735184828}
+slope of the expected measure at the mean, times the mean: 1.079  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'sMAPE', 'delta': 0.10913481782003587}
+slope of the expected measure at the mean, times the mean: 0.1103  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.10941821494042514}
+slope of the expected measure at the mean, times the mean: 0.1113  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_sign', 'setting': 'inverse Gaussian c=0.75', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'normal c=0.3', 'measure': 'sMAPE', 'delta': 0.002563661451738852}
+slope of the expected measure at the mean, times the mean: -0.006521  {'figure': 'slope_sign', 'setting': 'normal c=0.3', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: 9.77e-14  {'figure': 'slope_sign', 'setting': 'normal c=0.3', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'Laplace c=0.3', 'measure': 'sMAPE', 'delta': 0.0018073481346372233}
+slope of the expected measure at the mean, times the mean: -0.008272  {'figure': 'slope_sign', 'setting': 'Laplace c=0.3', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_sign', 'setting': 'Laplace c=0.3', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'uniform c=0.3', 'measure': 'MAPE', 'delta': 0.07279981175174698}
+slope of the expected measure at the mean, times the mean: 0.3028  {'figure': 'slope_sign', 'setting': 'uniform c=0.3', 'measure': 'MAPE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'uniform c=0.3', 'measure': 'sMAPE', 'delta': 0.0026786055776245377}
+slope of the expected measure at the mean, times the mean: -0.004811  {'figure': 'slope_sign', 'setting': 'uniform c=0.3', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_sign', 'setting': 'uniform c=0.3', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'MAE', 'delta': 0.49}
+slope of the expected measure at the mean, times the mean: 1.44  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'sMAPE', 'delta': 1.0000000000000002}
+slope of the expected measure at the mean, times the mean: -0.1068  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'msMAPE nu=1.0', 'delta': 0.49}
+slope of the expected measure at the mean, times the mean: 0.01224  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target over the tolerance: -2.22e-15  {'figure': 'slope_sign', 'setting': 'intermittent p=0.30', 'measure': 'RMSE', 'delta': 0.05}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'MAE', 'delta': 0.15476190375361384}
+slope of the expected measure at the mean, times the mean: -3.36  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'sMAPE', 'delta': 0.21428571780312997}
+slope of the expected measure at the mean, times the mean: -0.3385  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'msMAPE nu=1.0', 'delta': 0.21428571573117552}
+slope of the expected measure at the mean, times the mean: -0.31  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target over the tolerance: 8.527e-13  {'figure': 'slope_sign', 'setting': 'intermittent p=0.70', 'measure': 'RMSE', 'delta': 0.05}
+largest distance of the relative bias over the tolerance from minus the sign of the slope: 3.32e-14  {'figure': 'slope_sign'}
+--- smape_symmetric
+relative bias of sMAPE's target: 5.128e-05  {'figure': 'smape_symmetric', 'setting': 'normal c=0.1'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 1.316e-11  {'figure': 'smape_symmetric', 'setting': 'normal c=0.1'}
+relative bias of sMAPE's target: 0.005127  {'figure': 'smape_symmetric', 'setting': 'normal c=0.3'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 3.497e-14  {'figure': 'smape_symmetric', 'setting': 'normal c=0.3'}
+relative bias of sMAPE's target: 0.07687  {'figure': 'smape_symmetric', 'setting': 'normal c=0.6'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 9.104e-15  {'figure': 'smape_symmetric', 'setting': 'normal c=0.6'}
+relative bias of sMAPE's target: 0.2866  {'figure': 'smape_symmetric', 'setting': 'normal c=1.0'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 2.442e-15  {'figure': 'smape_symmetric', 'setting': 'normal c=1.0'}
+relative bias of sMAPE's target: 3.963e-05  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.1'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 1.883e-11  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.1'}
+relative bias of sMAPE's target: 0.003615  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.3'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 1.18e-13  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.3'}
+relative bias of sMAPE's target: 0.0343  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.6'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 1.71e-14  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.6'}
+relative bias of sMAPE's target: 0.1207  {'figure': 'smape_symmetric', 'setting': 'Laplace c=1.0'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 6.772e-15  {'figure': 'smape_symmetric', 'setting': 'Laplace c=1.0'}
+relative bias of sMAPE's target: 5.725e-05  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.1'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 7.085e-12  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.1'}
+relative bias of sMAPE's target: 0.005357  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.3'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 1.99e-13  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.3'}
+relative bias of sMAPE's target: 0.1342  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.6'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 2.887e-15  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.6'}
+relative bias of sMAPE's target: 0.5195  {'figure': 'smape_symmetric', 'setting': 'uniform c=1.0'}
+largest distance of the relative bias over the tolerance from one, for tolerances up to the target's distance: 2.109e-15  {'figure': 'smape_symmetric', 'setting': 'uniform c=1.0'}
