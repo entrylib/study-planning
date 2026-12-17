@@ -122,7 +122,7 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
         put("settings and tolerances drawn as excluded for precision", len(ls) - len(comp), figure=name, kind=k)
         named = {"lower": "lower end", "inside": "inside", "upper": "upper end"}
         ends = [named[e] for e in ("lower", "inside", "upper") if any(l["position"] == e for l in comp)]
-        ax.set_title(f"{KIND[k]}\n{len(comp)} lines; derived position:\n" + " or ".join(ends))
+        ax.set_title(f"{KIND[k]}\n{len(comp)} lines; derived position:\n" + (" or ".join(ends) if len(ends) < 3 else "any of the three"))
         ax.set_xticks(x)
         ax.set_xticklabels([NLAB[n] for n in NS])
         ax.set_xlabel(F.N + " in a draw")
@@ -141,8 +141,8 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
     title = (f"{MNAME[g]}: as the number of actuals grows, more draws have their constrained target where the "
              "derivations place it")
     if low < 0.9:
-        title = (f"{MNAME[g]}: the share of draws at the derived position grows with the number of actuals, but in "
-                 f"some intermittent settings it is still as low as {low:.2f} at 10,000")
+        title = (f"{MNAME[g]}: the share of draws at the derived position grows with the number of actuals, but "
+                 f"stays as low as {low:.2f} in some intermittent settings")
     F.headline(fig, title,
                "1,000 draws for each setting, tolerance (0.01 to 0.1) and number of actuals. The derived position is "
                "that of the constrained target of the setting's distribution: the lower end, inside or the upper end "
