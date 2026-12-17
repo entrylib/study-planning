@@ -786,4 +786,112 @@ listed = [c for _, cs in SECTIONS for c in cs]
 assert sorted(listed) == sorted(claims) and len(set(listed)) == len(listed), set(claims) ^ set(listed)
 d["study"]["sections"] = [{"title": t, "claims": cs} for t, cs in SECTIONS]
 
+# 6. contributions and highlights (drafted for the guarantor's review), with what a principal claim needs: what it is
+# about, where it holds, and what limits it -------------------------------------------------------------------------
+CONTRIBUTIONS = ["C2", "C21", "C10", "C11", "C34"]
+ONE = "one constant point forecast scored on actuals from one distribution with a finite positive mean"
+NO_BOUND = ("bias tolerances below a bound that depends on the measure and the distribution; the claim gives no value "
+            "for the bound")
+ABOUT = {
+    "C2": {"subject": "D9",
+           "relation": "has the full size of the tolerance, and the sign opposite to the slope of the expected "
+                       "measure at the mean, in its",
+           "object": "D4", "comparator": None, "conditions": ["D5", "MAE, MAPE, sMAPE or msMAPE"]},
+    "C21": {"subject": "D5", "relation": "regularises towards the mean of the actuals the minimiser of",
+            "object": "D7", "comparator": None, "conditions": ["RMSE, MAE, MAPE, sMAPE or msMAPE"]},
+    "C10": {"subject": "D9", "relation": "lies at the upper end of the admissible interval, with positive",
+            "object": "D4", "comparator": None,
+            "conditions": ["D5", "sMAPE", "intermittent actuals whose nonzero values all exceed the mean"]},
+    "C11": {"subject": "D9",
+            "relation": "takes the sign opposite to the sum of the slope of expected sMAPE at the mean and a positive "
+                        "term from the zero actuals in its",
+            "object": "D4", "comparator": None,
+            "conditions": ["D5", "msMAPE with a constant no larger than the smallest nonzero actual",
+                           "intermittent actuals"]},
+    "C34": {"subject": "D12",
+            "relation": "is nearest an end of the admissible interval that depends on the measure and on the kind of "
+                        "actuals, by its mean",
+            "object": "D4", "comparator": None, "conditions": ["D15", "D5", "10,000 actuals in a draw"]},
+}
+SCOPE = {
+    "C2": {"data_type": ONE,
+           "conditions": ["the actual equals its mean with probability 0",
+                          "the slope of the expected measure at the mean is not zero",
+                          "MAPE: $\\mathrm E[1/|y|]$ is finite; msMAPE: no actual is negative", NO_BOUND],
+           "excludes": ["actuals that equal their mean with positive probability, such as Poisson counts with an "
+                        "integer mean",
+                        "a zero slope at the mean, such as MAE on actuals whose mean is a median",
+                        "tolerances at or above the bound"]},
+    "C21": {"data_type": ONE,
+            "conditions": ["the closed form of the constrained target needs an expected measure with one local "
+                           "minimum; the bound $\\delta\\mu$ on its distance from the mean does not"],
+            "excludes": ["for the closed form: expected measures with several local minima, which sMAPE and msMAPE "
+                         "can have on mixtures"]},
+    "C10": {"data_type": "one constant point forecast scored on intermittent actuals",
+            "conditions": ["every nonzero actual is above the mean: $\\mu = p\\,\\mathrm E[Z] < z_{\\min}$",
+                           NO_BOUND],
+            "excludes": ["intermittent actuals with nonzero values at or below the mean, as when demand sizes start "
+                         "at 1 and the mean demand per period is above 1",
+                         "actuals without zeros ($p = 1$)"]},
+    "C11": {"data_type": "one constant point forecast scored on intermittent actuals",
+            "conditions": ["$\\nu \\le z_{\\min}$: no nonzero actual is below the constant of msMAPE",
+                           "no nonzero actual equals the mean", "the sum is not zero", NO_BOUND],
+            "excludes": ["a constant $\\nu$ above the smallest nonzero actual"]},
+    "C34": {"setting": "a simulation: 1,000 draws of 10,000 independent actuals for each setting, the candidate "
+                       "forecasts on a grid with spacing one thousandth of the setting mean",
+            "conditions": ["$\\delta = 0.05$",
+                           "a setting is classed by its mean relative bias over the draws, with bounds at "
+                           "$\\pm\\delta/2$"],
+            "excludes": ["the simulation's other tolerances (0.01, 0.025 and 0.1) and smaller numbers of actuals: "
+                         "their estimates are in the tables and are not classed",
+                         "MAPE on settings where an actual can be zero: it has no value there"]},
+}
+DERIVED = [f"C{i}" for i in range(1, 25)]
+NEW_LIMITATIONS = [
+    {"category": "sampling",
+     "statement": "The claim is stated for every distribution that meets its conditions. That generality rests on a "
+                  "written derivation, the proof document of the claimset. Independent AI checkers checked its "
+                  "revisions 1, 2, 3 and 7, and the supervisor read revision 8. The two results added in revision 9, "
+                  "on weighted quantiles, were checked numerically only. No proof assistant checked any of it. The "
+                  "lab runs compute the claim at a few distributions, which the authors chose after the derivation "
+                  "was written, under no plan fixed in advance. An error in the derivation could leave distributions "
+                  "within the claim's conditions for which the claim fails. The simulation's checks on every draw "
+                  "from 56 further distributions, planned in advance, found no failing comparison.",
+     "affects": DERIVED, "impact": "reduces_transferability", "mitigation": "partial", "mitigation_evidence": "E29"},
+    {"category": "other",
+     "statement": "The claim holds for bias tolerances below a bound and gives no value for the bound, which depends "
+                  "on the measure and on the distribution of the actuals. A reader cannot tell from the claim whether "
+                  "a tolerance used in practice, such as 0.05, is small enough for their actuals. The simulation "
+                  "reports where each measure selects at tolerances from 0.01 to 0.1 on 56 distributions.",
+     "affects": ["C2", "C5", "C7", "C9", "C10", "C11", "C19"], "impact": "reduces_transferability",
+     "mitigation": "partial", "mitigation_evidence": "E34"},
+    {"category": "analytic_flexibility",
+     "statement": "The bounds that class a setting, half the tolerance on either side of the mean of the draw, were "
+                  "chosen after the estimates were seen. The plan fixed the estimates and no classing of them. Other "
+                  "bounds would move some settings from one class to another. The table of mean relative biases "
+                  "gives the value of every setting, so a reader can apply other bounds.",
+     "affects": ["C34"], "impact": "could_bias_magnitude", "mitigation": "partial", "mitigation_evidence": "E34"},
+    {"category": "measurement",
+     "statement": "A setting is classed by the mean relative bias of the selected forecast over 1,000 draws. A mean "
+                  "near zero can come from draws that select near the mean, or from draws split between the two "
+                  "ends: the class does not tell these apart. The table of the shares of draws at each position "
+                  "does.",
+     "affects": ["C34"], "impact": "could_bias_magnitude", "mitigation": "partial", "mitigation_evidence": "E34"},
+]
+KEYWORDS = ["forecast evaluation", "error measures", "forecast bias", "bias tolerance", "sMAPE", "msMAPE", "MAPE",
+            "intermittent demand"]
+for cid in CONTRIBUTIONS:
+    for ref in [ABOUT[cid]["subject"], ABOUT[cid]["object"], *ABOUT[cid]["conditions"]]:
+        if re.fullmatch(r"D\d+", ref):  # every definition a claim is about is marked in its statement
+            assert f"[[{ref}:" in claims[cid]["statement"], (cid, ref)
+    claims[cid]["about"] = ABOUT[cid]
+    claims[cid]["scope"] = SCOPE[cid]
+d["study"]["contributions"] = CONTRIBUTIONS
+d["study"]["highlights"] = CONTRIBUTIONS
+d["study"].setdefault("classification", {})["keywords"] = KEYWORDS
+lims = d.setdefault("limitations", [])
+for lim in NEW_LIMITATIONS:
+    if not any(x["statement"] == lim["statement"] for x in lims):
+        lims.append({"id": f"L{len(lims) + 1}", **lim})
+
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
