@@ -126,8 +126,6 @@ CLAIM_EDITS = [
 ]
 for did, old, new in DEF_EDITS:
     edit(defs[did], "definition", old, new)
-for cid, old, new in CLAIM_EDITS:
-    edit(claims[cid], "statement", old, new)
 # the basis of a hypothesis is shown with its claim
 BASIS_EDITS = [
     ("C20", "spacing above 2 delta mu,", r"spacing above $2\delta\mu$,"),
@@ -136,6 +134,102 @@ BASIS_EDITS = [
 ]
 for cid, old, new in BASIS_EDITS:
     edit(claims[cid]["hypothesis"]["basis"], "text", old, new)
+
+# 2b. short sentences ------------------------------------------------------------------------------------------------
+# Each statement is rewritten in short sentences with the same meaning. «…» stand for cited terms; @F1@, @F2@ for the
+# statement's display formulas, carried over unchanged. Every term marker and formula of the old statement must remain.
+TOK = {
+    "«MAE»": "[[2026.000013@v6#D11:MAE]]",
+    "«MAPE»": "[[2026.000013@v6#D12:MAPE]]",
+    "«RMSE»": "[[2026.000013@v6#D10:RMSE]]",
+    "«SM»": "sMAPE (the mean of the [[2026.000013@v6#D1:sMAPE term]])",
+    "«MS»": "msMAPE (the mean of the [[2026.000013@v6#D33:msMAPE term]])",
+    "«CV»": "[[2026.000013@v6#D43:coefficient of variation]]",
+}
+SPLIT = {
+    "C1": r"""Suppose the [[D7:expected measure]] $L_M$ is continuous on $[0,\infty)$, with $L_M(0)$ replaced by its limit as $f \to 0^+$ where the two differ. Suppose further that $L_M$ tends at infinity to its supremum and has exactly one local minimum $m_M$ on $[0,\infty)$. Then
+@F1@
+is a [[D9:constrained target]] for every [[D5:bias tolerance]] $\delta$. It is the only one when $L_M$ is strictly monotone on each side of $m_M$. The same holds for «MAE», and for «MAPE» with $\mathrm E[1/|y|] < \infty$, with $m_M$ the [[D8:target]] nearest to $[\mu(1-\delta), \mu(1+\delta)]$. The expected values of these two measures are then finite and convex.""",
+    "C2": r"""Let the measure be «MAE», «MAPE» with $\mathrm E[1/|y|] < \infty$, «SM» or «MS» with $y \ge 0$. Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0, and the [[D7:expected measure]] has derivative $L_M^{\prime}(\mu) \ne 0$. Then for every small enough [[D5:bias tolerance]] $\delta > 0$ the [[D9:constrained target]] is unique. Its [[D4:relative bias]] is $-\delta\operatorname{sgn}L_M^{\prime}(\mu)$. Under «RMSE», with $\mathrm E[y^2] < \infty$, the constrained target is $\mu$ for every $\delta$.""",
+    "C4": r"""Let the actuals be lognormal, inverse Gaussian, or gamma with «CV» below 1. Then the [[D9:constrained target]] of «MAPE» has [[D4:relative bias]] $-\delta$ for every [[D5:bias tolerance]] $\delta \le 1 - m/\mu$. Here $m$ is the median of the actuals weighted by $1/y$.""",
+    "C6": r"""Let a continuous [[D1:actual]] be symmetric about its mean $\mu$, and let $\mu$ be its only median, that is $F(\mu - \varepsilon) < 1/2 < F(\mu + \varepsilon)$ for every $\varepsilon > 0$. Normal, Laplace and uniform actuals are examples. Then the [[D9:constrained target]] of «MAE» is $\mu$ for every [[D5:bias tolerance]] and every «CV».""",
+    "C7": r"""Let a continuous [[D1:actual]] be symmetric about its mean, negative actuals included. Then the [[D9:constrained target]] of «SM» has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds at every «CV».""",
+    "C9": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$) independent of $Z \ge z_{\min} > 0$, and mean $\mu < z_{\min}$. Take a small enough [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] of «MAE» has [[D4:relative bias]] $-\delta$ when $p < 1/2$, and $+\delta$ when $p > 1/2$.""",
+    "C10": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$), $0 < p < 1$, independent of $Z \ge z_{\min} > 0$, and mean $\mu < z_{\min}$. Then the [[D9:constrained target]] of «SM» has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds whatever $p$.""",
+    "C11": r"""Let the actuals be intermittent: $y = BZ$, with $B$ Bernoulli($p$) independent of $Z \ge z_{\min} > 0$, and $\mathrm P(Z = \mu) = 0$. Let the measure be «MS» with $\nu \le z_{\min}$. Take a small enough [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] has [[D4:relative bias]]
+@F1@
+This holds whenever the sum in brackets is not zero.""",
+    "C12": r"""Let the [[D5:bias tolerance]] $\delta$ be small enough that the [[D9:constrained target]] $f^*$ has [[D4:relative bias]] $\pm\delta$. Let the derivative of the [[D7:expected measure]] be Lipschitz near the mean $\mu$. Then the expected measure at $f^*$ is lower than at $\mu$ by
+@F1@
+The expected squared error at $f^*$ is higher by exactly $(\delta\mu)^2$, when $\mathrm E[y^2] < \infty$. Without the Lipschitz condition, the gain is $\delta\mu|L_M^{\prime}(\mu)| + o(\delta)$.""",
+    "C13": r"""Take a [[D10:forecast path]] whose average [[D3:bias]] is constrained by the [[D5:bias tolerance]]. Consider a local minimum with positive forecasts $f_t$ and $\mathrm P(y_t = f_t) = 0$ in every period, and, for «MAPE», $\mathrm E[1/|y_t|] < \infty$. At such a local minimum, the derivatives of the periods' [[D7:expected measure]] all equal one value $-\kappa$. Under «MAE», such a [[D9:constrained target]] is a path of quantiles at one common level. Under MAPE, it is a path of quantiles of the actuals weighted by $1/|y_t|$, at the levels
+@F1@
+These levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/|y_t|]$ differ.""",
+    "C14": r"""Take «MAE», or «MAPE» with $\mathrm E[1/|y|] < \infty$, and a [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] minimises the [[D11:penalised measure]] with L1 penalty $\lambda\frac{|f - \mu|}{\mu}$ for some $\lambda \ge 0$. The same constrained target minimises the penalised measure with squared penalty $\lambda\big(\frac{f-\mu}{\mu}\big)^2$ for some $\lambda \ge 0$. Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0. Then $\mu$ minimises the L1 penalised measure exactly when $\lambda \ge \mu|L_M^{\prime}(\mu)|$. The squared penalised measure is never minimised at $\mu$ when $L_M^{\prime}(\mu) \ne 0$.""",
+    "C15": r"""Take a [[D10:forecast path]] whose average [[D3:bias]] is constrained. Consider a [[D9:constrained target]] path with, in every period, positive forecasts $f_t$, $\mathrm P(y_t = f_t) = 0$ and $0 < \mathrm E[a_M(y_t, f_t)] < \infty$. Let the measure be «MAE», «MAPE», «SM» or «MS». Then each period's forecast is a quantile of that period's actuals weighted by $a_M(y_t, f_t)$, at the level
+@F1@
+One $\kappa$ is shared by all periods. $\kappa = 0$ gives a weighted median.""",
+    "C16": r"""Let the actuals be positive, with $\mathrm E[1/y_t] < \infty$ and continuous $G_t$. Constrain the average [[D14:percentage bias]] of a [[D10:forecast path]]. Then every local minimum of «MAPE» under that constraint is a path of quantiles of the actuals weighted by $1/y_t$, at one common level. The [[D2:forecast]] with zero percentage bias is the harmonic mean $1/\mathrm E[1/y]$. It is below the mean for every [[D1:actual]] that is not constant.""",
+    "C17": r"""Take «SM» or «MS». For some distributions of the [[D1:actual]], the [[D9:constrained target]] minimises the [[D11:penalised measure]] with L1 penalty for no $\lambda$. For those distributions, the bias-first workflow and the L1 penalised measure select different forecasts.""",
+    "C18": r"""Take actuals $y_1, \dots, y_n$ with mean $\bar y > 0$. For «MAPE», none of them may be zero. Take a grid of constant candidate forecasts with spacing $h$ that has a point in $[\bar y(1-\delta), \bar y(1+\delta)]$. Let the measure be «RMSE», «MAE» or MAPE. Then every [[D12:selected forecast]] of the [[D6:bias-first workflow]], ties included, lies within $h$ of the set of minimisers of the measure on those actuals over $[\bar y(1-\delta), \bar y(1+\delta)]$.""",
+    "C19": r"""Let the actuals be lognormal, gamma or inverse Gaussian, and the measure «MS» with $\nu \le \mu/3$. Then the [[D9:constrained target]] has [[D4:relative bias]] $-\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$.""",
+    "C20": r"""Take $n$ actuals, independent copies of an [[D1:actual]] with finite mean $\mu > 0$, $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] = \infty$. Examples are normal, Laplace and logistic actuals at every «CV», uniform actuals with $c \ge 1/\sqrt3$, and gamma actuals with $c \ge 1$. Take a [[D5:bias tolerance]] $\delta \in (0,1)$ and a regular grid of constant candidate forecasts $\{a + kh : k \in \mathbb Z\}$ with spacing $0 < h < 2\delta\mu$. Then, with probability tending to 1 as $n \to \infty$, the interval $[\bar y(1-\delta), \bar y(1+\delta)]$ contains a grid point. With the same probability, the [[D12:selected forecast]] of the [[D6:bias-first workflow]] under «MAPE» is the smallest grid point in it. Its [[D4:relative bias]] against the mean $\bar y$ of the actuals then lies in $[-\delta, -\delta + h/\bar y)$.""",
+    "C21": r"""Minimise the [[D7:expected measure]] of RMSE, MAE, MAPE, sMAPE or msMAPE subject to the [[D5:bias tolerance]] $\delta$. This is a regularisation towards the mean $\mu$. Its regulariser is the absolute [[D4:relative bias]] $\frac{|f-\mu|}{\mu}$, and its parameter is $\delta$. Every [[D9:constrained target]] lies within $\delta\mu$ of $\mu$, and is $\mu$ at $\delta = 0$. Suppose the expected measure is unimodal with [[D8:target]] $m_M$. Then
+@F1@
+is a constrained target. It is the only one when the expected measure is strictly monotone on each side of $m_M$. It moves monotonically from $\mu$ towards $m_M$ as $\delta$ grows. It reaches $m_M$ at $\delta = \frac{|m_M - \mu|}{\mu}$ when that is below 1.""",
+    "C22": r"""Take one of five measures: RMSE with $\mathrm E[y^2] < \infty$, «MAE», «MAPE» with $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] < \infty$, or «SM» or «MS» with $y \ge 0$. Take a [[D5:bias tolerance]] $\delta \in [0, 1)$. Then there is a finite $\bar\lambda$ with this property: for every $\lambda > \bar\lambda$, the minimisers over $f \ge 0$ of the [[D11:penalised measure]] with the dead-zone penalty
+@F1@
+are exactly the [[D9:constrained target]]s. At $\delta = 0$ this penalty is the L1 penalty. So for each of the five measures, a large enough L1 penalty makes $\mu$ the only minimiser.""",
+    "C23": r"""Take «MAPE» with $\mathrm P(y = 0) = 0$ and $e = \mathrm E[1/|y|] < \infty$. Let $G$ be the distribution function of the [[D1:actual]]s weighted by $1/|y|$. This weighting does not depend on the [[D2:forecast]]. Consider a forecast $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$. Suppose it is a [[D9:constrained target]] at an active [[D5:bias tolerance]] with multiplier $\kappa \ge 0$, or a minimiser of the [[D11:penalised measure]] with weight $\lambda$. Then it is a quantile of $G$, at level
+@F1@
+The upper sign applies when $f > \mu$. Suppose further that $G$ is continuous and strictly increasing on $(0, \mu]$, with median $m_G \in (0, \mu)$. Then the L1 penalised minimiser is unique and equals
+@F2@""",
+    "C24": r"""Take «SM» and a [[D2:forecast]] $f > 0$. Let $Q_f$ be the distribution function of the [[D1:actual]]s weighted by $w(y,f) = \frac{y}{(y+f)^2}$ for $y > 0$ and 0 for $y \le 0$. Let $\bar a(f) = 2\,\mathrm E[w(y,f)] > 0$. Consider a forecast $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$. Suppose it is a [[D9:constrained target]] at an active [[D5:bias tolerance]] with multiplier $\kappa \ge 0$, or a minimiser of the [[D11:penalised measure]] with weight $\lambda$. Then it satisfies
+@F1@
+The upper sign applies when $f > \mu$. So the forecast is a quantile of the actuals weighted at the forecast itself. This condition is necessary but not sufficient: a forecast can meet it without being selected.""",
+    "C25": r"""On a share of draws, the constrained MAE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals and the mean for symmetric actuals. For intermittent actuals, it is the end Result 2.2 names.""",
+    "C26": r"""Let $\mathrm E[1/|y|]$ be finite. On a share of draws, the constrained MAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end, for right-skewed actuals and for uniform actuals with $c < 1/\sqrt3$.""",
+    "C27": r"""On a share of draws, the constrained sMAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals. It is the upper end for symmetric actuals, and for intermittent actuals whose mean is below their smallest nonzero value.""",
+    "C28": r"""On a share of draws, the constrained msMAPE target of a draw lies at the position of the [[D18:setting value]] in the admissible interval. That share rises towards 1 as $n$ grows. For small tolerances, that position is the lower end for right-skewed actuals with $\nu$ at most a third of the mean. For intermittent actuals, it is the end that the sign of the sum in Result 2.7 names.""",
+    "C29": r"""On every draw, the constrained target of each measure lies in the admissible interval. For tolerances below the bound of Result 1.6, it lies at the end that result names. It costs at most $(\delta\bar y)^2$ in mean squared error over $\bar y$.""",
+    "C30": r"""On every draw, the penalised forms select what Results 1.2 to 1.5 say. For RMSE, MAE and MAPE, the L1 and squared penalties give the constrained target at their weights. For every measure, the dead-zone penalty gives it for every weight above $\bar\lambda$. The absolute relative bias never increases with the weight.""",
+    "C31": r"""On every draw, the constrained and penalised targets of MAE and MAPE are the quantiles Results 2.2 and 2.4 name. For MAE they are quantiles of the actuals. For MAPE they are quantiles of the actuals weighted by $1/|y|$.""",
+    "C33": r"""On every draw, msMAPE behaves as Result 2.7 says. It selects what sMAPE selects when no actual is below $\nu$. It differs from sMAPE by at most the share of actuals below $\nu$. It meets the weighted-quantile condition with the weight $a_\nu$.""",
+    "C34": r"""Under plan PL3, the simulation gives eight tables. Six of them have 7264 values each. They give the shares of draws at the lower end, inside and at the upper end, the mean relative bias against the mean of the draw and against the setting mean, and the RMSE ratio to the mean of the draw. The share of draws where msMAPE selects what sMAPE selects has 3192 values. The draws skipped for a mean that is not positive number 281.""",
+}
+
+
+def pieces(s):
+    """Term markers and formulas of a statement, as a sorted list."""
+    disp = re.findall(r"\$\$.*?\$\$", s, flags=re.S)
+    rest = re.sub(r"\$\$.*?\$\$", " ", s, flags=re.S)
+    return sorted(disp + re.findall(r"\$[^$]+\$", rest) + re.findall(r"\[\[[^\]]+\]\]", rest))
+
+
+def expand(tmpl):
+    for k, v in TOK.items():
+        tmpl = tmpl.replace(k, v)
+    return tmpl
+
+
+# a statement already in short sentences (a second run) is not edited again
+done = {cid for cid, t in SPLIT.items() if claims[cid]["statement"].startswith(expand(t).split("@F")[0][:60])}
+for cid, old, new in CLAIM_EDITS:
+    if cid not in done:
+        edit(claims[cid], "statement", old, new)
+
+for cid, tmpl in SPLIT.items():
+    c = claims[cid]
+    old = c["statement"]
+    disp = re.findall(r"\$\$.*?\$\$", old, flags=re.S)
+    new = expand(tmpl)
+    for i, f in enumerate(disp, 1):
+        new = new.replace(f"@F{i}@", f)
+    assert "@F" not in new and "«" not in new, cid
+    if cid != "C34":
+        lost = [p for p in pieces(old) if pieces(old).count(p) > pieces(new).count(p)]
+        assert not lost, (cid, lost)
+    c["statement"] = new
 
 # 3. mathematics written as plain text ------------------------------------------------------------------------------
 # whole labels the scripts wrote (table columns, result variables)
@@ -469,5 +563,21 @@ for run, fname, cids, caption in FIGS:
                 s["artefacts"].append(a["id"])
     a.update({"description": caption, "shows": shows, "version": sha(os.path.join(base, uri)),
               "licence": "CC-BY-4.0", "availability": {"level": "public"}})
+
+# 5. sections (proposed to the guarantor): theory first, then the simulations ----------------------------------------
+SECTIONS = [
+    ("The constrained target in general", ["C1", "C21", "C2", "C12"]),
+    ("Right-skewed actuals", ["C3", "C4", "C5", "C19"]),
+    ("Symmetric and uniform actuals", ["C6", "C7", "C8"]),
+    ("Intermittent actuals", ["C9", "C10", "C11"]),
+    ("The bias tolerance and penalised measures", ["C14", "C22", "C17", "C23", "C24"]),
+    ("Forecast paths", ["C13", "C15", "C16"]),
+    ("Selection on a grid of candidate forecasts", ["C18", "C20"]),
+    ("Simulation: where each measure selects", ["C25", "C26", "C27", "C28", "C34"]),
+    ("Simulation: the derivations checked on every draw", ["C29", "C30", "C31", "C32", "C33"]),
+]
+listed = [c for _, cs in SECTIONS for c in cs]
+assert sorted(listed) == sorted(claims) and len(set(listed)) == len(listed), set(claims) ^ set(listed)
+d["study"]["sections"] = [{"title": t, "claims": cs} for t, cs in SECTIONS]
 
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
