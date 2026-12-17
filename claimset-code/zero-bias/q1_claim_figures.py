@@ -110,7 +110,7 @@ def clamp_parity():
 
 
 def regularisation_path():
-    D = Q.lognormal(0.75)
+    D = Q.gamma(0.75)  # the targets of MAE, sMAPE and msMAPE lie apart here (on lognormal actuals they nearly coincide)
     deltas = np.round(np.linspace(0, 0.9, 19), 3)
     fig, ax = plt.subplots(figsize=(6.2, 4.2))
     ax.plot(deltas, deltas, "--", color=TEXT2, lw=0.9, label="largest distance the tolerance allows, δ")
@@ -131,10 +131,13 @@ def regularisation_path():
     ax.set_ylabel("distance of the constrained target from the mean, |f* − μ|/μ")
     ax.legend(fontsize=7.5)
     finish(fig, "regularisation_path", "The constrained target moves from the mean towards the measure's target as δ "
-                                       "grows,\nand reaches it at δ = |m − μ|/μ (dotted); lognormal actuals, c = 0.75")
+                                       "grows,\nand reaches it at δ = |m − μ|/μ (dotted); gamma actuals, c = 0.75")
 
 
-def slope_sign(delta=0.005):
+def slope_sign():
+    """Each case at a tolerance small enough for it: half the distance of the measure's target from the mean (a fixed
+    tolerance of 0.005 is not small enough for sMAPE on symmetric actuals with little spread, whose target lies closer
+    to the mean)."""
     cases = [(D, ["MAE", "MAPE", "sMAPE", NU3], SLOT[0]) for D in skewed()] + \
             [(D, ["MAE", "MAPE", "sMAPE"], SLOT[2]) for D in symmetric()] + \
             [(Q.intermittent(p), ["MAE", "sMAPE", "msMAPE nu=1.0"], SLOT[3]) for p in (0.3, 0.7)]
@@ -148,6 +151,7 @@ def slope_sign(delta=0.005):
             s = D.mu * X.dL(D, M, D.mu)
             if abs(s) < 1e-9:
                 continue  # the claim needs a slope that is not zero
+            delta = abs(target(D, M) - D.mu) / D.mu / 2
             y = rel(D, cons(D, M, delta)) / delta
             ax.plot(s, y, marks[M], color=col, ms=5, mfc="none", mew=1.0)
             xs.append(s)
@@ -156,12 +160,12 @@ def slope_sign(delta=0.005):
                 measure=M, delta=delta)
             put("slope of the expected measure at the mean, times the mean", s, figure="slope_sign", setting=D.name,
                 measure=M)
-        y = rel(D, cons(D, "RMSE", delta)) / delta
+        y = rel(D, cons(D, "RMSE", 0.05)) / 0.05
         ax.plot(0, y, "x", color=MCOL["RMSE"], ms=6)
         put("relative bias of the constrained target over the tolerance", y, figure="slope_sign", setting=D.name,
-            measure="RMSE", delta=delta)
+            measure="RMSE", delta=0.05)
     put("largest distance of the relative bias over the tolerance from minus the sign of the slope", max(gaps),
-        figure="slope_sign", delta=delta)
+        figure="slope_sign")
     w = max(abs(v) for v in xs) * 1.3
     ax.plot([-w, 0], [1, 1], color=TEXT2, lw=1.0)
     ax.plot([0, w], [-1, -1], color=TEXT2, lw=1.0)
@@ -175,8 +179,9 @@ def slope_sign(delta=0.005):
     ax.plot([], [], "x", color=MCOL["RMSE"], label="RMSE (slope 0): the mean")
     ax.legend(fontsize=7, ncol=2)
     ax.set_ylim(-1.4, 1.4)
-    finish(fig, "slope_sign", f"Small tolerances (δ = {delta}): the constrained target lies at −δ when the slope at "
-                              "the mean is positive,\nat +δ when it is negative (lines)")
+    finish(fig, "slope_sign", "Small tolerances: the constrained target lies at −δ when the slope at the mean is "
+                              "positive,\nat +δ when it is negative (lines); δ is half the distance of each target from "
+                              "the mean")
 
 
 # ------------------------------------------------------------------ one measure on right-skewed actuals
@@ -258,25 +263,41 @@ def mae_symmetric():
                                  "coefficient of variation")
 
 
-def smape_symmetric(delta=0.005):
-    cs = np.round(np.arange(0.1, 1.01, 0.1), 2)
-    fig, ax = plt.subplots(figsize=(6.2, 4.0))
-    ax.axhline(1, color=TEXT2, lw=1.0, label="+δ (claimed)")
+def smape_symmetric():
+    """For each coefficient of variation, tolerances up to twice the distance d of sMAPE's target from the mean: the
+    claim's small enough tolerances are those below d, where the constrained target is at +delta."""
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    r = np.linspace(0.1, 2.0, 12)
+    ax = axes[0]
+    ax.plot(r, np.where(r <= 1, 1.0, 1 / r), color=TEXT2, lw=1.0, label="+δ up to d, then the target")
+    k = 0
     for j, maker in enumerate((Q.normal, Q.laplace, Q.uniform)):
-        ys = []
-        for c in cs:
-            D = maker(float(c))
-            ys.append(rel(D, cons(D, "sMAPE", delta)) / delta)
-            put("relative bias of the constrained sMAPE target over the tolerance", ys[-1], figure="smape_symmetric",
-                setting=D.name, delta=delta)
-        ax.plot(cs, ys, DMARK[j] + "-", color=SLOT[j + 1], ms=4, lw=0.8, mfc="none", mew=0.9,
-                label=maker(0.5).name.split(" c=")[0])
-    ax.set_ylim(-1.2, 1.2)
-    ax.set_xlabel("coefficient of variation c (negative actuals from c ≈ 0.4 on normal and Laplace)")
+        ds = []
+        for i, c in enumerate((0.1, 0.3, 0.6, 1.0)):
+            D = maker(c)
+            d = (target(D, "sMAPE") - D.mu) / D.mu
+            ds.append(d)
+            put("relative bias of sMAPE's target", d, figure="smape_symmetric", setting=D.name)
+            ys = np.array([rel(D, cons(D, "sMAPE", x * abs(d))) / (x * abs(d)) for x in r])
+            ax.plot(r, ys, DMARK[i], color=SLOT[j + 1], ms=3.6, mfc="none", mew=0.9,
+                    label=D.name if j == 0 or i == 0 else None)
+            inside = r <= 1
+            put("largest distance of the relative bias over the tolerance from one, for tolerances up to the target's "
+                "distance", np.max(np.abs(ys[inside] - 1)), figure="smape_symmetric", setting=D.name)
+        axes[1].plot((0.1, 0.3, 0.6, 1.0), ds, "o-", color=SLOT[j + 1], ms=4, lw=0.9, mfc="none",
+                     label=maker(0.5).name.split(" c=")[0])
+    ax.set_xlabel("tolerance δ over the distance d of sMAPE's target from the mean")
     ax.set_ylabel("relative bias of f*, over δ")
-    ax.legend(fontsize=7.5, loc="lower right")
-    finish(fig, "smape_symmetric", f"sMAPE on symmetric actuals: the constrained target is at +δ (δ = {delta})\nat every "
-                                   "coefficient of variation")
+    ax.set_ylim(0, 1.15)
+    ax.legend(fontsize=6.5, ncol=2, loc="lower left")
+    axes[1].set_xlabel("coefficient of variation c")
+    axes[1].set_ylabel("relative bias of sMAPE's target, d")
+    axes[1].set_yscale("log")
+    axes[1].set_title("d is positive at every c: the target lies above the mean", fontsize=9)
+    axes[1].legend(fontsize=7.5)
+    finish(fig, "smape_symmetric", "sMAPE on normal, Laplace and uniform actuals: the constrained target is at +δ for "
+                                   "every δ below d,\nat every coefficient of variation (negative actuals from "
+                                   "c ≈ 0.4 on normal and Laplace)")
 
 
 def mape_uniform():
