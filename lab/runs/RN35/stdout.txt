@@ -1,0 +1,265 @@
+--- targets_on_distributions
+relative bias of the measure's target: -2.731e-14  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.372e-14  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE'}
+relative bias of the measure's target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.291e-08  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+relative bias of the measure's target: -0.488  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 6.53e-09  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+relative bias of the measure's target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.005e-08  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+relative bias of the measure's target: -0.201  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 4.799e-09  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 6.439e-15  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.201  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the measure's target: -1.443e-15  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.983e-14  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+relative bias of the measure's target: -0.18  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 2.584e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+relative bias of the measure's target: -0.7298  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 5.551e-17  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+relative bias of the measure's target: -0.1414  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.465e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+relative bias of the measure's target: -0.1528  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.893e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 3.841e-14  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: -0.18  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.1414  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.1528  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the measure's target: -7.661e-15  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 9.45e-15  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE'}
+relative bias of the measure's target: -3.209e-14  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.212e-14  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE'}
+relative bias of the measure's target: -0.5  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.382e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE'}
+relative bias of the measure's target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 2.049e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE'}
+relative bias of the measure's target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.68e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the measure's target: -1.11e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 4.468e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE'}
+relative bias of the measure's target: -3.845e-09  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.845e-09  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE'}
+relative bias of the measure's target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.537e-08  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: 3.331e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: 7.55e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.3}
+--- regularisation_path
+distance of the measure's target from the mean, over the mean: 1.421e-15  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 3.983e-14  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+distance of the measure's target from the mean, over the mean: 0.18  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 2.584e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+distance of the measure's target from the mean, over the mean: 0.7298  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.23e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+distance of the measure's target from the mean, over the mean: 0.1414  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.465e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+distance of the measure's target from the mean, over the mean: 0.1528  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the computed constrained target from the claimed path, over the mean: 1.893e-08  {'figure': 'regularisation_path', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+--- slope_at_mean
+slope of the expected measure at the mean, times the mean: 26.16  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.03}
+slope of the expected measure at the mean, times the mean: 1.761  {'figure': 'slope_at_mean', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_at_mean', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.03}
+slope of the expected measure at the mean, times the mean: 0.1074  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: -1  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.03}
+slope of the expected measure at the mean, times the mean: -0.04464  {'figure': 'slope_at_mean', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_at_mean', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.03}
+slope of the expected measure at the mean, times the mean: -3.36  {'figure': 'slope_at_mean', 'setting': 'intermittent p=0.70', 'measure': 'MAE'}
+relative bias of the constrained target over the tolerance: 1  {'figure': 'slope_at_mean', 'setting': 'intermittent p=0.70', 'measure': 'MAE', 'delta': 0.03}
+slope of the expected measure at the mean, times the mean: 0  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'RMSE'}
+relative bias of the constrained target over the tolerance: 0  {'figure': 'slope_at_mean', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.03}
+largest distance of the relative bias over the tolerance from minus the sign of the slope, over the cases checked: 3.32e-14  {'figure': 'slope_at_mean'}
+cases checked, each at half the distance of its target from the mean: 22  {'figure': 'slope_at_mean'}
+--- mae_skewed
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the median over the mean: 5.551e-17  {'figure': 'mae_skewed', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+the bound one minus the median over the mean: 0.2  {'figure': 'mae_skewed', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the median over the mean: 5.551e-17  {'figure': 'mae_skewed', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+the bound one minus the median over the mean: 0.18  {'figure': 'mae_skewed', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the median over the mean: 5.551e-17  {'figure': 'mae_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAE'}
+the bound one minus the median over the mean: 0.2145  {'figure': 'mae_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAE'}
+--- mape_skewed
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the weighted median over the mean: 5.551e-17  {'figure': 'mape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+the bound one minus the weighted median over the mean: 0.488  {'figure': 'mape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the weighted median over the mean: 1.11e-16  {'figure': 'mape_skewed', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+the bound one minus the weighted median over the mean: 0.7298  {'figure': 'mape_skewed', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the weighted median over the mean: 5.551e-17  {'figure': 'mape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAPE'}
+the bound one minus the weighted median over the mean: 0.4978  {'figure': 'mape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'MAPE'}
+--- smape_skewed
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'smape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+the distance of the target from the mean: 0.2  {'figure': 'smape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 4.857e-17  {'figure': 'smape_skewed', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+the distance of the target from the mean: 0.1414  {'figure': 'smape_skewed', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'smape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'sMAPE'}
+the distance of the target from the mean: 0.2183  {'figure': 'smape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'sMAPE'}
+--- msmape_skewed
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'msmape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+the distance of the target from the mean: 0.201  {'figure': 'msmape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 4.857e-17  {'figure': 'msmape_skewed', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+the distance of the target from the mean: 0.1528  {'figure': 'msmape_skewed', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'msmape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+the distance of the target from the mean: 0.2188  {'figure': 'msmape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'msmape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=10.0'}
+the distance of the target from the mean: 0.2  {'figure': 'msmape_skewed', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=10.0'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 4.857e-17  {'figure': 'msmape_skewed', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=10.0'}
+the distance of the target from the mean: 0.1429  {'figure': 'msmape_skewed', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=10.0'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean: 5.551e-17  {'figure': 'msmape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=10.0'}
+the distance of the target from the mean: 0.2183  {'figure': 'msmape_skewed', 'setting': 'inverse Gaussian c=0.75', 'measure': 'msMAPE nu=10.0'}
+--- mae_symmetric
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'normal c=0.1'}
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'normal c=0.3'}
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'normal c=0.5'}
+largest absolute relative bias of the constrained MAE target: 5.209e-12  {'figure': 'mae_symmetric', 'setting': 'Laplace c=0.1'}
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'Laplace c=0.3'}
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'Laplace c=0.5'}
+largest absolute relative bias of the constrained MAE target: 5.107e-15  {'figure': 'mae_symmetric', 'setting': 'uniform c=0.1'}
+largest absolute relative bias of the constrained MAE target: 1.577e-14  {'figure': 'mae_symmetric', 'setting': 'uniform c=0.3'}
+largest absolute relative bias of the constrained MAE target: 0  {'figure': 'mae_symmetric', 'setting': 'uniform c=0.5'}
+--- smape_symmetric
+relative bias of sMAPE's target: 0.005127  {'figure': 'smape_symmetric', 'setting': 'normal c=0.3'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 9.259e-17  {'figure': 'smape_symmetric', 'setting': 'normal c=0.3'}
+relative bias of sMAPE's target: 0.003615  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.3'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 9.259e-17  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.3'}
+relative bias of sMAPE's target: 0.005357  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.3'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 9.259e-17  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.3'}
+relative bias of sMAPE's target: 0.07687  {'figure': 'smape_symmetric', 'setting': 'normal c=0.6'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 1.076e-16  {'figure': 'smape_symmetric', 'setting': 'normal c=0.6'}
+relative bias of sMAPE's target: 0.0343  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.6'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 1.076e-16  {'figure': 'smape_symmetric', 'setting': 'Laplace c=0.6'}
+relative bias of sMAPE's target: 0.1342  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.6'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 1.076e-16  {'figure': 'smape_symmetric', 'setting': 'uniform c=0.6'}
+relative bias of sMAPE's target: 0.2866  {'figure': 'smape_symmetric', 'setting': 'normal c=1.0'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 1.11e-16  {'figure': 'smape_symmetric', 'setting': 'normal c=1.0'}
+relative bias of sMAPE's target: 0.1207  {'figure': 'smape_symmetric', 'setting': 'Laplace c=1.0'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 4.163e-17  {'figure': 'smape_symmetric', 'setting': 'Laplace c=1.0'}
+relative bias of sMAPE's target: 0.5195  {'figure': 'smape_symmetric', 'setting': 'uniform c=1.0'}
+largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias: 1.11e-16  {'figure': 'smape_symmetric', 'setting': 'uniform c=1.0'}
+--- mape_uniform
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound: 4.163e-17  {'figure': 'mape_uniform', 'setting': 'uniform c=0.2'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound: 5.551e-17  {'figure': 'mape_uniform', 'setting': 'uniform c=0.3'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound: 5.551e-17  {'figure': 'mape_uniform', 'setting': 'uniform c=0.4'}
+largest distance of the relative bias from minus the tolerance, for tolerances up to the bound: 5.551e-17  {'figure': 'mape_uniform', 'setting': 'uniform c=0.5'}
+--- mae_intermittent
+values of p where the computed end differs from the claimed end: 0  {'figure': 'mae_intermittent', 'measure': 'MAE', 'delta': 0.02}
+--- smape_intermittent
+values of p where the computed end differs from the claimed end: 0  {'figure': 'smape_intermittent', 'measure': 'sMAPE', 'delta': 0.02}
+--- msmape_intermittent
+values of p where the computed end differs from the claimed end: 0  {'figure': 'msmape_intermittent', 'measure': 'msMAPE nu=1.0', 'delta': 0.02}
+values of p where the computed end differs from the claimed end: 0  {'figure': 'msmape_intermittent', 'measure': 'msMAPE nu=5.0', 'delta': 0.02}
+--- gain_price
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 2.269  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 7.276e-12  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 0.5758  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 7.276e-12  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 1.879  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 7.276e-12  {'figure': 'gain_price', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 2.633  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 5.132e-13  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 0.3086  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 5.132e-13  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the scaled gain from the tolerance, over the squared tolerance: 3.131  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the scaled price from the squared tolerance, over the squared tolerance: 5.132e-13  {'figure': 'gain_price', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+--- paths_mae_mape
+largest spread of the levels over periods: 1.04e-08  {'figure': 'paths_mae_mape', 'measure': 'MAE'}
+largest spread of the levels over periods: 0.2035  {'figure': 'paths_mae_mape', 'measure': 'MAPE'}
+largest distance of the MAPE levels from the claimed levels: 2.143e-09  {'figure': 'paths_mae_mape'}
+--- paths_percentage_bias
+largest spread of the levels over periods: 8.61e-09  {'figure': 'paths_percentage_bias', 'measure': 'MAPE'}
+--- paths_weighted_quantiles
+largest distance of the weighted level from the claimed level: 6.444e-09  {'figure': 'paths_weighted_quantiles', 'measure': 'sMAPE'}
+largest distance of the weighted level from the claimed level: 4.198e-09  {'figure': 'paths_weighted_quantiles', 'measure': 'msMAPE nu=40.0'}
+--- penalties_mae_mape
+L1 penalty: distance of the minimiser from the mean at weight 1.01 times the threshold: 2.622e-10  {'figure': 'penalties_mae_mape', 'measure': 'MAE'}
+L1 penalty: largest step in the distance between neighbouring weights, over the target's distance: 0.03472  {'figure': 'penalties_mae_mape', 'measure': 'MAE'}
+squared penalty: smallest distance of the minimiser from the mean, over the target's distance: 0.002495  {'figure': 'penalties_mae_mape', 'measure': 'MAE'}
+L1 penalty: distance of the minimiser from the mean at weight 1.01 times the threshold: 2.622e-10  {'figure': 'penalties_mae_mape', 'measure': 'MAPE'}
+L1 penalty: largest step in the distance between neighbouring weights, over the target's distance: 0.05514  {'figure': 'penalties_mae_mape', 'measure': 'MAPE'}
+squared penalty: smallest distance of the minimiser from the mean, over the target's distance: 0.001024  {'figure': 'penalties_mae_mape', 'measure': 'MAPE'}
+--- smape_l1_jump
+L1 path: lower edge of the band of distances skipped: 1.513e-10  {'figure': 'smape_l1_jump'}
+L1 path: upper edge of the band of distances skipped: 0.794  {'figure': 'smape_l1_jump'}
+distance of the constrained target from the mean at the tolerance in the band: 0.397  {'figure': 'smape_l1_jump', 'delta': 0.396983785002452}
+--- dead_zone
+absolute relative bias of the constrained target: 0.1  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.1}
+distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean: 1.819e-08  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.1}
+absolute relative bias of the constrained target: 0.1  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean: 1.819e-08  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+absolute relative bias of the constrained target: 0.1  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean: 1.819e-08  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+absolute relative bias of the constrained target: 0.1  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean: 1.819e-08  {'figure': 'dead_zone', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+sMAPE on the mixture: largest distance of the dead-zone minimiser above the bound weight from the constrained target, over the mean: 1.721e-08  {'figure': 'dead_zone', 'delta': 0.396983785002452}
+--- mape_penalised_quantile
+L1 penalty: largest distance of the minimiser from the closed form, over the mean: 1.483e-08  {'figure': 'mape_penalised_quantile', 'setting': 'lognormal c=0.75'}
+L1 penalty: largest distance of the minimiser's weighted level from the claimed level: 8.811e-09  {'figure': 'mape_penalised_quantile', 'setting': 'lognormal c=0.75'}
+squared penalty: largest distance of the weighted level from the claimed level: 9.473e-08  {'figure': 'mape_penalised_quantile', 'setting': 'lognormal c=0.75'}
+--- smape_penalised_quantile
+largest distance of the level at the forecast from the claimed level: 8.099e-09  {'figure': 'smape_penalised_quantile', 'setting': 'lognormal c=0.75', 'penalty': 'L1'}
+largest distance of the level at the forecast from the claimed level: 1.524e-07  {'figure': 'smape_penalised_quantile', 'setting': 'lognormal c=0.75', 'penalty': 'squared'}
+--- grid_selection
+largest distance of the selected forecast from the clamped minimiser, over the grid spacing: 0.1429  {'figure': 'grid_selection', 'measure': 'RMSE'}
+largest distance of the selected forecast from the clamped minimiser, over the grid spacing: 0.989  {'figure': 'grid_selection', 'measure': 'MAE'}
+largest distance of the selected forecast from the clamped minimiser, over the grid spacing: 0.989  {'figure': 'grid_selection', 'measure': 'MAPE'}
+--- mape_infinite_lower_end
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 10, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 30, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 100, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 300, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 1000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 3000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 10000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 30000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'gamma c=1.5', 'n': 100000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.7025  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 10, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.85  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 30, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.985  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 100, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 300, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 1000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 3000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 10000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 30000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'normal c=0.5', 'n': 100000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.425  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 10, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.595  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 30, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.785  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 100, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.9425  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 300, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 1000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 3000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 10000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 30000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 1  {'figure': 'mape_infinite_lower_end', 'setting': 'Laplace c=0.5', 'n': 100000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.1475  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 10, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.0625  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 30, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0.005  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 100, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 300, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 1000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 3000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 10000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 30000, 'delta': 0.25, 'reps': 400}
+share of samples where MAPE selects the smallest grid point in the interval: 0  {'figure': 'mape_infinite_lower_end', 'setting': 'uniform c=0.3', 'n': 100000, 'delta': 0.25, 'reps': 400}
