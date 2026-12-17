@@ -392,42 +392,92 @@ for n in d["study"]["exploration"].get("not_claimed", []):
     n["why"] = tex_text(n["why"])
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
-Q1 = "q1_figures.py at commit 94a9bfc"
-Q1B = "q1_figures.py at commit a2d3de1"
+FIG_RUN = "RN28"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
+Q1 = "q1_claim_figures.py at commit QCOMMIT"
 Q3 = "simulation/part_b.py --figures at commit 613cc19"
+C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
 FIGS = [
     # (run, file, claims, caption)
-    ("RN26", "q1_fig1_skewed.png", ["C1", "C2", "C3", "C4", "C5", "C19", "C21"],
-     "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$: the relative bias of each measure's constrained "
-     "target against the bias tolerance $\\delta$, computed from the distribution (markers), beside the clamp of the "
-     f"measure's target to the admissible interval (lines). Drawn by `{Q1}`."),
-    ("RN26", "q1_fig2_symmetric.png", ["C6", "C7", "C8"],
-     "Normal, Laplace and uniform actuals with $c = 0.3$: the relative bias of each measure's constrained target "
-     "against $\\delta$, computed from the distribution, beside what the claims give; the lower row enlarges "
-     f"$\\delta \\le 0.012$. Drawn by `{Q1}`."),
-    ("RN26", "q1_fig3_intermittent.png", ["C9", "C10", "C11"],
+    (FIG_RUN, "clamp_parity.png", ["C1"],
+     "The relative bias of each measure's constrained target, computed from the distribution, against that of the "
+     "measure's target clamped to the admissible interval, for five measures on six distributions and tolerances up to "
+     f"0.6: every point lies on the diagonal. Drawn by `{Q1}`."),
+    (FIG_RUN, "slope_sign.png", ["C2"],
+     "The relative bias of the constrained target over $\\delta$, at $\\delta = 0.005$, against the slope of the "
+     "expected measure at the mean, for MAE, MAPE, sMAPE and msMAPE on right-skewed, symmetric and intermittent "
+     f"actuals: $-1$ where the slope is positive, $+1$ where it is negative; RMSE, whose slope is 0, at the mean. Drawn by `{Q1}`."),
+    (FIG_RUN, "mae_skewed.png", ["C3"],
+     f"{C75}: the relative bias of the constrained MAE target against $\\delta$, at $-\\delta$ up to "
+     f"$1 - \\mathrm{{median}}/\\mu$ (dotted). Drawn by `{Q1}`."),
+    (FIG_RUN, "mape_skewed.png", ["C4"],
+     f"{C75}: the relative bias of the constrained MAPE target against $\\delta$, at $-\\delta$ up to $1 - m/\\mu$ "
+     f"(dotted), $m$ the median of the actuals weighted by $1/y$. Drawn by `{Q1}`."),
+    (FIG_RUN, "smape_skewed.png", ["C5"],
+     f"{C75}: the relative bias of the constrained sMAPE target against $\\delta$, at $-\\delta$ for small $\\delta$; "
+     f"dotted, the distance of sMAPE's target from the mean. Drawn by `{Q1}`."),
+    (FIG_RUN, "msmape_skewed.png", ["C19"],
+     f"{C75}: the relative bias of the constrained msMAPE target against $\\delta$, with $\\nu = \\mu/3$ and "
+     f"$\\nu = \\mu/10$, at $-\\delta$ for small $\\delta$. Drawn by `{Q1}`."),
+    (FIG_RUN, "mae_symmetric.png", ["C6"],
+     "Normal, Laplace and uniform actuals with $c = 0.1$, 0.3 and 0.5: the relative bias of the constrained MAE "
+     f"target against $\\delta$ is 0 throughout. Drawn by `{Q1}`."),
+    (FIG_RUN, "smape_symmetric.png", ["C7"],
+     "Normal, Laplace and uniform actuals: the relative bias of the constrained sMAPE target over $\\delta$, at "
+     f"$\\delta = 0.005$, against the coefficient of variation from 0.1 to 1. Drawn by `{Q1}`."),
+    (FIG_RUN, "mape_uniform.png", ["C8"],
+     "Uniform actuals with $c = 0.2$ to 0.5: the relative bias of the constrained MAPE target against $\\delta$, at "
+     f"$-\\delta$ up to $1 - \\sqrt{{1 - 3c^2}}$ (dotted). Drawn by `{Q1}`."),
+    (FIG_RUN, "mae_intermittent.png", ["C9"],
      "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$: the end of the "
-     "admissible interval at which the constrained target of MAE, sMAPE and msMAPE ($\\nu = 1$ and 5) lies, against "
-     f"the probability $p$ of a nonzero actual. Drawn by `{Q1}`."),
-    ("RN26", "q1_fig4_gain_price.png", ["C12"],
+     "admissible interval at which the constrained MAE target lies, against the probability $p$ of a nonzero actual. "
+     f"Drawn by `{Q1}`."),
+    (FIG_RUN, "smape_intermittent.png", ["C10"],
+     "The same intermittent actuals: the constrained sMAPE target lies at the upper end for every $p$. "
+     f"Drawn by `{Q1}`."),
+    (FIG_RUN, "msmape_intermittent.png", ["C11"],
+     "The same intermittent actuals: the end at which the constrained msMAPE target lies, with $\\nu = 1$ and 5, "
+     f"against $p$, beside the end the sign of the sum gives. Drawn by `{Q1}`."),
+    (FIG_RUN, "gain_price.png", ["C12"],
      "What the constrained target at the end of the admissible interval gains in the expected measure, over "
      "$\\mu|L_M^{\\prime}(\\mu)|$, and pays in expected squared error, over $\\mu^2$, against $\\delta$: the gain is "
      f"$\\delta$ to first order and the price $\\delta^2$. Drawn by `{Q1}`."),
-    ("RN26", "q1_fig5_paths.png", ["C13", "C16"],
-     "A forecast path of three periods: the level of each period's constrained target under MAE, under MAPE, and "
-     f"under MAPE with the average percentage bias constrained, against $\\delta$. Drawn by `{Q1}`."),
-    ("RN27", "q1_fig6_l1_path.png", ["C14", "C17", "C22"],
-     "Penalised measures on the distribution: the absolute relative bias of the minimiser against the penalty "
-     "weight, for MAE and MAPE on lognormal actuals with $c = 0.75$, whose L1 path passes every $\\delta$ between the "
-     "target and the mean, and for sMAPE on a mixture, whose L1 path jumps from the target to the mean while the "
-     f"dead-zone path stops at $\\delta = 0.397$. Drawn by `{Q1B}`."),
-    ("RN26", "q1_fig7_samples.png", ["C18", "C20"],
-     "The bias-first workflow on samples: left, the grid search on 100 lognormal actuals with $c = 0.75$; right, the "
-     "share of samples on which MAPE with $\\delta = 0.25$ selects the smallest admissible grid point, against $n$, "
-     f"for actuals with $\\mathrm E[1/|y|]$ infinite and, for contrast, uniform actuals. Drawn by `{Q1}`."),
-    ("RN27", "q1_fig8_path_quantiles.png", ["C15"],
+    (FIG_RUN, "paths_mae_mape.png", ["C13"],
+     "A forecast path of three periods with the average bias constrained: the level of each period's constrained "
+     f"target under MAE (one level) and under MAPE (levels that differ), against $\\delta$. Drawn by `{Q1}`."),
+    (FIG_RUN, "paths_weighted_quantiles.png", ["C15"],
      "A forecast path of three periods with the average bias constrained: each period's sMAPE and msMAPE "
-     f"($\\nu = 40$) forecast is a weighted quantile at one level shared by the periods, against $\\delta$. Drawn by `{Q1B}`."),
+     f"($\\nu = 40$) forecast is a weighted quantile at one level shared by the periods, against $\\delta$. Drawn by `{Q1}`."),
+    (FIG_RUN, "paths_percentage_bias.png", ["C16"],
+     "A forecast path of three periods with the average percentage bias constrained: the level of each period's MAPE "
+     f"forecast among the actuals weighted by $1/y_t$, one level for the three, against $\\delta$. Drawn by `{Q1}`."),
+    (FIG_RUN, "penalties_mae_mape.png", ["C14"],
+     "MAE and MAPE on lognormal actuals with $c = 0.75$: the distance of the penalised minimiser from the mean, over "
+     "that of the target, against the weight: the L1 path reaches the mean at $\\lambda = \\mu|L_M^{\\prime}(\\mu)|$, "
+     f"the squared path never does. Drawn by `{Q1}`."),
+    (FIG_RUN, "smape_l1_jump.png", ["C17"],
+     "sMAPE on a mixture of two uniform distributions: the L1 penalised minimiser jumps from the target to the mean, "
+     f"skipping a band of distances that holds the constrained target at $\\delta = 0.397$. Drawn by `{Q1}`."),
+    (FIG_RUN, "dead_zone.png", ["C22"],
+     "The dead-zone penalised minimiser against the weight: for MAE, MAPE, sMAPE and msMAPE on lognormal actuals with "
+     "$\\delta = 0.1$, and for sMAPE on the mixture with $\\delta = 0.397$, it settles on the constrained target. "
+     f"Drawn by `{Q1}`."),
+    (FIG_RUN, "mape_penalised_quantile.png", ["C23"],
+     "MAPE on lognormal actuals with $c = 0.75$: the L1 penalised minimiser against the closed form, and the level of "
+     f"the squared penalised minimiser among the actuals weighted by $1/y$ against the claimed level. Drawn by `{Q1}`."),
+    (FIG_RUN, "smape_penalised_quantile.png", ["C24"],
+     "sMAPE on lognormal actuals with $c = 0.75$: the level of the L1 and squared penalised minimisers among the "
+     f"actuals weighted at the forecast itself, against the claimed level. Drawn by `{Q1}`."),
+    (FIG_RUN, "grid_selection.png", ["C18"],
+     "The grid search on 100 lognormal actuals with $c = 0.75$: the selected forecast of RMSE, MAE and MAPE against "
+     f"$\\delta$, beside the minimiser moved into the admissible interval. Drawn by `{Q1}`."),
+    (FIG_RUN, "mape_infinite_lower_end.png", ["C20"],
+     "The share of samples on which MAPE with $\\delta = 0.25$ selects the smallest admissible grid point, against "
+     "$n$, for actuals with $\\mathrm E[1/|y|]$ infinite and, for contrast, uniform actuals. "
+     f"Drawn by `{Q1}`."),
+    (FIG_RUN, "regularisation_path.png", ["C21"],
+     "Lognormal actuals with $c = 0.75$: the distance of each measure's constrained target from the mean against "
+     "$\\delta$, which grows with $\\delta$ until it reaches that of the measure's target (dotted). "
+     f"Drawn by `{Q1}`."),
     ("RN25", "fig1_constrained_target.png", ["C29"],
      "The constrained target of each measure against $\\delta$ on one draw of 100 actuals of each figure setting, "
      f"beside the end the derivations name. Drawn by `{Q3}`."),
@@ -437,16 +487,16 @@ FIGS = [
     ("RN25", "fig3_penalised_paths.png", ["C30"],
      "Penalised paths on one draw of 100 actuals: the absolute relative bias of the L1, squared and dead-zone "
      f"penalised minimisers against the weight, beside the constrained target. Drawn by `{Q3}`."),
-    ("RN25", "fig4_mape_quantile.png", ["C23", "C31"],
+    ("RN25", "fig4_mape_quantile.png", ["C31"],
      "MAPE as a weighted quantile on one draw of 100 actuals: each selected forecast at the level the derivations "
      f"name in the distribution function of the actuals weighted by $1/|y|$. Drawn by `{Q3}`."),
     ("RN25", "fig5_mae_quantile.png", ["C31"],
      "MAE as a quantile on one draw of 100 actuals: each selected forecast at the level the derivations name in the "
      f"distribution function of the actuals. Drawn by `{Q3}`."),
-    ("RN25", "fig6_smape_quantile.png", ["C24", "C32"],
+    ("RN25", "fig6_smape_quantile.png", ["C32"],
      "sMAPE as a weighted quantile on one draw of 100 actuals: each selected forecast is a quantile of the actuals "
      f"weighted at the forecast itself. Drawn by `{Q3}`."),
-    ("RN25", "fig7_msmape_intermittent.png", ["C11", "C33"],
+    ("RN25", "fig7_msmape_intermittent.png", ["C33"],
      "msMAPE beside sMAPE on intermittent actuals, one draw of 100 actuals per setting: where they select different "
      f"ends, and the sign of the sum that decides which end msMAPE takes. Drawn by `{Q3}`."),
     ("RN25", "fig8_msmape_gap.png", ["C33"],
@@ -456,8 +506,11 @@ FIGS = [
      "msMAPE as a weighted quantile with the weight $a_\\nu$ on one draw of 100 actuals, for three values of $\\nu$. "
      f"Drawn by `{Q3}`."),
 ]
+# no two claims show one figure
+_seen = [c for _, _, cs, _ in FIGS for c in cs]
+assert all(len(cs) == 1 for _, _, cs, _ in FIGS), "a figure for each claim"
 # the figure of each Q1 claim, by the name the figures run gives it in its tables
-Q1_FIG = {c: f[:-4] for run, f, cs, _ in FIGS if run in ("RN26", "RN27") for c in cs}
+Q1_FIG = {c: f[:-4] for run, f, cs, _ in FIGS if run == FIG_RUN for c in cs}
 # the check of part B (RN25) each claim rests on, by the row label of its table of checks
 CHECKS = {
     "C1": ["constrained target"], "C2": ["constrained target"], "C10": ["constrained target"],
@@ -481,7 +534,7 @@ for cid, c in claims.items():
         kept, cited = [], []
         for t in e.get("tables", []):
             run = run_of(t)
-            if run in ("RN26", "RN27"):
+            if run == FIG_RUN:
                 cond = (t.get("conditions") or {}).get("figure")
                 if cond is not None:
                     if cond != fig:
