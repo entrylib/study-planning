@@ -8,7 +8,7 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 2. Long formulas in claims and definitions are set on lines of their own ($$...$$), with \frac for ratios.
 3. Mathematics the scripts wrote as plain text (table columns, labels, settings, descriptions) is put in $...$.
 4. The figures the runs drew are attached as artefacts and shown under the claims they illustrate; the tables of
-   the figures run (RN26, RN27) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
+   the figures runs (RN28, RN29) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
    checks of part B (RN25) to that claim's check.
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
@@ -393,7 +393,10 @@ for n in d["study"]["exploration"].get("not_claimed", []):
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
 FIG_RUN = "RN28"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
-Q1 = "q1_claim_figures.py at commit QCOMMIT"
+FIX_RUN = "RN29"  # the run that redrew three of them (note NT32)
+FIG_RUNS = (FIG_RUN, FIX_RUN)
+Q1 = "q1_claim_figures.py at commit 1356596"
+Q1R = "q1_claim_figures.py at commit ec6c133"
 Q3 = "simulation/part_b.py --figures at commit 613cc19"
 C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
 FIGS = [
@@ -402,10 +405,11 @@ FIGS = [
      "The relative bias of each measure's constrained target, computed from the distribution, against that of the "
      "measure's target clamped to the admissible interval, for five measures on six distributions and tolerances up to "
      f"0.6: every point lies on the diagonal. Drawn by `{Q1}`."),
-    (FIG_RUN, "slope_sign.png", ["C2"],
-     "The relative bias of the constrained target over $\\delta$, at $\\delta = 0.005$, against the slope of the "
-     "expected measure at the mean, for MAE, MAPE, sMAPE and msMAPE on right-skewed, symmetric and intermittent "
-     f"actuals: $-1$ where the slope is positive, $+1$ where it is negative; RMSE, whose slope is 0, at the mean. Drawn by `{Q1}`."),
+    (FIX_RUN, "slope_sign.png", ["C2"],
+     "The relative bias of the constrained target over $\\delta$ against the slope of the expected measure at the "
+     "mean, for MAE, MAPE, sMAPE and msMAPE on right-skewed, symmetric and intermittent actuals, each at $\\delta$ half "
+     "the distance of its target from the mean: $-1$ where the slope is positive, $+1$ where it is negative; RMSE, "
+     f"whose slope is 0, at the mean. Drawn by `{Q1R}`."),
     (FIG_RUN, "mae_skewed.png", ["C3"],
      f"{C75}: the relative bias of the constrained MAE target against $\\delta$, at $-\\delta$ up to "
      f"$1 - \\mathrm{{median}}/\\mu$ (dotted). Drawn by `{Q1}`."),
@@ -421,9 +425,10 @@ FIGS = [
     (FIG_RUN, "mae_symmetric.png", ["C6"],
      "Normal, Laplace and uniform actuals with $c = 0.1$, 0.3 and 0.5: the relative bias of the constrained MAE "
      f"target against $\\delta$ is 0 throughout. Drawn by `{Q1}`."),
-    (FIG_RUN, "smape_symmetric.png", ["C7"],
-     "Normal, Laplace and uniform actuals: the relative bias of the constrained sMAPE target over $\\delta$, at "
-     f"$\\delta = 0.005$, against the coefficient of variation from 0.1 to 1. Drawn by `{Q1}`."),
+    (FIX_RUN, "smape_symmetric.png", ["C7"],
+     "Normal, Laplace and uniform actuals with $c = 0.1$, 0.3, 0.6 and 1: left, the relative bias of the constrained "
+     "sMAPE target over $\\delta$ against $\\delta$ over the distance $d$ of sMAPE's target from the mean, $+1$ for "
+     f"every $\\delta$ below $d$; right, $d$ against $c$, positive at every $c$. Drawn by `{Q1R}`."),
     (FIG_RUN, "mape_uniform.png", ["C8"],
      "Uniform actuals with $c = 0.2$ to 0.5: the relative bias of the constrained MAPE target against $\\delta$, at "
      f"$-\\delta$ up to $1 - \\sqrt{{1 - 3c^2}}$ (dotted). Drawn by `{Q1}`."),
@@ -474,10 +479,10 @@ FIGS = [
      "The share of samples on which MAPE with $\\delta = 0.25$ selects the smallest admissible grid point, against "
      "$n$, for actuals with $\\mathrm E[1/|y|]$ infinite and, for contrast, uniform actuals. "
      f"Drawn by `{Q1}`."),
-    (FIG_RUN, "regularisation_path.png", ["C21"],
-     "Lognormal actuals with $c = 0.75$: the distance of each measure's constrained target from the mean against "
+    (FIX_RUN, "regularisation_path.png", ["C21"],
+     "Gamma actuals with $c = 0.75$: the distance of each measure's constrained target from the mean against "
      "$\\delta$, which grows with $\\delta$ until it reaches that of the measure's target (dotted). "
-     f"Drawn by `{Q1}`."),
+     f"Drawn by `{Q1R}`."),
     ("RN25", "fig1_constrained_target.png", ["C29"],
      "The constrained target of each measure against $\\delta$ on one draw of 100 actuals of each figure setting, "
      f"beside the end the derivations name. Drawn by `{Q3}`."),
@@ -510,7 +515,7 @@ FIGS = [
 _seen = [c for _, _, cs, _ in FIGS for c in cs]
 assert all(len(cs) == 1 for _, _, cs, _ in FIGS), "a figure for each claim"
 # the figure of each Q1 claim, by the name the figures run gives it in its tables
-Q1_FIG = {c: f[:-4] for run, f, cs, _ in FIGS if run == FIG_RUN for c in cs}
+Q1_FIG = {c: f[:-4] for run, f, cs, _ in FIGS if run in FIG_RUNS for c in cs}
 # the check of part B (RN25) each claim rests on, by the row label of its table of checks
 CHECKS = {
     "C1": ["constrained target"], "C2": ["constrained target"], "C10": ["constrained target"],
@@ -534,7 +539,7 @@ for cid, c in claims.items():
         kept, cited = [], []
         for t in e.get("tables", []):
             run = run_of(t)
-            if run == FIG_RUN:
+            if run in FIG_RUNS:
                 cond = (t.get("conditions") or {}).get("figure")
                 if cond is not None:
                     if cond != fig:
@@ -555,6 +560,7 @@ for cid, c in claims.items():
                 rows = [r for r in t["rows"] if r["label"][0] in CHECKS.get(cid, [])]
                 if not rows:
                     continue
+                t["rows"] = rows  # the checks this claim rests on, under their row IDs
                 kept.append(t)
                 cited += [f"{e['id']}.{t['id']}.{r['id']}" for r in rows]
             elif run == "RN25" and "jumps" in t["description"]:
@@ -572,6 +578,8 @@ for cid, c in claims.items():
             f = (r.get("conditions") or {}).get("figure")
             if f is not None and f != fig:
                 continue
+            if fig and r["variable"].startswith("draws skipped"):
+                continue  # a diagnostic of the simulation run, which says nothing of a Q1 claim
             results.append(r)
             if f"{e['id']}.{r['id']}" in s.get("results", []):
                 cited.append(f"{e['id']}.{r['id']}")
