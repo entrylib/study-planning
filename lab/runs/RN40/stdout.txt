@@ -1,0 +1,686 @@
+median share of draws at the position of the setting value: 0.884  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 6}
+smallest share of draws at the position of the setting value: 0.343  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 6}
+median share of draws at the position of the setting value: 0.929  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 12}
+smallest share of draws at the position of the setting value: 0.421  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 12}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 100}
+smallest share of draws at the position of the setting value: 0.616  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.806  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.999  {'figure': 'share_by_n_mae', 'kind': 'right-skewed', 'n': 10000}
+settings and tolerances drawn as compared: 47  {'figure': 'share_by_n_mae', 'kind': 'right-skewed'}
+settings and tolerances drawn as excluded for precision: 1  {'figure': 'share_by_n_mae', 'kind': 'right-skewed'}
+median share of draws at the position of the setting value: 0.245  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 6}
+smallest share of draws at the position of the setting value: 0.04  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 6}
+median share of draws at the position of the setting value: 0.345  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 12}
+smallest share of draws at the position of the setting value: 0.067  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 12}
+median share of draws at the position of the setting value: 0.812  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 100}
+smallest share of draws at the position of the setting value: 0.187  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.577  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.976  {'figure': 'share_by_n_mae', 'kind': 'symmetric', 'n': 10000}
+settings and tolerances drawn as compared: 43  {'figure': 'share_by_n_mae', 'kind': 'symmetric'}
+settings and tolerances drawn as excluded for precision: 5  {'figure': 'share_by_n_mae', 'kind': 'symmetric'}
+median share of draws at the position of the setting value: 0.9265  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 6}
+smallest share of draws at the position of the setting value: 0.071  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 6}
+median share of draws at the position of the setting value: 0.949  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 12}
+smallest share of draws at the position of the setting value: 0.037  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 12}
+median share of draws at the position of the setting value: 0.9975  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 100}
+smallest share of draws at the position of the setting value: 0.276  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.8  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 10000}
+smallest share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mae', 'kind': 'intermittent', 'n': 10000}
+settings and tolerances drawn as compared: 110  {'figure': 'share_by_n_mae', 'kind': 'intermittent'}
+settings and tolerances drawn as excluded for precision: 10  {'figure': 'share_by_n_mae', 'kind': 'intermittent'}
+settings and tolerances with both ends local minima among those compared: 0  {'figure': 'share_by_n_mae'}
+median share of draws at the position of the setting value: 0.9485  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 6}
+smallest share of draws at the position of the setting value: 0.577  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 6}
+median share of draws at the position of the setting value: 0.996  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 12}
+smallest share of draws at the position of the setting value: 0.595  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 12}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 100}
+smallest share of draws at the position of the setting value: 0.708  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.948  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 10000}
+smallest share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'right-skewed', 'n': 10000}
+settings and tolerances drawn as compared: 40  {'figure': 'share_by_n_mape', 'kind': 'right-skewed'}
+settings and tolerances drawn as excluded for precision: 0  {'figure': 'share_by_n_mape', 'kind': 'right-skewed'}
+median share of draws at the position of the setting value: 0.77  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 6}
+smallest share of draws at the position of the setting value: 0.437  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 6}
+median share of draws at the position of the setting value: 0.906  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 12}
+smallest share of draws at the position of the setting value: 0.58  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 12}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 100}
+smallest share of draws at the position of the setting value: 0.733  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.978  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 10000}
+smallest share of draws at the position of the setting value: 1  {'figure': 'share_by_n_mape', 'kind': 'uniform', 'n': 10000}
+settings and tolerances drawn as compared: 11  {'figure': 'share_by_n_mape', 'kind': 'uniform'}
+settings and tolerances drawn as excluded for precision: 1  {'figure': 'share_by_n_mape', 'kind': 'uniform'}
+settings and tolerances with both ends local minima among those compared: 0  {'figure': 'share_by_n_mape'}
+median share of draws at the position of the setting value: 0.5115  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 6}
+smallest share of draws at the position of the setting value: 0.155  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 6}
+median share of draws at the position of the setting value: 0.6335  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 12}
+smallest share of draws at the position of the setting value: 0.318  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 12}
+median share of draws at the position of the setting value: 0.9655  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 100}
+smallest share of draws at the position of the setting value: 0.542  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.75  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.981  {'figure': 'share_by_n_smape', 'kind': 'right-skewed', 'n': 10000}
+settings and tolerances drawn as compared: 48  {'figure': 'share_by_n_smape', 'kind': 'right-skewed'}
+settings and tolerances drawn as excluded for precision: 0  {'figure': 'share_by_n_smape', 'kind': 'right-skewed'}
+median share of draws at the position of the setting value: 0.6525  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 6}
+smallest share of draws at the position of the setting value: 0.049  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 6}
+median share of draws at the position of the setting value: 0.634  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 12}
+smallest share of draws at the position of the setting value: 0.099  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 12}
+median share of draws at the position of the setting value: 0.9445  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 100}
+smallest share of draws at the position of the setting value: 0.269  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.677  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.997  {'figure': 'share_by_n_smape', 'kind': 'symmetric', 'n': 10000}
+settings and tolerances drawn as compared: 44  {'figure': 'share_by_n_smape', 'kind': 'symmetric'}
+settings and tolerances drawn as excluded for precision: 4  {'figure': 'share_by_n_smape', 'kind': 'symmetric'}
+median share of draws at the position of the setting value: 0.81  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 6}
+smallest share of draws at the position of the setting value: 0.067  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 6}
+median share of draws at the position of the setting value: 0.8965  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 12}
+smallest share of draws at the position of the setting value: 0.068  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 12}
+median share of draws at the position of the setting value: 0.997  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 100}
+smallest share of draws at the position of the setting value: 0.165  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.586  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.984  {'figure': 'share_by_n_smape', 'kind': 'intermittent', 'n': 10000}
+settings and tolerances drawn as compared: 102  {'figure': 'share_by_n_smape', 'kind': 'intermittent'}
+settings and tolerances drawn as excluded for precision: 18  {'figure': 'share_by_n_smape', 'kind': 'intermittent'}
+settings and tolerances with both ends local minima among those compared: 0  {'figure': 'share_by_n_smape'}
+median share of draws at the position of the setting value: 0.5115  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 6}
+smallest share of draws at the position of the setting value: 0.155  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 6}
+median share of draws at the position of the setting value: 0.6335  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 12}
+smallest share of draws at the position of the setting value: 0.318  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 12}
+median share of draws at the position of the setting value: 0.9655  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 100}
+smallest share of draws at the position of the setting value: 0.542  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 100}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.75  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.981  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed', 'n': 10000}
+settings and tolerances drawn as compared: 144  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed'}
+settings and tolerances drawn as excluded for precision: 0  {'figure': 'share_by_n_msmape', 'kind': 'right-skewed'}
+median share of draws at the position of the setting value: 0.5748  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 6}
+smallest share of draws at the position of the setting value: 0.03762  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 6}
+median share of draws at the position of the setting value: 0.645  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 12}
+smallest share of draws at the position of the setting value: 0.058  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 12}
+median share of draws at the position of the setting value: 0.873  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 100}
+smallest share of draws at the position of the setting value: 0.169  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 100}
+median share of draws at the position of the setting value: 0.999  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 1000}
+smallest share of draws at the position of the setting value: 0.54  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 1000}
+median share of draws at the position of the setting value: 1  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 10000}
+smallest share of draws at the position of the setting value: 0.73  {'figure': 'share_by_n_msmape', 'kind': 'intermittent', 'n': 10000}
+settings and tolerances drawn as compared: 283  {'figure': 'share_by_n_msmape', 'kind': 'intermittent'}
+settings and tolerances drawn as excluded for precision: 77  {'figure': 'share_by_n_msmape', 'kind': 'intermittent'}
+settings and tolerances with both ends local minima among those compared: 3  {'figure': 'share_by_n_msmape'}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 100}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 1000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 10000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'RMSE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 6}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 6}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 12}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 100}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 1000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 10000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 6}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 6}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 12}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 12}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 100}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 100}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 1000}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 10000}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'MAPE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 12}
+settings nearest the lower end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 12}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 100}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'sMAPE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the lower end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the lower end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the lower end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the lower end: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'right-skewed', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 6}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 100}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 1000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 10000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'RMSE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 6}
+settings nearest the lower end: 4  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 6}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 100}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 1000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 10000}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 6}
+settings nearest the lower end: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 6}
+settings nearest the mean of the draw: 4  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 12}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 12}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 100}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 100}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 1000}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 1000}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 10000}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 10000}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'MAPE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 6}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 6}
+settings nearest the upper end: 4  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 12}
+settings nearest the mean of the draw: 10  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 12}
+settings nearest the upper end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 12}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 100}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 100}
+settings nearest the upper end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 100}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the upper end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 1000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the upper end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'sMAPE', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the mean of the draw: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings with a value: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings with a value: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the mean of the draw: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings with a value: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the mean of the draw: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the mean of the draw: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings with a value: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings with a value: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the mean of the draw: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings with a value: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the mean of the draw: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the mean of the draw: 11  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings with a value: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings with a value: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings with a value: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the mean of the draw: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings with a value: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the mean of the draw: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'symmetric', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 6}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 12}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 100}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 1000}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 10000}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'RMSE', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 6}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 6}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 12}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 100}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 1000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 1000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 10000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 10000}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAE', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 6}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 6}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 12}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 12}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 100}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 100}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 1000}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 10000}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'MAPE', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 6}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 12}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 100}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'sMAPE', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings with a value: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the upper end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'bimodal', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 6}
+settings nearest the mean of the draw: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 12}
+settings nearest the mean of the draw: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 100}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 100}
+settings nearest the mean of the draw: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 1000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 1000}
+settings nearest the mean of the draw: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 10000}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 10000}
+settings nearest the mean of the draw: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'RMSE', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 6}
+settings nearest the lower end: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 6}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 12}
+settings nearest the lower end: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 12}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 100}
+settings nearest the lower end: 28  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 100}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 1000}
+settings nearest the lower end: 28  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 1000}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 10000}
+settings nearest the lower end: 28  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 10000}
+settings nearest the mean of the draw: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAE', 'n': 10000}
+settings with a value: 23  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 6}
+settings nearest the lower end: 22  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 6}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 6}
+settings with a value: 16  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 12}
+settings nearest the lower end: 15  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 12}
+settings nearest the mean of the draw: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 12}
+settings with a value: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 100}
+settings nearest the lower end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 100}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 100}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 100}
+settings with a value: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 1000}
+settings nearest the lower end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 1000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 1000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 1000}
+settings with a value: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 10000}
+settings nearest the lower end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 10000}
+settings nearest the mean of the draw: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 10000}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'MAPE', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 6}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 6}
+settings nearest the mean of the draw: 14  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 6}
+settings nearest the upper end: 16  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 12}
+settings nearest the lower end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 12}
+settings nearest the mean of the draw: 10  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 12}
+settings nearest the upper end: 20  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 100}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 100}
+settings nearest the mean of the draw: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 100}
+settings nearest the upper end: 22  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the lower end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 1000}
+settings nearest the upper end: 24  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the lower end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the mean of the draw: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 10000}
+settings nearest the upper end: 24  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'sMAPE', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the lower end: 1  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the mean of the draw: 27  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings nearest the upper end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the lower end: 2  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the mean of the draw: 21  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings nearest the upper end: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the lower end: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the mean of the draw: 10  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings nearest the upper end: 13  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the mean of the draw: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings nearest the upper end: 16  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the lower end: 9  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the mean of the draw: 4  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings nearest the upper end: 17  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.1)', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the lower end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the mean of the draw: 25  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the lower end: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the mean of the draw: 23  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the lower end: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings nearest the upper end: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the lower end: 14  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings nearest the upper end: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the lower end: 14  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings nearest the upper end: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 0.5)', 'n': 10000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the lower end: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the mean of the draw: 23  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 6}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the lower end: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the mean of the draw: 22  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings nearest the upper end: 0  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 12}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the lower end: 15  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the mean of the draw: 12  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings nearest the upper end: 3  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 100}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the lower end: 17  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the mean of the draw: 8  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings nearest the upper end: 5  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 1000}
+settings with a value: 30  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the lower end: 17  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the mean of the draw: 7  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+settings nearest the upper end: 6  {'figure': 'where_selected', 'delta': 0.05, 'kind': 'intermittent', 'measure': 'msMAPE (nu = 1)', 'n': 10000}
+cells with a value: 1816  {'figure': 'where_selected', 'delta': 0.05}
+cells without a value: the measure is not defined on those actuals: 144  {'figure': 'where_selected', 'delta': 0.05}
