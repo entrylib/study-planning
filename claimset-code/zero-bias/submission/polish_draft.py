@@ -770,7 +770,7 @@ for e in d["evidence"]:
     if (e["id"] in seen_ev or re.search(r"Result \d|Lemma [A-F]", e["description"])) and pa["id"] not in e["artefacts"]:
         e["artefacts"].append(pa["id"])
 
-# 5. sections (proposed to the guarantor): theory first, then the simulations ----------------------------------------
+# 5. sections (approved by the guarantor on 2026-12-17): theory first, then the simulations ------------------------------
 SECTIONS = [
     ("The constrained target in general", ["C1", "C21", "C2", "C12"]),
     ("Right-skewed actuals", ["C3", "C4", "C5", "C19"]),
