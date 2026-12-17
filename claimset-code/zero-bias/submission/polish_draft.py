@@ -8,7 +8,7 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 2. Long formulas in claims and definitions are set on lines of their own ($$...$$), with \frac for ratios.
 3. Mathematics the scripts wrote as plain text (table columns, labels, settings, descriptions) is put in $...$.
 4. The figures the runs drew are attached as artefacts and shown under the claims they illustrate; the tables of
-   the figures runs (RN28, RN29) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
+   the figures run (RN37) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
    checks of part B (RN25) to that claim's check.
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
@@ -392,14 +392,14 @@ for n in d["study"]["exploration"].get("not_claimed", []):
     n["why"] = tex_text(n["why"])
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
-FIG_RUN = "@Q1RUN@"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
+FIG_RUN = "RN37"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
 FIG_RUNS = (FIG_RUN,)
-SIM_RUN = "@SIMRUN@"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files
-DRAW_RUN = "@DRAWRUN@"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
-Q1 = "Drawn by `q1_claim_figures.py` at commit @Q1COMMIT@."
+SIM_RUN = "RN34"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files
+DRAW_RUN = "RN38"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
+Q1 = "Drawn by `q1_claim_figures.py` at commit 25b60ec."
 SIM = ("Drawn from the simulation's recorded predictions and tables by `simulation/sim_claim_figures.py` at commit "
-       "@SIMCOMMIT@.")
-DRAW = "Drawn by `simulation/figures.py` at commit @DRAWCOMMIT@, on draws of the simulation (the same seeds)."
+       "c62b368.")
+DRAW = "Drawn by `simulation/figures.py` at commit 25b60ec, on draws of the simulation (the same seeds)."
 C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
 INT = "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$"
 PATH = "A forecast path of three periods whose actuals differ in distribution and mean"
