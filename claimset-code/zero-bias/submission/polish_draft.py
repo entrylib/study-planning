@@ -392,124 +392,151 @@ for n in d["study"]["exploration"].get("not_claimed", []):
     n["why"] = tex_text(n["why"])
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
-FIG_RUN = "RN28"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
-FIX_RUN = "RN29"  # the run that redrew three of them (note NT32)
-FIG_RUNS = (FIG_RUN, FIX_RUN)
-Q1 = "q1_claim_figures.py at commit 1356596"
-Q1R = "q1_claim_figures.py at commit ec6c133"
-Q3 = "simulation/part_b.py --figures at commit 613cc19"
+FIG_RUN = "@Q1RUN@"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
+FIG_RUNS = (FIG_RUN,)
+SIM_RUN = "@SIMRUN@"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files
+DRAW_RUN = "@DRAWRUN@"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
+Q1 = "Drawn by `q1_claim_figures.py` at commit @Q1COMMIT@."
+SIM = ("Drawn from the simulation's recorded predictions and tables by `simulation/sim_claim_figures.py` at commit "
+       "@SIMCOMMIT@.")
+DRAW = "Drawn by `simulation/figures.py` at commit @DRAWCOMMIT@, on draws of the simulation (the same seeds)."
 C75 = "Lognormal, gamma and inverse Gaussian actuals with $c = 0.75$"
+INT = "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$"
+PATH = "A forecast path of three periods whose actuals differ in distribution and mean"
+SHARE = ("in the simulation: the share of 1,000 draws whose constrained target lies at the position derived for the "
+         "setting's distribution, against the number of actuals, by kind of actuals. A thin line for each setting and "
+         "tolerance compared, the bold line their median; dashed grey, those the plan set aside because 10,000 actuals "
+         "are too few to tell their position")
 FIGS = [
     # (run, file, claims, caption)
-    (FIG_RUN, "clamp_parity.png", ["C1"],
-     "The relative bias of each measure's constrained target, computed from the distribution, against that of the "
-     "measure's target clamped to the admissible interval, for five measures on six distributions and tolerances up to "
-     f"0.6: every point lies on the diagonal. Drawn by `{Q1}`."),
-    (FIX_RUN, "slope_sign.png", ["C2"],
-     "The relative bias of the constrained target over $\\delta$ against the slope of the expected measure at the "
-     "mean, for MAE, MAPE, sMAPE and msMAPE on right-skewed, symmetric and intermittent actuals, each at $\\delta$ half "
-     "the distance of its target from the mean: $-1$ where the slope is positive, $+1$ where it is negative; RMSE, "
-     f"whose slope is 0, at the mean. Drawn by `{Q1R}`."),
+    (FIG_RUN, "targets_on_distributions.png", ["C1"],
+     "Each measure's target (cross) and constrained target (dot) under the density of the actuals: lognormal and gamma "
+     "actuals with $c = 0.75$, uniform actuals with $c = 0.5$ and normal actuals with $c = 0.6$, at $\\delta = 0.1$ "
+     "(left) and $\\delta = 0.3$ (right). The grey band holds the admissible forecasts. A target outside the band is "
+     f"moved to its nearer end; a target inside it stays where it is. {Q1}"),
+    (FIG_RUN, "slope_at_mean.png", ["C2"],
+     "The expected measure near the mean, in percent above its value at the mean, for six pairs of measure and "
+     "actuals, with the admissible forecasts at $\\delta = 0.03$ (grey band) and the constrained target (dot): at the "
+     "lower end where the expected measure rises through the mean, at the upper end where it falls, and at the mean "
+     f"for RMSE. {Q1}"),
     (FIG_RUN, "mae_skewed.png", ["C3"],
-     f"{C75}: the relative bias of the constrained MAE target against $\\delta$, at $-\\delta$ up to "
-     f"$1 - \\mathrm{{median}}/\\mu$ (dotted). Drawn by `{Q1}`."),
+     f"{C75}: the relative bias of the constrained MAE target against $\\delta$. It follows the lower end of the "
+     f"admissible forecasts, $-\\delta$, up to $\\delta = 1 - \\mathrm{{median}}/\\mu$ (dotted). {Q1}"),
     (FIG_RUN, "mape_skewed.png", ["C4"],
-     f"{C75}: the relative bias of the constrained MAPE target against $\\delta$, at $-\\delta$ up to $1 - m/\\mu$ "
-     f"(dotted), $m$ the median of the actuals weighted by $1/y$. Drawn by `{Q1}`."),
+     f"{C75}: the relative bias of the constrained MAPE target against $\\delta$. It follows the lower end of the "
+     f"admissible forecasts, $-\\delta$, up to $\\delta = 1 - m/\\mu$ (dotted), $m$ the median of the actuals weighted "
+     f"by $1/y$. {Q1}"),
     (FIG_RUN, "smape_skewed.png", ["C5"],
-     f"{C75}: the relative bias of the constrained sMAPE target against $\\delta$, at $-\\delta$ for small $\\delta$; "
-     f"dotted, the distance of sMAPE's target from the mean. Drawn by `{Q1}`."),
+     f"{C75}: the relative bias of the constrained sMAPE target against $\\delta$. It follows the lower end of the "
+     f"admissible forecasts, $-\\delta$, until the tolerance reaches sMAPE's own target (dotted). {Q1}"),
     (FIG_RUN, "msmape_skewed.png", ["C19"],
      f"{C75}: the relative bias of the constrained msMAPE target against $\\delta$, with $\\nu = \\mu/3$ and "
-     f"$\\nu = \\mu/10$, at $-\\delta$ for small $\\delta$. Drawn by `{Q1}`."),
+     f"$\\nu = \\mu/10$. It follows the lower end of the admissible forecasts, $-\\delta$, until the tolerance reaches "
+     f"msMAPE's own target (dotted). {Q1}"),
     (FIG_RUN, "mae_symmetric.png", ["C6"],
      "Normal, Laplace and uniform actuals with $c = 0.1$, 0.3 and 0.5: the relative bias of the constrained MAE "
-     f"target against $\\delta$ is 0 throughout. Drawn by `{Q1}`."),
-    (FIX_RUN, "smape_symmetric.png", ["C7"],
-     "Normal, Laplace and uniform actuals with $c = 0.1$, 0.3, 0.6 and 1: left, the relative bias of the constrained "
-     "sMAPE target over $\\delta$ against $\\delta$ over the distance $d$ of sMAPE's target from the mean, $+1$ for "
-     f"every $\\delta$ below $d$; right, $d$ against $c$, positive at every $c$. Drawn by `{Q1R}`."),
+     f"target against $\\delta$ is 0 throughout. {Q1}"),
+    (FIG_RUN, "smape_symmetric.png", ["C7"],
+     "Normal, Laplace and uniform actuals with $c = 0.3$, 0.6 and 1: the relative bias of the constrained sMAPE "
+     "target against $\\delta$. It follows the upper end of the admissible forecasts, $+\\delta$, until the tolerance "
+     "reaches sMAPE's own target, which lies above the mean at every $c$. The axis ranges differ between the panels. "
+     f"{Q1}"),
     (FIG_RUN, "mape_uniform.png", ["C8"],
-     "Uniform actuals with $c = 0.2$ to 0.5: the relative bias of the constrained MAPE target against $\\delta$, at "
-     f"$-\\delta$ up to $1 - \\sqrt{{1 - 3c^2}}$ (dotted). Drawn by `{Q1}`."),
+     "Uniform actuals with $c = 0.2$ to 0.5: the relative bias of the constrained MAPE target against $\\delta$. It "
+     f"follows the lower end of the admissible forecasts, $-\\delta$, up to $\\delta = 1 - \\sqrt{{1 - 3c^2}}$ "
+     f"(dotted). {Q1}"),
     (FIG_RUN, "mae_intermittent.png", ["C9"],
-     "Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, and $\\delta = 0.02$: the end of the "
-     "admissible interval at which the constrained MAE target lies, against the probability $p$ of a nonzero actual. "
-     f"Drawn by `{Q1}`."),
+     f"{INT}: the end of the admissible forecasts at which the constrained MAE target lies, against the probability "
+     f"$p$ of a nonzero actual: the lower end for $p < 1/2$, the upper end for $p > 1/2$. {Q1}"),
     (FIG_RUN, "smape_intermittent.png", ["C10"],
-     "The same intermittent actuals: the constrained sMAPE target lies at the upper end for every $p$. "
-     f"Drawn by `{Q1}`."),
+     f"{INT}: the constrained sMAPE target lies at the upper end of the admissible forecasts for every probability "
+     f"$p$ of a nonzero actual. {Q1}"),
     (FIG_RUN, "msmape_intermittent.png", ["C11"],
-     "The same intermittent actuals: the end at which the constrained msMAPE target lies, with $\\nu = 1$ and 5, "
-     f"against $p$, beside the end the sign of the sum gives. Drawn by `{Q1}`."),
+     f"{INT}: the end of the admissible forecasts at which the constrained msMAPE target lies, with $\\nu = 1$ and "
+     f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives. {Q1}"),
     (FIG_RUN, "gain_price.png", ["C12"],
-     "What the constrained target at the end of the admissible interval gains in the expected measure, over "
-     "$\\mu|L_M^{\\prime}(\\mu)|$, and pays in expected squared error, over $\\mu^2$, against $\\delta$: the gain is "
-     f"$\\delta$ to first order and the price $\\delta^2$. Drawn by `{Q1}`."),
+     "What the constrained target at the end of the admissible forecasts gains in the expected measure, over "
+     "$\\mu|L_M^{\\prime}(\\mu)|$ (left), and pays in expected squared error, over $\\mu^2$ (right), against $\\delta$: "
+     f"the gain is $\\delta$ to first order and the price $\\delta^2$. {Q1}"),
     (FIG_RUN, "paths_mae_mape.png", ["C13"],
-     "A forecast path of three periods with the average bias constrained: the level of each period's constrained "
-     f"target under MAE (one level) and under MAPE (levels that differ), against $\\delta$. Drawn by `{Q1}`."),
+     f"{PATH}, with the average bias constrained: the quantile level of each period's forecast under MAE (left, one "
+     f"level) and under MAPE (right, levels that differ), against $\\delta$. {Q1}"),
     (FIG_RUN, "paths_weighted_quantiles.png", ["C15"],
-     "A forecast path of three periods with the average bias constrained: each period's sMAPE and msMAPE "
-     f"($\\nu = 40$) forecast is a weighted quantile at one level shared by the periods, against $\\delta$. Drawn by `{Q1}`."),
+     f"{PATH}, with the average bias constrained: each period's sMAPE and msMAPE ($\\nu = 40$) forecast is a weighted "
+     f"quantile at the derived level (lines), with one $\\kappa$ shared by the periods, against $\\delta$. {Q1}"),
     (FIG_RUN, "paths_percentage_bias.png", ["C16"],
-     "A forecast path of three periods with the average percentage bias constrained: the level of each period's MAPE "
-     f"forecast among the actuals weighted by $1/y_t$, one level for the three, against $\\delta$. Drawn by `{Q1}`."),
+     f"{PATH}, with the average percentage bias constrained: the level of each period's MAPE forecast among the "
+     f"actuals weighted by $1/y_t$, one level for the three periods, against the tolerance. {Q1}"),
     (FIG_RUN, "penalties_mae_mape.png", ["C14"],
-     "MAE and MAPE on lognormal actuals with $c = 0.75$: the distance of the penalised minimiser from the mean, over "
-     "that of the target, against the weight: the L1 path reaches the mean at $\\lambda = \\mu|L_M^{\\prime}(\\mu)|$, "
-     f"the squared path never does. Drawn by `{Q1}`."),
+     "MAE and MAPE on lognormal actuals with $c = 0.75$: the absolute relative bias of the penalised minimiser "
+     "against the weight over $\\mu|L_M^{\\prime}(\\mu)|$. The L1 path (left) moves from the target to the mean "
+     "without a jump and reaches the mean at weight 1. The squared path (right) approaches the mean and never reaches "
+     f"it. {Q1}"),
     (FIG_RUN, "smape_l1_jump.png", ["C17"],
-     "sMAPE on a mixture of two uniform distributions: the L1 penalised minimiser jumps from the target to the mean, "
-     f"skipping a band of distances that holds the constrained target at $\\delta = 0.397$. Drawn by `{Q1}`."),
+     "sMAPE on a mixture of two uniform distributions: the absolute relative bias of the L1 penalised minimiser "
+     "against the weight. It jumps from the target to the mean and skips the grey band, which holds the constrained "
+     f"target at $\\delta = 0.397$ (dashed). {Q1}"),
     (FIG_RUN, "dead_zone.png", ["C22"],
-     "The dead-zone penalised minimiser against the weight: for MAE, MAPE, sMAPE and msMAPE on lognormal actuals with "
-     "$\\delta = 0.1$, and for sMAPE on the mixture with $\\delta = 0.397$, it settles on the constrained target. "
-     f"Drawn by `{Q1}`."),
+     "The absolute relative bias of the dead-zone penalised minimiser against the weight: for MAE, MAPE, sMAPE and "
+     "msMAPE on lognormal actuals with $\\delta = 0.1$ (left), and for sMAPE on the mixture with $\\delta = 0.397$ "
+     f"(right), it settles on the constrained target (dashed). {Q1}"),
     (FIG_RUN, "mape_penalised_quantile.png", ["C23"],
-     "MAPE on lognormal actuals with $c = 0.75$: the L1 penalised minimiser against the closed form, and the level of "
-     f"the squared penalised minimiser among the actuals weighted by $1/y$ against the claimed level. Drawn by `{Q1}`."),
+     "MAPE on lognormal actuals with $c = 0.75$: the level of the L1 (left) and squared (right) penalised minimisers "
+     f"among the actuals weighted by $1/y$, against the weight over $\\mu e$, on the derived level (line). {Q1}"),
     (FIG_RUN, "smape_penalised_quantile.png", ["C24"],
-     "sMAPE on lognormal actuals with $c = 0.75$: the level of the L1 and squared penalised minimisers among the "
-     f"actuals weighted at the forecast itself, against the claimed level. Drawn by `{Q1}`."),
+     "sMAPE on lognormal actuals with $c = 0.75$: the level of the L1 (left) and squared (right) penalised minimisers "
+     f"among the actuals weighted at the forecast itself, on the derived level (line). {Q1}"),
     (FIG_RUN, "grid_selection.png", ["C18"],
-     "The grid search on 100 lognormal actuals with $c = 0.75$: the selected forecast of RMSE, MAE and MAPE against "
-     f"$\\delta$, beside the minimiser moved into the admissible interval. Drawn by `{Q1}`."),
+     "The grid search on 100 lognormal actuals with $c = 0.75$: the relative bias of the forecast selected by RMSE, "
+     "MAE and MAPE against $\\delta$ (markers), on each measure's minimiser moved to the nearest admissible forecast "
+     f"(lines). {Q1}"),
     (FIG_RUN, "mape_infinite_lower_end.png", ["C20"],
      "The share of samples on which MAPE with $\\delta = 0.25$ selects the smallest admissible grid point, against "
-     "$n$, for actuals with $\\mathrm E[1/|y|]$ infinite and, for contrast, uniform actuals. "
-     f"Drawn by `{Q1}`."),
-    (FIX_RUN, "regularisation_path.png", ["C21"],
-     "Gamma actuals with $c = 0.75$: the distance of each measure's constrained target from the mean against "
-     "$\\delta$, which grows with $\\delta$ until it reaches that of the measure's target (dotted). "
-     f"Drawn by `{Q1R}`."),
-    ("RN25", "fig1_constrained_target.png", ["C29"],
-     "The constrained target of each measure against $\\delta$ on one draw of 100 actuals of each figure setting, "
-     f"beside the end the derivations name. Drawn by `{Q3}`."),
-    ("RN25", "fig2_price.png", ["C29"],
-     "What the constrained target costs in mean squared error over $\\bar y$ on the same draws, against $\\delta$, "
-     f"with the bound $(\\delta\\bar y)^2$. Drawn by `{Q3}`."),
-    ("RN25", "fig3_penalised_paths.png", ["C30"],
+     f"$n$, for actuals with $\\mathrm E[1/|y|]$ infinite and, for contrast, uniform actuals (dashed). {Q1}"),
+    (FIG_RUN, "regularisation_path.png", ["C21"],
+     "Gamma actuals with $c = 0.75$: the relative bias of each measure's constrained target against $\\delta$. Each "
+     "follows the lower end of the admissible forecasts until the tolerance reaches the measure's own target, then "
+     f"stays there. {Q1}"),
+    (SIM_RUN, "share_by_n_mae.png", ["C25"], f"MAE {SHARE}. {SIM}"),
+    (SIM_RUN, "share_by_n_mape.png", ["C26"], f"MAPE {SHARE}. {SIM}"),
+    (SIM_RUN, "share_by_n_smape.png", ["C27"], f"sMAPE {SHARE}. {SIM}"),
+    (SIM_RUN, "share_by_n_msmape.png", ["C28"],
+     f"msMAPE {SHARE}; purple, the three compared for which both ends are local minima of the expected measure. In "
+     f"some intermittent settings the share is still as low as 0.73 at 10,000 actuals. {SIM}"),
+    (SIM_RUN, "where_selected.png", ["C34"],
+     "The simulation at $\\delta = 0.05$: the mean relative bias of the selected forecast over 1,000 draws, as a "
+     "share of $\\delta$, for each setting (rows) and each measure and number of actuals (columns). Blue: the lower "
+     "end of the admissible forecasts; red: the upper end; grey: near the mean of the draw; blank: the measure is not "
+     f"defined on those actuals. {SIM}"),
+    (DRAW_RUN, "draw_constrained_target.png", ["C29"],
+     "The relative bias of each measure's constrained target against $\\delta$ on one draw of 100 actuals from each "
+     f"of five settings, inside the admissible forecasts (grey). {DRAW}"),
+    (DRAW_RUN, "draw_price.png", ["C29"],
+     "What the constrained target costs in mean squared error, over $\\bar y^2$, on the same draws, against "
+     f"$\\delta$, under the bound $\\delta^2$ (dashed). {DRAW}"),
+    (DRAW_RUN, "draw_penalised_paths.png", ["C30"],
      "Penalised paths on one draw of 100 actuals: the absolute relative bias of the L1, squared and dead-zone "
-     f"penalised minimisers against the weight, beside the constrained target. Drawn by `{Q3}`."),
-    ("RN25", "fig4_mape_quantile.png", ["C31"],
-     "MAPE as a weighted quantile on one draw of 100 actuals: each selected forecast at the level the derivations "
-     f"name in the distribution function of the actuals weighted by $1/|y|$. Drawn by `{Q3}`."),
-    ("RN25", "fig5_mae_quantile.png", ["C31"],
-     "MAE as a quantile on one draw of 100 actuals: each selected forecast at the level the derivations name in the "
-     f"distribution function of the actuals. Drawn by `{Q3}`."),
-    ("RN25", "fig6_smape_quantile.png", ["C32"],
-     "sMAPE as a weighted quantile on one draw of 100 actuals: each selected forecast is a quantile of the actuals "
-     f"weighted at the forecast itself. Drawn by `{Q3}`."),
-    ("RN25", "fig7_msmape_intermittent.png", ["C33"],
-     "msMAPE beside sMAPE on intermittent actuals, one draw of 100 actuals per setting: where they select different "
-     f"ends, and the sign of the sum that decides which end msMAPE takes. Drawn by `{Q3}`."),
-    ("RN25", "fig8_msmape_gap.png", ["C33"],
-     "How far msMAPE is from sMAPE on draws of 100 actuals per setting, against the share of actuals below $\\nu$, "
-     f"its bound. Drawn by `{Q3}`."),
-    ("RN25", "fig9_msmape_quantile.png", ["C33"],
-     "msMAPE as a weighted quantile with the weight $a_\\nu$ on one draw of 100 actuals, for three values of $\\nu$. "
-     f"Drawn by `{Q3}`."),
+     "penalised minimisers against the weight in units of $\\bar\\lambda$, with the tolerance $\\delta = 0.05$ "
+     f"(dashed), where the constrained target lies. {DRAW}"),
+    (DRAW_RUN, "draw_mape_quantile.png", ["C31"],
+     "MAPE as a weighted quantile on one draw of 100 actuals: each selected forecast at its derived level, on the "
+     f"distribution function of the actuals weighted by $1/|y|$. {DRAW}"),
+    (DRAW_RUN, "draw_mae_quantile.png", ["C31"],
+     "MAE as a quantile on one draw of 100 actuals: each selected forecast at its derived level, on the distribution "
+     f"function of the actuals. {DRAW}"),
+    (DRAW_RUN, "draw_smape_condition.png", ["C32"],
+     "sMAPE on one draw of 100 actuals: the level of a forecast among the actuals weighted at that forecast, the "
+     f"derived level (dashed) and the selected forecast, with no tolerance, a tolerance and two penalties. {DRAW}"),
+    (DRAW_RUN, "draw_msmape_intermittent.png", ["C33"],
+     "msMAPE beside sMAPE on intermittent actuals: the mean relative bias of the constrained target over 100 draws of "
+     "100 actuals, against the probability of a nonzero actual, with (dotted) where the sum that decides msMAPE's end "
+     f"changes sign. {DRAW}"),
+    (DRAW_RUN, "draw_msmape_gap.png", ["C33"],
+     "The largest difference between msMAPE and sMAPE among the admissible forecasts on draws of 100 actuals, against "
+     f"the share of actuals below $\\nu$, its bound (dashed). {DRAW}"),
+    (DRAW_RUN, "draw_msmape_condition.png", ["C33"],
+     "msMAPE on one draw of 100 intermittent actuals, for three values of $\\nu$: the level of a forecast among the "
+     f"actuals weighted with $a_\\nu$ at that forecast, and the selected forecast. {DRAW}"),
 ]
 # no two claims show one figure
 _seen = [c for _, _, cs, _ in FIGS for c in cs]
