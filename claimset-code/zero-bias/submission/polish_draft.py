@@ -588,6 +588,20 @@ for cid, c in claims.items():
             del e["results"]
         s["results"] = cited
 
+# a figures-run table cut to one figure keeps only the columns that figure fills (the rest are empty in every kept row)
+for e in d["evidence"]:
+    for t in e.get("tables", []):
+        if "rows" not in t or run_of(t) not in FIG_RUNS:
+            continue
+        keep = [j for j in range(len(t["columns"])) if any(r["values"][j] is not None for r in t["rows"])]
+        if len(keep) == len(t["columns"]):
+            continue
+        t["columns"] = [t["columns"][j] for j in keep]
+        for r in t["rows"]:
+            r["values"] = [r["values"][j] for j in keep]
+        names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
+        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {run_of(t)})"
+
 # the label cells of every other table file
 for e in d["evidence"]:
     for t in e.get("tables", []):
