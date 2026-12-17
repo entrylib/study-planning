@@ -16,7 +16,9 @@ Usage: python3 -I sim_claim_figures.py --predictions <predictions.json.gz of pre
        --table <table.csv.gz of the confirmatory run of part_a.py> --estimates <table.csv.gz of the estimation run>
        --two-ends <two_ends.csv of two_ends.py>
 Writes the figures to $CLAIMSET_RUN_DIR/figures and, to $CLAIMSET_RESULTS, the number of lines of each panel with
-their median and smallest share at each number of actuals.
+their median and smallest share at each number of actuals; and, for where_selected, the number of settings of each
+kind of actuals whose mean relative bias is nearest the lower end, the mean of the draw or the upper end, for each
+measure and number of actuals.
 """
 import argparse
 import csv
@@ -195,10 +197,24 @@ def where_selected(settings, tab, delta=0.05):
     cb.set_ticklabels(["−1\nlower end", "−0.5", "0\nthe mean of the draw", "0.5", "+1\nupper end"])
     cb.set_label(f"mean relative bias of the selected forecast, as a share of the tolerance δ = {delta}")
     cb.outline.set_visible(False)
+    # the map in numbers: for each kind of actuals, measure and number of actuals, the settings whose mean relative
+    # bias is nearest to the lower end (below -delta/2), to the mean of the draw, or to the upper end (above delta/2)
+    for k in order:
+        idx = [i for i, s in enumerate(rows) if s.kind == k]
+        for j, m in enumerate(MEASURES):
+            for q, n in enumerate(NS):
+                z = Z[idx, j * len(NS) + q]
+                z = z[np.isfinite(z)]
+                cond = dict(figure=name, delta=delta, kind=k, measure=m, n=n)
+                put("settings with a value", len(z), **cond)
+                put("settings nearest the lower end", int((z < -0.5).sum()), **cond)
+                put("settings nearest the mean of the draw", int((np.abs(z) <= 0.5).sum()), **cond)
+                put("settings nearest the upper end", int((z > 0.5).sum()), **cond)
     put("cells with a value", int(np.isfinite(Z).sum()), figure=name, delta=delta)
     put("cells without a value: the measure is not defined on those actuals", int(np.isnan(Z).sum()), figure=name,
         delta=delta)
-    F.headline(fig, "Simulation: where each measure's selected forecast lies, for every setting and number of actuals",
+    F.headline(fig, "Simulation: RMSE selects near the mean of the draw; sMAPE and msMAPE select the lower end on some "
+               "actuals and the upper end on others",
                f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}. Blue: the bias-first workflow "
                "selects forecasts at the lower end of the admissible forecasts; red: at the upper end; grey: near the "
                "mean of the draw. Blank: the measure is not defined on those actuals (MAPE with a zero actual, "
