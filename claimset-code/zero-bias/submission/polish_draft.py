@@ -629,6 +629,29 @@ for e in d["evidence"]:
         names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
         t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {run_of(t)})"
 
+# the same for a figures-run table kept in a file: its empty columns go, and its file's description counts its rows
+for e in d["evidence"]:
+    for t in e.get("tables", []):
+        if "rows_file" not in t or run_of(t) not in FIG_RUNS:
+            continue
+        art = artefacts[t["rows_file"]]
+        path = os.path.join(base, art["uri"])
+        with open(path, newline="") as f:
+            rows = list(csv.reader(f))
+        head, body = rows[0], rows[1:]
+        nlab = len(t["row_labels"])
+        assert all("dimension" in c for c in art["columns"][:nlab]) and len(art["columns"]) == len(head)
+        keep = [j for j in range(len(head)) if j < nlab or any(r[j] != "" for r in body)]
+        if len(keep) < len(head):
+            with open(path, "w", newline="") as f:
+                csv.writer(f, lineterminator="\n").writerows([[r[j] for j in keep] for r in rows])
+            art["columns"] = [art["columns"][j] for j in keep]
+            t["columns"] = [t["columns"][j - nlab] for j in keep if j >= nlab]
+            art["version"] = sha(path)
+        names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
+        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {run_of(t)})"
+        art["description"] = f"The {len(body)} rows of table {e['id']}.{t['id']}: {t['description']}"
+
 # the label cells of every other table file
 for e in d["evidence"]:
     for t in e.get("tables", []):
