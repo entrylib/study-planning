@@ -6,6 +6,7 @@ computed, the grey band is the set of admissible forecasts, and the axes are nam
 (bias tolerance, relative bias, constrained target, penalty weight). A headline states what the figure shows in one
 sentence; the line under it says what the marks are.
 """
+import re
 import textwrap
 
 import matplotlib
@@ -80,8 +81,13 @@ def cone(ax, dmax, label_ends=True):
                             fontsize=8.5, color=TEXT2, annotation_clip=False)
 
 
-def band_key(label="admissible forecasts"):
-    return Patch(facecolor=BAND, alpha=0.14, edgecolor="none", label=label)
+def band_key(label="admissible forecasts", color=BAND):
+    return Patch(facecolor=color, alpha=0.14, edgecolor="none", label=label)
+
+
+def ends_band(ax):
+    """The admissible forecasts on an axis of positions (ends_axis): the area between the lower and the upper end."""
+    ax.axhspan(-1, 1, color=BAND, alpha=0.14, lw=0, zorder=0.5)
 
 
 def marks_key(derived_label="derived", computed_label="computed"):
@@ -107,8 +113,8 @@ def headline(fig, title, sub=None, key=None, ncol=None):
     """The figure's message in one sentence, under it what the marks are, and the legend (key: handles) in rows below
     the axes, where it covers no data. Call after the axes are drawn."""
     w, h = fig.get_size_inches()
-    t = textwrap.fill(title, max(30, int(w * 9.6)))
-    s = textwrap.fill(sub, max(40, int(w * 13.8))) if sub else None
+    t = _balanced(title, max(30, int(w * 9.6)))
+    s = _balanced(sub, max(40, int(w * 13.8))) if sub else None
     nt, ns = t.count("\n") + 1, (s.count("\n") + 1 if s else 0)
     top = 0.10 + 0.20 * nt + (0.06 + 0.165 * ns if s else 0) + 0.12
     bottom = 0.0
@@ -126,6 +132,19 @@ def headline(fig, title, sub=None, key=None, ncol=None):
     if s:
         fig.text(0.012, 1 - (0.08 + 0.20 * nt + 0.07) / h, s, ha="left", va="top", fontsize=9, color=TEXT2,
                  linespacing=1.3)
+
+
+def _balanced(text, width):
+    """Wrap to at most `width` characters, in lines of about one length: no line of one or two words at the end, and
+    no line break inside "δ = 0.05"."""
+    text = re.sub(r" ([=<>≤≥]) ", "\u00a0\\1\u00a0", text)
+    n = len(textwrap.wrap(text, width))
+    if n > 1:
+        for wd in range(max(len(x) for x in text.split(" ")), width + 1):
+            if len(textwrap.wrap(text, wd)) == n:
+                width = wd
+                break
+    return textwrap.fill(text, width)
 
 
 def _fit_ylabels(fig, rect):

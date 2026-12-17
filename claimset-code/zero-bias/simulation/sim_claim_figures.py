@@ -96,7 +96,7 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
     kinds = [k for k in ("right-skewed", "symmetric", "uniform", "intermittent") if any(l["kind"] == k for l in lines)]
     col = F.colour(g)
     x = np.arange(len(NS))
-    fig, axes = plt.subplots(1, len(kinds), figsize=(F.WIDE if len(kinds) > 2 else 8.2, 4.9), sharey=True,
+    fig, axes = plt.subplots(1, len(kinds), figsize=(F.WIDE, 4.9), sharey=True,
                              squeeze=False)
     n_exc = sum(not l["compared"] for l in lines)
     n_both = sum(l["both"] and l["compared"] for l in lines)

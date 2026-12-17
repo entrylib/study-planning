@@ -110,7 +110,7 @@ def fig12(which, run_dir):
             ax.set_xlabel(F.TOL)
     for k in (0, 3):
         ax1[k].set_ylabel(F.RB)
-        ax2[k].set_ylabel("rise in mean squared error, ÷ ȳ²")
+        ax2[k].set_ylabel("rise in mean squared error, scaled")
     names = ["RMSE", "MAE", "MAPE", "sMAPE", "msMAPE (ν = 1)"]
     key = [F.Line2D([], [], color=MCOL[m.replace("(ν", "(nu")], lw=2, label=m) for m in names]
     sub = f"One draw of {N_FIG} actuals from each of five settings; relative bias is against the mean ȳ of the draw. "
@@ -178,14 +178,14 @@ def fig3(which, run_dir, delta=0.05):
         F.reference(ax, y=delta)
         ax.set_xscale("log")
         ax.set_title(m.replace("msMAPE (nu = ", "msMAPE (ν = ") if m.startswith("msMAPE") else m)
-        ax.set_xlabel("penalty weight λ, in units of $\\bar\\lambda$")
+        ax.set_xlabel("penalty weight λ, scaled")
     for ax in axes[::3]:
         ax.set_ylabel(F.ARB + "\nof the penalised minimiser")
     F.headline(fig, "On a draw, the absolute relative bias of each penalised minimiser falls as the weight grows; the "
                     "dead-zone penalty stops at the constrained target",
                f"One draw of {N_FIG} actuals ({plain(s.name)}), δ = {delta}. Dashed: the tolerance δ, where the "
-               "constrained target lies. Dotted: the weight $\\bar\\lambda$ above which the dead-zone penalty gives the "
-               "constrained target.", F.handles(axes[0]), 3)
+               "constrained target lies. Weights are divided by $\\bar\\lambda$, the weight above which the dead-zone "
+               "penalty gives the constrained target (dotted, at 1).", F.handles(axes[0]), 3)
     save(fig, run_dir, "draw_penalised_paths.png")
 
 
@@ -199,7 +199,7 @@ def step_quantile_fig(which, run_dir, measure, fname):
     xs = np.linspace(d.v[0] * 0.9, min(d.v[-1], 2.5 * yb), 2000)
     Q = np.array([d.Q(measure, yb, x) for x in xs])
     ab = d.abar(measure, yb)
-    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.6))
     among = "the actuals weighted by 1/|y|" if measure == "MAPE" else "the actuals"
     ax.plot(xs, Q, color=TEXT2, lw=1.4, drawstyle="steps-post", label="distribution function of " + among)
     zero = lambda f: np.zeros_like(np.asarray(f, float))  # noqa: E731
@@ -350,6 +350,7 @@ def fig7(which, run_dir, delta=0.05, ndraws=100):
                     acc[m].append(f / yb - 1)
             for m in curves:
                 curves[m].append(np.mean(acc[m]))
+        ax.axhspan(-delta, delta, color=F.BAND, alpha=0.14, lw=0, zorder=0.5)
         ax.plot(ps, curves["sMAPE"], color=SMAPE_COL, label="sMAPE")
         for nu in NUS:
             ax.plot(ps, curves[f"msMAPE (nu = {nu:g})"], color=NUCOL[nu], label=f"msMAPE (ν = {nu:g})")
@@ -369,18 +370,19 @@ def fig7(which, run_dir, delta=0.05, ndraws=100):
         ax.set_title(f"Mean size of a nonzero actual: {key}")
         ax.set_xlabel("probability of a nonzero actual, p")
     axes[0][0].set_yticks([-delta, 0, delta])
-    axes[0][0].set_yticklabels(["lower end, −δ", "the mean", "upper end, +δ"])
+    axes[0][0].set_yticklabels(["lower end\n(relative bias −δ)", "the mean", "upper end\n(relative bias +δ)"])
     axes[0][0].set_ylabel("mean relative bias of the constrained target")
     F.headline(fig, "On intermittent actuals msMAPE parts from sMAPE: where zeros are frequent it selects the lower "
                     "end, sMAPE the upper end",
                f"Mean over {ndraws} draws of {N_FIG} actuals, δ = {delta}. Dotted, in each msMAPE's colour: where the sum "
-               "that decides its end changes sign for the setting's distribution.", F.handles(axes[0][0]), 4)
+               "that decides its end changes sign for the setting's distribution.",
+               F.handles(axes[0][0]) + [F.band_key()], 5)
     save(fig, run_dir, "draw_msmape_intermittent.png")
 
 
 def fig8(which, run_dir, ndraws=20, delta=0.1):
     st = get_settings(which)
-    fig, ax = plt.subplots(figsize=(7.2, 4.8))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.8))
     top = 0.0
     for nu in NUS:
         xs, ys = [], []

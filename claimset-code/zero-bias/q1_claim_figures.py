@@ -158,7 +158,7 @@ def regularisation_path():
     name = "regularisation_path"
     D = Q.gamma(0.75)  # the targets of MAE, sMAPE and msMAPE lie apart here (on lognormal actuals they nearly coincide)
     deltas = np.round(np.linspace(0, 0.9, 19), 3)
-    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.6))
     ax.set_ylim(-0.97, 0.22)
     F.cone(ax, deltas[-1])
     for M in MLAB:
@@ -261,7 +261,7 @@ def lower_end_panel(ax, name, series, bound_of, bound_label, deltas, last=True):
 
 def one_measure_skewed(M, name, title, sub, bound_of, bound_label, dotted):
     deltas = np.linspace(0, 0.6, 25)
-    fig, ax = plt.subplots(figsize=(7.2, 4.5))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.5))
     lower_end_panel(ax, name, [(D, M, plain(D)) for D in skewed()], bound_of, bound_label, deltas)
     ax.set_ylabel(F.RB)
     finish(fig, name, title, sub,
@@ -378,7 +378,7 @@ def smape_symmetric():
 def mape_uniform():
     name = "mape_uniform"
     deltas = np.linspace(0, 0.5, 21)
-    fig, ax = plt.subplots(figsize=(7.2, 4.5))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.5))
     ax.set_ylim(-0.54, 0.11)
     F.cone(ax, deltas[-1])
     for j, c in enumerate((0.2, 0.3, 0.4, 0.5)):
@@ -432,9 +432,10 @@ INTER_SUB = ("Actuals are zero with probability 1 − p and otherwise 10 plus a 
 
 def draw_intermittent(Ms, name, title, labels, sub=INTER_SUB):
     I = intermittent()
-    fig, axes = plt.subplots(1, len(Ms), figsize=(7.2 if len(Ms) == 1 else F.WIDE, 4.2), squeeze=False, sharey=True)
+    fig, axes = plt.subplots(1, len(Ms), figsize=(F.WIDE, 4.2), squeeze=False, sharey=True)
     for ax, M, lab in zip(axes[0], Ms, labels):
         col = F.colour(M)
+        F.ends_band(ax)
         ax.step(I["ps"], I["pred"][M], where="mid", color=col, lw=2.0, zorder=2)
         F.computed(ax, I["ps"], I["comp"][M], col, ms=5)
         if lab:
@@ -446,7 +447,7 @@ def draw_intermittent(Ms, name, title, labels, sub=INTER_SUB):
     F.ends_axis(axes[0][0])
     for ax in axes[0][1:]:
         ax.set_ylabel("")
-    finish(fig, name, title, sub, F.marks_key(), 2)
+    finish(fig, name, title, sub, F.marks_key() + [F.band_key()], 3)
 
 
 def mae_intermittent():
@@ -565,7 +566,7 @@ def paths_mae_mape():
 def paths_percentage_bias():
     name = "paths_percentage_bias"
     lev = path_levels()
-    fig, ax = plt.subplots(figsize=(7.4, 4.8))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.8))
     draw_levels(ax, "pct", None, None)
     ax.set_xlabel("tolerance on the average percentage bias")
     ax.set_ylabel("quantile level of each period's forecast\namong that period's actuals weighted by 1/y")
@@ -699,8 +700,8 @@ MIXSUB = "Actuals from a mixture of two uniform distributions, on 0.9 to 1.1 (we
 def smape_l1_jump():
     name = "smape_l1_jump"
     m = mixture()
-    fig, ax = plt.subplots(figsize=(7.4, 4.5))
-    ax.axhspan(m["lo"], m["hi"], color=F.BAND, alpha=0.14, lw=0)
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.5))
+    ax.axhspan(m["lo"], m["hi"], color=MCOL["sMAPE"], alpha=0.14, lw=0)  # not grey: grey is the admissible forecasts
     ax.plot(m["lams"], m["R1"], "-", color=MCOL["sMAPE"], lw=1.4, zorder=2)
     F.computed(ax, m["lams"], m["R1"], MCOL["sMAPE"], label="L1 penalised minimiser", ms=4.5)
     F.reference(ax, y=m["Rstar"], label=f"constrained target at δ = {m['delta']:.2f}")
@@ -713,8 +714,9 @@ def smape_l1_jump():
         figure=name, delta=float(m["delta"]))
     finish(fig, name, "sMAPE: the L1 penalised minimiser jumps from the target to the mean, over the constrained "
                       "target",
-           MIXSUB + "No L1 penalty weight selects a forecast with an absolute relative bias in the grey band, where "
-           "the constrained target lies.", F.handles(ax) + [F.band_key("never selected, at any weight")], 3)
+           MIXSUB + "No L1 penalty weight selects a forecast with an absolute relative bias in the shaded band, where "
+           "the constrained target lies.",
+           F.handles(ax) + [F.band_key("never selected, at any weight", MCOL["sMAPE"])], 3)
 
 
 def dead_zone(delta=0.1):
@@ -867,7 +869,7 @@ def grid_selection():
     h = 0.007 * yb
     grid = np.arange(h, 3 * yb, h)
     deltas = np.linspace(0.01, 0.6, 40)
-    fig, ax = plt.subplots(figsize=(7.4, 4.6))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.6))
     ax.set_ylim(-0.66, 0.12)
     F.cone(ax, deltas[-1])
     for M in ("RMSE", "MAE", "MAPE"):
@@ -904,7 +906,7 @@ def mape_infinite_lower_end(delta=0.25, hrel=1e-3, reps=400):
     ns = [10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000]
     cases = [(Q.gamma(1.5), "gamma, CV 1.5", True), (Q.normal(0.5), "normal, CV 0.5", True),
              (Q.laplace(0.5), "Laplace, CV 0.5", True), (Q.uniform(0.3), "uniform, CV 0.3: E[1/|y|] finite", False)]
-    fig, ax = plt.subplots(figsize=(7.4, 4.5))
+    fig, ax = plt.subplots(figsize=(F.WIDE, 4.5))
     for j, (D, lab, infinite) in enumerate(cases):
         shares = []
         for n in ns:
