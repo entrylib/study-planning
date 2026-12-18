@@ -583,8 +583,20 @@ JUMPS = {"C17", "C30"}  # claims about the L1 path of sMAPE and msMAPE, which ju
 
 
 def run_of(t):
-    m = re.search(r"\(lab runs? (RN\d+)\)", t["description"])
-    return m.group(1) if m else None
+    """The run a table is from; for a table of several runs, the figures run among them."""
+    m = re.search(r"\(lab runs? (RN\d+(?:, RN\d+)*)\)", t["description"])
+    runs = m.group(1).split(", ") if m else []
+    return next((r for r in runs if r in FIG_RUNS), runs[0] if runs else None)
+
+
+RUN_OF_FIG = {f[:-4]: run for run, f, _, _ in FIGS}
+
+
+def runs_drawn(t, figures):
+    """The figures runs a trimmed table still holds rows of, as its description names them."""
+    cond = (t.get("conditions") or {}).get("figure")
+    runs = sorted({RUN_OF_FIG[f] for f in ([cond] if cond else figures)}, key=lambda r: int(r[2:]))
+    return ", ".join(runs) if runs else run_of(t)
 
 
 for cid, c in claims.items():
@@ -655,7 +667,9 @@ for e in d["evidence"]:
         for r in t["rows"]:
             r["values"] = [r["values"][j] for j in keep]
         names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
-        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {run_of(t)})"
+        i = t["row_labels"].index("figure") if "figure" in t["row_labels"] else None
+        figs = {r["label"][i] for r in t["rows"]} if i is not None else set()
+        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {runs_drawn(t, figs)})"
 
 # the same for a figures-run table kept in a file: its empty columns go, and its file's description counts its rows
 for e in d["evidence"]:
@@ -677,7 +691,9 @@ for e in d["evidence"]:
             t["columns"] = [t["columns"][j - nlab] for j in keep if j >= nlab]
             art["version"] = sha(path)
         names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
-        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {run_of(t)})"
+        i = t["row_labels"].index("figure") if "figure" in t["row_labels"] else None
+        figs = {r[i] for r in body} if i is not None else set()
+        t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {runs_drawn(t, figs)})"
         art["description"] = f"The {len(body)} rows of table {e['id']}.{t['id']}: {t['description']}"
 
 # the label cells of every other table file
