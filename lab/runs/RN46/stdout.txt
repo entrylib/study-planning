@@ -1,0 +1,78 @@
+--- targets_on_distributions
+relative bias of the measure's target: -2.731e-14  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.372e-14  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE'}
+relative bias of the measure's target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.291e-08  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE'}
+relative bias of the measure's target: -0.488  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 6.53e-09  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE'}
+relative bias of the measure's target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.005e-08  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE'}
+relative bias of the measure's target: -0.201  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 4.799e-09  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 6.439e-15  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.2  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.201  {'figure': 'targets_on_distributions', 'setting': 'lognormal c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the measure's target: -1.443e-15  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.983e-14  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE'}
+relative bias of the measure's target: -0.18  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 2.584e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE'}
+relative bias of the measure's target: -0.7298  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 5.551e-17  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE'}
+relative bias of the measure's target: -0.1414  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.465e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE'}
+relative bias of the measure's target: -0.1528  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.893e-08  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 3.841e-14  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: -0.18  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.1414  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: -0.1528  {'figure': 'targets_on_distributions', 'setting': 'gamma c=0.75', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the measure's target: -7.661e-15  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 9.45e-15  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE'}
+relative bias of the measure's target: -3.209e-14  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.212e-14  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE'}
+relative bias of the measure's target: -0.5  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.382e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE'}
+relative bias of the measure's target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 2.049e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE'}
+relative bias of the measure's target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.68e-08  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: -0.1  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: -0.3  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'MAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.05536  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.05105  {'figure': 'targets_on_distributions', 'setting': 'uniform c=0.5', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+share of the actuals below zero: 0.04779  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6'}
+relative bias of the measure's target: -1.11e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 4.468e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE'}
+relative bias of the measure's target: -3.845e-09  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 3.845e-09  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE'}
+relative bias of the measure's target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.537e-08  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+relative bias of the measure's target: 0.0665  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336'}
+largest distance of the constrained target from the admissible forecast nearest the target, over the mean, at 13 tolerances up to 0.6: 1.872e-08  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.0665  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 3.331e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: 7.55e-15  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: 0.07687  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.0665  {'figure': 'targets_on_distributions', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
