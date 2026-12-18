@@ -491,8 +491,9 @@ def on_intermittent_actuals(Ms, lanes, ps, name, title, sub, delta=0.1, xmax=18.
     """The distribution of intermittent actuals, the expected measure under it as a curve over the forecasts, and on
     the curve its lowest point and the constrained target: one panel for each probability of a nonzero actual."""
     nl = len(Ms)
-    base = nl + 0.3  # where the bars of the actuals stand
-    fig, axes = plt.subplots(2, 2, figsize=(F.WIDE, 4.9 + 1.5 * (nl - 1)), sharex=True, sharey=True)
+    H = 1.7 if nl == 1 else 1.0  # the height of a lane: a single curve is given more room
+    base = nl * H + 0.3  # where the bars of the actuals stand
+    fig, axes = plt.subplots(2, 2, figsize=(F.WIDE, 5.6 + 0.9 * (nl - 1)), sharex=True, sharey=True)
     for ax, p in zip(axes.flat, ps):
         D = Q.intermittent(p)
         ax.grid(False)
@@ -503,7 +504,7 @@ def on_intermittent_actuals(Ms, lanes, ps, name, title, sub, delta=0.1, xmax=18.
                zorder=2)
         ax.axhline(base, color=TEXT2, lw=0.8, zorder=2)
         for k, M in enumerate(Ms):
-            y0 = nl - 1 - k
+            y0 = (nl - 1 - k) * H
             col = F.colour(M)
             lo = 0.05 if M == "sMAPE" else 0.0  # at a forecast of zero the sMAPE term of a zero actual jumps to 0
             fs = np.linspace(lo, xmax, 370)
@@ -514,7 +515,7 @@ def on_intermittent_actuals(Ms, lanes, ps, name, title, sub, delta=0.1, xmax=18.
             vmin, vmax = min(vals.min(), vm), vals.max()
 
             def height(v):
-                return y0 + 0.08 + 0.76 * (v - vmin) / (vmax - vmin)
+                return y0 + H * (0.08 + 0.76 * (v - vmin) / (vmax - vmin))
 
             ax.axhline(y0, color=F.GRID, lw=0.8, zorder=0.2)
             ax.plot(fs, height(vals), color=col, lw=1.8, zorder=2.5)
@@ -531,12 +532,14 @@ def on_intermittent_actuals(Ms, lanes, ps, name, title, sub, delta=0.1, xmax=18.
         ax.set_xlabel("actuals and forecasts")
     ax0 = axes[0][0]
     ax0.set_xlim(-0.9, xmax)
+    ax0.set_xticks([0, 5, 10, 15])
     ax0.set_ylim(-0.12, base + 1.9 * 0.8 + 0.25)
-    ticks = [nl - 1 - k + 0.46 for k in range(nl)] + [base + 0.75]
+    ticks = [(nl - 1 - k + 0.46) * H for k in range(nl)] + [base + 0.75]
     for row in axes:
         row[0].set_yticks(ticks)
         row[0].set_yticklabels(list(lanes) + ["share of\nthe actuals"])
-        row[0].tick_params(axis="y", length=0)
+        for ax in row:
+            ax.tick_params(axis="y", length=0)
     key = [F.Line2D([], [], color=TEXT2, marker="x", ls="none", ms=7.5, mew=2.2, label="the lowest point of the curve"),
            F.Line2D([], [], color=TEXT2, marker="o", ls="none", ms=7.5, mec=F.SURFACE, mew=1.2,
                     label="the constrained target"),
@@ -564,8 +567,8 @@ def msmape_on_intermittent_actuals():
     on_intermittent_actuals(
         ["msMAPE nu=1.0", "msMAPE nu=5.0"], ["expected msMAPE,\nν = 1", "expected msMAPE,\nν = 5"],
         (0.2, 0.35, 0.6, 0.8), "msmape_on_intermittent_actuals",
-        "msMAPE on intermittent actuals: the zeros make the curve rise from zero, and the constrained target takes "
-        "the end downhill from the mean", ACT_SUB)
+        "msMAPE on intermittent actuals: the zero actuals pull towards zero, the nonzero ones upwards, and the "
+        "constrained target takes the end downhill from the mean", ACT_SUB)
 
 
 # ------------------------------------------------------------------ gain and price
