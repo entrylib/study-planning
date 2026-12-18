@@ -12,6 +12,8 @@ the figure shows, in the words of its claim.
   mae_skewed, mape_skewed, smape_skewed, msmape_skewed     right-skewed actuals, one measure each
   mae_symmetric, smape_symmetric, mape_uniform               symmetric and uniform actuals
   mae_intermittent, smape_intermittent, msmape_intermittent  intermittent actuals
+  mae_on_intermittent_actuals, smape_on_intermittent_actuals, msmape_on_intermittent_actuals
+                             the same three claims drawn on the distribution of the actuals
   gain_price                 what the end gains in the measure and pays in squared error
   paths_mae_mape, paths_weighted_quantiles, paths_percentage_bias   forecast paths
   penalties_mae_mape, smape_l1_jump, dead_zone                      penalised measures
@@ -467,6 +469,103 @@ def msmape_intermittent():
                       "msMAPE on intermittent actuals: the end changes with how often an actual is nonzero, and with ν",
                       ["msMAPE with ν = 1", "msMAPE with ν = 5"],
                       INTER_SUB.replace("Line: derived.", "Line: derived, from the sign of the sum the claim names."))
+
+
+# ------------------------------------------------------------------ intermittent actuals, on their distribution
+ACT_SUB = ("Actuals are zero with probability 1 − p and otherwise 10 plus a Poisson count with mean 2; δ = 0.1. "
+           "Bars: the share of the actuals at each value. Curve: the expected measure against the forecast, from its "
+           "lowest value on the range drawn (bottom of its lane) to its highest.")
+
+
+def claimed_end(D, M):
+    """The end the claim of the measure names, as a relative bias over the tolerance."""
+    if M == "MAE":
+        return -1.0 if D.p < 0.5 else 1.0
+    if M == "sMAPE":
+        return 1.0
+    nu = X.nu_of(M)
+    return -float(np.sign(X.dL(D, "sMAPE", D.mu) + (1 - D.p) * nu / (D.mu + nu) ** 2))
+
+
+def on_intermittent_actuals(Ms, lanes, ps, name, title, sub, delta=0.1, xmax=18.5):
+    """The distribution of intermittent actuals, the expected measure under it as a curve over the forecasts, and on
+    the curve its lowest point and the constrained target: one panel for each probability of a nonzero actual."""
+    nl = len(Ms)
+    base = nl + 0.3  # where the bars of the actuals stand
+    fig, axes = plt.subplots(2, 2, figsize=(F.WIDE, 4.9 + 1.5 * (nl - 1)), sharex=True, sharey=True)
+    for ax, p in zip(axes.flat, ps):
+        D = Q.intermittent(p)
+        ax.grid(False)
+        ax.axvspan(D.mu * (1 - delta), D.mu * (1 + delta), color=F.BAND, alpha=0.16, lw=0, zorder=0.5)
+        ax.axvline(D.mu, color=TEXT2, lw=1.2, ls=(0, (4, 3)), zorder=1)
+        shown = D.values <= xmax
+        ax.bar(D.values[shown], 1.9 * D.probs[shown], width=0.62, bottom=base, color=TEXT2, alpha=0.45, lw=0,
+               zorder=2)
+        ax.axhline(base, color=TEXT2, lw=0.8, zorder=2)
+        for k, M in enumerate(Ms):
+            y0 = nl - 1 - k
+            col = F.colour(M)
+            lo = 0.05 if M == "sMAPE" else 0.0  # at a forecast of zero the sMAPE term of a zero actual jumps to 0
+            fs = np.linspace(lo, xmax, 370)
+            vals = np.array([X.L(D, M, f) for f in fs])
+            m = X.minimise_on(D, M, lo, xmax, n=370)[0]
+            f = cons(D, M, delta)
+            vm, vf = X.L(D, M, m), X.L(D, M, f)
+            vmin, vmax = min(vals.min(), vm), vals.max()
+
+            def height(v):
+                return y0 + 0.08 + 0.76 * (v - vmin) / (vmax - vmin)
+
+            ax.axhline(y0, color=F.GRID, lw=0.8, zorder=0.2)
+            ax.plot(fs, height(vals), color=col, lw=1.8, zorder=2.5)
+            ax.plot(m, height(vm), "x", color=col, ms=7.5, mew=2.2, zorder=3)
+            ax.plot(f, height(vf), "o", color=col, ms=7.5, mec=F.SURFACE, mew=1.2, zorder=4)
+            put("forecast with the lowest expected measure on the range drawn", m, figure=name, setting=D.name,
+                measure=M)
+            put("relative bias of the constrained target", rel(D, f), figure=name, setting=D.name, measure=M,
+                delta=delta)
+            put("distance of the relative bias of the constrained target over the tolerance from the claimed end",
+                abs(rel(D, f) / delta - claimed_end(D, M)), figure=name, setting=D.name, measure=M, delta=delta)
+        ax.set_title(f"p = {p:g}: the mean of the actuals is {D.mu:.1f}")
+    for ax in axes[-1]:
+        ax.set_xlabel("actuals and forecasts")
+    ax0 = axes[0][0]
+    ax0.set_xlim(-0.9, xmax)
+    ax0.set_ylim(-0.12, base + 1.9 * 0.8 + 0.25)
+    ticks = [nl - 1 - k + 0.46 for k in range(nl)] + [base + 0.75]
+    for row in axes:
+        row[0].set_yticks(ticks)
+        row[0].set_yticklabels(list(lanes) + ["share of\nthe actuals"])
+        row[0].tick_params(axis="y", length=0)
+    key = [F.Line2D([], [], color=TEXT2, marker="x", ls="none", ms=7.5, mew=2.2, label="the lowest point of the curve"),
+           F.Line2D([], [], color=TEXT2, marker="o", ls="none", ms=7.5, mec=F.SURFACE, mew=1.2,
+                    label="the constrained target"),
+           F.band_key("admissible forecasts, within δ of the mean"),
+           F.Line2D([], [], color=TEXT2, lw=1.2, ls=(0, (4, 3)), label="the mean")]
+    finish(fig, name, title, sub, key, 4)
+
+
+def mae_on_intermittent_actuals():
+    on_intermittent_actuals(
+        ["MAE"], ["expected\nMAE"], (0.2, 0.4, 0.6, 0.8), "mae_on_intermittent_actuals",
+        "MAE on intermittent actuals: the constrained target takes the end on the side where more than half of the "
+        "actuals lie", ACT_SUB)
+
+
+def smape_on_intermittent_actuals():
+    on_intermittent_actuals(
+        ["sMAPE"], ["expected\nsMAPE"], (0.2, 0.4, 0.6, 0.8), "smape_on_intermittent_actuals",
+        "sMAPE on intermittent actuals: the curve falls towards the nonzero actuals, so the constrained target takes "
+        "the upper end",
+        ACT_SUB + " It is drawn for positive forecasts, at each of which a zero actual scores the same.")
+
+
+def msmape_on_intermittent_actuals():
+    on_intermittent_actuals(
+        ["msMAPE nu=1.0", "msMAPE nu=5.0"], ["expected msMAPE,\nν = 1", "expected msMAPE,\nν = 5"],
+        (0.2, 0.35, 0.6, 0.8), "msmape_on_intermittent_actuals",
+        "msMAPE on intermittent actuals: the zeros make the curve rise from zero, and the constrained target takes "
+        "the end downhill from the mean", ACT_SUB)
 
 
 # ------------------------------------------------------------------ gain and price
@@ -940,7 +1039,8 @@ def mape_infinite_lower_end(delta=0.25, hrel=1e-3, reps=400):
 
 FIGS = [targets_on_distributions, regularisation_path, slope_at_mean, mae_skewed, mape_skewed, smape_skewed,
         msmape_skewed, mae_symmetric, smape_symmetric, mape_uniform, mae_intermittent, smape_intermittent,
-        msmape_intermittent, gain_price, paths_mae_mape, paths_percentage_bias, paths_weighted_quantiles,
+        msmape_intermittent, mae_on_intermittent_actuals, smape_on_intermittent_actuals,
+        msmape_on_intermittent_actuals, gain_price, paths_mae_mape, paths_percentage_bias, paths_weighted_quantiles,
         penalties_mae_mape, smape_l1_jump, dead_zone, mape_penalised_quantile, smape_penalised_quantile,
         grid_selection, mape_infinite_lower_end]
 
