@@ -14,6 +14,7 @@ them, and, for msMAPE, the settings where both ends of the admissible interval a
 
 Usage: python3 -I sim_claim_figures.py --predictions <predictions.json.gz of predict.py>
        --table <table.csv.gz of the confirmatory run of part_a.py> --estimates <table.csv.gz of the estimation run>
+       [--extended <table.csv.gz of a run of part_a.py with --msmape-on-negatives>]
        --two-ends <two_ends.csv of two_ends.py>
 Writes the figures to $CLAIMSET_RUN_DIR/figures and, to $CLAIMSET_RESULTS, the number of lines of each panel with
 their median and smallest share at each number of actuals; and, for where_selected, the number of settings of each
@@ -152,7 +153,7 @@ def share_by_n(g, settings, tab, where, approx, both_ends):
     save(fig, name)
 
 
-def where_selected(settings, tab, delta=0.05):
+def where_selected(settings, tab, ext=None, delta=0.05):
     """Every setting (rows) by every measure and number of actuals (columns): the mean relative bias of the selected
     forecast against the mean of the draw, as a share of the tolerance."""
     name = "where_selected"
@@ -160,18 +161,26 @@ def where_selected(settings, tab, delta=0.05):
     order = ["right-skewed", "symmetric", "bimodal", "intermittent"]
     rows = [s for k in order for s in settings if s.kind == k]
     Z = np.full((len(rows), len(MEASURES) * len(NS)), np.nan)
+    extended = []  # cells taken from the run that applies the msMAPE formula to negative actuals
     for i, s in enumerate(rows):
         for j, m in enumerate(MEASURES):
+            # msMAPE on a setting whose actuals can be negative: the plan computed it only on the draws with no
+            # negative actual; the extended run computes it on every draw
+            from_ext = ext is not None and m.startswith("msMAPE") and not s.nonneg
             for k, n in enumerate(NS):
-                r = tab.get((s.name, round(delta, 6), m, n))
+                r = (ext if from_ext else tab).get((s.name, round(delta, 6), m, n))
                 if r is not None and r.get(var) not in (None, ""):
                     Z[i, j * len(NS) + k] = float(r[var]) / delta
+                    if from_ext:
+                        extended.append((j * len(NS) + k, i))
     fig, ax = plt.subplots(figsize=(F.WIDE, 11.8))
     ax.grid(False)
     cmap = F.LOWER_UPPER.copy()
     cmap.set_bad(F.SURFACE)
     im = ax.pcolormesh(np.arange(Z.shape[1] + 1), np.arange(Z.shape[0] + 1), np.ma.masked_invalid(Z), cmap=cmap,
                        vmin=-1, vmax=1, edgecolors=F.SURFACE, linewidth=0.6)
+    if extended:
+        ax.plot([x + 0.5 for x, _ in extended], [y + 0.5 for _, y in extended], ".", color=F.TEXT, ms=2.6, zorder=3)
     ax.invert_yaxis()
     ax.set_yticks(np.arange(len(rows)) + 0.5)
     ax.set_yticklabels([s.name.replace(" c=", ", CV ").replace("E[Z]=", "mean size ") for s in rows], fontsize=7.5)
@@ -213,12 +222,18 @@ def where_selected(settings, tab, delta=0.05):
     put("cells with a value", int(np.isfinite(Z).sum()), figure=name, delta=delta)
     put("cells without a value: the measure is not defined on those actuals", int(np.isnan(Z).sum()), figure=name,
         delta=delta)
+    blank = "Blank: the measure is not defined on those actuals (MAPE with a zero actual, msMAPE with a negative one)."
+    if ext is not None:
+        put("cells of msMAPE on settings whose actuals can be negative, its formula applied to negative actuals",
+            len(extended), figure=name, delta=delta)
+        blank = ("Blank: MAPE where an actual can be zero. Dotted: msMAPE on settings whose actuals can be negative, "
+                 "with its formula applied to the negative actuals as it stands, computed outside the simulation's "
+                 "plan.")
     F.headline(fig, "Simulation: RMSE selects near the mean of the draw; sMAPE and msMAPE select the lower end on some "
                "actuals and the upper end on others",
                f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}. Blue: the bias-first workflow "
                "selects forecasts at the lower end of the admissible forecasts; red: at the upper end; grey: near the "
-               "mean of the draw. Blank: the measure is not defined on those actuals (MAPE with a zero actual, "
-               "msMAPE with a negative one).")
+               "mean of the draw. " + blank)
     save(fig, name)
 
 
@@ -228,6 +243,7 @@ def main():
     ap.add_argument("--table", required=True)
     ap.add_argument("--estimates", required=True)
     ap.add_argument("--two-ends", required=True)
+    ap.add_argument("--extended")
     ap.add_argument("figures", nargs="*")
     a = ap.parse_args()
     settings = get_settings("simulation")
@@ -243,7 +259,7 @@ def main():
         if not a.figures or "share_by_n_" + g.lower() in a.figures:
             share_by_n(g, settings, tab, where, approx, both_ends)
     if not a.figures or "where_selected" in a.figures:
-        where_selected(settings, read_table(a.estimates))
+        where_selected(settings, read_table(a.estimates), read_table(a.extended) if a.extended else None)
     path = os.environ.get("CLAIMSET_RESULTS")
     if path:
         with open(path, "w") as fh:

@@ -8,14 +8,16 @@ position is "lower" (the smallest candidate in I, so within h of the lower end),
 The measures are computed exactly: RMSE, MAE and MAPE from sorted actuals and prefix sums (each is a sum of
 terms that are linear or quadratic between actuals), sMAPE and msMAPE term by term. MAPE is computed only on draws
 with no zero actual, msMAPE only on draws with no negative actual; msMAPE takes the sMAPE selection where no actual
-lies below nu, since the two measures are then the same function of the forecast.
+lies below nu, since the two measures are then the same function of the forecast. With --msmape-on-negatives (not
+part of the plans PL2 and PL3) msMAPE is computed on every draw: its formula |f - y| / (f + max(y, nu)) is applied
+to a negative actual as it stands, where max(y, nu) is nu.
 
 Writes the estimates of PL3 (one row per setting, tolerance, n and measure), the decision quantities of PL2 (at
 n = 10000, over the settings and tolerances each hypothesis covers, from the positions in predictions.json) and the
 diagnostics of PL2 to $CLAIMSET_RESULTS, and table.csv and per_draw.npz to $CLAIMSET_RUN_DIR.
 
 Usage: python3 -I part_a.py --predictions predictions.json [--settings simulation|exploration] [--reps 1000]
-       [--ns 6,12,100,1000,10000] [--workers 4]
+       [--ns 6,12,100,1000,10000] [--workers 4] [--msmape-on-negatives]
 """
 import argparse
 import csv
@@ -78,7 +80,7 @@ def select(vals):
 
 # ------------------------------------------------------------------ one setting and n
 def one_block(args):
-    which, index, n, reps = args
+    which, index, n, reps, on_negatives = args
     setting = get_settings(which)[index]
     mu = setting.mean
     h = mu / 1000.0
@@ -116,7 +118,7 @@ def one_block(args):
                 if measure == "MAPE" and has_zero:
                     continue
                 if measure.startswith("msMAPE"):
-                    if has_neg:
+                    if has_neg and not on_negatives:
                         continue
                     if v[0] >= nu_of(measure):  # no actual below nu: msMAPE is sMAPE
                         vals[measure] = vals["sMAPE"]
@@ -193,6 +195,7 @@ def main():
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--ns", default=",".join(str(n) for n in NS))
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--msmape-on-negatives", action="store_true")
     a = ap.parse_args()
     ns = [int(x) for x in a.ns.split(",")]
     settings = get_settings(a.settings)
@@ -204,7 +207,7 @@ def main():
     approx = {(r["setting"], r["delta"], r["measure"]): r.get("approximate_shares") for r in pred["rows"]}
     atoms = {(r["setting"], r["delta"], r["measure"]): r.get("atom_distance_sd") for r in pred["rows"]}
 
-    tasks = [(a.settings, i, n, a.reps) for i in range(len(settings)) for n in ns]
+    tasks = [(a.settings, i, n, a.reps, a.msmape_on_negatives) for i in range(len(settings)) for n in ns]
     tasks.sort(key=lambda t: -(t[2] * (1 if settings[t[1]].discrete else 50)))
     with Pool(a.workers) as pool:
         blocks = list(pool.imap_unordered(one_block, tasks))
