@@ -452,17 +452,7 @@ FIGS = [
      "Uniform actuals with $c = 0.2$ to 0.5: the relative bias of the constrained MAPE target against $\\delta$. It "
      f"follows the lower end of the admissible forecasts, $-\\delta$, up to $\\delta = 1 - \\sqrt{{1 - 3c^2}}$ "
      f"(dotted). {Q1}"),
-    (FIG_RUN, "mae_intermittent.png", ["C9"],
-     f"{INT}: the end of the admissible forecasts at which the constrained MAE target lies, against the probability "
-     f"$p$ of a nonzero actual: the lower end for $p < 1/2$, the upper end for $p > 1/2$. The grey area holds the "
-     f"admissible forecasts. {Q1}"),
-    (FIG_RUN, "smape_intermittent.png", ["C10"],
-     f"{INT}: the constrained sMAPE target lies at the upper end of the admissible forecasts for every probability "
-     f"$p$ of a nonzero actual. The grey area holds the admissible forecasts. {Q1}"),
-    (FIG_RUN, "msmape_intermittent.png", ["C11"],
-     f"{INT}: the end of the admissible forecasts at which the constrained msMAPE target lies, with $\\nu = 1$ and "
-     f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives; the grey "
-     f"area holds the admissible forecasts. {Q1}"),
+    # the intermittent claims: first on the distribution of the actuals (each claim's main figure), then against p
     (ACT_RUN, "mae_on_intermittent_actuals.png", ["C9"],
      f"{ON_ACT}. Curve: expected MAE against the forecast. It rises from zero when fewer than half of the actuals "
      f"are nonzero, and the constrained target (dot) is at the lower end; it falls towards the nonzero actuals "
@@ -474,6 +464,17 @@ FIGS = [
      f"{ON_ACT}. Curves: expected msMAPE against the forecast, with $\\nu = 1$ and $\\nu = 5$. The constrained "
      f"target (dot) is at the end downhill from the mean: the lower end at $p = 0.2$, the upper end at $p = 0.6$ "
      f"and 0.8, and at $p = 0.35$ the upper end with $\\nu = 1$ and the lower end with $\\nu = 5$. {ACT}"),
+    (FIG_RUN, "mae_intermittent.png", ["C9"],
+     f"{INT}: the end of the admissible forecasts at which the constrained MAE target lies, against the probability "
+     f"$p$ of a nonzero actual: the lower end for $p < 1/2$, the upper end for $p > 1/2$. The grey area holds the "
+     f"admissible forecasts. {Q1}"),
+    (FIG_RUN, "smape_intermittent.png", ["C10"],
+     f"{INT}: the constrained sMAPE target lies at the upper end of the admissible forecasts for every probability "
+     f"$p$ of a nonzero actual. The grey area holds the admissible forecasts. {Q1}"),
+    (FIG_RUN, "msmape_intermittent.png", ["C11"],
+     f"{INT}: the end of the admissible forecasts at which the constrained msMAPE target lies, with $\\nu = 1$ and "
+     f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives; the grey "
+     f"area holds the admissible forecasts. {Q1}"),
     (FIG_RUN, "gain_price.png", ["C12"],
      "What the constrained target at the end of the admissible forecasts gains in the expected measure, over "
      "$\\mu|L_M^{\\prime}(\\mu)|$ (left), and pays in expected squared error, over $\\mu^2$ (right), against $\\delta$: "
