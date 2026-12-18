@@ -938,13 +938,16 @@ listed = [c for _, cs in SECTIONS for c in cs]
 assert sorted(listed) == sorted(claims) and len(set(listed)) == len(listed), set(claims) ^ set(listed)
 d["study"]["sections"] = [{"title": t, "claims": cs} for t, cs in SECTIONS]
 
-# 6. contributions and highlights (drafted for the guarantor's review), with what a principal claim needs: what it is
-# about, where it holds, and what limits it -------------------------------------------------------------------------
-CONTRIBUTIONS = ["C2", "C21", "C10", "C11", "C34"]
+# 6. contributions and highlights, with what a principal claim needs: what it is about, where it holds, and what limits
+# it. The guarantor chose the highlights on 2026-12-18 ("New highlights: C1, C2, C21, C34, C10"); the same five claims,
+# in that order, are the contributions. C11 keeps what was drafted for it. ------------------------------------------
+CONTRIBUTIONS = ["C1", "C2", "C21", "C34", "C10"]
 ONE = "one constant point forecast scored on actuals from one distribution with a finite positive mean"
 NO_BOUND = ("bias tolerances below a bound that depends on the measure and the distribution; the claim gives no value "
             "for the bound")
 ABOUT = {
+    "C1": {"subject": "D9", "relation": "is the admissible forecast nearest to", "object": "D8", "comparator": None,
+           "conditions": ["D5", "an expected measure with one local minimum"]},
     "C2": {"subject": "D9",
            "relation": "has the full size of the tolerance, and the sign opposite to the slope of the expected "
                        "measure at the mean, in its",
@@ -966,6 +969,14 @@ ABOUT = {
             "object": "D4", "comparator": None, "conditions": ["D15", "D5", "10,000 actuals in a draw"]},
 }
 SCOPE = {
+    "C1": {"data_type": ONE,
+           "conditions": ["the expected measure is continuous, tends at infinity to its supremum and has exactly one "
+                          "local minimum",
+                          "MAE, and MAPE with finite $\\mathrm E[1/|y|]$: no further condition, their expected values "
+                          "are convex"],
+           "excludes": ["expected measures with several local minima, which sMAPE and msMAPE can have on mixtures",
+                        "expected measures that exceed their limit at infinity, which msMAPE can with its formula "
+                        "applied to actuals far below zero"]},
     "C2": {"data_type": ONE,
            "conditions": ["the actual equals its mean with probability 0",
                           "the slope of the expected measure at the mean is not zero",
@@ -1034,7 +1045,8 @@ NEW_LIMITATIONS = [
 ]
 KEYWORDS = ["forecast evaluation", "error measures", "forecast bias", "bias tolerance", "sMAPE", "msMAPE", "MAPE",
             "intermittent demand"]
-for cid in CONTRIBUTIONS:
+assert set(CONTRIBUTIONS) <= set(ABOUT) and set(ABOUT) == set(SCOPE)
+for cid in ABOUT:
     for ref in [ABOUT[cid]["subject"], ABOUT[cid]["object"], *ABOUT[cid]["conditions"]]:
         if re.fullmatch(r"D\d+", ref):  # every definition a claim is about is marked in its statement
             assert f"[[{ref}:" in claims[cid]["statement"], (cid, ref)
