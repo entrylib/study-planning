@@ -1,6 +1,6 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 12.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 13.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
@@ -33,7 +33,12 @@ derivations to the negative actuals"), applies the formula of the msMAPE term to
 extends every result on msMAPE to them: Lemma A, Results 1.4, 1.6, 1.8 and 1.9, Result 2.7 and Lemmas D and E. One
 result is new, the direction of msMAPE on symmetric actuals (Result 2.7, by Lemma D (4)). One changes in kind: an actual
 below $-\nu$ has a negative weight, so the weighted-quantile reading of Result 1.9 holds for msMAPE only when no actual
-lies below $-\nu$. The extension is checked numerically in `msmape_negative.py`.
+lies below $-\nu$. The extension is checked numerically in `msmape_negative.py`. Revision 12 was checked by a fifth
+independent checker (check 5, `check-5/report.md`), which found no gap in a proof and two sentences worded too strongly.
+Revision 13 corrects them: the bound of Lemma D (2) can fail with negative actuals, and holds when none lies below
+$-2\nu$; and the actuals in $(-\nu, 0)$ are named among what separates msMAPE from sMAPE (Result 2.7). On the checker's
+observation it also states Lemma D (4), and with it the direction on symmetric actuals, for every $\nu > 0$ and not only
+for $\nu \le \mu$.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
@@ -827,13 +832,16 @@ The formula of the msMAPE term is applied to negative actuals as it stands (§0)
     further below $-\nu$ it lies, the harder it pulls.
 
   Under sMAPE every negative actual has the term 1 at every positive forecast and pulls nowhere
-  (entrylib:2026.000013@v7#C27). So on actuals that can be negative, msMAPE differs from sMAPE in a second way: beside
-  the pull of the actuals in $[0, \nu)$ towards zero, the actuals below $-\nu$ pull upwards. And msMAPE is no longer
-  bounded by 1: $L_\nu(f) \le 1 + \mathrm E[(-y-\nu)_+]/(f+\nu)$.
+  (entrylib:2026.000013@v7#C27). So on actuals that can be negative, msMAPE differs from sMAPE in two further ways:
+  beside the pull of the actuals in $[0, \nu)$ towards zero, the actuals in $(-\nu, 0)$ pull down too, and the actuals
+  below $-\nu$ pull upwards. And msMAPE is no longer bounded by 1: $L_\nu(f) \le 1 + \mathrm E[(-y-\nu)_+]/(f+\nu)$.
 - **Relation to sMAPE** (Lemma D). If $\mathrm P(y < \nu) = 0$, msMAPE equals sMAPE at every forecast, and everything in
   Results 2.5 and 2.6 hold for it. Otherwise, for $y \ge 0$, the two expected measures differ by at most
   $\mathrm P(y < \nu)$, which is not always small, and the direction at the mean can differ. With negative actuals the
-  bound fails: the two terms of a negative actual differ by $(|y| - \nu)/(f+\nu)$, which is not bounded.
+  bound can fail. The two terms of a negative actual differ by $(|y| - \nu)/(f+\nu)$, which is at most 1 in size for
+  $y \ge -2\nu$ and is not bounded below that. So the bound holds when no actual lies below $-2\nu$, and can fail
+  otherwise: for $y \in \{-30, 230\}$ with probability 1/2 each and $\nu = 10$, the two expected measures differ by 1 at
+  $f = 0$, and $\mathrm P(y < \nu) = 1/2$ (check 5).
 - **Constrained and penalised forms.** As sMAPE: not convex in general; the dead-zone penalty is exact (Result 1.4), the
   L1 penalty can fail (Result 1.5: the mixture example for $\nu \le 0.9$, and Bernoulli(0.3) on the exploration settings).
 - **By actuals:**
@@ -846,15 +854,14 @@ The formula of the msMAPE term is applied to negative actuals as it stands (§0)
     holds, for small $\delta$. *Proof.* By Lemma A: the positive actuals are at least $z_{\min} \ge \nu$, so their weight is
     the sMAPE weight; a zero actual lies below $\mu$ and has weight $\nu/(\mu+\nu)^2$. The direction follows from Result
     1.6. $\square$ (With $p = 1$ there are no zeros, $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
-  - *Symmetric* ($y = \mu + U$ as in Result 2.2, negative actuals included), with $\nu \le \mu$. By symmetry, as for
+  - *Symmetric* ($y = \mu + U$ as in Result 2.2, negative actuals included), with any $\nu > 0$. By symmetry, as for
     sMAPE in Result 2.5,
     $$L_\nu^{\prime}(\mu) = \mathrm E\big[\big(a_\nu(\mu-U,\mu) - a_\nu(\mu+U,\mu)\big)\mathbf 1\{U>0\}\big] < 0,$$
     since $\mathrm P(U > 0) = 1/2$ and $a_\nu(\mu - u, \mu) < a_\nu(\mu + u, \mu)$ for every $u > 0$ (Lemma D (4)). By
     Result 1.6, $f^*_\nu(\delta) = \mu(1+\delta)$ for $\delta < \delta_0$: msMAPE rewards a forecast above the mean on
-    every symmetric distribution, at every CV and for every $\nu \le \mu$, as sMAPE does. Of two actuals equally far
-    from the mean, the one above always has the larger weight: the one below has the smaller sMAPE weight when it is at
-    least $\nu$, a weight of at most $2\nu/(\mu+\nu)^2$ when it is in $(-\nu, \nu)$, and a negative weight when it is
-    below $-\nu$, where it pulls upwards too.
+    every symmetric distribution, at every CV and for every $\nu$, as sMAPE does. Of two actuals equally far from the
+    mean, the one above always has the larger weight. An actual below $-\nu$ has a negative weight: it pulls upwards
+    too.
 - **Weighted quantile.** As Result 2.6, with the weight $a_\nu$ of §0 in place of $2w$, when no actual lies below
   $-\nu$: actuals below $\nu$, zeros included, count with weight $(\nu + y)/(f + \nu)^2$, so zeros enter the weighted
   actuals and pull the quantile down. With actuals below $-\nu$ the first-order condition holds but is not a quantile
@@ -868,7 +875,7 @@ The formula of the msMAPE term is applied to negative actuals as it stands (§0)
 | actuals | RMSE | MAE | MAPE | sMAPE | msMAPE |
 |---|---|---|---|---|---|
 | right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on many actuals | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ |
-| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on many actuals | $\mu(1+\delta)$ | $\mu(1+\delta)$ for $\nu \le \mu$ |
+| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on many actuals | $\mu(1+\delta)$ | $\mu(1+\delta)$ |
 | intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of the sum in Result 2.7, for $\nu \le z_{\min}$ |
 
 ### Results and the hypotheses they support
@@ -987,9 +994,9 @@ In (1) to (3), let $y \ge 0$. (4) is for any real actuals.
    $\mathrm P(y < 1)$ is 0.10 for gamma actuals with CV 1.5 and 0.50 with CV 3 (C30). So msMAPE is not the same as sMAPE
    on right-skewed actuals with a large CV, and where the simulation computes msMAPE is a choice of its plan.
 3. If $\nu \le \mu/3$ and $\mathrm P(y = \mu) = 0$, then $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu)$, with equality
-   only when $\mathrm P(y < \nu) = 0$. With negative actuals, (2) fails (Result 2.7), and in (3) the difference of the two
+   only when $\mathrm P(y < \nu) = 0$. With negative actuals, (2) can fail (Result 2.7), and in (3) the difference of the two
    slopes gains the term $\mathrm E[(\nu+y)\mathbf 1\{y<0\}]/(\mu+\nu)^2$, which can have either sign.
-4. Let $\nu \le \mu$. For every real $y < \mu$, $a_\nu(y, \mu) < a_\nu(2\mu - y, \mu)$: of two actuals equally far
+4. For every $\nu > 0$ and every real $y < \mu$, $a_\nu(y, \mu) < a_\nu(2\mu - y, \mu)$: of two actuals equally far
    from the mean, the one above has the larger weight at a forecast equal to the mean.
 
 *Proof of (3).* By Lemma A, $L_\nu^{\prime}(\mu) - L_{\mathrm{sMAPE}}^{\prime}(\mu) = \mathrm E[\mathbf 1\{y < \nu\}\,d(y)]$ with
@@ -1002,7 +1009,7 @@ $d(y) = (\nu+y)/(\mu+\nu)^2 - 2w(y, \mu)$, because actuals below $\nu \le \mu/3$
 
 Hence $d > 0$ on $[0,\nu)$. $\square$
 
-*Proof of (4).* The actual above, $2\mu - y > \mu \ge \nu$, has the sMAPE weight
+*Proof of (4).* First let $\nu \le \mu$. The actual above, $2\mu - y > \mu \ge \nu$, has the sMAPE weight
 $a_\nu(2\mu-y,\mu) = 2w(2\mu-y,\mu) = 2(2\mu-y)/(3\mu-y)^2 > 0$.
 - For $\nu \le y < \mu$, $a_\nu(y,\mu) = 2w(y,\mu)$, and $w(y,\mu) < w(2\mu-y,\mu)$ by the step of Result 2.5,
   *Symmetric*, with $u = \mu - y \in (0,\mu)$.
@@ -1016,7 +1023,19 @@ $a_\nu(2\mu-y,\mu) = 2w(2\mu-y,\mu) = 2(2\mu-y)/(3\mu-y)^2 > 0$.
   $P^{\prime}(y) < 0$. Otherwise $y > 1 - 2t/3$, so $0 < 3 - y < 2 + 2t/3$ and $0 < 3y + 2t - 3 < 5t - 3$, and
   $(3-y)(3y+2t-3) < (2+2t/3)(5t-3) = 2(1+t)^2 - (8 - 4t - 4t^2/3) < 2(1+t)^2$, because $8 - 4t - 4t^2/3 \ge 8/3$ for
   $t \le 1$; again $P^{\prime}(y) < 0$. So $P$ is strictly decreasing on $(-\infty, t]$, and $P(y) > P(t) \ge 0$ for
-  every $y < t$. $\square$
+  every $y < t$.
+
+Now let $\nu > \mu$, and again take $\mu = 1$ and $t = \nu > 1$. The actual below, $y < 1 < t$, has the weight
+$(t+y)/(1+t)^2$.
+- For $y \le -t$, this weight is at most 0, and the actual above has a positive weight.
+- For $y > 2 - t$, the actual above, $2 - y < t$, is below $\nu$ too. Its weight is $(t+2-y)/(1+t)^2$, which is larger
+  because $2 - y > y$.
+- For $-t < y \le 2 - t$, the actual above is at least $\nu$ and has the sMAPE weight, so the difference of the two
+  weights has the numerator $P(y)$ above. At $y = 2 - t$, $P(2-t) = 2t(1+t)^2 - 2(1+t)^2 = 2(t-1)(1+t)^2 > 0$. For
+  $y \le 2 - t$, $3 - y \ge 1 + t > 0$. If $3 - 3y - 2t \ge 0$, then $P^{\prime}(y) < 0$. Otherwise $y > 1 - 2t/3$, so
+  $0 < 3 - y < 2 + 2t/3$ and $0 < 3y + 2t - 3 \le 3 - t$, and
+  $(3-y)(3y+2t-3) < (2+2t/3)(3-t) = 6 - 2t^2/3 < 8 < 2(1+t)^2$; again $P^{\prime}(y) < 0$. So $P(y) \ge P(2-t) > 0$.
+  $\square$
 
 ### Lemma E (a single local minimum gives a unimodal measure)
 

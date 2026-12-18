@@ -3,7 +3,7 @@
 The formula of the msMAPE term, |f - y| / (f + max(y, nu)), is applied to a negative actual as it stands. Every
 expected measure is computed on the distribution itself by quadrature, with the engine of explore.py. The checks:
 
-  lemma_d4      Lemma D (4): with nu <= mu, of two actuals equally far from the mean, the one above has the larger
+  lemma_d4      Lemma D (4): for every nu, of two actuals equally far from the mean, the one above has the larger
                 weight at a forecast equal to the mean; and the polynomial P of its proof, which falls in y, so that
                 (P(y) - P(nu)) / (nu - y) is positive
   derivative    Lemma A for real actuals: the derivative of expected msMAPE is the expectation of the signed weights
@@ -30,7 +30,7 @@ import q1_figures as Q  # noqa: E402
 
 put = Q.put
 MU = Q.MU
-NUS = (1.0, 10.0, MU / 3, MU)
+NUS = (1.0, 10.0, MU / 3, MU, 3 * MU)
 
 
 def ms(nu):
@@ -42,19 +42,21 @@ def symmetric():
 
 
 def lemma_d4():
-    """a_nu(y, 1) < a_nu(2 - y, 1) for y < 1, on a grid of nu = t in (0, 1] and y from -6 to 1."""
+    """a_nu(y, 1) < a_nu(2 - y, 1) for y < 1, on a grid of nu = t in (0, 1] and beyond (1.5 to 20), and y from
+    -(t + 5) to 1."""
     a = lambda y, f, nu: (nu + y) / (f + nu) ** 2 if y < nu else 2 * y / (y + f) ** 2
     worst, worst_p, worst_pt = np.inf, np.inf, 0.0
-    for t in np.linspace(0.01, 1.0, 100):
-        for y in np.linspace(-6.0, 1.0, 1401)[:-1]:
+    for t in list(np.linspace(0.01, 1.0, 100)) + [1.5, 2.0, 3.0, 5.0, 10.0, 20.0]:
+        for y in np.linspace(-(t + 5.0), 1.0, 1401)[:-1]:
             worst = min(worst, a(2 - y, 1.0, t) - a(y, 1.0, t))
-            if -t < y < t - 1e-9:
+            if t <= 1 and -t < y < t - 1e-9:
                 P = lambda v: 2 * (2 - v) * (1 + t) ** 2 - (t + v) * (3 - v) ** 2
                 worst_p = min(worst_p, (P(y) - P(t)) / (t - y))
-        worst_pt = max(worst_pt, abs(2 * (2 - t) * (1 + t) ** 2 - 2 * t * (3 - t) ** 2 - 4 * (1 - t) ** 3))
+        if t <= 1:
+            worst_pt = max(worst_pt, abs(2 * (2 - t) * (1 + t) ** 2 - 2 * t * (3 - t) ** 2 - 4 * (1 - t) ** 3))
     put("smallest weight of the actual above minus weight of the actual below, mean 1", worst, check="lemma_d4")
-    put("smallest (P(y) - P(nu)) / (nu - y) for y between -nu and nu", worst_p, check="lemma_d4")
-    put("largest distance of P(nu) from 4 (1 - nu)^3", worst_pt, check="lemma_d4")
+    put("smallest (P(y) - P(nu)) / (nu - y) for y between -nu and nu, nu at most 1", worst_p, check="lemma_d4")
+    put("largest distance of P(nu) from 4 (1 - nu)^3, nu at most 1", worst_pt, check="lemma_d4")
 
 
 def derivative():
