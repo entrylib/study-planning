@@ -90,10 +90,11 @@ def finish(fig, name, title, sub=None, key=None, ncol=None):
 
 # ------------------------------------------------------------------ the constrained target in general
 def defined(D, M):
+    """Whether the expected measure is finite on the actuals. msMAPE is defined for actuals that are zero or positive;
+    on actuals that can be negative its formula is applied as it stands, where the larger of the actual and nu is nu
+    (the supervisor's decision of 2026-12-18)."""
     if M == "MAPE":
         return D.mape_finite
-    if M.startswith("msMAPE"):
-        return D.nonneg
     return True
 
 
@@ -109,6 +110,8 @@ def targets_on_distributions():
     for c, D in enumerate(Ds):
         pdf = D.dist.pdf(xs)
         pdf = pdf / pdf.max()
+        if not D.nonneg:
+            put("share of the actuals below zero", D.dist.cdf(0.0), figure=name, setting=D.name)
         tg = {M: target(D, M) for M in lanes if defined(D, M)}
         for M, m in tg.items():
             pred = np.array([Q.clamp_rel(m, D.mu, de) for de in grid])
@@ -127,7 +130,7 @@ def targets_on_distributions():
                 y = len(lanes) - 1 - k
                 ax.axhline(y, color=F.GRID, lw=0.8, zorder=0.2)
                 if M not in tg:
-                    ax.text(0.04, y, "not defined on these actuals", ha="left", va="center", fontsize=8,
+                    ax.text(0.04, y, "infinite at every forecast", ha="left", va="center", fontsize=8,
                             color=TEXT2, transform=ax.get_yaxis_transform(),
                             bbox=dict(facecolor=F.SURFACE, edgecolor="none", pad=1.5))
                     continue
@@ -153,7 +156,8 @@ def targets_on_distributions():
            F.Line2D([], [], color=TEXT2, lw=1.2, ls=(0, (4, 3)), label="the mean")]
     finish(fig, name, "The bias tolerance moves each measure's target to the nearest admissible forecast",
            "A target outside the grey band is moved to the band's nearer end; a target inside the band stays where it "
-           "is. Left: a tolerance of 0.1. Right: 0.3, which leaves more targets where they are.", key, 4)
+           "is. Left: a tolerance of 0.1. Right: 0.3, which leaves more targets where they are. On the normal actuals, "
+           "4.8% of which are negative, the formula of msMAPE is applied to the negative actuals as it stands.", key, 4)
 
 
 def regularisation_path():
