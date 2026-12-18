@@ -1,0 +1,649 @@
+=== c1_lemmaD_symbolic.py
+[ok] S1a term for y<0 equals 1+(|y|-nu)/(f+nu) 
+[ok] S1b d/df (f-y)/(f+nu) = (nu+y)/(f+nu)^2 
+[ok] S1c d/df (y-f)/(f+nu) = -(nu+y)/(f+nu)^2 (branch 0<=f<y<nu) 
+[ok] S1d d/df (f-y)/(f+y) = 2y/(f+y)^2 (branch y>=nu, f>y) 
+[ok] S1e a_nu continuous in y at y=nu: 2nu/(nu+f)^2 both ways 
+[ok] S2a P(y) is the numerator of a_up - a_lo over (1+t)^2 (3-y)^2 
+[ok] S2b P(t) = 4 (1-t)^3 
+[ok] S2b' P(t) = 2[(2-t)(1+t)^2 - t(3-t)^2] 
+[ok] S2c P'(y) = -2(1+t)^2 - (3-y)(3-3y-2t) 
+[ok] S2d (2+2t/3)(5t-3) = 2(1+t)^2 - (8-4t-4t^2/3) 
+[ok] S2e 8-4t-4t^2/3 is decreasing on [0,1] and equals 8/3 at t=1 
+[ok] S2f scaling of (nu+y)/(mu+nu)^2 by 1/k 
+[ok] S2g scaling of 2y/(y+mu)^2 by 1/k 
+[ok] S2h weight of the actual above: 2w(2mu-y,mu) = 2(2mu-y)/(3mu-y)^2 
+[ok] S3 w(mu+u,mu)-w(mu-u,mu) = 2u^3 / ((2mu+u)^2 (2mu-u)^2) (numerator 2*u**3, denominator (-2*mu + u)**2*(2*mu + u)**2)
+[ok] S4 numerator of d(y), 0<y<nu: (y-nu)(y^2+2(mu+nu)y-mu^2) 
+[ok] S5a y>=nu: f (s_nu-1) -> -2y (limit -2*y)
+[ok] S5b y<nu, f>y: f (s_nu-1) = -f (y+nu)/(f+nu) 
+[ok] S5c y<nu: limit is -(y+nu) (limit -nu - y)
+
+N1 Lemma D (4): min over y<mu of a_nu(2mu-y,mu) - a_nu(y,mu), mu = 100
+   nu/mu = 0.0001    min difference = 2.501e-15 at y = 99.99   (grid of 405994 points)
+   nu/mu = 0.01      min difference = 2.501e-15 at y = 99.99   (grid of 405992 points)
+   nu/mu = 0.1       min difference = 2.501e-15 at y = 99.99   (grid of 405992 points)
+   nu/mu = 0.333333  min difference = 2.501e-15 at y = 99.99   (grid of 405994 points)
+   nu/mu = 0.5       min difference = 2.501e-15 at y = 99.99   (grid of 405992 points)
+   nu/mu = 0.9       min difference = 2.501e-15 at y = 99.99   (grid of 405992 points)
+   nu/mu = 0.99      min difference = 2.501e-15 at y = 99.99   (grid of 405992 points)
+   nu/mu = 0.999999  min difference = 2.475e-07 at y = 99.99   (grid of 405992 points)
+   nu/mu = 1         min difference = 2.500e-07 at y = 99.99   (grid of 405991 points)
+[ok] N1a difference positive on the whole grid for nu/mu in (0,1] (smallest 2.501e-15)
+[ok] N1b exact rationals at the edges (y=-nu, y=nu-, y=nu, nu=mu, y->mu): all strictly positive (43 cases; smallest 2.500e-37)
+   smallest exact case: nu=1/100, y=0.999999999999, difference=2.500e-37
+   nu=mu=1, y=1-0.1: difference = 2.387e-02  (= P/denominator, P = 4.210e-01)
+   nu=mu=1, y=1-0.001: difference = 2.499e-04  (= P/denominator, P = 4.002e-03)
+   nu=mu=1, y=1-1e-06: difference = 2.500e-07  (= P/denominator, P = 4.000e-06)
+[ok] N1c 20000 random exact-rational cases (t in (0,1], y<1): all strictly positive (smallest 2.500e-46 at t=0.152704, y=0.999999999999999)
+
+N2 P'(y) < 0 for y <= t, t in (0,1]
+[ok] N2a max of P'(y) over y<=t (max -4.0000; the proof's bound is -8/3 = -2.6667 in the second case)
+[ok] N2b second case (3-3y-2t<0) occurs and there P' <= -8/3 (max there -4.0000; needs t > 3/5: smallest t with the case 0.6000)
+[ok] N2c P(y) > 0 for y < t (min 2.500e-09)
+
+N3 observation: nu > mu (outside the lemma)
+[ok] N3a P(2-t) = 2(t-1)(1+t)^2 
+[ok] N3b (2+2t/3)(3-t) = 6 - 2t^2/3 
+   nu/mu = 1         min difference = 2.525e-07 at y = 99.99
+   nu/mu = 1.01      min difference = 4.950e-07 at y = 99.99
+   nu/mu = 1.5       min difference = 3.200e-07 at y = 99.99
+   nu/mu = 2         min difference = 2.222e-07 at y = 99.99
+   nu/mu = 3         min difference = 1.250e-07 at y = 99.99
+   nu/mu = 5         min difference = 5.556e-08 at y = 99.99
+   nu/mu = 10        min difference = 1.653e-08 at y = 99.99
+   nu/mu = 100       min difference = 1.961e-10 at y = 99.99
+   nu/mu = 10000     min difference = 2.000e-14 at y = 99.99
+   20000 random exact-rational cases with nu/mu in (1, 1001]: 0 violations
+   -> on these grids the inequality of (4) also holds for nu > mu (smallest 2.000e-14); the condition nu <= mu is sufficient, and no counterexample to (4) was found beyond it
+
+ALL CHECKS PASSED
+=== c2_section0_lemmaA.py
+A1/A2 pointwise bounds, nu in {1, 10, 100}
+[ok] A1a nu=1: s_nu <= max(1,|y|/nu) on 2105804 points (max of s/bound = 1.000000000000; attained with y<-nu at f=0: 1.000000000000)
+[ok] A1b nu=1: for y<-nu the term is >1 at every f and decreasing in f (float grid) (exact excess (|y|-nu)/(f+nu) > 0 on all 750070 points, smallest 2.2e-23)
+[ok] A1c nu=1: y=-nu has the term 1 at every f 
+[ok] A2a nu=1: |a_nu(y,g)| <= C(y) for g>=0 (max |a|/C = 1.000000)
+[ok] A2b nu=1: a_nu<0 iff y<-nu, =0 at y=-nu, >0 above 
+[ok] A1a nu=10: s_nu <= max(1,|y|/nu) on 2105804 points (max of s/bound = 1.000000000000; attained with y<-nu at f=0: 1.000000000000)
+[ok] A1b nu=10: for y<-nu the term is >1 at every f and decreasing in f (float grid) (exact excess (|y|-nu)/(f+nu) > 0 on all 723432 points, smallest 1.8e-22)
+[ok] A1c nu=10: y=-nu has the term 1 at every f 
+[ok] A2a nu=10: |a_nu(y,g)| <= C(y) for g>=0 (max |a|/C = 1.000000)
+[ok] A2b nu=10: a_nu<0 iff y<-nu, =0 at y=-nu, >0 above 
+[ok] A1a nu=100: s_nu <= max(1,|y|/nu) on 2105804 points (max of s/bound = 1.000000000000; attained with y<-nu at f=0: 1.000000000000)
+[ok] A1b nu=100: for y<-nu the term is >1 at every f and decreasing in f (float grid) (exact excess (|y|-nu)/(f+nu) > 0 on all 696093 points, smallest 1.4e-21)
+[ok] A1c nu=100: y=-nu has the term 1 at every f 
+[ok] A2a nu=100: |a_nu(y,g)| <= C(y) for g>=0 (max |a|/C = 1.000000)
+[ok] A2b nu=100: a_nu<0 iff y<-nu, =0 at y=-nu, >0 above 
+[ok] A1d 5000 exact-rational cases: bound, >1 and strictly falling for y<-nu, =1 at y=-nu, the y<0 form 
+
+A3 one-sided derivatives against one-sided second-order finite differences (h = 1e-5)
+   nu=1     two-point {-900: .1, 211.11: .9}                 max |finite difference - formula| = 1.98e-08
+   nu=1     two-point {-50: .6, 325: .4} (heavy negative mass) max |finite difference - formula| = 5.91e-09
+   nu=1     two-point {-1e6: 1e-4, 200.02: 1-1e-4}           max |finite difference - formula| = 2.62e-08
+   nu=1     atoms at -nu, 0, nu/2, nu and 249.875            max |finite difference - formula| = 1.01e-10
+   nu=1     normal c=0.3                                     max |finite difference - formula| = 4.72e-11
+   nu=1     normal c=1.5                                     max |finite difference - formula| = 7.87e-09
+   nu=1     Laplace c=0.3                                    max |finite difference - formula| = 4.86e-11
+   nu=1     Laplace c=1.5                                    max |finite difference - formula| = 6.87e-09
+   nu=1     uniform c=0.3                                    max |finite difference - formula| = 4.14e-11
+   nu=1     uniform c=1.5                                    max |finite difference - formula| = 6.62e-09
+   nu=10    two-point {-900: .1, 211.11: .9}                 max |finite difference - formula| = 3.80e-10
+   nu=10    two-point {-50: .6, 325: .4} (heavy negative mass) max |finite difference - formula| = 1.24e-10
+   nu=10    two-point {-1e6: 1e-4, 200.02: 1-1e-4}           max |finite difference - formula| = 4.55e-10
+   nu=10    atoms at -nu, 0, nu/2, nu and 248.75             max |finite difference - formula| = 3.87e-11
+   nu=10    normal c=0.3                                     max |finite difference - formula| = 3.99e-11
+   nu=10    normal c=1.5                                     max |finite difference - formula| = 1.19e-10
+   nu=10    Laplace c=0.3                                    max |finite difference - formula| = 3.81e-11
+   nu=10    Laplace c=1.5                                    max |finite difference - formula| = 1.43e-10
+   nu=10    uniform c=0.3                                    max |finite difference - formula| = 3.92e-11
+   nu=10    uniform c=1.5                                    max |finite difference - formula| = 1.94e-10
+   nu=100   two-point {-900: .1, 211.11: .9}                 max |finite difference - formula| = 5.76e-11
+   nu=100   two-point {-50: .6, 325: .4} (heavy negative mass) max |finite difference - formula| = 4.01e-11
+   nu=100   two-point {-1e6: 1e-4, 200.02: 1-1e-4}           max |finite difference - formula| = 8.73e-11
+   nu=100   atoms at -nu, 0, nu/2, nu and 237.5              max |finite difference - formula| = 2.92e-11
+   nu=100   normal c=0.3                                     max |finite difference - formula| = 2.61e-11
+   nu=100   normal c=1.5                                     max |finite difference - formula| = 4.39e-11
+   nu=100   Laplace c=0.3                                    max |finite difference - formula| = 4.75e-11
+   nu=100   Laplace c=1.5                                    max |finite difference - formula| = 3.98e-11
+   nu=100   uniform c=0.3                                    max |finite difference - formula| = 2.12e-11
+   nu=100   uniform c=1.5                                    max |finite difference - formula| = 3.74e-11
+[ok] A3a one-sided derivative formula E[a_nu sgn^+-] at f>0 (worst 2.62e-08; the finite difference is accurate to about h^2 times the third derivative plus rounding/h)
+[ok] A3b the two sides differ by 2 a_nu(f,f) P(y=f), an upward kink at a positive atom (worst deviation 1.7e-18)
+[ok] A3c negative atom y=-900 (p=.1), nu=10: no kink at any f>0, derivative = (nu+y)/(f+nu)^2 p + rest (contribution at f=100: -0.007355 < 0: it pulls the forecast up)
+   y=-5 in (-nu,0), p=.5, nu=10, f=100: contribution 0.000207 > 0 (pulls down); a zero with the same p would add 0.000413
+
+A4 (2): one-sided derivatives at g -> f where P(y=f)=0
+[ok] A4 one-sided derivatives at f +- 1e-8 are within 1e-5 of L'(f), and the gap shrinks with the distance (worst gap at 1e-8: 1.56e-06; worst ratio gap(1e-8)/gap(1e-2): 1.0e-06)
+   at the atom f=nu=10 of 'atoms at -nu, 0, nu/2, nu and 248.75': right +0.013278, left -0.006722 (kink 0.020000 = 2 a(f,f) p = 0.020000)
+
+A5 (3): Lipschitz constant E[C(y)] on [0, inf), at 0 included; L_nu finite at every forecast
+   nu=1     two-point {-900: .1, 211.11: .9}                 E[C]=281        L(0)=90.9000   max L=90.9000   max |dL|/(E[C]|df|) = 0.3200
+   nu=1     two-point {-50: .6, 325: .4} (heavy negative mass) E[C]=161        L(0)=30.4000   max L=30.4000   max |dL|/(E[C]|df|) = 0.1826
+   nu=1     two-point {-1e6: 1e-4, 200.02: 1-1e-4}           E[C]=301        L(0)=100.9999  max L=100.9999  max |dL|/(E[C]|df|) = 0.3323
+   nu=1     atoms at -nu, 0, nu/2, nu and 249.875            E[C]=101.6      L(0)=0.8500    max L=0.9998    max |dL|/(E[C]|df|) = 0.0045
+   nu=1     normal c=0.3                                     E[C]=101        L(0)=1.0029    max L=1.0029    max |dL|/(E[C]|df|) = 0.0003
+   nu=1     normal c=1.5                                     E[C]=146.3      L(0)=23.4144   max L=23.4144   max |dL|/(E[C]|df|) = 0.1534
+   nu=1     Laplace c=0.3                                    E[C]=101.2      L(0)=1.0905    max L=1.0905    max |dL|/(E[C]|df|) = 0.0011
+   nu=1     Laplace c=1.5                                    E[C]=142.3      L(0)=21.4624   max L=21.4624   max |dL|/(E[C]|df|) = 0.1440
+   nu=1     uniform c=0.3                                    E[C]=101        L(0)=1.0000    max L=1.0000    max |dL|/(E[C]|df|) = 0.0002
+   nu=1     uniform c=1.5                                    E[C]=150.2      L(0)=25.2659   max L=25.2659   max |dL|/(E[C]|df|) = 0.1618
+   nu=10    two-point {-900: .1, 211.11: .9}                 E[C]=2.9        L(0)=9.9000    max L=9.9000    max |dL|/(E[C]|df|) = 0.3098
+   nu=10    two-point {-50: .6, 325: .4} (heavy negative mass) E[C]=1.7        L(0)=3.4000    max L=3.4000    max |dL|/(E[C]|df|) = 0.1426
+   nu=10    two-point {-1e6: 1e-4, 200.02: 1-1e-4}           E[C]=3.1        L(0)=10.9999   max L=10.9999   max |dL|/(E[C]|df|) = 0.3258
+   nu=10    atoms at -nu, 0, nu/2, nu and 248.75             E[C]=1.155      L(0)=0.8500    max L=0.9998    max |dL|/(E[C]|df|) = 0.0417
+   nu=10    normal c=0.3                                     E[C]=1.1        L(0)=0.9995    max L=0.9998    max |dL|/(E[C]|df|) = 0.0206
+   nu=10    normal c=1.5                                     E[C]=1.555      L(0)=3.0035    max L=3.0035    max |dL|/(E[C]|df|) = 0.1422
+   nu=10    Laplace c=0.3                                    E[C]=1.102      L(0)=1.0038    max L=1.0038    max |dL|/(E[C]|df|) = 0.0209
+   nu=10    Laplace c=1.5                                    E[C]=1.515      L(0)=2.8616    max L=2.8616    max |dL|/(E[C]|df|) = 0.1376
+   nu=10    uniform c=0.3                                    E[C]=1.1        L(0)=1.0000    max L=1.0000    max |dL|/(E[C]|df|) = 0.0201
+   nu=10    uniform c=1.5                                    E[C]=1.593      L(0)=3.1403    max L=3.1403    max |dL|/(E[C]|df|) = 0.1454
+   nu=100   two-point {-900: .1, 211.11: .9}                 E[C]=0.038      L(0)=1.8000    max L=1.8000    max |dL|/(E[C]|df|) = 0.4349
+   nu=100   two-point {-50: .6, 325: .4} (heavy negative mass) E[C]=0.029      L(0)=0.7000    max L=0.9997    max |dL|/(E[C]|df|) = 0.0236
+   nu=100   two-point {-1e6: 1e-4, 200.02: 1-1e-4}           E[C]=0.04       L(0)=1.9999    max L=1.9999    max |dL|/(E[C]|df|) = 0.4999
+   nu=100   atoms at -nu, 0, nu/2, nu and 237.5              E[C]=0.0255     L(0)=0.8500    max L=0.9997    max |dL|/(E[C]|df|) = 0.3086
+   nu=100   normal c=0.3                                     E[C]=0.0212     L(0)=0.8804    max L=0.9998    max |dL|/(E[C]|df|) = 0.8030
+   nu=100   normal c=1.5                                     E[C]=0.02662    L(0)=0.8549    max L=0.9997    max |dL|/(E[C]|df|) = 0.3311
+   nu=100   Laplace c=0.3                                    E[C]=0.02106    L(0)=0.8958    max L=0.9998    max |dL|/(E[C]|df|) = 0.8225
+   nu=100   Laplace c=1.5                                    E[C]=0.02611    L(0)=0.8828    max L=0.9997    max |dL|/(E[C]|df|) = 0.4130
+   nu=100   uniform c=0.3                                    E[C]=0.0213     L(0)=0.8701    max L=0.9998    max |dL|/(E[C]|df|) = 0.7866
+   nu=100   uniform c=1.5                                    E[C]=0.02684    L(0)=0.8420    max L=0.9997    max |dL|/(E[C]|df|) = 0.2681
+[ok] A5 |L(f)-L(g)| <= E[C] |f-g| on all sampled pairs, 0 included (worst ratio 0.8225)
+
+ALL CHECKS PASSED
+=== c3_result_1_4.py
+K1 per-term inequalities on random (y, f, g), f, g >= g0
+[ok] K1.1 first inequality (m in place of |y|) (violations 0 of 4800000; largest lhs/rhs 1.000000)
+[ok] K1.2 |y-g|/(m+g) <= 1 for y >= 0 (violations 0 of 4800000; largest lhs/rhs 1.000000)
+[ok] K1.3 |y-g|/(m+g) <= 1+(|y|-nu)_+/(g0+nu) for y < 0 (violations 0 of 4800000; largest lhs/rhs 1.000000)
+[ok] K1.4 per-term Lipschitz bound with the constant behind K (violations 0 of 4800000; largest lhs/rhs 0.999998)
+
+K2/K3 by distribution; 'slope' is the largest one-sided |L'| found on J, 'smallest' the smallest weight
+      that works on the grid, max over f outside A_delta of (L(f*)-L(f))/(R(f)-delta)
+   nu=1    two-point {-900: .1, 211.11: .9}
+        d=0: K=0.07378 slope=0.04014 L*=1.312 lam-bar=7.378 smallest=1.274 exact
+        d=0.1: K=0.08596 slope=0.04828 L*=1.193 lam-bar=8.596 smallest=1.098 exact
+        d=0.5: K=0.2099 slope=0.1398 L*=0.848 lam-bar=20.99 smallest=0.6857 exact
+        d=0.9: K=2.831 slope=2.505 L*=0.618 lam-bar=283.1 smallest=0.4826 exact
+   nu=1    two-point {-50: .6, 325: .4}
+        d=0: K=0.05052 slope=0.01315 L*=1.103 lam-bar=5.052 smallest=0.4322 exact
+        d=0.1: K=0.05737 slope=0.01579 L*=1.063 lam-bar=5.737 smallest=0.376 exact
+        d=0.5: K=0.1204 slope=0.04561 L*=0.942 lam-bar=12.04 smallest=0.2442 exact
+        d=0.9: K=1.15 slope=0.8191 L*=0.859 lam-bar=115 smallest=0.1786 exact
+   nu=1    two-point {-1e6: 1e-4, 200.02}
+        d=0: K=0.07766 slope=0.04485 L*=1.324 lam-bar=7.766 smallest=1.425 exact
+        d=0.1: K=0.09074 slope=0.05392 L*=1.191 lam-bar=9.074 smallest=1.228 exact
+        d=0.5: K=0.2249 slope=0.1558 L*=0.805 lam-bar=22.49 smallest=0.7651 exact
+        d=0.9: K=3.111 slope=2.787 L*=0.549 lam-bar=311.1 smallest=0.5371 exact
+   nu=1    four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}
+        d=0: K=0.0699 slope=0.03246 L*=1.469 lam-bar=6.99 smallest=0.9444 exact
+        d=0.1: K=0.08119 slope=0.03941 L*=1.382 lam-bar=8.119 smallest=0.8023 exact
+        d=0.5: K=0.195 slope=0.1182 L*=1.136 lam-bar=19.5 smallest=0.2774 exact
+        d=0.9: K=2.55 slope=2.251 L*=1.049 lam-bar=255 smallest=0.1693 exact
+   nu=1    four-point {-30: .3, 0: .3, 90: .2, 455: .2}
+        d=0: K=0.04256 slope=0.00578 L*=0.822 lam-bar=4.256 smallest=0.04172 exact
+        d=0.1: K=0.04759 slope=0.006673 L*=0.818 lam-bar=4.759 smallest=0.03519 exact
+        d=0.5: K=0.08979 slope=0.01594 L*=0.806 lam-bar=8.979 smallest=0.02406 exact
+        d=0.9: K=0.575 slope=0.2382 L*=0.798 lam-bar=57.5 smallest=0.02085 exact
+   nu=1    normal c=0.3
+        d=0: K=0.03922 slope=0.007922 L*=0.126 lam-bar=3.922 smallest=0.00655 exact
+        d=0.1: K=0.04348 slope=0.00879 L*=0.126 lam-bar=4.348 smallest=-8.744e-06 exact
+        d=0.5: K=0.07693 slope=0.01291 L*=0.126 lam-bar=7.693 smallest=-8.744e-06 exact
+        d=0.9: K=0.3334 slope=0.01989 L*=0.126 lam-bar=33.34 smallest=-8.744e-06 exact
+   nu=1    normal c=1.5
+        d=0: K=0.04783 slope=0.01213 L*=0.730 lam-bar=4.783 smallest=0.3379 exact
+        d=0.1: K=0.05407 slope=0.0145 L*=0.699 lam-bar=5.407 smallest=0.2731 exact
+        d=0.5: K=0.1101 slope=0.03944 L*=0.626 lam-bar=11.01 smallest=0.1134 exact
+        d=0.9: K=0.956 slope=0.636 L*=0.598 lam-bar=95.6 smallest=0.03301 exact
+   nu=1    Laplace c=0.3
+        d=0: K=0.03925 slope=0.008019 L*=0.113 lam-bar=3.925 smallest=0.009159 exact
+        d=0.1: K=0.04352 slope=0.008795 L*=0.113 lam-bar=4.352 smallest=-8.867e-06 exact
+        d=0.5: K=0.07706 slope=0.01275 L*=0.113 lam-bar=7.706 smallest=-8.867e-06 exact
+        d=0.9: K=0.3359 slope=0.02196 L*=0.113 lam-bar=33.59 smallest=-8.867e-06 exact
+   nu=1    Laplace c=1.5
+        d=0: K=0.04708 slope=0.01206 L*=0.637 lam-bar=4.708 smallest=0.2944 exact
+        d=0.1: K=0.05315 slope=0.01436 L*=0.611 lam-bar=5.315 smallest=0.218 exact
+        d=0.5: K=0.1072 slope=0.03782 L*=0.563 lam-bar=10.72 smallest=0.05003 exact
+        d=0.9: K=0.9018 slope=0.5835 L*=0.557 lam-bar=90.18 smallest=-4.428e-06 exact
+   nu=1    uniform c=0.3
+        d=0: K=0.03922 slope=0.008481 L*=0.134 lam-bar=3.922 smallest=0.004813 exact
+        d=0.1: K=0.04348 slope=0.009522 L*=0.134 lam-bar=4.348 smallest=-8.655e-06 exact
+        d=0.5: K=0.07692 slope=0.01316 L*=0.134 lam-bar=7.692 smallest=-8.655e-06 exact
+        d=0.9: K=0.3333 slope=0.01968 L*=0.134 lam-bar=33.33 smallest=-8.655e-06 exact
+   nu=1    uniform c=1.5
+        d=0: K=0.04855 slope=0.01256 L*=0.802 lam-bar=4.855 smallest=0.3752 exact
+        d=0.1: K=0.05495 slope=0.01502 L*=0.767 lam-bar=5.495 smallest=0.3123 exact
+        d=0.5: K=0.1128 slope=0.04133 L*=0.677 lam-bar=11.28 smallest=0.157 exact
+        d=0.9: K=1.007 slope=0.6853 L*=0.632 lam-bar=100.7 smallest=0.07492 exact
+   nu=10   two-point {-900: .1, 211.11: .9}
+        d=0: K=0.05806 slope=0.0303 L*=1.231 lam-bar=5.806 smallest=1.128 exact
+        d=0.1: K=0.06579 slope=0.03521 L*=1.125 lam-bar=6.579 smallest=0.9866 exact
+        d=0.5: K=0.1298 slope=0.07947 L*=0.809 lam-bar=12.98 smallest=0.6391 exact
+        d=0.9: K=0.5289 slope=0.4037 L*=0.592 lam-bar=52.89 smallest=0.4587 exact
+   nu=10   two-point {-50: .6, 325: .4}
+        d=0: K=0.04 slope=0.008516 L*=1.030 lam-bar=4 smallest=0.3423 exact
+        d=0.1: K=0.0443 slope=0.009833 L*=0.998 lam-bar=4.43 smallest=0.3041 exact
+        d=0.5: K=0.07673 slope=0.02171 L*=0.897 lam-bar=7.673 smallest=0.209 exact
+        d=0.9: K=0.24 slope=0.1091 L*=0.825 lam-bar=24 smallest=0.158 exact
+   nu=10   two-point {-1e6: 1e-4, 200.02}
+        d=0: K=0.06111 slope=0.03418 L*=1.243 lam-bar=6.111 smallest=1.271 exact
+        d=0.1: K=0.06942 slope=0.03972 L*=1.124 lam-bar=6.942 smallest=1.111 exact
+        d=0.5: K=0.1388 slope=0.08953 L*=0.768 lam-bar=13.88 smallest=0.7171 exact
+        d=0.9: K=0.5778 slope=0.454 L*=0.526 lam-bar=57.78 smallest=0.513 exact
+   nu=10   four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}
+        d=0: K=0.055 slope=0.02319 L*=1.376 lam-bar=5.5 smallest=0.7968 exact
+        d=0.1: K=0.06215 slope=0.02719 L*=1.302 lam-bar=6.215 smallest=0.6877 exact
+        d=0.5: K=0.1208 slope=0.0635 L*=1.086 lam-bar=12.08 smallest=0.2271 exact
+        d=0.9: K=0.48 slope=0.371 L*=1.014 lam-bar=48 smallest=0.1422 exact
+   nu=10   four-point {-30: .3, 0: .3, 90: .2, 455: .2}
+        d=0: K=0.035 slope=0.003384 L*=0.766 lam-bar=3.5 smallest=0.01782 exact
+        d=0.1: K=0.03835 slope=0.003695 L*=0.764 lam-bar=3.835 smallest=0.006826 exact
+        d=0.5: K=0.06204 slope=0.005961 L*=0.764 lam-bar=6.204 smallest=0.007721 exact
+        d=0.9: K=0.16 slope=0.01818 L*=0.764 lam-bar=16 smallest=0.008886 exact
+   nu=10   normal c=0.3
+        d=0: K=0.03333 slope=0.00792 L*=0.126 lam-bar=3.333 smallest=0.006487 exact
+        d=0.1: K=0.03636 slope=0.008788 L*=0.125 lam-bar=3.636 smallest=-8.745e-06 exact
+        d=0.5: K=0.05714 slope=0.0129 L*=0.125 lam-bar=5.714 smallest=-8.745e-06 exact
+        d=0.9: K=0.1333 slope=0.0198 L*=0.125 lam-bar=13.33 smallest=-8.745e-06 exact
+   nu=10   normal c=1.5
+        d=0: K=0.03896 slope=0.009084 L*=0.690 lam-bar=3.896 smallest=0.2838 exact
+        d=0.1: K=0.04306 slope=0.01054 L*=0.664 lam-bar=4.306 smallest=0.2304 exact
+        d=0.5: K=0.07367 slope=0.02268 L*=0.603 lam-bar=7.367 smallest=0.09341 exact
+        d=0.9: K=0.2233 slope=0.1029 L*=0.581 lam-bar=22.33 smallest=0.02167 exact
+   nu=10   Laplace c=0.3
+        d=0: K=0.03335 slope=0.007996 L*=0.113 lam-bar=3.335 smallest=0.008599 exact
+        d=0.1: K=0.03638 slope=0.008766 L*=0.113 lam-bar=3.638 smallest=-8.873e-06 exact
+        d=0.5: K=0.05719 slope=0.01265 L*=0.113 lam-bar=5.719 smallest=-8.873e-06 exact
+        d=0.9: K=0.1336 slope=0.01967 L*=0.113 lam-bar=13.36 smallest=-8.873e-06 exact
+   nu=10   Laplace c=1.5
+        d=0: K=0.03856 slope=0.009369 L*=0.604 lam-bar=3.856 smallest=0.2478 exact
+        d=0.1: K=0.04258 slope=0.01086 L*=0.582 lam-bar=4.258 smallest=0.1813 exact
+        d=0.5: K=0.07249 slope=0.02279 L*=0.544 lam-bar=7.249 smallest=0.03304 exact
+        d=0.9: K=0.2169 slope=0.09833 L*=0.541 lam-bar=21.69 smallest=-4.587e-06 exact
+   nu=10   uniform c=0.3
+        d=0: K=0.03333 slope=0.008481 L*=0.134 lam-bar=3.333 smallest=0.004813 exact
+        d=0.1: K=0.03636 slope=0.009522 L*=0.134 lam-bar=3.636 smallest=-8.655e-06 exact
+        d=0.5: K=0.05714 slope=0.01316 L*=0.134 lam-bar=5.714 smallest=-8.655e-06 exact
+        d=0.9: K=0.1333 slope=0.01968 L*=0.134 lam-bar=13.33 smallest=-8.655e-06 exact
+   nu=10   uniform c=1.5
+        d=0: K=0.03933 slope=0.009183 L*=0.756 lam-bar=3.933 smallest=0.3143 exact
+        d=0.1: K=0.0435 slope=0.01063 L*=0.727 lam-bar=4.35 smallest=0.2641 exact
+        d=0.5: K=0.07477 slope=0.02295 L*=0.650 lam-bar=7.477 smallest=0.1342 exact
+        d=0.9: K=0.2293 slope=0.1068 L*=0.612 lam-bar=22.93 smallest=0.06193 exact
+   nu=100  two-point {-900: .1, 211.11: .9}
+        d=0: K=0.01689 slope=0.009129 L*=0.821 lam-bar=1.689 smallest=0.5926 exact
+        d=0.1: K=0.0176 slope=0.009598 L*=0.764 lam-bar=1.76 smallest=0.5499 exact
+        d=0.5: K=0.02112 slope=0.01194 L*=0.572 lam-bar=2.289 smallest=0.4194 exact
+        d=0.9: K=0.0263 slope=0.01539 L*=0.423 lam-bar=8.465 smallest=0.3313 exact
+   nu=100  two-point {-50: .6, 325: .4}
+        d=0: K=0.01333 slope=0.000694 L*=0.662 lam-bar=1.333 smallest=0.06929 exact
+        d=0.1: K=0.01379 slope=0.000694 L*=0.655 lam-bar=1.455 smallest=0.0694 exact
+        d=0.5: K=0.016 slope=0.000694 L*=0.627 lam-bar=2.509 smallest=0.06725 exact
+        d=0.9: K=0.01905 slope=0.000694 L*=0.601 lam-bar=12.03 smallest=0.06236 exact
+   nu=100  two-point {-1e6: 1e-4, 200.02}
+        d=0: K=0.01778 slope=0.01084 L*=0.833 lam-bar=1.778 smallest=0.6944 exact
+        d=0.1: K=0.01855 slope=0.01142 L*=0.767 lam-bar=1.855 smallest=0.6429 exact
+        d=0.5: K=0.0224 slope=0.0143 L*=0.543 lam-bar=2.24 smallest=0.4865 exact
+        d=0.9: K=0.02812 slope=0.01859 L*=0.371 lam-bar=7.412 smallest=0.3819 exact
+   nu=100  four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}
+        d=0: K=0.016 slope=0.004035 L*=0.850 lam-bar=1.701 smallest=0.2606 exact
+        d=0.1: K=0.01665 slope=0.004248 L*=0.825 lam-bar=1.834 smallest=0.2419 exact
+        d=0.5: K=0.01984 slope=0.00532 L*=0.741 lam-bar=2.962 smallest=0.002621 exact
+        d=0.9: K=0.02449 slope=0.01264 L*=0.741 lam-bar=14.81 smallest=0.002841 exact
+   nu=100  four-point {-30: .3, 0: .3, 90: .2, 455: .2}
+        d=0: K=0.01333 slope=0.001853 L*=0.483 lam-bar=1.333 smallest=0.174 exact
+        d=0.1: K=0.01379 slope=0.001853 L*=0.466 lam-bar=1.379 smallest=-5.345e-06 exact
+        d=0.5: K=0.016 slope=0.001853 L*=0.466 lam-bar=1.862 smallest=-5.345e-06 exact
+        d=0.9: K=0.01905 slope=0.001853 L*=0.466 lam-bar=9.31 smallest=-5.345e-06 exact
+   nu=100  normal c=0.3
+        d=0: K=0.01333 slope=0.007433 L*=0.111 lam-bar=1.333 smallest=0.02619 exact
+        d=0.1: K=0.01379 slope=0.00812 L*=0.110 lam-bar=1.379 smallest=-8.897e-06 exact
+        d=0.5: K=0.016 slope=0.01118 L*=0.110 lam-bar=1.6 smallest=-8.897e-06 exact
+        d=0.9: K=0.01905 slope=0.01555 L*=0.110 lam-bar=2.206 smallest=-8.897e-06 exact
+   nu=100  normal c=1.5
+        d=0: K=0.01362 slope=0.003431 L*=0.463 lam-bar=1.362 smallest=0.1154 exact
+        d=0.1: K=0.0141 slope=0.003768 L*=0.453 lam-bar=1.41 smallest=0.08641 exact
+        d=0.5: K=0.01641 slope=0.005458 L*=0.436 lam-bar=1.745 smallest=0.00712 exact
+        d=0.9: K=0.01962 slope=0.00798 L*=0.436 lam-bar=8.721 smallest=-5.639e-06 exact
+   nu=100  Laplace c=0.3
+        d=0: K=0.01333 slope=0.007578 L*=0.097 lam-bar=1.333 smallest=0.02311 exact
+        d=0.1: K=0.01379 slope=0.008217 L*=0.097 lam-bar=1.379 smallest=-9.027e-06 exact
+        d=0.5: K=0.016 slope=0.01126 L*=0.097 lam-bar=1.6 smallest=-9.027e-06 exact
+        d=0.9: K=0.01905 slope=0.01579 L*=0.097 lam-bar=1.945 smallest=-9.027e-06 exact
+   nu=100  Laplace c=1.5
+        d=0: K=0.01369 slope=0.004217 L*=0.409 lam-bar=1.369 smallest=0.1035 exact
+        d=0.1: K=0.01418 slope=0.004643 L*=0.401 lam-bar=1.418 smallest=0.05815 exact
+        d=0.5: K=0.01652 slope=0.006728 L*=0.396 lam-bar=1.652 smallest=-6.041e-06 exact
+        d=0.9: K=0.01978 slope=0.009778 L*=0.396 lam-bar=7.918 smallest=-6.041e-06 exact
+   nu=100  uniform c=0.3
+        d=0: K=0.01333 slope=0.007691 L*=0.120 lam-bar=1.333 smallest=0.02851 exact
+        d=0.1: K=0.01379 slope=0.008457 L*=0.120 lam-bar=1.379 smallest=-8.799e-06 exact
+        d=0.5: K=0.016 slope=0.01113 L*=0.120 lam-bar=1.6 smallest=-8.8e-06 exact
+        d=0.9: K=0.01905 slope=0.01533 L*=0.120 lam-bar=2.401 smallest=-8.8e-06 exact
+   nu=100  uniform c=1.5
+        d=0: K=0.01349 slope=0.002994 L*=0.504 lam-bar=1.349 smallest=0.1241 exact
+        d=0.1: K=0.01396 slope=0.003255 L*=0.493 lam-bar=1.396 smallest=0.1015 exact
+        d=0.5: K=0.01622 slope=0.004567 L*=0.466 lam-bar=1.866 smallest=0.03714 exact
+        d=0.9: K=0.01936 slope=0.006542 L*=0.460 lam-bar=9.204 smallest=-5.398e-06 exact
+[ok] K2 K is at least the largest slope of L_nu on J in every case (largest slope/K = 0.8959)
+[ok] K3 above lambda-bar the dead-zone minimisers are exactly the constrained targets, in every case 
+
+ALL CHECKS PASSED
+=== c4_results_1_6_1_8_1_9.py
+R6 Result 1.6: small tolerance; target on a grid of A_delta (401 points and the atoms in it)
+   nu=1    two-point {-900: .1, 211.11: .9}                           L'(mu)=-1.274e-02 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    two-point {-50: .6, 325: .4}                               L'(mu)=-4.322e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    two-point {-1e6: 1e-4, 200.02}                             L'(mu)=-1.425e-02 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}           L'(mu)=-9.444e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    four-point {-30: .3, 0: .3, 90: .2, 455: .2}               L'(mu)=-4.171e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    atoms next to mu {-120: .2, 99.9: .3, 100.1: .3, 320: .2}  L'(mu)=-3.059e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01]; not at 0.05 (delta_0 is below it)
+   nu=1    normal(100, c=0.3)                                         L'(mu)=-6.550e-05 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=1    normal(100, c=1.5)                                         L'(mu)=-3.379e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    Laplace(100, c=0.3)                                        L'(mu)=-9.159e-05 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=1    Laplace(100, c=1.5)                                        L'(mu)=-2.944e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    uniform[-159.808, 359.808]                                 L'(mu)=-3.752e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=1    -20 + Exp(mean 120)                                        L'(mu)=-2.876e-05 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01]; not at 0.05 (delta_0 is below it)
+   nu=1    -200 + Exp(mean 300)                                       L'(mu)=-6.014e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   two-point {-900: .1, 211.11: .9}                           L'(mu)=-1.128e-02 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   two-point {-50: .6, 325: .4}                               L'(mu)=-3.423e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   two-point {-1e6: 1e-4, 200.02}                             L'(mu)=-1.271e-02 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}           L'(mu)=-7.968e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   four-point {-30: .3, 0: .3, 90: .2, 455: .2}               L'(mu)=+1.584e-04 -> target mu(1-delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05]; not at 0.2 (delta_0 is below it)
+   nu=10   atoms next to mu {-120: .2, 99.9: .3, 100.1: .3, 320: .2}  L'(mu)=-2.544e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=10   normal(100, c=0.3)                                         L'(mu)=-6.487e-05 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=10   normal(100, c=1.5)                                         L'(mu)=-2.838e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   Laplace(100, c=0.3)                                        L'(mu)=-8.599e-05 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=10   Laplace(100, c=1.5)                                        L'(mu)=-2.478e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   uniform[-159.808, 359.808]                                 L'(mu)=-3.143e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=10   -20 + Exp(mean 120)                                        L'(mu)=+1.317e-04 -> target mu(1-delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05]; not at 0.2 (delta_0 is below it)
+   nu=10   -200 + Exp(mean 300)                                       L'(mu)=-4.823e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  two-point {-900: .1, 211.11: .9}                           L'(mu)=-5.926e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  two-point {-50: .6, 325: .4}                               L'(mu)=-6.894e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  two-point {-1e6: 1e-4, 200.02}                             L'(mu)=-6.944e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  four-point {-400: .2, 5: .3, 150: .3, 667.5: .2}           L'(mu)=-2.606e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  four-point {-30: .3, 0: .3, 90: .2, 455: .2}               L'(mu)=+1.634e-03 -> target mu(1-delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05]; not at 0.2 (delta_0 is below it)
+   nu=100  atoms next to mu {-120: .2, 99.9: .3, 100.1: .3, 320: .2}  L'(mu)=-8.264e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001]; not at 0.01 (delta_0 is below it)
+   nu=100  normal(100, c=0.3)                                         L'(mu)=-2.619e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01]; not at 0.05 (delta_0 is below it)
+   nu=100  normal(100, c=1.5)                                         L'(mu)=-1.154e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  Laplace(100, c=0.3)                                        L'(mu)=-2.311e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01]; not at 0.05 (delta_0 is below it)
+   nu=100  Laplace(100, c=1.5)                                        L'(mu)=-1.035e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  uniform[-159.808, 359.808]                                 L'(mu)=-1.241e-03 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+   nu=100  -20 + Exp(mean 120)                                        L'(mu)=+4.607e-04 -> target mu(1-delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05]; not at 0.2 (delta_0 is below it)
+   nu=100  -200 + Exp(mean 300)                                       L'(mu)=-9.098e-04 -> target mu(1+delta); holds for delta = [1e-05, 0.0001, 0.001, 0.01, 0.05, 0.2]
+[ok] R6 for delta = 1e-5 and 1e-4 the constrained target is the predicted end, unique, L strictly monotone 
+   cases where actuals below nu change the direction against sMAPE (L_nu'(mu) and L_sMAPE'(mu) of opposite sign):
+      nu=1 four-point {-30: .3, 0: .3, 90: .2, 455: .2}: L_nu'(mu)=-4.171e-04, L_sMAPE'(mu)=+4.064e-04
+      nu=1 -20 + Exp(mean 120): L_nu'(mu)=-2.876e-05, L_sMAPE'(mu)=+1.105e-04
+
+R8/R9 forecast paths of two periods, nu = 10
+   A: actuals below -nu (symmetric); delta=0: path=(103.2920, 56.7080), side equality, L1'=-2.650e-03, L2'=-2.650e-03, kappa=+2.650e-03, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (normal(100, c=1.5)): P(y<-nu)=0.232, abar=1.484e-03, Q(f)=-0.392760, (1-kappa/abar)/2=-0.392760, min Q=-1.0624, Q is a distribution function: False
+        period 2 (Laplace(60, c=1.0)): P(y<-nu)=0.096, abar=6.073e-03, Q(f)=0.281815, (1-kappa/abar)/2=0.281815, min Q=-0.1506, Q is a distribution function: False
+   A: actuals below -nu (symmetric); delta=0.05: path=(109.7747, 58.2253), side upper, L1'=-2.315e-03, L2'=-2.315e-03, kappa=+2.315e-03, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (normal(100, c=1.5)): P(y<-nu)=0.232, abar=1.487e-03, Q(f)=-0.278567, (1-kappa/abar)/2=-0.278567, min Q=-0.9489, Q is a distribution function: False
+        period 2 (Laplace(60, c=1.0)): P(y<-nu)=0.096, abar=5.939e-03, Q(f)=0.305092, (1-kappa/abar)/2=0.305092, min Q=-0.1473, Q is a distribution function: False
+   A: actuals below -nu (symmetric); delta=0.3: path=(143.6362, 64.3638), side upper, L1'=-1.095e-03, L2'=-1.095e-03, kappa=+1.095e-03, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (normal(100, c=1.5)): P(y<-nu)=0.232, abar=1.382e-03, Q(f)=0.104001, (1-kappa/abar)/2=0.104001, min Q=-0.6203, Q is a distribution function: False
+        period 2 (Laplace(60, c=1.0)): P(y<-nu)=0.096, abar=5.439e-03, Q(f)=0.399354, (1-kappa/abar)/2=0.399354, min Q=-0.1353, Q is a distribution function: False
+   B: no actual below -nu, negative actuals in (-nu,0); delta=0: path=(96.9049, 63.0951), side equality, L1'=-6.833e-04, L2'=-6.833e-04, kappa=+6.833e-04, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=4.334e-03, Q(f)=0.421166, (1-kappa/abar)/2=0.421166, min Q=+0.0000, Q is a distribution function: True
+        period 2 (uniform[-9, 129]): P(y<-nu)=0.000, abar=6.524e-03, Q(f)=0.447629, (1-kappa/abar)/2=0.447629, min Q=+0.0000, Q is a distribution function: True
+   B: no actual below -nu, negative actuals in (-nu,0); delta=0.05: path=(102.5018, 65.4982), side upper, L1'=-4.492e-04, L2'=-4.492e-04, kappa=+4.492e-04, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=4.093e-03, Q(f)=0.445129, (1-kappa/abar)/2=0.445129, min Q=+0.0000, Q is a distribution function: True
+        period 2 (uniform[-9, 129]): P(y<-nu)=0.000, abar=6.276e-03, Q(f)=0.464213, (1-kappa/abar)/2=0.464213, min Q=+0.0000, Q is a distribution function: True
+   B: no actual below -nu, negative actuals in (-nu,0); delta=0.3: path=(114.8621, 70.5553), side none, L1'=+5.338e-11, L2'=+5.440e-11, kappa=-5.389e-11, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=3.632e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=+0.0000, Q is a distribution function: True
+        period 2 (uniform[-9, 129]): P(y<-nu)=0.000, abar=5.800e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=+0.0000, Q is a distribution function: True
+   C: actuals below -nu (right-skewed); delta=0: path=(101.1827, 58.8173), side equality, L1'=+1.537e-04, L2'=+1.537e-04, kappa=-1.537e-04, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (-20 + Exp(mean 120)): P(y<-nu)=0.080, abar=3.284e-03, Q(f)=0.523401, (1-kappa/abar)/2=0.523401, min Q=-0.0088, Q is a distribution function: False
+        period 2 (-15 + Exp(mean 75)): P(y<-nu)=0.064, abar=5.616e-03, Q(f)=0.513683, (1-kappa/abar)/2=0.513683, min Q=-0.0034, Q is a distribution function: False
+   C: actuals below -nu (right-skewed); delta=0.05: path=(95.3344, 56.6656), side lower, L1'=+3.776e-05, L2'=+3.776e-05, kappa=-3.776e-05, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (-20 + Exp(mean 120)): P(y<-nu)=0.080, abar=3.493e-03, Q(f)=0.505404, (1-kappa/abar)/2=0.505404, min Q=-0.0092, Q is a distribution function: False
+        period 2 (-15 + Exp(mean 75)): P(y<-nu)=0.064, abar=5.837e-03, Q(f)=0.503234, (1-kappa/abar)/2=0.503234, min Q=-0.0035, Q is a distribution function: False
+   C: actuals below -nu (right-skewed); delta=0.3: path=(93.6163, 56.0073), side none, L1'=-4.083e-13, L2'=+2.320e-12, kappa=-9.560e-13, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (-20 + Exp(mean 120)): P(y<-nu)=0.080, abar=3.559e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=-0.0094, Q is a distribution function: False
+        period 2 (-15 + Exp(mean 75)): P(y<-nu)=0.064, abar=5.907e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=-0.0035, Q is a distribution function: False
+   D: one period of each kind; delta=0: path=(89.6721, 70.3279), side equality, L1'=-1.021e-03, L2'=-1.021e-03, kappa=+1.021e-03, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=4.682e-03, Q(f)=0.391016, (1-kappa/abar)/2=0.391016, min Q=+0.0000, Q is a distribution function: True
+        period 2 (normal(60, c=1.0)): P(y<-nu)=0.122, abar=4.727e-03, Q(f)=0.392063, (1-kappa/abar)/2=0.392063, min Q=-0.1181, Q is a distribution function: False
+   D: one period of each kind; delta=0.05: path=(94.9499, 73.0501), side upper, L1'=-7.704e-04, L2'=-7.704e-04, kappa=+7.704e-04, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=4.424e-03, Q(f)=0.412926, (1-kappa/abar)/2=0.412926, min Q=+0.0000, Q is a distribution function: True
+        period 2 (normal(60, c=1.0)): P(y<-nu)=0.122, abar=4.562e-03, Q(f)=0.415565, (1-kappa/abar)/2=0.415565, min Q=-0.1145, Q is a distribution function: False
+   D: one period of each kind; delta=0.3: path=(114.8621, 83.1159), side none, L1'=+8.552e-12, L2'=+7.809e-12, kappa=-8.181e-12, lowest nearby feasible total minus optimum +0.0e+00
+        period 1 (uniform[-8, 208]): P(y<-nu)=0.000, abar=3.632e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=+0.0000, Q is a distribution function: True
+        period 2 (normal(60, c=1.0)): P(y<-nu)=0.122, abar=4.023e-03, Q(f)=0.500000, (1-kappa/abar)/2=0.500000, min Q=-0.1033, Q is a distribution function: False
+[ok] R8 the two derivatives are equal (= -kappa), kappa has the sign of the active side, and the path is a local minimum 
+[ok] R9a Q_t(f_t) = (1 - kappa/abar_t)/2 in every period (also with negative weights, as algebra) 
+[ok] R9b Q_t is a distribution function exactly in the periods with P(y_t < -nu) = 0 
+   two-point {-900: .1, 211.11: .9}, nu=1, f=100: abar=-0.00489, E[a 1(y<=f)]=-0.00881, 'Q(f)'=+1.803, L'(f)=-0.01274
+   two-point {-900: .1, 211.11: .9}, nu=10, f=100: abar=-0.00343, E[a 1(y<=f)]=-0.00736, 'Q(f)'=+2.145, L'(f)=-0.01128
+   -> with an atom below -nu the 'level' is outside [0,1]: the first-order condition is not a quantile, as the text says
+
+ALL CHECKS PASSED
+=== c5_result_2_7_summary.py
+T1 L_nu(f) <= 1 + E[(-y-nu)_+]/(f+nu)
+[ok] T1a the bound holds at every forecast tried (largest L - bound = 4.44e-16)
+[ok] T1b L_nu exceeds 1 (largest: L_nu = 100.9999 for two-point {-1e6: 1e-4, 200.02}, nu=1, f=0; bound 100.9999)
+   normal c=1.5, nu=10: L(0)=3.0035, L(10)=1.8574, L(100)=0.6900, L(1000)=0.8199, L(100000)=0.9978
+
+T2 msMAPE against sMAPE with negative actuals
+[ok] T2a for y<0<f: sMAPE term is 1 and the two terms differ by (|y|-nu)/(f+nu) (largest difference in the sample 3.050e+06: unbounded)
+   distribution, nu: sup over f of |L_nu - L_sMAPE|, against P(y<nu)
+      two-point {-900: .1, 211.11: .9}                     nu=1     sup|L_nu-L_s|=89.9000    P(y<nu)=0.1000  P(y<-2nu)=0.1000  bound FAILS
+      two-point {-900: .1, 211.11: .9}                     nu=10    sup|L_nu-L_s|=8.9000     P(y<nu)=0.1000  P(y<-2nu)=0.1000  bound FAILS
+      two-point {-900: .1, 211.11: .9}                     nu=100   sup|L_nu-L_s|=0.8000     P(y<nu)=0.1000  P(y<-2nu)=0.1000  bound FAILS
+      two-point {-50: .6, 325: .4}                         nu=1     sup|L_nu-L_s|=29.4000    P(y<nu)=0.6000  P(y<-2nu)=0.6000  bound FAILS
+      two-point {-50: .6, 325: .4}                         nu=10    sup|L_nu-L_s|=2.4000     P(y<nu)=0.6000  P(y<-2nu)=0.6000  bound FAILS
+      two-point {-50: .6, 325: .4}                         nu=100   sup|L_nu-L_s|=0.3000     P(y<nu)=0.6000  P(y<-2nu)=0.0000  bound holds
+      two-point {-1e6: 1e-4, 200.02}                       nu=1     sup|L_nu-L_s|=99.9999    P(y<nu)=0.0001  P(y<-2nu)=0.0001  bound FAILS
+      two-point {-1e6: 1e-4, 200.02}                       nu=10    sup|L_nu-L_s|=9.9999     P(y<nu)=0.0001  P(y<-2nu)=0.0001  bound FAILS
+      two-point {-1e6: 1e-4, 200.02}                       nu=100   sup|L_nu-L_s|=0.9999     P(y<nu)=0.0001  P(y<-2nu)=0.0001  bound FAILS
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2}         nu=1     sup|L_nu-L_s|=8.4000     P(y<nu)=0.6000  P(y<-2nu)=0.3000  bound FAILS
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2}         nu=10    sup|L_nu-L_s|=0.3000     P(y<nu)=0.6000  P(y<-2nu)=0.3000  bound holds
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2}         nu=100   sup|L_nu-L_s|=0.5300     P(y<nu)=0.8000  P(y<-2nu)=0.0000  bound holds
+      -20 + Exp(mean 120)                                  nu=1     sup|L_nu-L_s|=1.4208     P(y<nu)=0.1605  P(y<-2nu)=0.1393  bound FAILS
+      -20 + Exp(mean 120)                                  nu=10    sup|L_nu-L_s|=0.0300     P(y<nu)=0.2212  P(y<-2nu)=0.0000  bound holds
+      -20 + Exp(mean 120)                                  nu=100   sup|L_nu-L_s|=0.4099     P(y<nu)=0.6321  P(y<-2nu)=0.0000  bound holds
+      -200 + Exp(mean 300)                                 nu=1     sup|L_nu-L_s|=53.5377    P(y<nu)=0.4883  P(y<-2nu)=0.4831  bound FAILS
+      -200 + Exp(mean 300)                                 nu=10    sup|L_nu-L_s|=4.9075     P(y<nu)=0.5034  P(y<-2nu)=0.4512  bound FAILS
+      -200 + Exp(mean 300)                                 nu=100   sup|L_nu-L_s|=0.0231     P(y<nu)=0.6321  P(y<-2nu)=0.0000  bound holds
+      uniform[-8, 208]                                     nu=1     sup|L_nu-L_s|=0.1088     P(y<nu)=0.0417  P(y<-2nu)=0.0278  bound FAILS
+      uniform[-8, 208]                                     nu=10    sup|L_nu-L_s|=0.0454     P(y<nu)=0.0833  P(y<-2nu)=0.0000  bound holds
+      uniform[-8, 208]                                     nu=100   sup|L_nu-L_s|=0.2670     P(y<nu)=0.5000  P(y<-2nu)=0.0000  bound holds
+      normal c=1.5                                         nu=1     sup|L_nu-L_s|=22.4144    P(y<nu)=0.2546  P(y<-2nu)=0.2483  bound FAILS
+      normal c=1.5                                         nu=10    sup|L_nu-L_s|=2.0035     P(y<nu)=0.2743  P(y<-2nu)=0.2119  bound FAILS
+      normal c=1.5                                         nu=100   sup|L_nu-L_s|=0.1451     P(y<nu)=0.5000  P(y<-2nu)=0.0228  bound holds
+      normal c=0.3                                         nu=1     sup|L_nu-L_s|=0.0029     P(y<nu)=0.0005  P(y<-2nu)=0.0003  bound FAILS
+      normal c=0.3                                         nu=10    sup|L_nu-L_s|=0.0005     P(y<nu)=0.0013  P(y<-2nu)=0.0000  bound holds
+      normal c=0.3                                         nu=100   sup|L_nu-L_s|=0.1196     P(y<nu)=0.5000  P(y<-2nu)=0.0000  bound holds
+      {-15: .5, 215: .5} (negative actuals within [-2nu,0)) nu=10    sup|L_nu-L_s|=0.2500     P(y<nu)=0.5000  P(y<-2nu)=0.0000  bound holds
+      {-20: .5, 220: .5} (y = -2nu)                        nu=10    sup|L_nu-L_s|=0.5000     P(y<nu)=0.5000  P(y<-2nu)=0.0000  bound holds
+      {-30: .5, 230: .5} (y = -3nu)                        nu=10    sup|L_nu-L_s|=1.0000     P(y<nu)=0.5000  P(y<-2nu)=0.5000  bound FAILS
+[ok] T2b the bound of Lemma D (2) fails for some actuals with negative values (17 of 30 cases)
+[ok] T2c ... but not for all: it holds in every case tried with no actual below -2nu, negative actuals included (9 cases with P(y<-2nu)=0 hold; every failing case has P(y<-2nu)>0)
+[ok] T2d pointwise |s_nu - s| <= 1{y<nu} for y >= -2nu and f >= 0 (nu = 1; the terms scale) (largest gap 1.000000; so Lemma D (2) holds whenever P(y < -2nu) = 0)
+
+T3 Lemma D (3) with negative actuals (nu <= mu/3): the slope difference and its extra term
+      two-point {-900: .1, 211.11: .9}             nu=1       L_nu'-L_s'=-8.813e-03 = part on [0,nu) +0.000e+00 + extra -8.813e-03
+      two-point {-900: .1, 211.11: .9}             nu=10      L_nu'-L_s'=-7.355e-03 = part on [0,nu) +0.000e+00 + extra -7.355e-03
+      two-point {-900: .1, 211.11: .9}             nu=33.33   L_nu'-L_s'=-4.875e-03 = part on [0,nu) +0.000e+00 + extra -4.875e-03
+      two-point {-50: .6, 325: .4}                 nu=1       L_nu'-L_s'=-2.882e-03 = part on [0,nu) +0.000e+00 + extra -2.882e-03
+      two-point {-50: .6, 325: .4}                 nu=10      L_nu'-L_s'=-1.983e-03 = part on [0,nu) +0.000e+00 + extra -1.983e-03
+      two-point {-50: .6, 325: .4}                 nu=33.33   L_nu'-L_s'=-5.625e-04 = part on [0,nu) +0.000e+00 + extra -5.625e-04
+      two-point {-1e6: 1e-4, 200.02}               nu=1       L_nu'-L_s'=-9.803e-03 = part on [0,nu) +0.000e+00 + extra -9.803e-03
+      two-point {-1e6: 1e-4, 200.02}               nu=10      L_nu'-L_s'=-8.264e-03 = part on [0,nu) +0.000e+00 + extra -8.264e-03
+      two-point {-1e6: 1e-4, 200.02}               nu=33.33   L_nu'-L_s'=-5.625e-03 = part on [0,nu) +0.000e+00 + extra -5.625e-03
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2} nu=1       L_nu'-L_s'=-8.234e-04 = part on [0,nu) +2.941e-05 + extra -8.529e-04
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2} nu=10      L_nu'-L_s'=-2.479e-04 = part on [0,nu) +2.479e-04 + extra -4.959e-04
+      four-point {-30: .3, 0: .3, 90: .2, 455: .2} nu=33.33   L_nu'-L_s'=+6.187e-04 = part on [0,nu) +5.625e-04 + extra +5.625e-05
+      -20 + Exp(mean 120)                          nu=1       L_nu'-L_s'=-1.393e-04 = part on [0,nu) +3.402e-07 + extra -1.396e-04
+      -20 + Exp(mean 120)                          nu=10      L_nu'-L_s'=+2.119e-05 = part on [0,nu) +2.471e-05 + extra -3.523e-06
+      -20 + Exp(mean 120)                          nu=33.33   L_nu'-L_s'=+3.208e-04 = part on [0,nu) +1.218e-04 + extra +1.991e-04
+      -200 + Exp(mean 300)                         nu=1       L_nu'-L_s'=-5.248e-03 = part on [0,nu) +8.268e-08 + extra -5.248e-03
+      -200 + Exp(mean 300)                         nu=10      L_nu'-L_s'=-4.057e-03 = part on [0,nu) +6.089e-06 + extra -4.063e-03
+      -200 + Exp(mean 300)                         nu=33.33   L_nu'-L_s'=-2.096e-03 = part on [0,nu) +3.067e-05 + extra -2.127e-03
+      uniform[-8, 208]                             nu=1       L_nu'-L_s'=-1.067e-05 = part on [0,nu) +2.239e-07 + extra -1.089e-05
+      uniform[-8, 208]                             nu=10      L_nu'-L_s'=+3.501e-05 = part on [0,nu) +1.664e-05 + extra +1.837e-05
+      uniform[-8, 208]                             nu=33.33   L_nu'-L_s'=+1.462e-04 = part on [0,nu) +8.512e-05 + extra +6.111e-05
+      normal c=1.5                                 nu=1       L_nu'-L_s'=-2.197e-03 = part on [0,nu) +1.031e-07 + extra -2.197e-03
+      normal c=1.5                                 nu=10      L_nu'-L_s'=-1.657e-03 = part on [0,nu) +7.759e-06 + extra -1.665e-03
+      normal c=1.5                                 nu=33.33   L_nu'-L_s'=-7.612e-04 = part on [0,nu) +4.045e-05 + extra -8.016e-04
+      Laplace c=0.5                                nu=1       L_nu'-L_s'=-9.949e-05 = part on [0,nu) +4.081e-08 + extra -9.953e-05
+      Laplace c=0.5                                nu=10      L_nu'-L_s'=-5.864e-05 = part on [0,nu) +3.286e-06 + extra -6.193e-05
+      Laplace c=0.5                                nu=33.33   L_nu'-L_s'=+1.608e-05 = part on [0,nu) +1.944e-05 + extra -3.361e-06
+      {-15: .5, 215: .5}                           nu=1       L_nu'-L_s'=-6.862e-04 = part on [0,nu) +0.000e+00 + extra -6.862e-04
+      {-15: .5, 215: .5}                           nu=10      L_nu'-L_s'=-2.066e-04 = part on [0,nu) +0.000e+00 + extra -2.066e-04
+      {-15: .5, 215: .5}                           nu=33.33   L_nu'-L_s'=+5.156e-04 = part on [0,nu) +0.000e+00 + extra +5.156e-04
+[ok] T3 decomposition exact; the part on [0,nu) is >= 0; the extra term occurs with both signs 
+
+T4 symmetric actuals, nu <= mu
+      normal c=0.3     nu=1       L_nu'(mu)=-6.550e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0051)
+      normal c=0.3     nu=10      L_nu'(mu)=-6.487e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0051)
+      normal c=0.3     nu=33.33   L_nu'(mu)=-6.197e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0049)
+      normal c=0.3     nu=50      L_nu'(mu)=-6.285e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0049)
+      normal c=0.3     nu=100     L_nu'(mu)=-2.619e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0201)
+      normal c=0.5     nu=1       L_nu'(mu)=-3.390e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0470)
+      normal c=0.5     nu=10      L_nu'(mu)=-3.116e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0433)
+      normal c=0.5     nu=33.33   L_nu'(mu)=-2.537e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0353)
+      normal c=0.5     nu=50      L_nu'(mu)=-2.368e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0328)
+      normal c=0.5     nu=100     L_nu'(mu)=-4.154e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0546)
+      normal c=1.0     nu=1       L_nu'(mu)=-1.707e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.4639)
+      normal c=1.0     nu=10      L_nu'(mu)=-1.454e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.4171)
+      normal c=1.0     nu=33.33   L_nu'(mu)=-1.029e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.3178)
+      normal c=1.0     nu=50      L_nu'(mu)=-8.654e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2696)
+      normal c=1.0     nu=100     L_nu'(mu)=-7.829e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2263)
+      normal c=1.5     nu=1       L_nu'(mu)=-3.379e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.1798)
+      normal c=1.5     nu=10      L_nu'(mu)=-2.838e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.0906)
+      normal c=1.5     nu=33.33   L_nu'(mu)=-1.943e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.8832)
+      normal c=1.5     nu=50      L_nu'(mu)=-1.579e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.7619)
+      normal c=1.5     nu=100     L_nu'(mu)=-1.154e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.5511)
+      Laplace c=0.3    nu=1       L_nu'(mu)=-9.159e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0040)
+      Laplace c=0.3    nu=10      L_nu'(mu)=-8.599e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0038)
+      Laplace c=0.3    nu=33.33   L_nu'(mu)=-7.379e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0032)
+      Laplace c=0.3    nu=50      L_nu'(mu)=-7.084e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0031)
+      Laplace c=0.3    nu=100     L_nu'(mu)=-2.311e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0101)
+      Laplace c=0.5    nu=1       L_nu'(mu)=-3.650e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0280)
+      Laplace c=0.5    nu=10      L_nu'(mu)=-3.241e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0249)
+      Laplace c=0.5    nu=33.33   L_nu'(mu)=-2.494e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0190)
+      Laplace c=0.5    nu=50      L_nu'(mu)=-2.239e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0170)
+      Laplace c=0.5    nu=100     L_nu'(mu)=-3.680e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0277)
+      Laplace c=1.0    nu=1       L_nu'(mu)=-1.521e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2609)
+      Laplace c=1.0    nu=10      L_nu'(mu)=-1.294e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2259)
+      Laplace c=1.0    nu=33.33   L_nu'(mu)=-9.107e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.1602)
+      Laplace c=1.0    nu=50      L_nu'(mu)=-7.602e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.1320)
+      Laplace c=1.0    nu=100     L_nu'(mu)=-6.994e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.1152)
+      Laplace c=1.5    nu=1       L_nu'(mu)=-2.944e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.7650)
+      Laplace c=1.5    nu=10      L_nu'(mu)=-2.478e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.6805)
+      Laplace c=1.5    nu=33.33   L_nu'(mu)=-1.699e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.5003)
+      Laplace c=1.5    nu=50      L_nu'(mu)=-1.380e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.4081)
+      Laplace c=1.5    nu=100     L_nu'(mu)=-1.035e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2850)
+      uniform c=0.3    nu=1       L_nu'(mu)=-4.811e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0054)
+      uniform c=0.3    nu=10      L_nu'(mu)=-4.811e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0054)
+      uniform c=0.3    nu=33.33   L_nu'(mu)=-4.811e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0054)
+      uniform c=0.3    nu=50      L_nu'(mu)=-4.837e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0054)
+      uniform c=0.3    nu=100     L_nu'(mu)=-2.851e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0305)
+      uniform c=0.5    nu=1       L_nu'(mu)=-2.671e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0554)
+      uniform c=0.5    nu=10      L_nu'(mu)=-2.671e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0554)
+      uniform c=0.5    nu=33.33   L_nu'(mu)=-2.475e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0511)
+      uniform c=0.5    nu=50      L_nu'(mu)=-2.451e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0497)
+      uniform c=0.5    nu=100     L_nu'(mu)=-4.511e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0837)
+      uniform c=1.0    nu=1       L_nu'(mu)=-1.884e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.7002)
+      uniform c=1.0    nu=10      L_nu'(mu)=-1.601e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.6428)
+      uniform c=1.0    nu=33.33   L_nu'(mu)=-1.132e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.5109)
+      uniform c=1.0    nu=50      L_nu'(mu)=-9.562e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.4403)
+      uniform c=1.0    nu=100     L_nu'(mu)=-8.444e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.3560)
+      uniform c=1.5    nu=1       L_nu'(mu)=-3.752e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.5727)
+      uniform c=1.5    nu=10      L_nu'(mu)=-3.143e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.4884)
+      uniform c=1.5    nu=33.33   L_nu'(mu)=-2.144e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.2791)
+      uniform c=1.5    nu=50      L_nu'(mu)=-1.739e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.1445)
+      uniform c=1.5    nu=100     L_nu'(mu)=-1.241e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.8613)
+      logistic c=0.3   nu=1       L_nu'(mu)=-7.758e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0053)
+      logistic c=0.3   nu=10      L_nu'(mu)=-7.464e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0051)
+      logistic c=0.3   nu=33.33   L_nu'(mu)=-6.725e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0046)
+      logistic c=0.3   nu=50      L_nu'(mu)=-6.623e-05  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0045)
+      logistic c=0.3   nu=100     L_nu'(mu)=-2.506e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0169)
+      logistic c=0.5   nu=1       L_nu'(mu)=-3.485e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0416)
+      logistic c=0.5   nu=10      L_nu'(mu)=-3.149e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0378)
+      logistic c=0.5   nu=33.33   L_nu'(mu)=-2.499e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0301)
+      logistic c=0.5   nu=50      L_nu'(mu)=-2.293e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0274)
+      logistic c=0.5   nu=100     L_nu'(mu)=-3.983e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.0457)
+      logistic c=1.0   nu=1       L_nu'(mu)=-1.617e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.3855)
+      logistic c=1.0   nu=10      L_nu'(mu)=-1.379e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.3442)
+      logistic c=1.0   nu=33.33   L_nu'(mu)=-9.762e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2590)
+      logistic c=1.0   nu=50      L_nu'(mu)=-8.203e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.2189)
+      logistic c=1.0   nu=100     L_nu'(mu)=-7.529e-04  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.1878)
+      logistic c=1.5   nu=1       L_nu'(mu)=-3.194e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+1.0177)
+      logistic c=1.5   nu=10      L_nu'(mu)=-2.687e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.9324)
+      logistic c=1.5   nu=33.33   L_nu'(mu)=-1.842e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.7391)
+      logistic c=1.5   nu=50      L_nu'(mu)=-1.499e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.6301)
+      logistic c=1.5   nu=100     L_nu'(mu)=-1.111e-03  target mu(1+delta) at delta=1e-4, 1e-3: True, True   first zero of L' above mu at mu(1+0.4551)
+[ok] T4a L_nu'(mu) equals the symmetry formula of Result 2.7 
+[ok] T4b L_nu'(mu) < 0 for all 16 symmetric distributions and 5 values of nu in (0, mu] (largest -4.811e-05)
+[ok] T4c for delta = 1e-4 and 1e-3, L_nu is strictly decreasing on A_delta: the target is mu(1+delta) 
+   the smallest upper limits for delta_0 (relative distance from mu to the first zero of L' above mu):
+      Laplace c=0.3, nu=50: delta_0 <= 0.0031
+      Laplace c=0.3, nu=33.33: delta_0 <= 0.0032
+      Laplace c=0.3, nu=10: delta_0 <= 0.0038
+      Laplace c=0.3, nu=1: delta_0 <= 0.0040
+      logistic c=0.3, nu=50: delta_0 <= 0.0045
+      logistic c=0.3, nu=33.33: delta_0 <= 0.0046
+   -> on symmetric actuals with a small CV the tolerance is used in full only for delta below about 0.4% to 1.1%
+[ok] T4d symmetric two-point actuals mu -+ u (u from 1 to 1e6): L_nu'(mu) < 0 
+
+T5 weighted quantile with no actual below -nu
+      uniform[-8, 208]: mean 100, Q_f is a distribution function and L'(f) = abar (2Q_f(f)-1) at f = 20, 80, 100, 160: True
+      {-10: .2, -4: .1, 0: .2, 6: .1, 50: .1, 325: .3}: mean 100.7, Q_f is a distribution function and L'(f) = abar (2Q_f(f)-1) at f = 20, 80, 100, 160: True
+[ok] T5a weighted-quantile identity with nonnegative weights (actuals in [-nu, 0) included) 
+      weights at f=100, nu=10: y=-10: 0.000000 (none), y=-4: 0.000496, y=0: 0.000826, y=6: 0.001322; all = (nu+y)/(f+nu)^2
+
+T6 observation: symmetric actuals with nu > mu (outside the claim)
+      largest L_nu'(mu) over the 16 symmetric distributions and nu in {101, 150, 300, 1000, 1e5}: -2.117e-09 (still negative: the condition nu <= mu looks sufficient but not necessary)
+
+ALL CHECKS PASSED
+=== c6_lemmaE.py
+[ok] E1 |f (s_nu - 1)| <= 2|y| + 3nu on 3.5 million random (y, nu, f), f >= 0 (largest lhs/rhs = 0.999994; the sharp constant in the sample is below 1)
+
+E2/E3 the limit of f (L_nu(f) - 1) and the two forms of the condition at infinity
+   nu=1    two-point {-900: .1, 211.11: .9}               limit=-290.1000    f(L-1) at 1e4,1e6,1e8,1e10: -282.2526, -290.0199, -290.0992, -290.1000; sup L=90.9000, L>=1 last at f=127; second form only (sup L > 1); P(y<-nu)=0.100
+   nu=1    two-point {-50: .6, 325: .4}                   limit=-230.6000    f(L-1) at 1e4,1e6,1e8,1e10: -222.4189, -230.5156, -230.5992, -230.6000; sup L=30.4000, L>=1 last at f=127; second form only (sup L > 1); P(y<-nu)=0.600
+   nu=1    two-point {-1e6: 1e-4, 200.02}                 limit=-300.0001    f(L-1) at 1e4,1e6,1e8,1e10: -292.1662, -299.9202, -299.9993, -300.0001; sup L=100.9999, L>=1 last at f=127; second form only (sup L > 1); P(y<-nu)=0.000
+   nu=1    four-point {-30: .3, 0: .3, 90: .2, 455: .2}   limit=-209.6000    f(L-1) at 1e4,1e6,1e8,1e10: -201.3591, -209.5140, -209.5991, -209.6000; sup L=9.4000, L>=1 last at f=45.8; second form only (sup L > 1); P(y<-nu)=0.300
+   nu=1    normal c=0.3                                   limit=-200.0038    f(L-1) at 1e4,1e6,1e8,1e10: -197.8489, -199.9820, -200.0036, -200.0038; sup L=1.0029, L>=1 last at f=0.112; second form only (sup L > 1); P(y<-nu)=0.000
+   nu=1    normal c=1.5                                   limit=-222.9215    f(L-1) at 1e4,1e6,1e8,1e10: -217.2698, -222.8634, -222.9209, -222.9215; sup L=23.4144, L>=1 last at f=54.3; second form only (sup L > 1); P(y<-nu)=0.250
+   nu=1    Laplace c=1.5                                  limit=-220.8537    f(L-1) at 1e4,1e6,1e8,1e10: -215.4077, -220.7975, -220.8532, -220.8537; sup L=21.4624, L>=1 last at f=45.8; second form only (sup L > 1); P(y<-nu)=0.193
+   nu=1    uniform c=1.5                                  limit=-224.8829    f(L-1) at 1e4,1e6,1e8,1e10: -219.0657, -224.8232, -224.8823, -224.8829; sup L=25.2659, L>=1 last at f=62.6; second form only (sup L > 1); P(y<-nu)=0.306
+   nu=1    -200 + Exp(mean 300)                           limit=-254.5126    f(L-1) at 1e4,1e6,1e8,1e10: -237.5242, -254.3280, -254.5107, -254.5126; sup L=54.5377, L>=1 last at f=169; second form only (sup L > 1); P(y<-nu)=0.485
+   nu=10   two-point {-900: .1, 211.11: .9}               limit=-291.0000    f(L-1) at 1e4,1e6,1e8,1e10: -283.2325, -290.9207, -290.9992, -291.0000; sup L=9.9000, L>=1 last at f=124; second form only (sup L > 1); P(y<-nu)=0.100
+   nu=10   two-point {-50: .6, 325: .4}                   limit=-236.0000    f(L-1) at 1e4,1e6,1e8,1e10: -227.8400, -235.9158, -235.9992, -236.0000; sup L=3.4000, L>=1 last at f=107; second form only (sup L > 1); P(y<-nu)=0.600
+   nu=10   two-point {-1e6: 1e-4, 200.02}                 limit=-300.0010    f(L-1) at 1e4,1e6,1e8,1e10: -292.2570, -299.9220, -300.0002, -300.0010; sup L=10.9999, L>=1 last at f=120; second form only (sup L > 1); P(y<-nu)=0.000
+   nu=10   four-point {-30: .3, 0: .3, 90: .2, 455: .2}   limit=-215.0000    f(L-1) at 1e4,1e6,1e8,1e10: -206.7613, -214.9140, -214.9991, -215.0000; sup L=1.3000, L>=1 last at f=21.3; second form only (sup L > 1); P(y<-nu)=0.300
+   nu=10   normal c=0.3                                   limit=-200.0115    f(L-1) at 1e4,1e6,1e8,1e10: -197.8566, -199.9897, -200.0112, -200.0115; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.000
+   nu=10   normal c=1.5                                   limit=-225.3009    f(L-1) at 1e4,1e6,1e8,1e10: -219.6669, -225.2430, -225.3003, -225.3009; sup L=3.0035, L>=1 last at f=44.6; second form only (sup L > 1); P(y<-nu)=0.232
+   nu=10   Laplace c=1.5                                  limit=-222.7005    f(L-1) at 1e4,1e6,1e8,1e10: -217.2710, -222.6445, -222.6999, -222.7005; sup L=2.8616, L>=1 last at f=37.6; second form only (sup L > 1); P(y<-nu)=0.177
+   nu=10   uniform c=1.5                                  limit=-227.7461    f(L-1) at 1e4,1e6,1e8,1e10: -221.9478, -227.6866, -227.7455, -227.7461; sup L=3.1403, L>=1 last at f=52.8; second form only (sup L > 1); P(y<-nu)=0.288
+   nu=10   -200 + Exp(mean 300)                           limit=-258.9756    f(L-1) at 1e4,1e6,1e8,1e10: -242.0309, -258.7914, -258.9737, -258.9756; sup L=5.9075, L>=1 last at f=151; second form only (sup L > 1); P(y<-nu)=0.469
+   nu=100  two-point {-900: .1, 211.11: .9}               limit=-300.0000    f(L-1) at 1e4,1e6,1e8,1e10: -292.9357, -299.9278, -299.9993, -300.0000; sup L=1.8000, L>=1 last at f=72.2; second form only (sup L > 1); P(y<-nu)=0.100
+   nu=100  two-point {-50: .6, 325: .4}                   limit=-290.0000    f(L-1) at 1e4,1e6,1e8,1e10: -281.5190, -289.9125, -289.9991, -290.0000; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.000
+   nu=100  two-point {-1e6: 1e-4, 200.02}                 limit=-300.0100    f(L-1) at 1e4,1e6,1e8,1e10: -293.1561, -299.9400, -300.0093, -300.0100; sup L=1.9999, L>=1 last at f=76.4; second form only (sup L > 1); P(y<-nu)=0.000
+   nu=100  four-point {-30: .3, 0: .3, 90: .2, 455: .2}   limit=-271.0000    f(L-1) at 1e4,1e6,1e8,1e10: -262.1982, -270.9083, -270.9991, -271.0000; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.000
+   nu=100  normal c=0.3                                   limit=-211.9683    f(L-1) at 1e4,1e6,1e8,1e10: -209.5480, -211.9438, -211.9680, -211.9683; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.000
+   nu=100  normal c=1.5                                   limit=-259.8413    f(L-1) at 1e4,1e6,1e8,1e10: -253.9619, -259.7809, -259.8407, -259.8413; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.091
+   nu=100  Laplace c=1.5                                  limit=-253.0330    f(L-1) at 1e4,1e6,1e8,1e10: -247.3702, -252.9746, -253.0324, -253.0330; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.076
+   nu=100  uniform c=1.5                                  limit=-264.9519    f(L-1) at 1e4,1e6,1e8,1e10: -258.9126, -264.8899, -264.9513, -264.9519; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.115
+   nu=100  -200 + Exp(mean 300)                           limit=-310.3638    f(L-1) at 1e4,1e6,1e8,1e10: -293.2995, -310.1785, -310.3620, -310.3638; sup L=1.0000, L>=1 last at f=none; first form (L <= 1); P(y<-nu)=0.283
+[ok] E2 f (L_nu(f) - 1) converges to -(mu + E max{y,nu}), which is negative 
+[ok] E3 L_nu(f) < 1 for every large f in every case, also where sup L_nu > 1 
+
+E4 Lemma E on random continuous functions: linear between knots 0..N, then v_N + (l - v_N)(1 - exp(-(f-N)))
+[ok] E4a exactly one local minimum and the condition (either form) => unimodal (34827 functions with one local minimum and the condition, 10738 of them under the second form only; 0 not unimodal)
+[ok] E4b without the condition, one local minimum does not give a unimodal function (47169 of 47169 such functions are not unimodal; e.g. knot values [9.18, 0.06, 15.06, 17.03] with limit 4.25)
+
+E5 msMAPE with negative actuals: one local minimum => unimodal, constrained target = clipped target
+   normal c=1.5, nu=10: L(0)=3.0035, minimum 0.5792 at f=209.00, L(1e7)=0.999977; one sign change of the slope: True; unimodal: True; constrained target = clip for delta 0.05, 0.3, 0.9: True
+   Laplace c=1.5, nu=1: L(0)=21.4624, minimum 0.5572 at f=176.50, L(1e7)=0.999978; one sign change of the slope: True; unimodal: True; constrained target = clip for delta 0.05, 0.3, 0.9: True
+   uniform c=1.5, nu=100: L(0)=0.8420, minimum 0.4602 at f=186.25, L(1e7)=0.999974; one sign change of the slope: True; unimodal: True; constrained target = clip for delta 0.05, 0.3, 0.9: True
+   -200 + Exp(mean 300), nu=10: L(0)=5.9075, minimum 0.8177 at f=511.00, L(1e7)=0.999974; one sign change of the slope: True; unimodal: True; constrained target = clip for delta 0.05, 0.3, 0.9: True
+   normal c=0.3, nu=10: L(0)=0.9995, minimum 0.1255 at f=100.50, L(1e7)=0.999980; one sign change of the slope: True; unimodal: True; constrained target = clip for delta 0.05, 0.3, 0.9: True
+[ok] E5 in the five examples L_nu has one local minimum on [0, 1e7], is unimodal, and the clip formula holds 
+
+ALL CHECKS PASSED
