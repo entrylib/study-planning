@@ -13,7 +13,6 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
 import csv
-import gzip
 import hashlib
 import json
 import os
@@ -728,8 +727,6 @@ d["artefacts"] = [a for a in d["artefacts"] if a["id"] not in gone]
 MAP_VARS = ["settings with a value", "settings nearest the lower end", "settings nearest the mean of the draw",
             "settings nearest the upper end"]
 MAP_DESC = (f"{', '.join(MAP_VARS)} by measure, kind of actuals; $\\delta$: 0.05, $n$: 10000 (lab runs {MAP_RUN})")
-EXT_VARS = ["draws", "mean relative bias against the mean of the draw", "lower", "inside", "upper"]
-EXT_DESC = (f"{', '.join(EXT_VARS)} by setting, measure; $\\delta$: 0.05, $n$: 10000 (lab runs {EXT_RUN})")
 MAP_NOTE = (f" Lab run {MAP_RUN} counts, from the table of mean relative biases of RN21, the settings of each kind of "
             "actuals by the position nearest their mean relative bias against the mean of the draw: the lower end "
             "(below $-\\delta/2$), the mean of the draw, or the upper end (above $\\delta/2$). These bounds were "
@@ -737,7 +734,8 @@ MAP_NOTE = (f" Lab run {MAP_RUN} counts, from the table of mean relative biases 
             "(the normal and Laplace settings, the uniform setting with $c = 1$ and the two bimodal settings), the plan computed the measure only on the draws "
             f"with no negative actual. For these, the counts and the map take the values of lab run {EXT_RUN} "
             "instead: the estimation repeated on the same draws with the formula of msMAPE applied to a negative "
-            "actual as it stands, where $\\max\\{y, \\nu\\}$ is $\\nu$. That run is exploratory and outside the plan; "
+            "actual as it stands, where $\\max\\{y, \\nu\\}$ is $\\nu$. Its table holds their values. That run is exploratory "
+            "and outside the plan; "
             "the cited definition of the msMAPE term and the derivations do not cover negative actuals, and no claim "
             "rests on these values. Every other count is the same as from the planned estimates alone.")
 
@@ -752,9 +750,6 @@ def map_counts(run):
     return out
 
 
-# the settings of the simulation whose actuals can be negative
-NEGATIVE = [f"{d} c={c}" for d in ("normal", "Laplace") for c in ("0.1", "0.25", "0.5", "1")] + \
-           ["uniform c=1", "bimodal (a)", "bimodal (b)"]
 counts, planned = map_counts(MAP_RUN), map_counts(SIM_RUN)
 # the run outside the plan changes the counts of msMAPE on symmetric settings and no other
 assert set(counts) == set(planned)
@@ -781,16 +776,6 @@ if not any(t["description"] == MAP_DESC for t in e34["tables"]):
     claims["C34"]["support"][0]["results"].append(f"{e34['id']}.{tid}")
     e34["lab_runs"] += [MAP_RUN, EXT_RUN]
     e34["description"] += MAP_NOTE
-    # the values of the cells taken from the run outside the plan, at 10,000 actuals
-    with gzip.open(os.path.join(runs_dir, EXT_RUN, "table.csv.gz"), "rt", newline="") as f:
-        ext = [r for r in csv.DictReader(f) if r["measure"].startswith("msMAPE") and float(r["delta"]) == 0.05
-               and int(r["n"]) == 10000 and r["setting"] in NEGATIVE]
-    assert len(ext) == 33 and all(int(r["draws"]) == 1000 for r in ext)
-    xid = f"T{int(tid[1:]) + 1}"
-    e34["tables"].append({"id": xid, "description": EXT_DESC, "conditions": {"$\\delta$": 0.05, "$n$": 10000},
-                          "row_labels": ["setting", "measure"], "columns": EXT_VARS,
-                          "rows": [{"id": f"r{i}", "label": [tex_value(r["setting"]), tex_value(r["measure"])],
-                                    "values": [float(r[x]) for x in EXT_VARS]} for i, r in enumerate(ext, 1)]})
 
 # attach the figures
 os.makedirs(os.path.join(base, "files", "figures"), exist_ok=True)
