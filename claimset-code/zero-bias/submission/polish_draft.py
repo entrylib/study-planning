@@ -13,6 +13,7 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
 import csv
+import gzip
 import hashlib
 import json
 import os
@@ -395,12 +396,18 @@ for n in d["study"]["exploration"].get("not_claimed", []):
 # 4. figures ---------------------------------------------------------------------------------------------------------
 FIG_RUN = "RN42"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
 ACT_RUN = "RN44"  # the run of q1_claim_figures.py that drew the intermittent claims on the distribution of the actuals
-FIG_RUNS = (FIG_RUN, ACT_RUN)
+TGT_RUN = "RN46"  # the run of q1_claim_figures.py that redrew targets_on_distributions with the formula of msMAPE
+# applied to the negative actuals of the normal distribution
+FIG_RUNS = (FIG_RUN, ACT_RUN, TGT_RUN)
 SIM_RUN = "RN40"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
 # and the settings of the map counted by the position nearest their mean relative bias
+EXT_RUN = "RN47"  # the run of simulation/part_a.py with --msmape-on-negatives: the estimation repeated with the
+# formula of msMAPE applied to negative actuals, outside the simulation's plan
+MAP_RUN = "RN49"  # the run of simulation/sim_claim_figures.py that redrew the map with the msMAPE cells of EXT_RUN
 DRAW_RUN = "RN41"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
 Q1 = "Drawn by `q1_claim_figures.py` at commit 15d9114."
 ACT = "Drawn by `q1_claim_figures.py` at commit 83db3df."
+TGT = "Drawn by `q1_claim_figures.py` at commit 7fd35fa."
 ON_ACT = ("Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, at four probabilities $p$ of a "
           "nonzero actual, with $\\delta = 0.1$. Bars: the share of the actuals at each value. Grey band: the "
           "admissible forecasts around the mean (dashed)")
@@ -416,11 +423,13 @@ SHARE = ("in the simulation: the share of 1,000 draws whose constrained target l
          "are too few to tell their position")
 FIGS = [
     # (run, file, claims, caption)
-    (FIG_RUN, "targets_on_distributions.png", ["C1"],
+    (TGT_RUN, "targets_on_distributions.png", ["C1"],
      "Each measure's target (cross) and constrained target (dot) under the density of the actuals: lognormal and gamma "
      "actuals with $c = 0.75$, uniform actuals with $c = 0.5$ and normal actuals with $c = 0.6$, at $\\delta = 0.1$ "
      "(left) and $\\delta = 0.3$ (right). The grey band holds the admissible forecasts. A target outside the band is "
-     f"moved to its nearer end; a target inside it stays where it is. {Q1}"),
+     "moved to its nearer end; a target inside it stays where it is. On the normal actuals, 4.8% of which are "
+     "negative, MAPE is infinite at every forecast, and the formula of msMAPE is applied to the negative actuals as "
+     f"it stands, which its definition and the derivation do not cover. {TGT}"),
     (FIG_RUN, "slope_at_mean.png", ["C2"],
      "The expected measure near the mean, in percent above its value at the mean, for six pairs of measure and "
      "actuals, with the admissible forecasts at $\\delta = 0.03$ (grey band) and the constrained target (dot): at the "
@@ -524,15 +533,18 @@ FIGS = [
     (SIM_RUN, "share_by_n_msmape.png", ["C28"],
      f"msMAPE {SHARE}; purple, the three compared for which both ends are local minima of the expected measure. In "
      f"some intermittent settings the share is still as low as 0.73 at 10,000 actuals. {SIM}"),
-    (SIM_RUN, "where_selected.png", ["C34"],
+    (MAP_RUN, "where_selected.png", ["C34"],
      "The simulation at $\\delta = 0.05$: the mean relative bias of the selected forecast over 1,000 draws, as a "
      "share of $\\delta$, for each setting (rows) and each measure and number of actuals (columns). Blue: the lower "
-     "end of the admissible forecasts; red: the upper end; grey: near the mean of the draw; blank: the measure is not "
-     "defined on those actuals. At 10,000 actuals, the mean relative bias under sMAPE is nearest the lower end in 11 "
+     "end of the admissible forecasts; red: the upper end; grey: near the mean of the draw. A MAPE cell is the mean "
+     "over the draws with no zero actual, and is blank where every draw has one. Dotted: msMAPE on the 11 settings "
+     "whose actuals can be negative, with its formula applied to the negative actuals as it stands; these cells were "
+     "computed outside the simulation's plan, and no claim rests on them. At 10,000 actuals, the mean relative bias under sMAPE is nearest the lower end in 11 "
      "of the 12 right-skewed settings, and nearest the upper end in 5 of the 12 symmetric "
      "and 24 of the 30 intermittent settings. Under msMAPE with $\\nu = 0.1$, 0.5 and 1, it is nearest the lower "
      "end in 9, 14 and 17 of the 30 intermittent settings and nearest the upper end in 17, 8 and 6. Under RMSE it "
-     f"is nearest the mean of the draw in all 56 settings. {SIM}"),
+     "is nearest the mean of the draw in all 56 settings. Drawn from the simulation's recorded tables by "
+     "`simulation/sim_claim_figures.py` at commit ecba45b."),
     (DRAW_RUN, "draw_constrained_target.png", ["C29"],
      "The relative bias of each measure's constrained target against $\\delta$ on one draw of 100 actuals from each "
      f"of five settings, inside the admissible forecasts (grey). {DRAW}"),
@@ -712,20 +724,41 @@ for a in gone:
     os.remove(os.path.join(base, artefacts[a]["uri"]))
 d["artefacts"] = [a for a in d["artefacts"] if a["id"] not in gone]
 
-# the map of the simulation in numbers (SIM_RUN): the table the statement of C34 quotes, and a check of each number quoted
+# the map of the simulation in numbers (MAP_RUN): the table the statement of C34 quotes, and a check of each number quoted
 MAP_VARS = ["settings with a value", "settings nearest the lower end", "settings nearest the mean of the draw",
             "settings nearest the upper end"]
-MAP_DESC = (f"{', '.join(MAP_VARS)} by measure, kind of actuals; $\\delta$: 0.05, $n$: 10000 (lab runs {SIM_RUN})")
-MAP_NOTE = (f" Lab run {SIM_RUN} counts, from the table of mean relative biases of RN21, the settings of each kind of "
+MAP_DESC = (f"{', '.join(MAP_VARS)} by measure, kind of actuals; $\\delta$: 0.05, $n$: 10000 (lab runs {MAP_RUN})")
+EXT_VARS = ["draws", "mean relative bias against the mean of the draw", "lower", "inside", "upper"]
+EXT_DESC = (f"{', '.join(EXT_VARS)} by setting, measure; $\\delta$: 0.05, $n$: 10000 (lab runs {EXT_RUN})")
+MAP_NOTE = (f" Lab run {MAP_RUN} counts, from the table of mean relative biases of RN21, the settings of each kind of "
             "actuals by the position nearest their mean relative bias against the mean of the draw: the lower end "
             "(below $-\\delta/2$), the mean of the draw, or the upper end (above $\\delta/2$). These bounds were "
-            "chosen after the estimates were seen.")
-counts = {}
-with open(os.path.join(runs_dir, SIM_RUN, "results.csv"), newline="") as f:
-    for r in csv.DictReader(f):
-        cond = json.loads(r["conditions"])
-        if cond.get("figure") == "where_selected" and cond.get("n") == 10000 and "kind" in cond:
-            counts.setdefault((cond["measure"], cond["kind"]), {})[r["variable"]] = int(float(r["value"]))
+            "chosen after the estimates were seen. For msMAPE on the 11 settings whose actuals can be negative "
+            "(the normal and Laplace settings, the uniform setting with $c = 1$ and the two bimodal settings), the plan computed the measure only on the draws "
+            f"with no negative actual. For these, the counts and the map take the values of lab run {EXT_RUN} "
+            "instead: the estimation repeated on the same draws with the formula of msMAPE applied to a negative "
+            "actual as it stands, where $\\max\\{y, \\nu\\}$ is $\\nu$. That run is exploratory and outside the plan; "
+            "the cited definition of the msMAPE term and the derivations do not cover negative actuals, and no claim "
+            "rests on these values. Every other count is the same as from the planned estimates alone.")
+
+
+def map_counts(run):
+    out = {}
+    with open(os.path.join(runs_dir, run, "results.csv"), newline="") as f:
+        for r in csv.DictReader(f):
+            cond = json.loads(r["conditions"])
+            if cond.get("figure") == "where_selected" and cond.get("n") == 10000 and "kind" in cond:
+                out.setdefault((cond["measure"], cond["kind"]), {})[r["variable"]] = int(float(r["value"]))
+    return out
+
+
+# the settings of the simulation whose actuals can be negative
+NEGATIVE = [f"{d} c={c}" for d in ("normal", "Laplace") for c in ("0.1", "0.25", "0.5", "1")] + \
+           ["uniform c=1", "bimodal (a)", "bimodal (b)"]
+counts, planned = map_counts(MAP_RUN), map_counts(SIM_RUN)
+# the run outside the plan changes the counts of msMAPE on symmetric settings and no other
+assert set(counts) == set(planned)
+assert {k for k in counts if counts[k] != planned[k]} == {(f"msMAPE (nu = {nu})", "symmetric") for nu in ("0.1", "0.5", "1")}
 lower, mean, upper = MAP_VARS[1:]
 kinds = ["right-skewed", "symmetric", "bimodal", "intermittent"]
 ms = ["msMAPE (nu = 0.1)", "msMAPE (nu = 0.5)", "msMAPE (nu = 1)"]
@@ -746,8 +779,18 @@ if not any(t["description"] == MAP_DESC for t in e34["tables"]):
     e34["tables"].append({"id": tid, "description": MAP_DESC, "conditions": {"$\\delta$": 0.05, "$n$": 10000},
                           "row_labels": ["measure", "kind of actuals"], "columns": MAP_VARS, "rows": rows})
     claims["C34"]["support"][0]["results"].append(f"{e34['id']}.{tid}")
-    e34["lab_runs"].append(SIM_RUN)
+    e34["lab_runs"] += [MAP_RUN, EXT_RUN]
     e34["description"] += MAP_NOTE
+    # the values of the cells taken from the run outside the plan, at 10,000 actuals
+    with gzip.open(os.path.join(runs_dir, EXT_RUN, "table.csv.gz"), "rt", newline="") as f:
+        ext = [r for r in csv.DictReader(f) if r["measure"].startswith("msMAPE") and float(r["delta"]) == 0.05
+               and int(r["n"]) == 10000 and r["setting"] in NEGATIVE]
+    assert len(ext) == 33 and all(int(r["draws"]) == 1000 for r in ext)
+    xid = f"T{int(tid[1:]) + 1}"
+    e34["tables"].append({"id": xid, "description": EXT_DESC, "conditions": {"$\\delta$": 0.05, "$n$": 10000},
+                          "row_labels": ["setting", "measure"], "columns": EXT_VARS,
+                          "rows": [{"id": f"r{i}", "label": [tex_value(r["setting"]), tex_value(r["measure"])],
+                                    "values": [float(r[x]) for x in EXT_VARS]} for i, r in enumerate(ext, 1)]})
 
 # attach the figures
 os.makedirs(os.path.join(base, "files", "figures"), exist_ok=True)
