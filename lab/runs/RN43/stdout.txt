@@ -1,0 +1,51 @@
+--- mae_on_intermittent_actuals
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'MAE'}
+relative bias of the constrained target: -0.1  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'MAE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 1.332e-15  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'MAE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'MAE'}
+relative bias of the constrained target: -0.1  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'MAE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 1.332e-15  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'MAE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 11  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'MAE'}
+relative bias of the constrained target: 0.1  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'MAE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'MAE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 11  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'MAE'}
+relative bias of the constrained target: 0.1  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'MAE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'mae_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'MAE', 'delta': 0.1}
+--- smape_on_intermittent_actuals
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'sMAPE'}
+relative bias of the constrained target: 0.1  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'sMAPE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'sMAPE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'sMAPE'}
+relative bias of the constrained target: 0.1  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'sMAPE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.40', 'measure': 'sMAPE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'sMAPE'}
+relative bias of the constrained target: 0.1  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'sMAPE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'sMAPE', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'sMAPE'}
+relative bias of the constrained target: 0.1  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'sMAPE', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'smape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'sMAPE', 'delta': 0.1}
+--- msmape_on_intermittent_actuals
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target: -0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 1.332e-15  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=5.0'}
+relative bias of the constrained target: -0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 1.332e-15  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.20', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target: 0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 0  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=5.0'}
+relative bias of the constrained target: -0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 2.22e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.35', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target: 0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 11  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=5.0'}
+relative bias of the constrained target: 0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.60', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=1.0'}
+relative bias of the constrained target: 0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=1.0', 'delta': 0.1}
+forecast with the lowest expected measure on the range drawn: 12  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=5.0'}
+relative bias of the constrained target: 0.1  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'figure': 'msmape_on_intermittent_actuals', 'setting': 'intermittent p=0.80', 'measure': 'msMAPE nu=5.0', 'delta': 0.1}
