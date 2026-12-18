@@ -382,17 +382,17 @@ def smape_symmetric():
            [h for h in F.handles(axes[0]) if h.get_label()[:1] != "_"] + [F.band_key()], 4)
 
 
-def msmape_symmetric(delta=0.05, xlo=-150.0, xmax=300.0):
+def msmape_symmetric(delta=0.05, xlo=-250.0, xmax=450.0):
     """msMAPE on symmetric actuals, drawn on their distribution: the density with the negative actuals marked, and
     under it the expected measure as a curve over the forecasts, with its lowest point and the constrained target.
     The formula of the msMAPE term is applied to a negative actual as it stands."""
     name = "msmape_symmetric"
     Ms, lanes = [NU10, NU3], ["expected msMAPE,\nν = mean/10", "expected msMAPE,\nν = mean/3"]
-    cs = (0.6, 1.0)
+    cs = (1.0, 1.5)
     nl, H = len(Ms), 1.0
     base = nl * H + 0.3
     fig, axes = plt.subplots(len(cs), 3, figsize=(F.WIDE, 7.4), sharex=True, sharey=True)
-    xs = np.linspace(xlo, xmax, 901)
+    xs = np.linspace(xlo, xmax, 1401)  # steps of 0.5, with a point at zero, where the shading of the negatives ends
     fs = np.linspace(0.0, xmax, 301)
     for row, c in zip(axes, cs):
         for ax, D, fam in zip(row, (Q.normal(c), Q.laplace(c), Q.uniform(c)), ("normal", "Laplace", "uniform")):
@@ -450,7 +450,8 @@ def msmape_symmetric(delta=0.05, xlo=-150.0, xmax=300.0):
                       "takes the upper end",
            f"Normal, Laplace and uniform actuals with mean 100; δ = {delta}. The formula of msMAPE is applied to the "
            "negative actuals as it stands. Curve: the expected measure against the forecast, from its lowest value "
-           "on the range drawn (bottom of its lane) to its highest.", key, 5)
+           "on the range drawn (bottom of its lane) to its highest. With a lower coefficient of variation the lowest "
+           "point lies closer to the mean.", key, 5)
 
 
 def mape_uniform():

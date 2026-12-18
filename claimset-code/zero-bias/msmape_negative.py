@@ -4,7 +4,8 @@ The formula of the msMAPE term, |f - y| / (f + max(y, nu)), is applied to a nega
 expected measure is computed on the distribution itself by quadrature, with the engine of explore.py. The checks:
 
   lemma_d4      Lemma D (4): with nu <= mu, of two actuals equally far from the mean, the one above has the larger
-                weight at a forecast equal to the mean; and the polynomial P of its proof
+                weight at a forecast equal to the mean; and the polynomial P of its proof, which falls in y, so that
+                (P(y) - P(nu)) / (nu - y) is positive
   derivative    Lemma A for real actuals: the derivative of expected msMAPE is the expectation of the signed weights
   symmetric     Result 2.7, symmetric actuals: the slope at the mean is negative, the target lies above the mean, and
                 a small tolerance is used in full at the upper end (Result 1.6)
@@ -47,12 +48,12 @@ def lemma_d4():
     for t in np.linspace(0.01, 1.0, 100):
         for y in np.linspace(-6.0, 1.0, 1401)[:-1]:
             worst = min(worst, a(2 - y, 1.0, t) - a(y, 1.0, t))
-            if -t < y < t:
+            if -t < y < t - 1e-9:
                 P = lambda v: 2 * (2 - v) * (1 + t) ** 2 - (t + v) * (3 - v) ** 2
-                worst_p = min(worst_p, P(y) - P(t))
+                worst_p = min(worst_p, (P(y) - P(t)) / (t - y))
         worst_pt = max(worst_pt, abs(2 * (2 - t) * (1 + t) ** 2 - 2 * t * (3 - t) ** 2 - 4 * (1 - t) ** 3))
     put("smallest weight of the actual above minus weight of the actual below, mean 1", worst, check="lemma_d4")
-    put("smallest P(y) - P(nu) for y between -nu and nu", worst_p, check="lemma_d4")
+    put("smallest (P(y) - P(nu)) / (nu - y) for y between -nu and nu", worst_p, check="lemma_d4")
     put("largest distance of P(nu) from 4 (1 - nu)^3", worst_pt, check="lemma_d4")
 
 
@@ -125,7 +126,9 @@ def infinity():
             lim = -(MU + D.expect(lambda y: max(y, nu), points=(nu,)))
             put("minus the mean minus the expectation of the larger of the actual and nu", lim, **cond)
             for f in (1e3 * MU, 1e4 * MU):
-                put("forecast times (expected msMAPE minus 1)", f * (X.L(D, M, f) - 1), forecast=f, **cond)
+                # the expectation of f (term - 1) itself, split where the actuals lie, so that the quadrature finds them
+                v = D.expect(lambda y: f * (X.term(M, y, f) - 1), points=(0.0, nu, MU, 4 * MU, 8 * MU, f))
+                put("forecast times (expected msMAPE minus 1)", v, forecast=f, **cond)
 
 
 def dead_zone():
