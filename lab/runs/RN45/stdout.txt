@@ -1,0 +1,16 @@
+share of the actuals below zero: 0.04779  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6'}
+relative bias of the measure's target: -1.11e-15  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'RMSE'}
+relative bias of the measure's target: -3.845e-09  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'MAE'}
+relative bias of the measure's target: 0.07687  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'sMAPE'}
+relative bias of the measure's target: 0.0665  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the measure's target: 0.08528  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.1}
+relative bias of the constrained target: 0  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.1}
+relative bias of the constrained target: 0.07687  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.1}
+relative bias of the constrained target: 0.0665  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.1}
+relative bias of the constrained target: 0.08528  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=10.0', 'delta': 0.1}
+relative bias of the constrained target: 3.331e-15  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'RMSE', 'delta': 0.3}
+relative bias of the constrained target: 7.55e-15  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'MAE', 'delta': 0.3}
+relative bias of the constrained target: 0.07687  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'sMAPE', 'delta': 0.3}
+relative bias of the constrained target: 0.0665  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=33.333333333333336', 'delta': 0.3}
+relative bias of the constrained target: 0.08528  {'figure': 'whatif_msmape_negative', 'setting': 'normal c=0.6', 'measure': 'msMAPE nu=10.0', 'delta': 0.3}
