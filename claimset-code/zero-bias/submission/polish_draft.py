@@ -1060,4 +1060,10 @@ for lim in NEW_LIMITATIONS:
     if not any(x["statement"] == lim["statement"] for x in lims):
         lims.append({"id": f"L{len(lims) + 1}", **lim})
 
+# 7. the second model: the export dates every model from the start of the agent's work; the session was switched to
+# the second one on 2026-12-17 (lab note NT44, on the corrected actor record) ----------------------------------------
+second = [m for m in d["models"] if m["name"] == "Claude Fable"]
+assert len(second) == 1 and len(d["models"]) == 2, d["models"]
+second[0]["accessed"] = "2026-12-17"
+
 json.dump(d, open(draft_path, "w"), ensure_ascii=False, indent=1)
