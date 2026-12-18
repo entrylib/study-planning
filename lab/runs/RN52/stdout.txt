@@ -1,0 +1,67 @@
+--- msmape_symmetric
+share of the actuals below zero: 0.1587  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0'}
+share of the actuals below minus nu: 0.1357  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.1454  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 141.7  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.09121  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.1029  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 131.8  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+share of the actuals below zero: 0.1216  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0'}
+share of the actuals below minus nu: 0.1055  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.1294  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 122.6  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.07587  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.09107  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 116  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+share of the actuals below zero: 0.2113  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0'}
+share of the actuals below minus nu: 0.1825  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.1601  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 164.3  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.1151  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.1132  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 151.1  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.0', 'measure': 'msMAPE nu=33.333333333333336'}
+share of the actuals below zero: 0.2525  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5'}
+share of the actuals below minus nu: 0.2317  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.2838  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 209.1  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.187  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.1943  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 188.3  {'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'normal c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+share of the actuals below zero: 0.1948  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5'}
+share of the actuals below minus nu: 0.1772  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.2478  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 168  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.1422  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.1699  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 150  {'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'Laplace c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+share of the actuals below zero: 0.3075  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5'}
+share of the actuals below minus nu: 0.2883  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=10.0'}
+slope of the expected measure at the mean, times the mean: -0.3143  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=10.0'}
+forecast with the lowest expected measure on the range drawn: 248.8  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=10.0'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=10.0'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=10.0'}
+share of the actuals below minus nu: 0.2434  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+slope of the expected measure at the mean, times the mean: -0.2144  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+forecast with the lowest expected measure on the range drawn: 227.9  {'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+relative bias of the constrained target: 0.05  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
+distance of the relative bias of the constrained target over the tolerance from the claimed end: 8.882e-16  {'delta': 0.05, 'figure': 'msmape_symmetric', 'setting': 'uniform c=1.5', 'measure': 'msMAPE nu=33.333333333333336'}
