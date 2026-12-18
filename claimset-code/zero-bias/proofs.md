@@ -884,19 +884,19 @@ The formula of the msMAPE term is applied to negative actuals as it stands (§0)
 |---|---|
 | 1.1 | H30 (items (4) and (5)), H39 (the opening paragraph and items (1), (2) and (4); it corrects H36) |
 | 1.2, 1.3 | H38 (which corrects H25) |
-| 1.4 | H37 |
+| 1.4 | H54 (which corrects H37: msMAPE on any actuals) |
 | 1.5 | H18 |
-| 1.6 | H21 |
+| 1.6 | H53 (which corrects H21: msMAPE on any actuals) |
 | 1.7 | H23 |
 | 1.8 | H31 |
-| 1.9 | H32 |
+| 1.9 | H55 (which corrects H32: under msMAPE, no actual below $-\nu$) |
 | 1.10 | H28 |
 | 2.2 | H3, H9, H22, H31 (MAE paths) |
 | 2.3 | H4, H8, H27, H31 (MAPE paths), H34 |
 | 2.4 | H40 |
 | 2.5 | H5, H7, H10 |
 | 2.6 | H41 |
-| 2.7 | H11, H29 |
+| 2.7 | H11, H29, H56 (symmetric actuals) |
 
 ## Appendix: lemmas
 

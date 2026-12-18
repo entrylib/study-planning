@@ -8,8 +8,9 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 2. Long formulas in claims and definitions are set on lines of their own ($$...$$), with \frac for ratios.
 3. Mathematics the scripts wrote as plain text (table columns, labels, settings, descriptions) is put in $...$.
 4. The figures the runs drew are attached as artefacts and shown under the claims they illustrate; the tables of
-   the figures runs (RN42, RN44) are trimmed, in each claim's evidence, to the rows of that claim's figures, and the
-   checks of part B (RN25) to that claim's check.
+   the figures runs (RN42, RN44, RN46, RN56) are trimmed, in each claim's evidence, to the rows of that claim's
+   figures, the checks of part B (RN25) to that claim's check, and the checks of msMAPE on negative actuals (RN55)
+   to those the claim rests on.
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
 import csv
@@ -74,6 +75,7 @@ NAMES = {
     "C32": "On every draw, the sMAPE targets meet the weighted-quantile condition",
     "C33": "On every draw, msMAPE behaves as the derivations say",
     "C34": "Simulation: sMAPE and msMAPE select the lower end on some actuals, the upper end on others",
+    "C35": "Symmetric actuals: the constrained msMAPE target lies at the upper end",
 }
 for cid, name in NAMES.items():
     claims[cid]["name"] = name
@@ -150,7 +152,7 @@ SPLIT = {
     "C1": r"""Suppose the [[D7:expected measure]] $L_M$ is continuous on $[0,\infty)$, with $L_M(0)$ replaced by its limit as $f \to 0^+$ where the two differ. Suppose further that $L_M$ tends at infinity to its supremum and has exactly one local minimum $m_M$ on $[0,\infty)$. Then
 @F1@
 is a [[D9:constrained target]] for every [[D5:bias tolerance]] $\delta$. It is the only one when $L_M$ is strictly monotone on each side of $m_M$. The same holds for «MAE», and for «MAPE» with $\mathrm E[1/|y|] < \infty$, with $m_M$ the [[D8:target]] nearest to $[\mu(1-\delta), \mu(1+\delta)]$. The expected values of these two measures are then finite and convex.""",
-    "C2": r"""Let the measure be «MAE», «MAPE» with $\mathrm E[1/|y|] < \infty$, «SM» or «MS» with $y \ge 0$. Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0, and the [[D7:expected measure]] has derivative $L_M^{\prime}(\mu) \ne 0$. Then for every small enough [[D5:bias tolerance]] $\delta > 0$ the [[D9:constrained target]] is unique. Its [[D4:relative bias]] is $-\delta\operatorname{sgn}L_M^{\prime}(\mu)$. Under «RMSE», with $\mathrm E[y^2] < \infty$, the constrained target is $\mu$ for every $\delta$.""",
+    "C2": r"""Let the measure be «MAE», «MAPE» with $\mathrm E[1/|y|] < \infty$, «SM» or «MS». Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0, and the [[D7:expected measure]] has derivative $L_M^{\prime}(\mu) \ne 0$. Then for every small enough [[D5:bias tolerance]] $\delta > 0$ the [[D9:constrained target]] is unique. Its [[D4:relative bias]] is $-\delta\operatorname{sgn}L_M^{\prime}(\mu)$. Under «RMSE», with $\mathrm E[y^2] < \infty$, the constrained target is $\mu$ for every $\delta$.""",
     "C4": r"""Let the actuals be lognormal, inverse Gaussian, or gamma with «CV» below 1. Then the [[D9:constrained target]] of «MAPE» has [[D4:relative bias]] $-\delta$ for every [[D5:bias tolerance]] $\delta \le 1 - m/\mu$. Here $m$ is the median of the actuals weighted by $1/y$.""",
     "C6": r"""Let a continuous [[D1:actual]] be symmetric about its mean $\mu$, and let $\mu$ be its only median, that is $F(\mu - \varepsilon) < 1/2 < F(\mu + \varepsilon)$ for every $\varepsilon > 0$. Normal, Laplace and uniform actuals are examples. Then the [[D9:constrained target]] of «MAE» is $\mu$ for every [[D5:bias tolerance]] and every «CV».""",
     "C7": r"""Let a continuous [[D1:actual]] be symmetric about its mean, negative actuals included. Take «SM», a forecast at the mean, and two actuals equally far from the mean, one above it and one below. A small rise of the forecast lowers the sMAPE term of the actual above by more than it raises the term of the actual below. Then the [[D9:constrained target]] has [[D4:relative bias]] $+\delta$ for every small enough [[D5:bias tolerance]] $\delta > 0$. This holds at every «CV».""",
@@ -166,7 +168,7 @@ The expected squared error at $f^*$ is higher by exactly $(\delta\mu)^2$, when $
 @F1@
 These levels differ between two periods exactly when $\kappa \ne 0$ and their $\mathrm E[1/|y_t|]$ differ.""",
     "C14": r"""Take «MAE», or «MAPE» with $\mathrm E[1/|y|] < \infty$, and a [[D5:bias tolerance]] $\delta > 0$. Then the [[D9:constrained target]] minimises the [[D11:penalised measure]] with L1 penalty $\lambda\frac{|f - \mu|}{\mu}$ for some $\lambda \ge 0$. The same constrained target minimises the penalised measure with squared penalty $\lambda\big(\frac{f-\mu}{\mu}\big)^2$ for some $\lambda \ge 0$. Suppose the [[D1:actual]] equals its mean $\mu$ with probability 0. Then $\mu$ minimises the L1 penalised measure exactly when $\lambda \ge \mu|L_M^{\prime}(\mu)|$. The squared penalised measure is never minimised at $\mu$ when $L_M^{\prime}(\mu) \ne 0$.""",
-    "C15": r"""Take a [[D10:forecast path]] whose average [[D3:bias]] is constrained. Consider a [[D9:constrained target]] path with, in every period, positive forecasts $f_t$, $\mathrm P(y_t = f_t) = 0$ and $0 < \mathrm E[a_M(y_t, f_t)] < \infty$. Let the measure be «MAE», «MAPE», «SM» or «MS». Then each period's forecast is a quantile of that period's actuals weighted by $a_M(y_t, f_t)$, at the level
+    "C15": r"""Take a [[D10:forecast path]] whose average [[D3:bias]] is constrained. Consider a [[D9:constrained target]] path with, in every period, positive forecasts $f_t$, $\mathrm P(y_t = f_t) = 0$ and $0 < \mathrm E[a_M(y_t, f_t)] < \infty$. Let the measure be «MAE», «MAPE», «SM» or «MS». Under msMAPE, let no actual lie below $-\nu$, so that no weight is negative. Then each period's forecast is a quantile of that period's actuals weighted by $a_M(y_t, f_t)$, at the level
 @F1@
 One $\kappa$ is shared by all periods. $\kappa = 0$ gives a weighted median.""",
     "C16": r"""Let the actuals be positive, with $\mathrm E[1/y_t] < \infty$ and continuous $G_t$. Constrain the average [[D14:percentage bias]] of a [[D10:forecast path]]. Then every local minimum of «MAPE» under that constraint is a path of quantiles of the actuals weighted by $1/y_t$, at one common level. The [[D2:forecast]] with zero percentage bias is the harmonic mean $1/\mathrm E[1/y]$. It is below the mean for every [[D1:actual]] that is not constant.""",
@@ -177,7 +179,7 @@ One $\kappa$ is shared by all periods. $\kappa = 0$ gives a weighted median.""",
     "C21": r"""Minimise the [[D7:expected measure]] of RMSE, MAE, MAPE, sMAPE or msMAPE subject to the [[D5:bias tolerance]] $\delta$. This is a regularisation towards the mean $\mu$. Its regulariser is the absolute [[D4:relative bias]] $\frac{|f-\mu|}{\mu}$, and its parameter is $\delta$. Every [[D9:constrained target]] lies within $\delta\mu$ of $\mu$, and is $\mu$ at $\delta = 0$. Suppose the expected measure is unimodal with [[D8:target]] $m_M$. Then
 @F1@
 is a constrained target. It is the only one when the expected measure is strictly monotone on each side of $m_M$. It moves monotonically from $\mu$ towards $m_M$ as $\delta$ grows. It reaches $m_M$ at $\delta = \frac{|m_M - \mu|}{\mu}$ when that is below 1.""",
-    "C22": r"""Take one of five measures: RMSE with $\mathrm E[y^2] < \infty$, «MAE», «MAPE» with $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] < \infty$, or «SM» or «MS» with $y \ge 0$. Take a [[D5:bias tolerance]] $\delta \in [0, 1)$. Then there is a finite $\bar\lambda$ with this property: for every $\lambda > \bar\lambda$, the minimisers over $f \ge 0$ of the [[D11:penalised measure]] with the dead-zone penalty
+    "C22": r"""Take one of five measures: RMSE with $\mathrm E[y^2] < \infty$, «MAE», «MAPE» with $\mathrm P(y = 0) = 0$ and $\mathrm E[1/|y|] < \infty$, or «SM» or «MS». Take a [[D5:bias tolerance]] $\delta \in [0, 1)$. Then there is a finite $\bar\lambda$ with this property: for every $\lambda > \bar\lambda$, the minimisers over $f \ge 0$ of the [[D11:penalised measure]] with the dead-zone penalty
 @F1@
 are exactly the [[D9:constrained target]]s. At $\delta = 0$ this penalty is the L1 penalty. So for each of the five measures, a large enough L1 penalty makes $\mu$ the only minimiser.""",
     "C23": r"""Take «MAPE» with $\mathrm P(y = 0) = 0$ and $e = \mathrm E[1/|y|] < \infty$. Let $G$ be the distribution function of the [[D1:actual]]s weighted by $1/|y|$. This weighting does not depend on the [[D2:forecast]]. Consider a forecast $f > 0$, $f \ne \mu$, with $\mathrm P(y = f) = 0$. Suppose it is a [[D9:constrained target]] at an active [[D5:bias tolerance]] with multiplier $\kappa \ge 0$, or a minimiser of the [[D11:penalised measure]] with weight $\lambda$. Then it is a quantile of $G$, at level
@@ -195,7 +197,7 @@ The upper sign applies when $f > \mu$. So the forecast is a quantile of the actu
     "C30": r"""On every draw, the penalised measures select as follows. For RMSE, MAE and MAPE, the L1 and squared penalties give the constrained target at their weights. For every measure, the dead-zone penalty gives it for every weight above $\bar\lambda$. The absolute relative bias never increases with the weight.""",
     "C31": r"""On every draw, the constrained and penalised targets of MAE and MAPE are quantiles, at the level that the multiplier of the tolerance or the weight of the penalty gives. For MAE they are quantiles of the actuals. For MAPE they are quantiles of the actuals weighted by $1/|y|$.""",
     "C32": r"""On every draw, the constrained and penalised targets of sMAPE meet the weighted-quantile condition. Each is a quantile of the actuals weighted at the target itself, with weight $w(y,f) = \frac{y}{(y+f)^2}$ for an actual $y > 0$ at the target $f$ and weight 0 for $y \le 0$. Its level is the one that the multiplier of the tolerance or the weight of the penalty gives.""",
-    "C33": r"""On every draw, msMAPE compares with sMAPE as follows. It selects what sMAPE selects when no actual is below $\nu$. It differs from sMAPE by at most the share of actuals below $\nu$. It meets the weighted-quantile condition with its own weight $a_\nu$ in place of the weight of sMAPE.""",
+    "C33": r"""On every draw with no negative actual, msMAPE compares with sMAPE as follows. It selects what sMAPE selects when no actual is below $\nu$. It differs from sMAPE by at most the share of actuals below $\nu$. It meets the weighted-quantile condition with its own weight $a_\nu$ in place of the weight of sMAPE.""",
     "C34": r"""In the simulation, take the [[D5:bias tolerance]] $\delta = 0.05$ and $n = 10000$ actuals. Class each of the [[D15:simulation settings]] by the position nearest to the mean [[D4:relative bias]] of the [[D12:selected forecast]]: the lower end of the admissible interval, the mean of the draw, or the upper end. Under RMSE, every setting is nearest the mean of the draw. Under MAE and MAPE, no setting is nearest the upper end. Under sMAPE, most right-skewed settings are nearest the lower end, most intermittent settings are nearest the upper end, and no symmetric setting is nearest the lower end. Under msMAPE, some intermittent settings are nearest the lower end and others nearest the upper end, and more of them are nearest the lower end the larger $\nu$ is.""",
 }
 
@@ -257,6 +259,14 @@ LABELS = {
         r"sMAPE: $R$ of the constrained target at $\delta$ in the band",
     "share of samples where MAPE selects the smallest grid point in I":
         r"share of samples where MAPE selects the smallest grid point in $I$",
+    "smallest (P(y) - P(nu)) / (nu - y) for y between -nu and nu, nu at most 1":
+        r"smallest $\frac{P(y) - P(\nu)}{\nu - y}$ for $y$ between $-\nu$ and $\nu$, $\nu$ at most 1",
+    "largest distance of P(nu) from 4 (1 - nu)^3, nu at most 1":
+        r"largest distance of $P(\nu)$ from $4(1 - \nu)^3$, $\nu$ at most 1",
+    "Lipschitz constant K of the result, times the mean": r"Lipschitz constant $K$ of the result, times the mean",
+    "largest slope of the expected measure on J, times the mean":
+        r"largest slope of the expected measure on $J$, times the mean",
+    "share of the actuals below minus nu": r"share of the actuals below $-\nu$",
 }
 # passages of the plans' and the record's texts (evidence descriptions, limitations, reasons)
 PASSAGES = [
@@ -302,6 +312,7 @@ PASSAGES = [
     ("measure over A, relative gap", r"measure over $A$, relative gap"),
     ("the two ends of A by", r"the two ends of $A$ by"),
     ("values of p where", r"values of $p$ where"),
+    ("; delta: 0.1, figure:", r"; $\delta = 0.1$, figure:"),
 ]
 
 
@@ -397,7 +408,9 @@ FIG_RUN = "RN42"  # the run of q1_claim_figures.py that drew a figure for each Q
 ACT_RUN = "RN44"  # the run of q1_claim_figures.py that drew the intermittent claims on the distribution of the actuals
 TGT_RUN = "RN46"  # the run of q1_claim_figures.py that redrew targets_on_distributions with the formula of msMAPE
 # applied to the negative actuals of the normal distribution
-FIG_RUNS = (FIG_RUN, ACT_RUN, TGT_RUN)
+SYM_RUN = "RN56"  # the run of q1_claim_figures.py that drew msMAPE on symmetric actuals, negative actuals included
+FIG_RUNS = (FIG_RUN, ACT_RUN, TGT_RUN, SYM_RUN)
+NEG_RUN = "RN55"  # the run of msmape_negative.py: the checks of msMAPE with its formula applied to negative actuals
 SIM_RUN = "RN40"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
 # and the settings of the map counted by the position nearest their mean relative bias
 EXT_RUN = "RN47"  # the run of simulation/part_a.py with --msmape-on-negatives: the estimation repeated with the
@@ -407,6 +420,7 @@ DRAW_RUN = "RN41"  # the run of simulation/figures.py: the figures of the checks
 Q1 = "Drawn by `q1_claim_figures.py` at commit 15d9114."
 ACT = "Drawn by `q1_claim_figures.py` at commit 83db3df."
 TGT = "Drawn by `q1_claim_figures.py` at commit 7fd35fa."
+SYM = "Drawn by `q1_claim_figures.py` at commit 0447cf5."
 ON_ACT = ("Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, at four probabilities $p$ of a "
           "nonzero actual, with $\\delta = 0.1$. Bars: the share of the actuals at each value. Grey band: the "
           "admissible forecasts around the mean (dashed)")
@@ -428,7 +442,7 @@ FIGS = [
      "(left) and $\\delta = 0.3$ (right). The grey band holds the admissible forecasts. A target outside the band is "
      "moved to its nearer end; a target inside it stays where it is. On the normal actuals, 4.8% of which are "
      "negative, MAPE is infinite at every forecast, and the formula of msMAPE is applied to the negative actuals as "
-     f"it stands, which its definition and the derivation do not cover. {TGT}"),
+     f"it stands. {TGT}"),
     (FIG_RUN, "slope_at_mean.png", ["C2"],
      "The expected measure near the mean, in percent above its value at the mean, for six pairs of measure and "
      "actuals, with the admissible forecasts at $\\delta = 0.03$ (grey band) and the constrained target (dot): at the "
@@ -573,6 +587,14 @@ FIGS = [
     (DRAW_RUN, "draw_msmape_condition.png", ["C33"],
      "msMAPE on one draw of 100 intermittent actuals, for three values of $\\nu$: the level of a forecast among the "
      f"actuals weighted with $a_\\nu$ at that forecast, and the selected forecast. {DRAW}"),
+    (SYM_RUN, "msmape_symmetric.png", ["C35"],
+     "Normal, Laplace and uniform actuals with mean 100 and $c = 1$ (top) and $c = 1.5$ (bottom): the density of the "
+     "actuals, the negative actuals shaded darker, and below it expected msMAPE against the forecast, with "
+     "$\\nu = \\mu/10$ and $\\nu = \\mu/3$, the formula of msMAPE applied to the negative actuals as it stands. "
+     "Each curve is drawn in a lane of its own, from its lowest value on the range drawn to its highest. The cross "
+     "marks the lowest point of a curve, which lies above the mean (dashed) in every panel. The grey band holds the "
+     "admissible forecasts at $\\delta = 0.1$, and the dot, the constrained target, lies at its upper end. "
+     f"{SYM}"),
 ]
 # no two claims show one figure
 _seen = [c for _, _, cs, _ in FIGS for c in cs]
@@ -592,6 +614,8 @@ CHECKS = {
     "C31": ["MAE and MAPE quantiles"], "C32": ["sMAPE quantiles"], "C33": ["msMAPE"],
 }
 JUMPS = {"C17", "C30"}  # claims about the L1 path of sMAPE and msMAPE, which jumps
+# the checks of msMAPE on negative actuals (NEG_RUN) each claim rests on, by the `check` its results carry
+NEG_CHECKS = {"C2": ["derivative", "symmetric"], "C22": ["dead_zone"], "C35": ["lemma_d4", "symmetric"]}
 
 
 def run_of(t):
@@ -599,6 +623,47 @@ def run_of(t):
     m = re.search(r"\(lab runs? (RN\d+(?:, RN\d+)*)\)", t["description"])
     runs = m.group(1).split(", ") if m else []
     return next((r for r in runs if r in FIG_RUNS), runs[0] if runs else None)
+
+
+def runs_named(t):
+    m = re.search(r"\(lab runs? (RN\d+(?:, RN\d+)*)\)", t["description"])
+    return m.group(1).split(", ") if m else []
+
+
+def trimmed(t, eid, keep_label, checks_of):
+    """A table cut to the rows whose `check` label keep_label accepts: its empty columns go, and its description
+    names the columns left and, of the runs in checks_of (run: its checks), those with a row left. Returns the number
+    of rows left."""
+    i = t["row_labels"].index("check")
+    if "rows" in t and t["rows"]:
+        t["rows"] = [r for r in t["rows"] if keep_label(r["label"][i])]
+        keep = [j for j in range(len(t["columns"])) if any(r["values"][j] is not None for r in t["rows"])]
+        for r in t["rows"]:
+            r["values"] = [r["values"][j] for j in keep]
+        n = len(t["rows"])
+        left = {r["label"][i] for r in t["rows"]}
+    else:
+        art = artefacts[t["rows_file"]]
+        n = rewrite_csv(t["rows_file"], keep=lambda r: keep_label(r["check"]))
+        path = os.path.join(base, art["uri"])
+        with open(path, newline="") as f:
+            rows = list(csv.reader(f))
+        left = {r[i] for r in rows[1:]}
+        nlab = len(t["row_labels"])
+        cols = [j for j in range(len(rows[0])) if j < nlab or any(r[j] != "" for r in rows[1:])]
+        with open(path, "w", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows([[r[j] for j in cols] for r in rows])
+        art["columns"] = [art["columns"][j] for j in cols]
+        art["version"] = sha(path)
+        keep = [j - nlab for j in cols if j >= nlab]
+        t["n_rows"] = n
+    t["columns"] = [t["columns"][j] for j in keep]
+    names = [c if isinstance(c, str) else c["variable"] for c in t["columns"]]
+    runs = sorted((r for r, cs in checks_of.items() if left & set(cs)), key=lambda r: int(r[2:]))
+    t["description"] = f"{', '.join(names)} by {', '.join(t['row_labels'])} (lab runs {', '.join(runs)})"
+    if "rows_file" in t and n:
+        artefacts[t["rows_file"]]["description"] = f"The {n} rows of table {eid}.{t['id']}: {t['description']}"
+    return n
 
 
 RUN_OF_FIG = {f[:-4]: run for run, f, _, _ in FIGS}
@@ -618,6 +683,29 @@ for cid, c in claims.items():
         kept, cited = [], []
         for t in e.get("tables", []):
             run = run_of(t)
+            named = runs_named(t)
+            if NEG_RUN in named:
+                neg = NEG_CHECKS.get(cid, [])
+                cond = (t.get("conditions") or {}).get("check")
+                if cond is not None:
+                    if cond not in neg:
+                        continue
+                    kept.append(t)
+                    cited.append(f"{e['id']}.{t['id']}")
+                    continue
+                # a table by check: the rows of this claim's checks, with those of part B where the table holds both
+                rest = [r for r in named if r != NEG_RUN]
+                assert rest in ([], ["RN25"]) and "check" in t["row_labels"], (e["id"], t["id"], named)
+                both = CHECKS.get(cid, []) if rest else []
+                n = trimmed(t, e["id"], lambda v: v in neg or v in both, {NEG_RUN: neg, "RN25": both})
+                if n == 0:
+                    continue
+                kept.append(t)
+                if t["row_labels"] == ["check"] and "rows" in t and both:
+                    cited += [f"{e['id']}.{t['id']}.{r['id']}" for r in t["rows"]]
+                else:
+                    cited.append(f"{e['id']}.{t['id']}")
+                continue
             if run in FIG_RUNS:
                 cond = (t.get("conditions") or {}).get("figure")
                 if cond is not None:
@@ -735,9 +823,8 @@ MAP_NOTE = (f" Lab run {MAP_RUN} counts, from the table of mean relative biases 
             f"with no negative actual. For these, the counts and the map take the values of lab run {EXT_RUN} "
             "instead: the estimation repeated on the same draws with the formula of msMAPE applied to a negative "
             "actual as it stands, where $\\max\\{y, \\nu\\}$ is $\\nu$. Its table holds their values. That run is exploratory "
-            "and outside the plan; "
-            "the cited definition of the msMAPE term and the derivations do not cover negative actuals, and no claim "
-            "rests on these values. Every other count is the same as from the planned estimates alone.")
+            "and outside the plan, and no claim rests on these values. Every other count is the same as from the "
+            "planned estimates alone.")
 
 
 def map_counts(run):
@@ -806,7 +893,7 @@ PROOF_OF = {
     "C6": "Result 2.2", "C7": "Result 2.5", "C8": "Result 2.3", "C9": "Result 2.2", "C10": "Result 2.5",
     "C11": "Result 2.7", "C12": "Result 1.7", "C13": "Result 1.8", "C14": "Results 1.2 and 1.3", "C15": "Result 1.9",
     "C16": "Result 2.3", "C17": "Result 1.5", "C18": "Result 1.10", "C19": "Result 2.7", "C20": "Result 2.3",
-    "C21": "Result 1.1", "C22": "Result 1.4", "C23": "Result 2.4", "C24": "Result 2.6",
+    "C21": "Result 1.1", "C22": "Result 1.4", "C23": "Result 2.4", "C24": "Result 2.6", "C35": "Result 2.7",
 }
 proof_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "proofs.md")
 proof_uri = "files/proofs.md"
@@ -817,8 +904,8 @@ if pa is None:
     d["artefacts"].append(pa)
 pa.update({
     "version": sha(os.path.join(base, proof_uri)), "licence": "CC-BY-4.0", "availability": {"level": "public"},
-    "description": "The derivations of the study (revision 11): Results 1.1 to 1.10 and 2.1 to 2.7 with their proofs, "
-                   "and Lemmas A to F. They were written in the exploration and revised after four checks by agents "
+    "description": "The derivations of the study (revision 13): Results 1.1 to 1.10 and 2.1 to 2.7 with their proofs, "
+                   "and Lemmas A to F. They were written in the exploration and revised after five checks by agents "
                    "that had not written them. No plan decided them as formal proofs: the claims they derive are "
                    "exploratory, and the lab runs show each numerically at chosen settings.",
 })
@@ -839,7 +926,7 @@ for e in d["evidence"]:
 SECTIONS = [
     ("The constrained target in general", ["C1", "C21", "C2", "C12"]),
     ("Right-skewed actuals", ["C3", "C4", "C5", "C19"]),
-    ("Symmetric and uniform actuals", ["C6", "C7", "C8"]),
+    ("Symmetric and uniform actuals", ["C6", "C7", "C35", "C8"]),
     ("Intermittent actuals", ["C9", "C10", "C11"]),
     ("The bias tolerance and penalised measures", ["C14", "C22", "C17", "C23", "C24"]),
     ("Forecast paths", ["C13", "C15", "C16"]),
@@ -882,7 +969,7 @@ SCOPE = {
     "C2": {"data_type": ONE,
            "conditions": ["the actual equals its mean with probability 0",
                           "the slope of the expected measure at the mean is not zero",
-                          "MAPE: $\\mathrm E[1/|y|]$ is finite; msMAPE: no actual is negative", NO_BOUND],
+                          "MAPE: $\\mathrm E[1/|y|]$ is finite", NO_BOUND],
            "excludes": ["actuals that equal their mean with positive probability, such as Poisson counts with an "
                         "integer mean",
                         "a zero slope at the mean, such as MAE on actuals whose mean is a median",
@@ -911,13 +998,15 @@ SCOPE = {
                          "their estimates are in the tables and are not classed",
                          "MAPE on settings where an actual can be zero: it has no value there"]},
 }
-DERIVED = [f"C{i}" for i in range(1, 25)]
+DERIVED = [f"C{i}" for i in range(1, 25)] + ["C35"]
 NEW_LIMITATIONS = [
     {"category": "sampling",
      "statement": "The claim is stated for every distribution that meets its conditions. That generality rests on a "
                   "written derivation, the proof document of the claimset. Independent AI checkers checked its "
                   "revisions 1, 2, 3 and 7, and the supervisor checked revision 8. The two results added in revision 9, "
-                  "on weighted quantiles, were checked numerically only. No proof assistant checked any of it. The "
+                  "on weighted quantiles, were checked numerically only. An independent AI checker checked the "
+                  "extension of msMAPE to negative actuals in revision 12, and revision 13 has its corrections. No "
+                  "proof assistant checked any of it. The "
                   "lab runs compute the claim at a few distributions chosen by the authors. They are exploration: "
                   "no test of the claim was planned in advance. An error in the derivation could leave distributions "
                   "within the claim's conditions for which the claim fails. The simulation's planned checks, on "
@@ -928,7 +1017,7 @@ NEW_LIMITATIONS = [
                   "on the measure and on the distribution of the actuals. A reader cannot tell from the claim whether "
                   "a tolerance used in practice, such as 0.05, is small enough for their actuals. The simulation "
                   "reports where each measure selects at tolerances from 0.01 to 0.1 on 56 distributions.",
-     "affects": ["C2", "C5", "C7", "C9", "C10", "C11", "C19"], "impact": "reduces_transferability",
+     "affects": ["C2", "C5", "C7", "C9", "C10", "C11", "C19", "C35"], "impact": "reduces_transferability",
      "mitigation": "partial", "mitigation_evidence": "E34"},
     {"category": "analytic_flexibility",
      "statement": "The bounds that class a setting, half the tolerance on either side of the mean of the draw, were "
