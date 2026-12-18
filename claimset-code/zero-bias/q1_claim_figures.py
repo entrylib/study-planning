@@ -11,6 +11,7 @@ the figure shows, in the words of its claim.
   slope_at_mean              small tolerances: the end is the downhill end of the admissible interval
   mae_skewed, mape_skewed, smape_skewed, msmape_skewed     right-skewed actuals, one measure each
   mae_symmetric, smape_symmetric, mape_uniform               symmetric and uniform actuals
+  msmape_symmetric           msMAPE on symmetric actuals, drawn on their distribution, negative actuals included
   mae_intermittent, smape_intermittent, msmape_intermittent  intermittent actuals
   mae_on_intermittent_actuals, smape_on_intermittent_actuals, msmape_on_intermittent_actuals
                              the same three claims drawn on the distribution of the actuals
@@ -379,6 +380,77 @@ def smape_symmetric():
            "the tolerance reaches sMAPE's own target, which lies above the mean at every coefficient of variation "
            "(note the different axis ranges). Lines: derived. Markers: computed.",
            [h for h in F.handles(axes[0]) if h.get_label()[:1] != "_"] + [F.band_key()], 4)
+
+
+def msmape_symmetric(delta=0.05, xlo=-150.0, xmax=300.0):
+    """msMAPE on symmetric actuals, drawn on their distribution: the density with the negative actuals marked, and
+    under it the expected measure as a curve over the forecasts, with its lowest point and the constrained target.
+    The formula of the msMAPE term is applied to a negative actual as it stands."""
+    name = "msmape_symmetric"
+    Ms, lanes = [NU10, NU3], ["expected msMAPE,\nν = mean/10", "expected msMAPE,\nν = mean/3"]
+    cs = (0.6, 1.0)
+    nl, H = len(Ms), 1.0
+    base = nl * H + 0.3
+    fig, axes = plt.subplots(len(cs), 3, figsize=(F.WIDE, 7.4), sharex=True, sharey=True)
+    xs = np.linspace(xlo, xmax, 901)
+    fs = np.linspace(0.0, xmax, 301)
+    for row, c in zip(axes, cs):
+        for ax, D, fam in zip(row, (Q.normal(c), Q.laplace(c), Q.uniform(c)), ("normal", "Laplace", "uniform")):
+            ax.grid(False)
+            ax.axvspan(D.mu * (1 - delta), D.mu * (1 + delta), color=F.BAND, alpha=0.16, lw=0, zorder=0.5)
+            ax.axvline(D.mu, color=TEXT2, lw=1.2, ls=(0, (4, 3)), zorder=1)
+            pdf = D.dist.pdf(xs)
+            top = 1.5 * pdf / pdf.max()
+            ax.fill_between(xs, base, base + top, color=F.BAND, alpha=0.22, lw=0)
+            ax.fill_between(xs[xs <= 0], base, base + top[xs <= 0], color=TEXT2, alpha=0.45, lw=0)
+            ax.plot(xs, base + top, color=TEXT2, lw=1.0)
+            put("share of the actuals below zero", D.dist.cdf(0.0), figure=name, setting=D.name)
+            for k, M in enumerate(Ms):
+                y0 = (nl - 1 - k) * H
+                col = F.colour(M)
+                vals = np.array([X.L(D, M, f) for f in fs])
+                m = X.minimise_on(D, M, 0.0, xmax, n=301)[0]
+                f = cons(D, M, delta)
+                vm, vf = X.L(D, M, m), X.L(D, M, f)
+                vmin, vmax = min(vals.min(), vm), vals.max()
+
+                def height(v):
+                    return y0 + H * (0.08 + 0.76 * (v - vmin) / (vmax - vmin))
+
+                ax.axhline(y0, color=F.GRID, lw=0.8, zorder=0.2)
+                ax.plot(fs, height(vals), color=col, lw=1.8, zorder=2.5)
+                ax.plot(m, height(vm), "x", color=col, ms=7.5, mew=2.2, zorder=3)
+                ax.plot(f, height(vf), "o", color=col, ms=7.5, mec=F.SURFACE, mew=1.2, zorder=4)
+                cond = dict(figure=name, setting=D.name, measure=M)
+                put("share of the actuals below minus nu", D.dist.cdf(-X.nu_of(M)), **cond)
+                put("slope of the expected measure at the mean, times the mean", D.mu * X.dL(D, M, D.mu), **cond)
+                put("forecast with the lowest expected measure on the range drawn", m, **cond)
+                put("relative bias of the constrained target", rel(D, f), delta=delta, **cond)
+                put("distance of the relative bias of the constrained target over the tolerance from the claimed end",
+                    abs(rel(D, f) / delta - 1.0), delta=delta, **cond)
+            ax.set_title(f"{fam}, CV {c:g}")
+    for ax in axes[-1]:
+        ax.set_xlabel("actuals and forecasts (the mean is 100)")
+    ax0 = axes[0][0]
+    ax0.set_xlim(xlo, xmax)
+    ax0.set_ylim(-0.12, base + 1.5 + 0.2)
+    ticks = [(nl - 1 - k + 0.46) * H for k in range(nl)] + [base + 0.7]
+    for row in axes:
+        row[0].set_yticks(ticks)
+        row[0].set_yticklabels(lanes + ["density of\nthe actuals"])
+        for ax in row:
+            ax.tick_params(axis="y", length=0)
+    key = [F.Line2D([], [], color=TEXT2, marker="x", ls="none", ms=7.5, mew=2.2, label="the lowest point of the curve"),
+           F.Line2D([], [], color=TEXT2, marker="o", ls="none", ms=7.5, mec=F.SURFACE, mew=1.2,
+                    label="the constrained target"),
+           F.band_key("admissible forecasts, within δ of the mean"),
+           F.Line2D([], [], color=TEXT2, lw=1.2, ls=(0, (4, 3)), label="the mean"),
+           F.Patch(facecolor=TEXT2, alpha=0.45, edgecolor="none", label="negative actuals")]
+    finish(fig, name, "msMAPE on symmetric actuals: the curve is lowest above the mean, so the constrained target "
+                      "takes the upper end",
+           f"Normal, Laplace and uniform actuals with mean 100; δ = {delta}. The formula of msMAPE is applied to the "
+           "negative actuals as it stands. Curve: the expected measure against the forecast, from its lowest value "
+           "on the range drawn (bottom of its lane) to its highest.", key, 5)
 
 
 def mape_uniform():
@@ -1045,7 +1117,7 @@ def mape_infinite_lower_end(delta=0.25, hrel=1e-3, reps=400):
 
 
 FIGS = [targets_on_distributions, regularisation_path, slope_at_mean, mae_skewed, mape_skewed, smape_skewed,
-        msmape_skewed, mae_symmetric, smape_symmetric, mape_uniform, mae_intermittent, smape_intermittent,
+        msmape_skewed, mae_symmetric, smape_symmetric, msmape_symmetric, mape_uniform, mae_intermittent, smape_intermittent,
         msmape_intermittent, mae_on_intermittent_actuals, smape_on_intermittent_actuals,
         msmape_on_intermittent_actuals, gain_price, paths_mae_mape, paths_percentage_bias, paths_weighted_quantiles,
         penalties_mae_mape, smape_l1_jump, dead_zone, mape_penalised_quantile, smape_penalised_quantile,

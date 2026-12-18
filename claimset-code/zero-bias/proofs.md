@@ -1,6 +1,6 @@
 # What error measures reward under a bias tolerance: derivations (exploration)
 
-Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 11.
+Study `zero-bias`, question Q1, exploratory plan PL1. These are the derivations of the exploration of Q1, revision 12.
 
 **How this revision is organised.** Section 1 shows that minimising any measure subject to a bias tolerance is a
 regularisation towards the mean, and writes it in two forms: the constrained form (Ivanov regularisation: minimise the
@@ -28,7 +28,12 @@ at the supervisor's request, two results that state the weighted quantile explic
 now 2.5 and 2.7. Revisions 10 and 11, at the supervisor's request ("They should be all about test sets by design", then
 "You don't need to mention the term "test set" at all"), state every result for the actuals themselves (§0, *Actuals*):
 $F$ is their distribution function and $\mu$ their mean, and a result stated with the distribution the actuals are drawn
-from is what many actuals give. No result changes.
+from is what many actuals give. No result changes. Revision 12, at the supervisor's request ("Extend msMAPE claims and
+derivations to the negative actuals"), applies the formula of the msMAPE term to negative actuals as it stands (§0) and
+extends every result on msMAPE to them: Lemma A, Results 1.4, 1.6, 1.8 and 1.9, Result 2.7 and Lemmas D and E. One
+result is new, the direction of msMAPE on symmetric actuals (Result 2.7, by Lemma D (4)). One changes in kind: an actual
+below $-\nu$ has a negative weight, so the weighted-quantile reading of Result 1.9 holds for msMAPE only when no actual
+lies below $-\nu$. The extension is checked numerically in `msmape_negative.py`.
 
 **Numbering.** The results are numbered by section. Revision 6 numbered them R1 to R10:
 
@@ -51,7 +56,8 @@ from is what many actuals give. No result changes.
 The results support the hypotheses of the record as listed at the end. The hypotheses that predict what the bias-first workflow
 selects on $n$ actuals are tested by simulation in the confirmation. Notation as in the record's terms (TM1 to TM21). The formulas are checked
 numerically by `explore.py` on the exploration settings (TM19) only, in the exploratory runs RN3, RN4 and RN6, by the
-checkers' scripts in RN5, RN7 and RN8, and by `regularisation.py`.
+checkers' scripts in RN5, RN7 and RN8, by `regularisation.py`, and, for msMAPE on negative actuals, by
+`msmape_negative.py`.
 
 What MAPE rewards is cited from Svetunkov (2026), *What does MAPE reward?*, entrylib:2026.000023@v2 (record sources SR16
 to SR20 and SR22 to SR30), and what sMAPE and msMAPE reward from Svetunkov (2026), *What does sMAPE reward?*,
@@ -79,8 +85,13 @@ One symbol for one idea throughout.
   - $L_{\mathrm{MAPE}}(f) = \mathrm E[|y-f|/|y|]$, used only where $\mathrm P(y = 0) = 0$; its derivative is used only where
     $\mathrm E[1/|y|] < \infty$.
   - $L_{\mathrm{sMAPE}}(f) = \mathrm E[s(y,f)]$, with the sMAPE term $s(y,f) = |y-f|/(|y|+|f|)$, set to 0 when $y = f = 0$.
-  - $L_\nu(f) = \mathrm E[s_\nu(y,f)]$, for actuals $y \ge 0$ and a constant $\nu > 0$, with the msMAPE term
-    $s_\nu(y,f) = |f-y|/(f + \max\{y,\nu\})$ (entrylib:2026.000013@v7#D33, after Kolassa 2026, Definition 4).
+  - $L_\nu(f) = \mathrm E[s_\nu(y,f)]$, for a constant $\nu > 0$, with the msMAPE term
+    $s_\nu(y,f) = |f-y|/(f + \max\{y,\nu\})$ (entrylib:2026.000013@v7#D33, after Kolassa 2026, Definition 4). The
+    cited definition states the term for $y \ge 0$. Here the same formula is applied to a negative actual as it stands:
+    then $\max\{y,\nu\} = \nu$ and, since $f \ge 0 > y$,
+    $$s_\nu(y,f) = \frac{f - y}{f + \nu} = 1 + \frac{|y| - \nu}{f + \nu} \qquad (y < 0).$$
+    The term of an actual below $-\nu$ is above 1 at every forecast, and falls towards 1 as the forecast rises. Every
+    term is at most $\max\{1, |y|/\nu\}$, so $L_\nu$ is finite at every forecast, because $\mathrm E|y| < \infty$.
 
   The constant factors of MAPE, sMAPE and msMAPE (100 or 200) change no ranking and are left out. $M$ names any of the
   five. Every $L_M$ is nonnegative.
@@ -90,14 +101,15 @@ One symbol for one idea throughout.
   forecasts. Three penalties are used: the L1 penalty $P = R$, the squared penalty $P = R^2$, and the dead-zone penalty
   $P = (R - \delta)_+$, where $x_+ = \max\{x, 0\}$. The dead-zone penalty is zero on $A_\delta$ and grows linearly outside
   it.
-- **Weights.** For $M \ne$ RMSE, the weight $a_M(y,f) \ge 0$ is:
+- **Weights.** For $M \ne$ RMSE, the weight $a_M(y,f)$ is:
   - $a_{\mathrm{MAE}} = 1$;
   - $a_{\mathrm{MAPE}} = 1/|y|$;
   - $a_{\mathrm{sMAPE}} = 2w(y,f)$, with $w(y,f) = y/(y+f)^2$ for $y > 0$ and $w(y,f) = 0$ for $y \le 0$ (the weight of
     entrylib:2026.000013@v7#C4);
   - $a_\nu = 2w(y,f)\mathbf 1\{y \ge \nu\} + (\nu+y)(f+\nu)^{-2}\mathbf 1\{y < \nu\}$.
 
-  $\bar a_M(f) = \mathrm E[a_M(y,f)]$ is the expected weight.
+  Every weight is nonnegative, with one exception: $a_\nu(y,f) < 0$ for an actual $y < -\nu$ (Result 2.7, "Negative
+  actuals"). $\bar a_M(f) = \mathrm E[a_M(y,f)]$ is the expected weight.
 - **Signs.** $\operatorname{sgn}_f(y) = \mathbf 1\{y < f\} - \mathbf 1\{y > f\}$, and the one-sided versions are
   $\operatorname{sgn}^+_f(y) = \mathbf 1\{y \le f\} - \mathbf 1\{y > f\}$ and
   $\operatorname{sgn}^-_f(y) = \mathbf 1\{y < f\} - \mathbf 1\{y \ge f\}$.
@@ -217,7 +229,7 @@ squared penalised measure is 5.25 for MAE and 2.33 for MAPE, and at that weight 
 ### Result 1.4 (the penalised form with the dead-zone penalty: every measure)
 
 Let $M$ be any of the five measures, with $\mathrm E[y^2] < \infty$ for RMSE, $\mathrm P(y = 0) = 0$ and
-$\mathrm E[1/|y|] < \infty$ for MAPE, and $y \ge 0$ for msMAPE. Let $\delta \in [0, 1)$, let $f^*$ be a constrained target,
+$\mathrm E[1/|y|] < \infty$ for MAPE. Let $\delta \in [0, 1)$, let $f^*$ be a constrained target,
 and take $\eta$ with $0 < \eta < \mu(1-\delta)$. Let $K$ be a Lipschitz constant of $L_M$ on
 $J = [\mu(1-\delta) - \eta,\ \mu(1+\delta) + \eta]$, and
 $$\bar\lambda = \mu\max\{K,\ L_M(f^*)/\eta\} .$$
@@ -233,7 +245,11 @@ The Lipschitz constants exist. With $g_0 = \mu(1-\delta) - \eta > 0$ the lower e
 - sMAPE: for $f, g \ge g_0$,
   $|s(y,f) - s(y,g)| \le \frac{||y-f| - |y-g||}{|y|+f} + |y-g|\,\frac{|f-g|}{(|y|+f)(|y|+g)} \le \frac{2|f-g|}{|y|+f}$,
   since $|y - g| \le |y| + g$; so $K = 2/g_0$;
-- msMAPE: the same with $|y|$ replaced by $\max\{y,\nu\}$, so $K = 2/(\nu + g_0)$.
+- msMAPE: write $m = \max\{y,\nu\}$. The same steps with $m$ in place of $|y|$ give, for $f, g \ge g_0$,
+  $|s_\nu(y,f) - s_\nu(y,g)| \le \frac{|f-g|}{m+f}\big(1 + \frac{|y-g|}{m+g}\big)$. For $y \ge 0$,
+  $|y - g| \le m + g$. For $y < 0$, $\frac{|y-g|}{m+g} = \frac{g+|y|}{g+\nu} \le 1 + \frac{(|y|-\nu)_+}{g_0+\nu}$. So
+  $$K = \frac{1}{\nu+g_0}\Big(2 + \frac{\mathrm E[(-y-\nu)_+]}{g_0+\nu}\Big),$$
+  which is finite because $\mathrm E|y| < \infty$, and is $2/(\nu+g_0)$ when no actual lies below $-\nu$.
 
 *Proof.* On $A_\delta$ the penalty is zero, so the penalised measure equals $L_M$ there, and its minimum over $A_\delta$ is
 $L_M(f^*)$, attained exactly at the constrained targets. Let $f \ge 0$ lie outside $A_\delta$, let $p$ be the end of
@@ -319,7 +335,7 @@ With $u = y - f$ and $q_\pm = (1 \pm \lambda/\mu)/2$:
 
 ### Result 1.6 (a small tolerance is used in full)
 
-Let $M \ne$ RMSE, with $\mathrm E[1/|y|] < \infty$ for MAPE and $y \ge 0$ for msMAPE. Let $\mathrm P(y = \mu) = 0$ and
+Let $M \ne$ RMSE, with $\mathrm E[1/|y|] < \infty$ for MAPE. Let $\mathrm P(y = \mu) = 0$ and
 $L_M^{\prime}(\mu) \ne 0$. Then there is $\delta_0 > 0$ such that, for every $\delta \in (0, \delta_0)$, the constrained
 target is unique and equals $\mu(1 - \varsigma_M\delta)$: its relative bias is $-\varsigma_M\delta$.
 
@@ -374,8 +390,8 @@ $|\sum_t (f_t - \mu_t)| \le \delta\sum_t\mu_t$. This is the constrained form for
 $|\sum_t (f_t - \mu_t)|/\sum_t\mu_t$, the absolute relative bias of the path.
 
 Let $f^\circ$ be a local minimum (the problem may have none: the result says nothing then) with every $f^\circ_t > 0$ and
-$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/|y_t|] < \infty$ for MAPE, $\mathrm E[y_t^2] < \infty$ for RMSE and
-$y_t \ge 0$ for msMAPE (the conventions of §0). By Lemma A, each $L_{M,t}$ is differentiable at $f^\circ_t$. Let
+$\mathrm P(y_t = f^\circ_t) = 0$, with $\mathrm E[1/|y_t|] < \infty$ for MAPE and $\mathrm E[y_t^2] < \infty$ for RMSE
+(the conventions of §0). By Lemma A, each $L_{M,t}$ is differentiable at $f^\circ_t$. Let
 $\gamma_t = L_{M,t}^{\prime}(f^\circ_t)$.
 
 Then there is one $\kappa \in \mathbb R$ with $\gamma_t = -\kappa$ for every $t$, and:
@@ -416,7 +432,8 @@ multiplier, and the periods where the measure pulls hardest absorb the most bias
 ### Result 1.9 (forecast paths: each forecast is a quantile of weighted actuals)
 
 Let $M \ne$ RMSE, and let $f^\circ$ be a constrained target path of Result 1.8 with every forecast positive,
-$\mathrm P(y_t = f^\circ_t) = 0$ and $0 < \bar a_{M,t}(f^\circ_t) < \infty$ in every period. Let
+$\mathrm P(y_t = f^\circ_t) = 0$ and $0 < \bar a_{M,t}(f^\circ_t) < \infty$ in every period. For msMAPE, let
+$\mathrm P(y_t < -\nu) = 0$ in every period, so that every weight is nonnegative. Let
 $Q_{M,t,g}(x) = \mathrm E[a_M(y_t,g)\mathbf 1\{y_t \le x\}]/\bar a_{M,t}(g)$ be the distribution function of the actuals of
 period $t$ weighted by $a_M(\cdot, g)$. Then, with the one multiplier $\kappa$ of Result 1.8,
 $$Q_{M,t,f^\circ_t}(f^\circ_t) = \tfrac12\big(1 - \kappa/\bar a_{M,t}(f^\circ_t)\big) \quad\text{for every } t.$$
@@ -428,6 +445,12 @@ $Q_{M,t,f^\circ_t}$ can be flat at $f^\circ_t$.
 
 Positive forecasts are needed: in the example of Result 1.8 with a forecast at 0, period 1's forecast 0 is not a quantile
 at level $(1-\kappa)/2 = 0.3$ of $y_1$, which is $-0.786$.
+
+**Actuals below $-\nu$ under msMAPE.** The first-order condition
+$\mathrm E[a_\nu(y_t,f^\circ_t)\operatorname{sgn}_{f^\circ_t}(y_t)] = -\kappa$ of Result 1.8 holds whatever the sign of the
+weights. But with $\mathrm P(y_t < -\nu) > 0$ some weights are negative, the weighted actuals are not a distribution, and
+the forecast is not a quantile of them. An actual below $-\nu$ lies below every forecast and still pulls the forecast up
+(Result 2.7, "Negative actuals").
 
 Without the constraint ($\kappa = 0$), each forecast is a median of its period's weighted actuals: the median for MAE, the
 median weighted by $1/|y|$ for MAPE (entrylib:2026.000023@v2#C1), and the median weighted by $w(\cdot, f)$ for sMAPE
@@ -794,11 +817,23 @@ Numerically (`quantiles.py`), on the mixture of Result 1.5 ($\mu = 5.05$):
 
 ### Result 2.7 (msMAPE: as sMAPE, with the zeros pulling down)
 
-msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be negative.
+The formula of the msMAPE term is applied to negative actuals as it stands (§0).
 
+- **Negative actuals.** A negative actual lies below every forecast $f > 0$. Its term is $(f-y)/(f+\nu)$, with derivative
+  $a_\nu(y,f) = (\nu+y)/(f+\nu)^2$ in $f$.
+  - An actual in $(-\nu, 0)$ pulls the forecast down, as a zero does, but less.
+  - An actual equal to $-\nu$ has the term 1 at every forecast, and pulls nowhere.
+  - An actual below $-\nu$ pulls the forecast up: its term is above 1, and falls towards 1 as the forecast rises. The
+    further below $-\nu$ it lies, the harder it pulls.
+
+  Under sMAPE every negative actual has the term 1 at every positive forecast and pulls nowhere
+  (entrylib:2026.000013@v7#C27). So on actuals that can be negative, msMAPE differs from sMAPE in a second way: beside
+  the pull of the actuals in $[0, \nu)$ towards zero, the actuals below $-\nu$ pull upwards. And msMAPE is no longer
+  bounded by 1: $L_\nu(f) \le 1 + \mathrm E[(-y-\nu)_+]/(f+\nu)$.
 - **Relation to sMAPE** (Lemma D). If $\mathrm P(y < \nu) = 0$, msMAPE equals sMAPE at every forecast, and everything in
-  Results 2.5 and 2.6 hold for it. Otherwise the two expected measures differ by at most $\mathrm P(y < \nu)$, which is not always
-  small, and the direction at the mean can differ.
+  Results 2.5 and 2.6 hold for it. Otherwise, for $y \ge 0$, the two expected measures differ by at most
+  $\mathrm P(y < \nu)$, which is not always small, and the direction at the mean can differ. With negative actuals the
+  bound fails: the two terms of a negative actual differ by $(|y| - \nu)/(f+\nu)$, which is not bounded.
 - **Constrained and penalised forms.** As sMAPE: not convex in general; the dead-zone penalty is exact (Result 1.4), the
   L1 penalty can fail (Result 1.5: the mixture example for $\nu \le 0.9$, and Bernoulli(0.3) on the exploration settings).
 - **By actuals:**
@@ -811,8 +846,19 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
     holds, for small $\delta$. *Proof.* By Lemma A: the positive actuals are at least $z_{\min} \ge \nu$, so their weight is
     the sMAPE weight; a zero actual lies below $\mu$ and has weight $\nu/(\mu+\nu)^2$. The direction follows from Result
     1.6. $\square$ (With $p = 1$ there are no zeros, $y = Z \ge z_{\min} \ge \nu$, and msMAPE is sMAPE by Lemma D (1).)
-- **Weighted quantile.** As Result 2.6, with the weight $a_\nu$ of §0 in place of $2w$: actuals below $\nu$, zeros
-  included, count with weight $(\nu + y)/(f + \nu)^2$, so zeros enter the weighted actuals and pull the quantile down.
+  - *Symmetric* ($y = \mu + U$ as in Result 2.2, negative actuals included), with $\nu \le \mu$. By symmetry, as for
+    sMAPE in Result 2.5,
+    $$L_\nu^{\prime}(\mu) = \mathrm E\big[\big(a_\nu(\mu-U,\mu) - a_\nu(\mu+U,\mu)\big)\mathbf 1\{U>0\}\big] < 0,$$
+    since $\mathrm P(U > 0) = 1/2$ and $a_\nu(\mu - u, \mu) < a_\nu(\mu + u, \mu)$ for every $u > 0$ (Lemma D (4)). By
+    Result 1.6, $f^*_\nu(\delta) = \mu(1+\delta)$ for $\delta < \delta_0$: msMAPE rewards a forecast above the mean on
+    every symmetric distribution, at every CV and for every $\nu \le \mu$, as sMAPE does. Of two actuals equally far
+    from the mean, the one above always has the larger weight: the one below has the smaller sMAPE weight when it is at
+    least $\nu$, a weight of at most $2\nu/(\mu+\nu)^2$ when it is in $(-\nu, \nu)$, and a negative weight when it is
+    below $-\nu$, where it pulls upwards too.
+- **Weighted quantile.** As Result 2.6, with the weight $a_\nu$ of §0 in place of $2w$, when no actual lies below
+  $-\nu$: actuals below $\nu$, zeros included, count with weight $(\nu + y)/(f + \nu)^2$, so zeros enter the weighted
+  actuals and pull the quantile down. With actuals below $-\nu$ the first-order condition holds but is not a quantile
+  (Result 1.9, "Actuals below $-\nu$ under msMAPE").
 - **Paths and the grid.** As sMAPE, with the weight $a_\nu$.
 
 ## 3. Summary
@@ -822,7 +868,7 @@ msMAPE is defined for $y \ge 0$ only, and is not applied where actuals can be ne
 | actuals | RMSE | MAE | MAPE | sMAPE | msMAPE |
 |---|---|---|---|---|---|
 | right-skewed (lognormal, gamma, inverse Gaussian) | $\mu$ | $\mu(1-\delta)$ | $\mu(1-\delta)$; gamma with $c \ge 1$: $\bar y(1-\delta)$ on many actuals | $\mu(1-\delta)$ | $\mu(1-\delta)$ for $\nu \le \mu/3$ |
-| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on many actuals | $\mu(1+\delta)$ | not defined for negative actuals |
+| symmetric (normal, Laplace, uniform) | $\mu$ | $\mu$ | uniform with $c < 1/\sqrt3$: $\mu(1-\delta)$; normal, Laplace, uniform with $c \ge 1/\sqrt3$: $\bar y(1-\delta)$ on many actuals | $\mu(1+\delta)$ | $\mu(1+\delta)$ for $\nu \le \mu$ |
 | intermittent $BZ$, $\mu < z_{\min}$ | $\mu$ | $\mu(1-\delta)$ if $p<1/2$; $\mu(1+\delta)$ if $p>1/2$ (needs $\mathrm E[Z] < 2z_{\min}$) | undefined | $\mu(1+\delta)$ | sign of the sum in Result 2.7, for $\nu \le z_{\min}$ |
 
 ### Results and the hypotheses they support
@@ -875,6 +921,17 @@ one-sided derivatives tend to the derivative at a point where it is differentiab
 **sMAPE and msMAPE** are entrylib:2026.000013@v7#C29: (a) gives (1) with the weights $a_{\mathrm{sMAPE}}$ and $a_\nu$ of §0,
 (b) the difference of the two sides, and (c) gives (2) and (3).
 
+**msMAPE with negative actuals.** The cited claim is for $y \ge 0$. For any real actual, (1) to (3) follow in the same
+way, by dominated convergence. Each term $s_\nu(y,g)$ is continuous in $g \ge 0$. At every $g > 0$ it has the one-sided
+derivatives $a_\nu(y,g)\operatorname{sgn}^\pm_g(y)$: for $y \ge \nu$ it is the sMAPE term of a positive actual; for
+$y < \nu$ it is $|g-y|/(g+\nu)$, with derivative $(\nu+y)/(g+\nu)^2$ where $g > y$ and minus that where $g < y$. For all
+$g \ge 0$, $|a_\nu(y,g)| \le C(y) = (2\nu + (|y|-\nu)_+)/\nu^2$: $2y/(g+y)^2 \le 2/\nu$ for $y \ge \nu$, and
+$|\nu+y|/(g+\nu)^2 \le (\nu+|y|)/\nu^2$ for $y < \nu$. So each term is $C(y)$-Lipschitz in $g$, and
+$\mathrm E[C(y)] < \infty$ because $\mathrm E|y| < \infty$. Hence the difference quotients are dominated, which gives
+(1); $a_\nu(y,g)\operatorname{sgn}^\pm_g(y) \to a_\nu(y,f)\operatorname{sgn}_f(y)$ as $g \to f$ for every $y \ne f$,
+which gives (2); and $L_\nu$ is $\mathrm E[C(y)]$-Lipschitz on $[0,\infty)$, which gives (3), at 0 included. The two
+sides in (1) differ by $2a_\nu(f,f)\mathrm P(y=f)$, and $a_\nu(f,f) > 0$ for $f > 0$.
+
 **MAE.** Each term $|y - g|$ is continuous in $g$, with one-sided derivatives $\operatorname{sgn}^\pm_g(y)$ and difference
 quotients bounded by 1, and is bounded by $|y| + g$. Dominated convergence gives (1), (2) where $\mathrm P(y = f) = 0$, and
 (3).
@@ -884,7 +941,8 @@ quotients bounded by 1, and is bounded by $|y| + g$. Dominated convergence gives
 So a positive atom $y = x$ puts an upward kink in $L_M$ at $f = x$, of size $2a_M(x,x)\mathrm P(y = x)$. Zero actuals put no
 kink in expected sMAPE or msMAPE on $(0, \infty)$; they add nothing to the derivative of expected sMAPE, and
 $\mathrm P(y = 0)\,\nu/(f+\nu)^2 > 0$ to that of expected msMAPE: under msMAPE they pull a positive forecast down
-(entrylib:2026.000013@v7#C29 (d)).
+(entrylib:2026.000013@v7#C29 (d)). A negative actual $y$ puts no kink either, and adds $(\nu+y)/(f+\nu)^2$ times its
+probability to the derivative of expected msMAPE: positive for $y > -\nu$ and negative for $y < -\nu$ (Result 2.7).
 
 ### Lemma B (actuals whose log ratio to the mean is heavier below)
 
@@ -920,7 +978,7 @@ Result 2.5.
 
 ### Lemma D (msMAPE beside sMAPE)
 
-Let $y \ge 0$.
+In (1) to (3), let $y \ge 0$. (4) is for any real actuals.
 
 1. If $\mathrm P(y < \nu) = 0$, then $L_\nu(f) = L_{\mathrm{sMAPE}}(f)$ for every $f \ge 0$ (entrylib:2026.000013@v7#C20 (a)).
    So the two have the same minimisers over $A_\delta$ too: the same constrained target for every $\delta$.
@@ -929,7 +987,10 @@ Let $y \ge 0$.
    $\mathrm P(y < 1)$ is 0.10 for gamma actuals with CV 1.5 and 0.50 with CV 3 (C30). So msMAPE is not the same as sMAPE
    on right-skewed actuals with a large CV, and where the simulation computes msMAPE is a choice of its plan.
 3. If $\nu \le \mu/3$ and $\mathrm P(y = \mu) = 0$, then $L_\nu^{\prime}(\mu) \ge L_{\mathrm{sMAPE}}^{\prime}(\mu)$, with equality
-   only when $\mathrm P(y < \nu) = 0$.
+   only when $\mathrm P(y < \nu) = 0$. With negative actuals, (2) fails (Result 2.7), and in (3) the difference of the two
+   slopes gains the term $\mathrm E[(\nu+y)\mathbf 1\{y<0\}]/(\mu+\nu)^2$, which can have either sign.
+4. Let $\nu \le \mu$. For every real $y < \mu$, $a_\nu(y, \mu) < a_\nu(2\mu - y, \mu)$: of two actuals equally far
+   from the mean, the one above has the larger weight at a forecast equal to the mean.
 
 *Proof of (3).* By Lemma A, $L_\nu^{\prime}(\mu) - L_{\mathrm{sMAPE}}^{\prime}(\mu) = \mathrm E[\mathbf 1\{y < \nu\}\,d(y)]$ with
 $d(y) = (\nu+y)/(\mu+\nu)^2 - 2w(y, \mu)$, because actuals below $\nu \le \mu/3$ lie below $\mu$ and have sign $+1$.
@@ -941,10 +1002,27 @@ $d(y) = (\nu+y)/(\mu+\nu)^2 - 2w(y, \mu)$, because actuals below $\nu \le \mu/3$
 
 Hence $d > 0$ on $[0,\nu)$. $\square$
 
+*Proof of (4).* The actual above, $2\mu - y > \mu \ge \nu$, has the sMAPE weight
+$a_\nu(2\mu-y,\mu) = 2w(2\mu-y,\mu) = 2(2\mu-y)/(3\mu-y)^2 > 0$.
+- For $\nu \le y < \mu$, $a_\nu(y,\mu) = 2w(y,\mu)$, and $w(y,\mu) < w(2\mu-y,\mu)$ by the step of Result 2.5,
+  *Symmetric*, with $u = \mu - y \in (0,\mu)$.
+- For $y \le -\nu$, $a_\nu(y,\mu) = (\nu+y)/(\mu+\nu)^2 \le 0$.
+- For $-\nu < y < \nu$, $a_\nu(y,\mu) = (\nu+y)/(\mu+\nu)^2$. Both weights scale by $1/k$ when $y$, $\mu$ and $\nu$
+  are multiplied by $k > 0$, so take $\mu = 1$ and $t = \nu \in (0, 1]$. Over the positive denominator
+  $(1+t)^2(3-y)^2$, the difference $a_\nu(2-y,1) - a_\nu(y,1)$ has the numerator
+  $$P(y) = 2(2-y)(1+t)^2 - (t+y)(3-y)^2 .$$
+  At $y = t$, $P(t) = 2\big[(2-t)(1+t)^2 - t(3-t)^2\big] = 4(1-t)^3 \ge 0$. Its derivative is
+  $P^{\prime}(y) = -2(1+t)^2 - (3-y)(3-3y-2t)$. For $y < t \le 1$, $3 - y > 0$. If $3 - 3y - 2t \ge 0$, then
+  $P^{\prime}(y) < 0$. Otherwise $y > 1 - 2t/3$, so $0 < 3 - y < 2 + 2t/3$ and $0 < 3y + 2t - 3 < 5t - 3$, and
+  $(3-y)(3y+2t-3) < (2+2t/3)(5t-3) = 2(1+t)^2 - (8 - 4t - 4t^2/3) < 2(1+t)^2$, because $8 - 4t - 4t^2/3 \ge 8/3$ for
+  $t \le 1$; again $P^{\prime}(y) < 0$. So $P$ is strictly decreasing on $(-\infty, t]$, and $P(y) > P(t) \ge 0$ for
+  every $y < t$. $\square$
+
 ### Lemma E (a single local minimum gives a unimodal measure)
 
-Let $L$ be continuous on $[0,\infty)$, with $\lim_{f\to\infty}L(f) = \sup_{f\ge0}L(f)$ (possibly $+\infty$), and with exactly
-one local minimum $m \ge 0$. Then $L$ is nonincreasing on $[0, m]$ and nondecreasing on $[m, \infty)$.
+Let $L$ be continuous on $[0,\infty)$, with a limit $\ell = \lim_{f\to\infty}L(f)$ (possibly $+\infty$) such that either
+$\ell = \sup_{f\ge0}L(f)$, or $L(f) < \ell$ for every large enough $f$. Let $L$ have exactly one local minimum $m \ge 0$.
+Then $L$ is nonincreasing on $[0, m]$ and nondecreasing on $[m, \infty)$.
 
 *Proof.*
 
@@ -952,15 +1030,22 @@ one local minimum $m \ge 0$. Then $L$ is nonincreasing on $[0, m]$ and nondecrea
 $L(x_0) \le L(a) < L(b)$, so $x_0 < b$. Then $x_0$ is a local minimum of $L$ on $[0,\infty)$, and $x_0 < m$. This
 contradicts uniqueness.
 
-*Right side.* Suppose $m \le a < b$ with $L(a) > L(b)$. Since $L(b) < L(a) \le \sup L = \lim_{f\to\infty} L(f)$, there is
-$T > b$ with $L(T) > L(b)$. The minimum of $L$ on $[a, T]$ is at most $L(b) < \min\{L(a), L(T)\}$, so it is attained at an
+*Right side.* Suppose $m \le a < b$ with $L(a) > L(b)$. There is a point $c \ge b$ with $L(c) \le L(b)$ and
+$L(c) < \ell$: if $L(b) < \ell$, take $c = b$; otherwise $\ell \le L(b) < L(a) \le \sup L$, so the second form of the
+condition holds, and a large enough $c$ has $L(c) < \ell \le L(b)$. Since $L(c) < \ell$, there is $T > c$ with
+$L(T) > L(c)$. The minimum of $L$ on $[a, T]$ is at most $L(c) < \min\{L(a), L(T)\}$, so it is attained at an
 interior point $x_1 \in (a, T)$. That point is a local minimum other than $m$. $\square$
 
-The condition at infinity holds for all five measures: $L \to \infty$ for RMSE, MAE and MAPE, and for sMAPE and msMAPE
-$L \le 1$ with $L(f) \to 1$ as $f \to \infty$, since each term tends to 1.
+The condition at infinity holds for all five measures: $L \to \infty$ for RMSE, MAE and MAPE, and for sMAPE, and for
+msMAPE with $y \ge 0$, $L \le 1$ with $L(f) \to 1$ as $f \to \infty$, since each term tends to 1. For msMAPE with
+negative actuals, $L_\nu$ can exceed 1 (Result 2.7), and the second form holds: $L_\nu(f) \to 1$, and
+$f\,(L_\nu(f) - 1) \to -(\mu + \mathrm E\max\{y,\nu\}) < 0$, so $L_\nu(f) < 1$ for every large enough $f$. (For
+$y \ge \nu$, $f(s_\nu - 1) \to -2y$; for $y < \nu$, $f(s_\nu - 1) = -f(y+\nu)/(f+\nu) \to -(y+\nu)$ once $f > y$; both
+are bounded by $2|y| + 3\nu$, so the limit passes under the expectation.)
 
 Continuity on $[0,\infty)$:
-- RMSE, MAE and msMAPE are continuous at 0 (for msMAPE, entrylib:2026.000013@v7#C20 (c)).
+- RMSE, MAE and msMAPE are continuous at 0 (for msMAPE, entrylib:2026.000013@v7#C20 (c); with negative actuals,
+  Lemma A, "msMAPE with negative actuals").
 - MAPE is continuous at 0 where $\mathrm E[1/|y|] < \infty$: it is finite and convex on all real forecasts
   (entrylib:2026.000023@v2#C1, E9, S1 and S2).
 - Expected sMAPE jumps at 0 when $\mathrm P(y = 0) > 0$: there $L(0) = \mathrm P(y \ne 0)$ and $L(0^+) = 1$.
