@@ -382,7 +382,7 @@ def smape_symmetric():
            [h for h in F.handles(axes[0]) if h.get_label()[:1] != "_"] + [F.band_key()], 4)
 
 
-def msmape_symmetric(delta=0.05, xlo=-250.0, xmax=450.0):
+def msmape_symmetric(delta=0.1, xlo=-180.0, xmax=380.0):
     """msMAPE on symmetric actuals, drawn on their distribution: the density with the negative actuals marked, and
     under it the expected measure as a curve over the forecasts, with its lowest point and the constrained target.
     The formula of the msMAPE term is applied to a negative actual as it stands."""
@@ -392,12 +392,15 @@ def msmape_symmetric(delta=0.05, xlo=-250.0, xmax=450.0):
     nl, H = len(Ms), 1.0
     base = nl * H + 0.3
     fig, axes = plt.subplots(len(cs), 3, figsize=(F.WIDE, 7.4), sharex=True, sharey=True)
-    xs = np.linspace(xlo, xmax, 1401)  # steps of 0.5, with a point at zero, where the shading of the negatives ends
+    xs = np.linspace(xlo, xmax, 1121)  # steps of 0.5, with a point at zero, where the shading of the negatives ends
     fs = np.linspace(0.0, xmax, 301)
     for row, c in zip(axes, cs):
         for ax, D, fam in zip(row, (Q.normal(c), Q.laplace(c), Q.uniform(c)), ("normal", "Laplace", "uniform")):
             ax.grid(False)
-            ax.axvspan(D.mu * (1 - delta), D.mu * (1 + delta), color=F.BAND, alpha=0.16, lw=0, zorder=0.5)
+            # the admissible forecasts: narrow on this axis, so drawn darker than elsewhere and with their two ends
+            ax.axvspan(D.mu * (1 - delta), D.mu * (1 + delta), color=F.BAND, alpha=0.32, lw=0, zorder=0.5)
+            for end in (D.mu * (1 - delta), D.mu * (1 + delta)):
+                ax.axvline(end, color=TEXT2, lw=0.7, zorder=0.6)
             ax.axvline(D.mu, color=TEXT2, lw=1.2, ls=(0, (4, 3)), zorder=1)
             pdf = D.dist.pdf(xs)
             top = 1.5 * pdf / pdf.max()
@@ -443,7 +446,8 @@ def msmape_symmetric(delta=0.05, xlo=-250.0, xmax=450.0):
     key = [F.Line2D([], [], color=TEXT2, marker="x", ls="none", ms=7.5, mew=2.2, label="the lowest point of the curve"),
            F.Line2D([], [], color=TEXT2, marker="o", ls="none", ms=7.5, mec=F.SURFACE, mew=1.2,
                     label="the constrained target"),
-           F.band_key("admissible forecasts, within δ of the mean"),
+           F.Patch(facecolor=F.BAND, alpha=0.32, edgecolor=TEXT2, lw=0.7,
+                   label="admissible forecasts, within δ of the mean"),
            F.Line2D([], [], color=TEXT2, lw=1.2, ls=(0, (4, 3)), label="the mean"),
            F.Patch(facecolor=TEXT2, alpha=0.45, edgecolor="none", label="negative actuals")]
     finish(fig, name, "msMAPE on symmetric actuals: the curve is lowest above the mean, so the constrained target "
