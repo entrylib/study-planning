@@ -1,0 +1,9 @@
+figure,measure,setting,forecast with the lowest expected measure on the range drawn
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 1.0$",intermittent p=0.20,0.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 5.0$",intermittent p=0.20,0.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 1.0$",intermittent p=0.35,0.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 5.0$",intermittent p=0.35,0.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 1.0$",intermittent p=0.60,12.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 5.0$",intermittent p=0.60,11.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 1.0$",intermittent p=0.80,12.0
+msmape_on_intermittent_actuals,"msMAPE, $\nu = 5.0$",intermittent p=0.80,12.0

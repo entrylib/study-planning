@@ -1,0 +1,5 @@
+$\delta$,figure,measure,setting,absolute relative bias of the constrained target,"distance from the constrained target of the dead-zone minimiser at the largest weight, over the mean"
+0.1,dead_zone,MAE,"lognormal, $c = 0.75$",0.1,1.819e-08
+0.1,dead_zone,MAPE,"lognormal, $c = 0.75$",0.1,1.819e-08
+0.1,dead_zone,sMAPE,"lognormal, $c = 0.75$",0.1,1.819e-08
+0.1,dead_zone,"msMAPE, $\nu = 33.333333333333336$","lognormal, $c = 0.75$",0.1,1.819e-08

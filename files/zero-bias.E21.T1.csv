@@ -1,0 +1,6 @@
+figure,measure,setting,"distance of the measure's target from the mean, over the mean","largest distance of the computed constrained target from the claimed path, over the mean"
+regularisation_path,RMSE,"gamma, $c = 0.75$",1.421e-15,3.983e-14
+regularisation_path,MAE,"gamma, $c = 0.75$",0.18,2.584e-08
+regularisation_path,MAPE,"gamma, $c = 0.75$",0.7298,1.23e-08
+regularisation_path,sMAPE,"gamma, $c = 0.75$",0.1414,1.465e-08
+regularisation_path,"msMAPE, $\nu = 33.333333333333336$","gamma, $c = 0.75$",0.1528,1.893e-08

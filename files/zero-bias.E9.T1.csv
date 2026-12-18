@@ -1,0 +1,5 @@
+figure,measure,setting,forecast with the lowest expected measure on the range drawn
+mae_on_intermittent_actuals,MAE,intermittent p=0.20,0.0
+mae_on_intermittent_actuals,MAE,intermittent p=0.40,0.0
+mae_on_intermittent_actuals,MAE,intermittent p=0.60,11.0
+mae_on_intermittent_actuals,MAE,intermittent p=0.80,11.0

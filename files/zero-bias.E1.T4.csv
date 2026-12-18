@@ -1,0 +1,39 @@
+$\delta$,measure,setting,relative bias of the constrained target
+0.1,RMSE,"lognormal, $c = 0.75$",0.0
+0.1,MAE,"lognormal, $c = 0.75$",-0.1
+0.1,MAPE,"lognormal, $c = 0.75$",-0.1
+0.1,sMAPE,"lognormal, $c = 0.75$",-0.1
+0.1,"msMAPE, $\nu = 33.333333333333336$","lognormal, $c = 0.75$",-0.1
+0.3,RMSE,"lognormal, $c = 0.75$",6.439e-15
+0.3,MAE,"lognormal, $c = 0.75$",-0.2
+0.3,MAPE,"lognormal, $c = 0.75$",-0.3
+0.3,sMAPE,"lognormal, $c = 0.75$",-0.2
+0.3,"msMAPE, $\nu = 33.333333333333336$","lognormal, $c = 0.75$",-0.201
+0.1,RMSE,"gamma, $c = 0.75$",3.841e-14
+0.1,MAE,"gamma, $c = 0.75$",-0.1
+0.1,MAPE,"gamma, $c = 0.75$",-0.1
+0.1,sMAPE,"gamma, $c = 0.75$",-0.1
+0.1,"msMAPE, $\nu = 33.333333333333336$","gamma, $c = 0.75$",-0.1
+0.3,RMSE,"gamma, $c = 0.75$",0.0
+0.3,MAE,"gamma, $c = 0.75$",-0.18
+0.3,MAPE,"gamma, $c = 0.75$",-0.3
+0.3,sMAPE,"gamma, $c = 0.75$",-0.1414
+0.3,"msMAPE, $\nu = 33.333333333333336$","gamma, $c = 0.75$",-0.1528
+0.1,RMSE,"uniform, $c = 0.5$",0.0
+0.1,MAE,"uniform, $c = 0.5$",0.0
+0.1,MAPE,"uniform, $c = 0.5$",-0.1
+0.1,sMAPE,"uniform, $c = 0.5$",0.05536
+0.1,"msMAPE, $\nu = 33.333333333333336$","uniform, $c = 0.5$",0.05105
+0.3,RMSE,"uniform, $c = 0.5$",0.0
+0.3,MAE,"uniform, $c = 0.5$",0.0
+0.3,MAPE,"uniform, $c = 0.5$",-0.3
+0.3,sMAPE,"uniform, $c = 0.5$",0.05536
+0.3,"msMAPE, $\nu = 33.333333333333336$","uniform, $c = 0.5$",0.05105
+0.1,RMSE,"normal, $c = 0.6$",0.0
+0.1,MAE,"normal, $c = 0.6$",0.0
+0.1,sMAPE,"normal, $c = 0.6$",0.07687
+0.1,"msMAPE, $\nu = 33.333333333333336$","normal, $c = 0.6$",0.0665
+0.3,RMSE,"normal, $c = 0.6$",3.331e-15
+0.3,MAE,"normal, $c = 0.6$",7.55e-15
+0.3,sMAPE,"normal, $c = 0.6$",0.07687
+0.3,"msMAPE, $\nu = 33.333333333333336$","normal, $c = 0.6$",0.0665

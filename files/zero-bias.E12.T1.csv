@@ -1,0 +1,7 @@
+figure,measure,setting,"largest distance of the scaled gain from the tolerance, over the squared tolerance","largest distance of the scaled price from the squared tolerance, over the squared tolerance"
+gain_price,MAE,"lognormal, $c = 0.75$",2.269,7.276e-12
+gain_price,MAPE,"lognormal, $c = 0.75$",0.5758,7.276e-12
+gain_price,sMAPE,"lognormal, $c = 0.75$",1.879,7.276e-12
+gain_price,MAE,"gamma, $c = 0.75$",2.633,5.132e-13
+gain_price,MAPE,"gamma, $c = 0.75$",0.3086,5.132e-13
+gain_price,sMAPE,"gamma, $c = 0.75$",3.131,5.132e-13

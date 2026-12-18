@@ -1,0 +1,10 @@
+figure,setting,relative bias of sMAPE's target,"largest distance of the relative bias from the tolerance, for tolerances up to the target's relative bias"
+smape_symmetric,"normal, $c = 0.3$",0.005127,9.259e-17
+smape_symmetric,"Laplace, $c = 0.3$",0.003615,9.259e-17
+smape_symmetric,"uniform, $c = 0.3$",0.005357,9.259e-17
+smape_symmetric,"normal, $c = 0.6$",0.07687,1.076e-16
+smape_symmetric,"Laplace, $c = 0.6$",0.0343,1.076e-16
+smape_symmetric,"uniform, $c = 0.6$",0.1342,1.076e-16
+smape_symmetric,"normal, $c = 1.0$",0.2866,1.11e-16
+smape_symmetric,"Laplace, $c = 1.0$",0.1207,4.163e-17
+smape_symmetric,"uniform, $c = 1.0$",0.5195,1.11e-16

@@ -1,0 +1,1121 @@
+measure,$n$,setting,draws where the L1 path jumps
+sMAPE,6,"normal, $c = 0.1$",100
+"msMAPE, $\nu = 0.1$",6,"normal, $c = 0.1$",100
+"msMAPE, $\nu = 0.5$",6,"normal, $c = 0.1$",100
+"msMAPE, $\nu = 1$",6,"normal, $c = 0.1$",100
+sMAPE,12,"normal, $c = 0.1$",98
+"msMAPE, $\nu = 0.1$",12,"normal, $c = 0.1$",98
+"msMAPE, $\nu = 0.5$",12,"normal, $c = 0.1$",98
+"msMAPE, $\nu = 1$",12,"normal, $c = 0.1$",98
+sMAPE,100,"normal, $c = 0.1$",83
+"msMAPE, $\nu = 0.1$",100,"normal, $c = 0.1$",83
+"msMAPE, $\nu = 0.5$",100,"normal, $c = 0.1$",83
+"msMAPE, $\nu = 1$",100,"normal, $c = 0.1$",83
+sMAPE,1000,"normal, $c = 0.1$",18
+"msMAPE, $\nu = 0.1$",1000,"normal, $c = 0.1$",18
+"msMAPE, $\nu = 0.5$",1000,"normal, $c = 0.1$",18
+"msMAPE, $\nu = 1$",1000,"normal, $c = 0.1$",18
+sMAPE,10000,"normal, $c = 0.1$",0
+"msMAPE, $\nu = 0.1$",10000,"normal, $c = 0.1$",0
+"msMAPE, $\nu = 0.5$",10000,"normal, $c = 0.1$",0
+"msMAPE, $\nu = 1$",10000,"normal, $c = 0.1$",0
+sMAPE,6,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",6,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",6,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 1$",6,"normal, $c = 0.25$",98
+sMAPE,12,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",12,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",12,"normal, $c = 0.25$",98
+"msMAPE, $\nu = 1$",12,"normal, $c = 0.25$",98
+sMAPE,100,"normal, $c = 0.25$",96
+"msMAPE, $\nu = 0.1$",100,"normal, $c = 0.25$",96
+"msMAPE, $\nu = 0.5$",100,"normal, $c = 0.25$",96
+"msMAPE, $\nu = 1$",100,"normal, $c = 0.25$",96
+sMAPE,1000,"normal, $c = 0.25$",70
+"msMAPE, $\nu = 0.1$",1000,"normal, $c = 0.25$",68
+"msMAPE, $\nu = 0.5$",1000,"normal, $c = 0.25$",68
+"msMAPE, $\nu = 1$",1000,"normal, $c = 0.25$",68
+sMAPE,10000,"normal, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"normal, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"normal, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"normal, $c = 0.25$",0
+sMAPE,6,"normal, $c = 0.5$",93
+"msMAPE, $\nu = 0.1$",6,"normal, $c = 0.5$",86
+"msMAPE, $\nu = 0.5$",6,"normal, $c = 0.5$",86
+"msMAPE, $\nu = 1$",6,"normal, $c = 0.5$",86
+sMAPE,12,"normal, $c = 0.5$",98
+"msMAPE, $\nu = 0.1$",12,"normal, $c = 0.5$",69
+"msMAPE, $\nu = 0.5$",12,"normal, $c = 0.5$",69
+"msMAPE, $\nu = 1$",12,"normal, $c = 0.5$",69
+sMAPE,100,"normal, $c = 0.5$",98
+"msMAPE, $\nu = 0.1$",100,"normal, $c = 0.5$",10
+"msMAPE, $\nu = 0.5$",100,"normal, $c = 0.5$",10
+"msMAPE, $\nu = 1$",100,"normal, $c = 0.5$",10
+sMAPE,1000,"normal, $c = 0.5$",99
+"msMAPE, $\nu = 0.1$",1000,"normal, $c = 0.5$",0
+"msMAPE, $\nu = 0.5$",1000,"normal, $c = 0.5$",0
+"msMAPE, $\nu = 1$",1000,"normal, $c = 0.5$",0
+sMAPE,10000,"normal, $c = 0.5$",10
+"msMAPE, $\nu = 0.1$",10000,"normal, $c = 0.5$",0
+"msMAPE, $\nu = 0.5$",10000,"normal, $c = 0.5$",0
+"msMAPE, $\nu = 1$",10000,"normal, $c = 0.5$",0
+sMAPE,6,"normal, $c = 1$",69
+"msMAPE, $\nu = 0.1$",6,"normal, $c = 1$",32
+"msMAPE, $\nu = 0.5$",6,"normal, $c = 1$",32
+"msMAPE, $\nu = 1$",6,"normal, $c = 1$",32
+sMAPE,12,"normal, $c = 1$",95
+"msMAPE, $\nu = 0.1$",12,"normal, $c = 1$",20
+"msMAPE, $\nu = 0.5$",12,"normal, $c = 1$",20
+"msMAPE, $\nu = 1$",12,"normal, $c = 1$",20
+sMAPE,100,"normal, $c = 1$",99
+"msMAPE, $\nu = 0.1$",100,"normal, $c = 1$",0
+"msMAPE, $\nu = 0.5$",100,"normal, $c = 1$",0
+"msMAPE, $\nu = 1$",100,"normal, $c = 1$",0
+sMAPE,1000,"normal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"normal, $c = 1$",0
+"msMAPE, $\nu = 0.5$",1000,"normal, $c = 1$",0
+"msMAPE, $\nu = 1$",1000,"normal, $c = 1$",0
+sMAPE,10000,"normal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",10000,"normal, $c = 1$",0
+"msMAPE, $\nu = 0.5$",10000,"normal, $c = 1$",0
+"msMAPE, $\nu = 1$",10000,"normal, $c = 1$",0
+sMAPE,6,"Laplace, $c = 0.1$",96
+"msMAPE, $\nu = 0.1$",6,"Laplace, $c = 0.1$",96
+"msMAPE, $\nu = 0.5$",6,"Laplace, $c = 0.1$",96
+"msMAPE, $\nu = 1$",6,"Laplace, $c = 0.1$",96
+sMAPE,12,"Laplace, $c = 0.1$",98
+"msMAPE, $\nu = 0.1$",12,"Laplace, $c = 0.1$",98
+"msMAPE, $\nu = 0.5$",12,"Laplace, $c = 0.1$",98
+"msMAPE, $\nu = 1$",12,"Laplace, $c = 0.1$",98
+sMAPE,100,"Laplace, $c = 0.1$",71
+"msMAPE, $\nu = 0.1$",100,"Laplace, $c = 0.1$",71
+"msMAPE, $\nu = 0.5$",100,"Laplace, $c = 0.1$",71
+"msMAPE, $\nu = 1$",100,"Laplace, $c = 0.1$",71
+sMAPE,1000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 0.1$",1000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 0.5$",1000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 1$",1000,"Laplace, $c = 0.1$",0
+sMAPE,10000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 0.1$",10000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 0.5$",10000,"Laplace, $c = 0.1$",0
+"msMAPE, $\nu = 1$",10000,"Laplace, $c = 0.1$",0
+sMAPE,6,"Laplace, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",6,"Laplace, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",6,"Laplace, $c = 0.25$",98
+"msMAPE, $\nu = 1$",6,"Laplace, $c = 0.25$",98
+sMAPE,12,"Laplace, $c = 0.25$",95
+"msMAPE, $\nu = 0.1$",12,"Laplace, $c = 0.25$",95
+"msMAPE, $\nu = 0.5$",12,"Laplace, $c = 0.25$",95
+"msMAPE, $\nu = 1$",12,"Laplace, $c = 0.25$",95
+sMAPE,100,"Laplace, $c = 0.25$",95
+"msMAPE, $\nu = 0.1$",100,"Laplace, $c = 0.25$",81
+"msMAPE, $\nu = 0.5$",100,"Laplace, $c = 0.25$",81
+"msMAPE, $\nu = 1$",100,"Laplace, $c = 0.25$",81
+sMAPE,1000,"Laplace, $c = 0.25$",42
+"msMAPE, $\nu = 0.1$",1000,"Laplace, $c = 0.25$",7
+"msMAPE, $\nu = 0.5$",1000,"Laplace, $c = 0.25$",7
+"msMAPE, $\nu = 1$",1000,"Laplace, $c = 0.25$",7
+sMAPE,10000,"Laplace, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"Laplace, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"Laplace, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"Laplace, $c = 0.25$",0
+sMAPE,6,"Laplace, $c = 0.5$",83
+"msMAPE, $\nu = 0.1$",6,"Laplace, $c = 0.5$",82
+"msMAPE, $\nu = 0.5$",6,"Laplace, $c = 0.5$",82
+"msMAPE, $\nu = 1$",6,"Laplace, $c = 0.5$",82
+sMAPE,12,"Laplace, $c = 0.5$",91
+"msMAPE, $\nu = 0.1$",12,"Laplace, $c = 0.5$",71
+"msMAPE, $\nu = 0.5$",12,"Laplace, $c = 0.5$",71
+"msMAPE, $\nu = 1$",12,"Laplace, $c = 0.5$",71
+sMAPE,100,"Laplace, $c = 0.5$",99
+"msMAPE, $\nu = 0.1$",100,"Laplace, $c = 0.5$",8
+"msMAPE, $\nu = 0.5$",100,"Laplace, $c = 0.5$",8
+"msMAPE, $\nu = 1$",100,"Laplace, $c = 0.5$",8
+sMAPE,1000,"Laplace, $c = 0.5$",95
+"msMAPE, $\nu = 0.1$",1000,"Laplace, $c = 0.5$",0
+"msMAPE, $\nu = 0.5$",1000,"Laplace, $c = 0.5$",0
+"msMAPE, $\nu = 1$",1000,"Laplace, $c = 0.5$",0
+sMAPE,10000,"Laplace, $c = 0.5$",0
+"msMAPE, $\nu = 0.1$",10000,"Laplace, $c = 0.5$",0
+"msMAPE, $\nu = 0.5$",10000,"Laplace, $c = 0.5$",0
+"msMAPE, $\nu = 1$",10000,"Laplace, $c = 0.5$",0
+sMAPE,6,"Laplace, $c = 1$",73
+"msMAPE, $\nu = 0.1$",6,"Laplace, $c = 1$",46
+"msMAPE, $\nu = 0.5$",6,"Laplace, $c = 1$",46
+"msMAPE, $\nu = 1$",6,"Laplace, $c = 1$",46
+sMAPE,12,"Laplace, $c = 1$",96
+"msMAPE, $\nu = 0.1$",12,"Laplace, $c = 1$",24
+"msMAPE, $\nu = 0.5$",12,"Laplace, $c = 1$",24
+"msMAPE, $\nu = 1$",12,"Laplace, $c = 1$",24
+sMAPE,100,"Laplace, $c = 1$",100
+"msMAPE, $\nu = 0.1$",100,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 0.5$",100,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 1$",100,"Laplace, $c = 1$",0
+sMAPE,1000,"Laplace, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 0.5$",1000,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 1$",1000,"Laplace, $c = 1$",0
+sMAPE,10000,"Laplace, $c = 1$",38
+"msMAPE, $\nu = 0.1$",10000,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 0.5$",10000,"Laplace, $c = 1$",0
+"msMAPE, $\nu = 1$",10000,"Laplace, $c = 1$",0
+sMAPE,6,"uniform, $c = 0.1$",98
+"msMAPE, $\nu = 0.1$",6,"uniform, $c = 0.1$",98
+"msMAPE, $\nu = 0.5$",6,"uniform, $c = 0.1$",98
+"msMAPE, $\nu = 1$",6,"uniform, $c = 0.1$",98
+sMAPE,12,"uniform, $c = 0.1$",100
+"msMAPE, $\nu = 0.1$",12,"uniform, $c = 0.1$",100
+"msMAPE, $\nu = 0.5$",12,"uniform, $c = 0.1$",100
+"msMAPE, $\nu = 1$",12,"uniform, $c = 0.1$",100
+sMAPE,100,"uniform, $c = 0.1$",88
+"msMAPE, $\nu = 0.1$",100,"uniform, $c = 0.1$",88
+"msMAPE, $\nu = 0.5$",100,"uniform, $c = 0.1$",88
+"msMAPE, $\nu = 1$",100,"uniform, $c = 0.1$",88
+sMAPE,1000,"uniform, $c = 0.1$",30
+"msMAPE, $\nu = 0.1$",1000,"uniform, $c = 0.1$",30
+"msMAPE, $\nu = 0.5$",1000,"uniform, $c = 0.1$",30
+"msMAPE, $\nu = 1$",1000,"uniform, $c = 0.1$",30
+sMAPE,10000,"uniform, $c = 0.1$",0
+"msMAPE, $\nu = 0.1$",10000,"uniform, $c = 0.1$",0
+"msMAPE, $\nu = 0.5$",10000,"uniform, $c = 0.1$",0
+"msMAPE, $\nu = 1$",10000,"uniform, $c = 0.1$",0
+sMAPE,6,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",6,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",6,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 1$",6,"uniform, $c = 0.25$",99
+sMAPE,12,"uniform, $c = 0.25$",97
+"msMAPE, $\nu = 0.1$",12,"uniform, $c = 0.25$",97
+"msMAPE, $\nu = 0.5$",12,"uniform, $c = 0.25$",97
+"msMAPE, $\nu = 1$",12,"uniform, $c = 0.25$",97
+sMAPE,100,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",100,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",100,"uniform, $c = 0.25$",99
+"msMAPE, $\nu = 1$",100,"uniform, $c = 0.25$",99
+sMAPE,1000,"uniform, $c = 0.25$",88
+"msMAPE, $\nu = 0.1$",1000,"uniform, $c = 0.25$",88
+"msMAPE, $\nu = 0.5$",1000,"uniform, $c = 0.25$",88
+"msMAPE, $\nu = 1$",1000,"uniform, $c = 0.25$",88
+sMAPE,10000,"uniform, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"uniform, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"uniform, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"uniform, $c = 0.25$",0
+sMAPE,6,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",6,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",6,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 1$",6,"uniform, $c = 0.5$",100
+sMAPE,12,"uniform, $c = 0.5$",98
+"msMAPE, $\nu = 0.1$",12,"uniform, $c = 0.5$",98
+"msMAPE, $\nu = 0.5$",12,"uniform, $c = 0.5$",98
+"msMAPE, $\nu = 1$",12,"uniform, $c = 0.5$",98
+sMAPE,100,"uniform, $c = 0.5$",99
+"msMAPE, $\nu = 0.1$",100,"uniform, $c = 0.5$",99
+"msMAPE, $\nu = 0.5$",100,"uniform, $c = 0.5$",99
+"msMAPE, $\nu = 1$",100,"uniform, $c = 0.5$",99
+sMAPE,1000,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",1000,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",1000,"uniform, $c = 0.5$",100
+"msMAPE, $\nu = 1$",1000,"uniform, $c = 0.5$",100
+sMAPE,10000,"uniform, $c = 0.5$",46
+"msMAPE, $\nu = 0.1$",10000,"uniform, $c = 0.5$",46
+"msMAPE, $\nu = 0.5$",10000,"uniform, $c = 0.5$",46
+"msMAPE, $\nu = 1$",10000,"uniform, $c = 0.5$",46
+sMAPE,6,"uniform, $c = 1$",60
+"msMAPE, $\nu = 0.1$",6,"uniform, $c = 1$",22
+"msMAPE, $\nu = 0.5$",6,"uniform, $c = 1$",22
+"msMAPE, $\nu = 1$",6,"uniform, $c = 1$",22
+sMAPE,12,"uniform, $c = 1$",87
+"msMAPE, $\nu = 0.1$",12,"uniform, $c = 1$",4
+"msMAPE, $\nu = 0.5$",12,"uniform, $c = 1$",4
+"msMAPE, $\nu = 1$",12,"uniform, $c = 1$",4
+sMAPE,100,"uniform, $c = 1$",100
+"msMAPE, $\nu = 0.1$",100,"uniform, $c = 1$",0
+"msMAPE, $\nu = 0.5$",100,"uniform, $c = 1$",0
+"msMAPE, $\nu = 1$",100,"uniform, $c = 1$",0
+sMAPE,1000,"uniform, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"uniform, $c = 1$",0
+"msMAPE, $\nu = 0.5$",1000,"uniform, $c = 1$",0
+"msMAPE, $\nu = 1$",1000,"uniform, $c = 1$",0
+sMAPE,10000,"uniform, $c = 1$",100
+"msMAPE, $\nu = 0.1$",10000,"uniform, $c = 1$",0
+"msMAPE, $\nu = 0.5$",10000,"uniform, $c = 1$",0
+"msMAPE, $\nu = 1$",10000,"uniform, $c = 1$",0
+sMAPE,6,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 0.1$",6,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 0.5$",6,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 1$",6,"lognormal, $c = 0.25$",100
+sMAPE,12,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",12,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",12,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 1$",12,"lognormal, $c = 0.25$",98
+sMAPE,100,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",100,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",100,"lognormal, $c = 0.25$",98
+"msMAPE, $\nu = 1$",100,"lognormal, $c = 0.25$",98
+sMAPE,1000,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 0.1$",1000,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 0.5$",1000,"lognormal, $c = 0.25$",100
+"msMAPE, $\nu = 1$",1000,"lognormal, $c = 0.25$",100
+sMAPE,10000,"lognormal, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"lognormal, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"lognormal, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"lognormal, $c = 0.25$",0
+sMAPE,6,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.1$",6,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.5$",6,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 1$",6,"lognormal, $c = 0.75$",100
+sMAPE,12,"lognormal, $c = 0.75$",98
+"msMAPE, $\nu = 0.1$",12,"lognormal, $c = 0.75$",98
+"msMAPE, $\nu = 0.5$",12,"lognormal, $c = 0.75$",98
+"msMAPE, $\nu = 1$",12,"lognormal, $c = 0.75$",98
+sMAPE,100,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.1$",100,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.5$",100,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 1$",100,"lognormal, $c = 0.75$",100
+sMAPE,1000,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.1$",1000,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 0.5$",1000,"lognormal, $c = 0.75$",100
+"msMAPE, $\nu = 1$",1000,"lognormal, $c = 0.75$",100
+sMAPE,10000,"lognormal, $c = 0.75$",89
+"msMAPE, $\nu = 0.1$",10000,"lognormal, $c = 0.75$",89
+"msMAPE, $\nu = 0.5$",10000,"lognormal, $c = 0.75$",89
+"msMAPE, $\nu = 1$",10000,"lognormal, $c = 0.75$",89
+sMAPE,6,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",6,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.5$",6,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 1$",6,"lognormal, $c = 1$",100
+sMAPE,12,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",12,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.5$",12,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 1$",12,"lognormal, $c = 1$",100
+sMAPE,100,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",100,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.5$",100,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 1$",100,"lognormal, $c = 1$",100
+sMAPE,1000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.5$",1000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 1$",1000,"lognormal, $c = 1$",100
+sMAPE,10000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.1$",10000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 0.5$",10000,"lognormal, $c = 1$",100
+"msMAPE, $\nu = 1$",10000,"lognormal, $c = 1$",100
+sMAPE,6,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",6,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",6,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 1$",6,"lognormal, $c = 1.5$",100
+sMAPE,12,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",12,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",12,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 1$",12,"lognormal, $c = 1.5$",100
+sMAPE,100,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",100,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",100,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 1$",100,"lognormal, $c = 1.5$",100
+sMAPE,1000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",1000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",1000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 1$",1000,"lognormal, $c = 1.5$",100
+sMAPE,10000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",10000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",10000,"lognormal, $c = 1.5$",100
+"msMAPE, $\nu = 1$",10000,"lognormal, $c = 1.5$",100
+sMAPE,6,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",6,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",6,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 1$",6,"gamma, $c = 0.25$",99
+sMAPE,12,"gamma, $c = 0.25$",98
+"msMAPE, $\nu = 0.1$",12,"gamma, $c = 0.25$",98
+"msMAPE, $\nu = 0.5$",12,"gamma, $c = 0.25$",98
+"msMAPE, $\nu = 1$",12,"gamma, $c = 0.25$",98
+sMAPE,100,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",100,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",100,"gamma, $c = 0.25$",99
+"msMAPE, $\nu = 1$",100,"gamma, $c = 0.25$",99
+sMAPE,1000,"gamma, $c = 0.25$",100
+"msMAPE, $\nu = 0.1$",1000,"gamma, $c = 0.25$",100
+"msMAPE, $\nu = 0.5$",1000,"gamma, $c = 0.25$",100
+"msMAPE, $\nu = 1$",1000,"gamma, $c = 0.25$",100
+sMAPE,10000,"gamma, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"gamma, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"gamma, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"gamma, $c = 0.25$",0
+sMAPE,6,"gamma, $c = 0.5$",99
+"msMAPE, $\nu = 0.1$",6,"gamma, $c = 0.5$",99
+"msMAPE, $\nu = 0.5$",6,"gamma, $c = 0.5$",99
+"msMAPE, $\nu = 1$",6,"gamma, $c = 0.5$",99
+sMAPE,12,"gamma, $c = 0.5$",98
+"msMAPE, $\nu = 0.1$",12,"gamma, $c = 0.5$",98
+"msMAPE, $\nu = 0.5$",12,"gamma, $c = 0.5$",98
+"msMAPE, $\nu = 1$",12,"gamma, $c = 0.5$",98
+sMAPE,100,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",100,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",100,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 1$",100,"gamma, $c = 0.5$",100
+sMAPE,1000,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",1000,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",1000,"gamma, $c = 0.5$",100
+"msMAPE, $\nu = 1$",1000,"gamma, $c = 0.5$",100
+sMAPE,10000,"gamma, $c = 0.5$",9
+"msMAPE, $\nu = 0.1$",10000,"gamma, $c = 0.5$",9
+"msMAPE, $\nu = 0.5$",10000,"gamma, $c = 0.5$",9
+"msMAPE, $\nu = 1$",10000,"gamma, $c = 0.5$",9
+sMAPE,6,"gamma, $c = 1$",94
+"msMAPE, $\nu = 0.1$",6,"gamma, $c = 1$",94
+"msMAPE, $\nu = 0.5$",6,"gamma, $c = 1$",94
+"msMAPE, $\nu = 1$",6,"gamma, $c = 1$",94
+sMAPE,12,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.1$",12,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.5$",12,"gamma, $c = 1$",100
+"msMAPE, $\nu = 1$",12,"gamma, $c = 1$",100
+sMAPE,100,"gamma, $c = 1$",99
+"msMAPE, $\nu = 0.1$",100,"gamma, $c = 1$",99
+"msMAPE, $\nu = 0.5$",100,"gamma, $c = 1$",99
+"msMAPE, $\nu = 1$",100,"gamma, $c = 1$",99
+sMAPE,1000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.5$",1000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 1$",1000,"gamma, $c = 1$",100
+sMAPE,10000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.1$",10000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 0.5$",10000,"gamma, $c = 1$",100
+"msMAPE, $\nu = 1$",10000,"gamma, $c = 1$",100
+sMAPE,6,"gamma, $c = 1.5$",87
+"msMAPE, $\nu = 0.1$",6,"gamma, $c = 1.5$",87
+"msMAPE, $\nu = 0.5$",6,"gamma, $c = 1.5$",87
+"msMAPE, $\nu = 1$",6,"gamma, $c = 1.5$",88
+sMAPE,12,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",12,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",12,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 1$",12,"gamma, $c = 1.5$",100
+sMAPE,100,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",100,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",100,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 1$",100,"gamma, $c = 1.5$",100
+sMAPE,1000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",1000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",1000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 1$",1000,"gamma, $c = 1.5$",100
+sMAPE,10000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",10000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",10000,"gamma, $c = 1.5$",100
+"msMAPE, $\nu = 1$",10000,"gamma, $c = 1.5$",100
+sMAPE,6,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",6,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",6,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 1$",6,"inverse Gaussian, $c = 0.25$",99
+sMAPE,12,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",12,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",12,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 1$",12,"inverse Gaussian, $c = 0.25$",99
+sMAPE,100,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.1$",100,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 0.5$",100,"inverse Gaussian, $c = 0.25$",99
+"msMAPE, $\nu = 1$",100,"inverse Gaussian, $c = 0.25$",99
+sMAPE,1000,"inverse Gaussian, $c = 0.25$",100
+"msMAPE, $\nu = 0.1$",1000,"inverse Gaussian, $c = 0.25$",100
+"msMAPE, $\nu = 0.5$",1000,"inverse Gaussian, $c = 0.25$",100
+"msMAPE, $\nu = 1$",1000,"inverse Gaussian, $c = 0.25$",100
+sMAPE,10000,"inverse Gaussian, $c = 0.25$",0
+"msMAPE, $\nu = 0.1$",10000,"inverse Gaussian, $c = 0.25$",0
+"msMAPE, $\nu = 0.5$",10000,"inverse Gaussian, $c = 0.25$",0
+"msMAPE, $\nu = 1$",10000,"inverse Gaussian, $c = 0.25$",0
+sMAPE,6,"inverse Gaussian, $c = 0.5$",98
+"msMAPE, $\nu = 0.1$",6,"inverse Gaussian, $c = 0.5$",98
+"msMAPE, $\nu = 0.5$",6,"inverse Gaussian, $c = 0.5$",98
+"msMAPE, $\nu = 1$",6,"inverse Gaussian, $c = 0.5$",98
+sMAPE,12,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",12,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",12,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 1$",12,"inverse Gaussian, $c = 0.5$",100
+sMAPE,100,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",100,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",100,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 1$",100,"inverse Gaussian, $c = 0.5$",100
+sMAPE,1000,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.1$",1000,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 0.5$",1000,"inverse Gaussian, $c = 0.5$",100
+"msMAPE, $\nu = 1$",1000,"inverse Gaussian, $c = 0.5$",100
+sMAPE,10000,"inverse Gaussian, $c = 0.5$",9
+"msMAPE, $\nu = 0.1$",10000,"inverse Gaussian, $c = 0.5$",9
+"msMAPE, $\nu = 0.5$",10000,"inverse Gaussian, $c = 0.5$",9
+"msMAPE, $\nu = 1$",10000,"inverse Gaussian, $c = 0.5$",9
+sMAPE,6,"inverse Gaussian, $c = 1$",99
+"msMAPE, $\nu = 0.1$",6,"inverse Gaussian, $c = 1$",99
+"msMAPE, $\nu = 0.5$",6,"inverse Gaussian, $c = 1$",99
+"msMAPE, $\nu = 1$",6,"inverse Gaussian, $c = 1$",99
+sMAPE,12,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.1$",12,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.5$",12,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 1$",12,"inverse Gaussian, $c = 1$",100
+sMAPE,100,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.1$",100,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.5$",100,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 1$",100,"inverse Gaussian, $c = 1$",100
+sMAPE,1000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.1$",1000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.5$",1000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 1$",1000,"inverse Gaussian, $c = 1$",100
+sMAPE,10000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.1$",10000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 0.5$",10000,"inverse Gaussian, $c = 1$",100
+"msMAPE, $\nu = 1$",10000,"inverse Gaussian, $c = 1$",100
+sMAPE,6,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",6,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",6,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 1$",6,"inverse Gaussian, $c = 1.5$",100
+sMAPE,12,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",12,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",12,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 1$",12,"inverse Gaussian, $c = 1.5$",100
+sMAPE,100,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",100,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",100,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 1$",100,"inverse Gaussian, $c = 1.5$",100
+sMAPE,1000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",1000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",1000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 1$",1000,"inverse Gaussian, $c = 1.5$",100
+sMAPE,10000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.1$",10000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 0.5$",10000,"inverse Gaussian, $c = 1.5$",100
+"msMAPE, $\nu = 1$",10000,"inverse Gaussian, $c = 1.5$",100
+sMAPE,6,bimodal (a),98
+"msMAPE, $\nu = 0.1$",6,bimodal (a),98
+"msMAPE, $\nu = 0.5$",6,bimodal (a),98
+"msMAPE, $\nu = 1$",6,bimodal (a),98
+sMAPE,12,bimodal (a),99
+"msMAPE, $\nu = 0.1$",12,bimodal (a),99
+"msMAPE, $\nu = 0.5$",12,bimodal (a),99
+"msMAPE, $\nu = 1$",12,bimodal (a),99
+sMAPE,100,bimodal (a),100
+"msMAPE, $\nu = 0.1$",100,bimodal (a),99
+"msMAPE, $\nu = 0.5$",100,bimodal (a),99
+"msMAPE, $\nu = 1$",100,bimodal (a),99
+sMAPE,1000,bimodal (a),100
+"msMAPE, $\nu = 0.1$",1000,bimodal (a),84
+"msMAPE, $\nu = 0.5$",1000,bimodal (a),84
+"msMAPE, $\nu = 1$",1000,bimodal (a),84
+sMAPE,10000,bimodal (a),100
+"msMAPE, $\nu = 0.1$",10000,bimodal (a),12
+"msMAPE, $\nu = 0.5$",10000,bimodal (a),12
+"msMAPE, $\nu = 1$",10000,bimodal (a),12
+sMAPE,6,bimodal (b),100
+"msMAPE, $\nu = 0.1$",6,bimodal (b),100
+"msMAPE, $\nu = 0.5$",6,bimodal (b),100
+"msMAPE, $\nu = 1$",6,bimodal (b),100
+sMAPE,12,bimodal (b),100
+"msMAPE, $\nu = 0.1$",12,bimodal (b),100
+"msMAPE, $\nu = 0.5$",12,bimodal (b),100
+"msMAPE, $\nu = 1$",12,bimodal (b),100
+sMAPE,100,bimodal (b),100
+"msMAPE, $\nu = 0.1$",100,bimodal (b),100
+"msMAPE, $\nu = 0.5$",100,bimodal (b),100
+"msMAPE, $\nu = 1$",100,bimodal (b),100
+sMAPE,1000,bimodal (b),100
+"msMAPE, $\nu = 0.1$",1000,bimodal (b),100
+"msMAPE, $\nu = 0.5$",1000,bimodal (b),100
+"msMAPE, $\nu = 1$",1000,bimodal (b),100
+sMAPE,10000,bimodal (b),71
+"msMAPE, $\nu = 0.1$",10000,bimodal (b),71
+"msMAPE, $\nu = 0.5$",10000,bimodal (b),71
+"msMAPE, $\nu = 1$",10000,bimodal (b),71
+sMAPE,6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",47
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",46
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",44
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",42
+sMAPE,12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",73
+sMAPE,100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+sMAPE,1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",70
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",70
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",63
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",59
+sMAPE,12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",90
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",91
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",91
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",87
+sMAPE,100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+sMAPE,1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",90
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",88
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",71
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",65
+sMAPE,12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",96
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",97
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",92
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",87
+sMAPE,100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+sMAPE,1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",86
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",84
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",63
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",56
+sMAPE,12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",92
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",92
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",68
+sMAPE,100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",93
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",71
+sMAPE,1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",89
+sMAPE,10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",82
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",81
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",64
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",58
+sMAPE,12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",86
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",90
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",84
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",72
+sMAPE,100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",98
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",98
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",53
+sMAPE,1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",55
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",51
+sMAPE,10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",53
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",53
+sMAPE,6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",75
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",72
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",62
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",56
+sMAPE,12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",78
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",80
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",65
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",64
+sMAPE,100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",89
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",99
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",97
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",97
+sMAPE,1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",62
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",65
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",57
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",58
+sMAPE,12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",64
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",69
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",73
+sMAPE,100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",91
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",98
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+sMAPE,1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",62
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",65
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",69
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",68
+sMAPE,12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",72
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",79
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",80
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",80
+sMAPE,100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",88
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",96
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",97
+sMAPE,1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",99
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",73
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",82
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",81
+sMAPE,12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",78
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",80
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",80
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",80
+sMAPE,100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",78
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",83
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",88
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",90
+sMAPE,1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",99
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",99
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+sMAPE,10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",100
+sMAPE,6,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",77
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",77
+sMAPE,12,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",79
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",79
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",79
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",79
+sMAPE,100,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+sMAPE,1000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",95
+sMAPE,10000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",86
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",86
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",86
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",86
+sMAPE,6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",43
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",43
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",43
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",43
+sMAPE,12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",65
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",65
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",65
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",65
+sMAPE,100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",74
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",74
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",73
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",71
+sMAPE,12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",91
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",91
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",91
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",91
+sMAPE,100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",80
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",80
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",79
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",74
+sMAPE,12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",99
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",98
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",96
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",97
+sMAPE,100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",88
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",80
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",76
+sMAPE,12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",93
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",87
+sMAPE,100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",81
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",81
+sMAPE,12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",92
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",93
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",91
+sMAPE,100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",99
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",99
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",80
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",73
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",76
+sMAPE,12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",78
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",85
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",83
+sMAPE,100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",85
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",99
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",97
+sMAPE,10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",95
+sMAPE,6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",74
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",71
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",71
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",76
+sMAPE,12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",79
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",81
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",84
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",89
+sMAPE,100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",88
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",95
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",95
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",98
+sMAPE,1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",97
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",70
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",66
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",71
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",76
+sMAPE,12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",69
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",73
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",78
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",79
+sMAPE,100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",95
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",97
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",86
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",91
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",92
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",92
+sMAPE,10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",93
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",93
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",93
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",93
+sMAPE,6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",78
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",81
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",84
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",87
+sMAPE,12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",82
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",83
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",84
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",88
+sMAPE,100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",98
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",98
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",99
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",99
+sMAPE,1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",89
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",89
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",89
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",89
+sMAPE,12,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",94
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",94
+sMAPE,100,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+sMAPE,1000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+sMAPE,10000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",100
+sMAPE,6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",40
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",40
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",40
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",40
+sMAPE,12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",78
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",78
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",78
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",78
+sMAPE,100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",79
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",78
+sMAPE,12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",95
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",95
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",95
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",95
+sMAPE,100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",87
+sMAPE,12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",98
+sMAPE,100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",89
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",89
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",84
+sMAPE,12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",94
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",96
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",98
+sMAPE,100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",89
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",91
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",84
+sMAPE,12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",94
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",95
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",97
+sMAPE,100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",77
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",74
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",73
+sMAPE,12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",93
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",96
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",99
+sMAPE,100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",77
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",77
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",77
+sMAPE,12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",86
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",88
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",89
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",89
+sMAPE,100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",100
+sMAPE,6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",78
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",80
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",84
+sMAPE,12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",83
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",84
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",86
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",88
+sMAPE,100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",99
+sMAPE,1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",99
+sMAPE,10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",92
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",90
+sMAPE,6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",77
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",79
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",84
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",85
+sMAPE,12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",87
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",90
+sMAPE,100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",99
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",99
+sMAPE,1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",97
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",97
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",98
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",98
+sMAPE,10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",92
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",92
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",95
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",98
+sMAPE,6,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",93
+"msMAPE, $\nu = 0.1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",93
+"msMAPE, $\nu = 0.5$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",93
+"msMAPE, $\nu = 1$",6,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",93
+sMAPE,12,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",96
+"msMAPE, $\nu = 0.1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",96
+"msMAPE, $\nu = 0.5$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",96
+"msMAPE, $\nu = 1$",12,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",96
+sMAPE,100,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",100,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+sMAPE,1000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",1000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+sMAPE,10000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 0.5$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100
+"msMAPE, $\nu = 1$",10000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",100

@@ -1,0 +1,281 @@
+$n$,setting,draws skipped for a mean that is not positive
+6,"normal, $c = 0.1$",0
+12,"normal, $c = 0.1$",0
+100,"normal, $c = 0.1$",0
+1000,"normal, $c = 0.1$",0
+10000,"normal, $c = 0.1$",0
+6,"normal, $c = 0.25$",0
+12,"normal, $c = 0.25$",0
+100,"normal, $c = 0.25$",0
+1000,"normal, $c = 0.25$",0
+10000,"normal, $c = 0.25$",0
+6,"normal, $c = 0.5$",0
+12,"normal, $c = 0.5$",0
+100,"normal, $c = 0.5$",0
+1000,"normal, $c = 0.5$",0
+10000,"normal, $c = 0.5$",0
+6,"normal, $c = 1$",6
+12,"normal, $c = 1$",0
+100,"normal, $c = 1$",0
+1000,"normal, $c = 1$",0
+10000,"normal, $c = 1$",0
+6,"Laplace, $c = 0.1$",0
+12,"Laplace, $c = 0.1$",0
+100,"Laplace, $c = 0.1$",0
+1000,"Laplace, $c = 0.1$",0
+10000,"Laplace, $c = 0.1$",0
+6,"Laplace, $c = 0.25$",0
+12,"Laplace, $c = 0.25$",0
+100,"Laplace, $c = 0.25$",0
+1000,"Laplace, $c = 0.25$",0
+10000,"Laplace, $c = 0.25$",0
+6,"Laplace, $c = 0.5$",0
+12,"Laplace, $c = 0.5$",0
+100,"Laplace, $c = 0.5$",0
+1000,"Laplace, $c = 0.5$",0
+10000,"Laplace, $c = 0.5$",0
+6,"Laplace, $c = 1$",13
+12,"Laplace, $c = 1$",1
+100,"Laplace, $c = 1$",0
+1000,"Laplace, $c = 1$",0
+10000,"Laplace, $c = 1$",0
+6,"uniform, $c = 0.1$",0
+12,"uniform, $c = 0.1$",0
+100,"uniform, $c = 0.1$",0
+1000,"uniform, $c = 0.1$",0
+10000,"uniform, $c = 0.1$",0
+6,"uniform, $c = 0.25$",0
+12,"uniform, $c = 0.25$",0
+100,"uniform, $c = 0.25$",0
+1000,"uniform, $c = 0.25$",0
+10000,"uniform, $c = 0.25$",0
+6,"uniform, $c = 0.5$",0
+12,"uniform, $c = 0.5$",0
+100,"uniform, $c = 0.5$",0
+1000,"uniform, $c = 0.5$",0
+10000,"uniform, $c = 0.5$",0
+6,"uniform, $c = 1$",5
+12,"uniform, $c = 1$",0
+100,"uniform, $c = 1$",0
+1000,"uniform, $c = 1$",0
+10000,"uniform, $c = 1$",0
+6,"lognormal, $c = 0.25$",0
+12,"lognormal, $c = 0.25$",0
+100,"lognormal, $c = 0.25$",0
+1000,"lognormal, $c = 0.25$",0
+10000,"lognormal, $c = 0.25$",0
+6,"lognormal, $c = 0.75$",0
+12,"lognormal, $c = 0.75$",0
+100,"lognormal, $c = 0.75$",0
+1000,"lognormal, $c = 0.75$",0
+10000,"lognormal, $c = 0.75$",0
+6,"lognormal, $c = 1$",0
+12,"lognormal, $c = 1$",0
+100,"lognormal, $c = 1$",0
+1000,"lognormal, $c = 1$",0
+10000,"lognormal, $c = 1$",0
+6,"lognormal, $c = 1.5$",0
+12,"lognormal, $c = 1.5$",0
+100,"lognormal, $c = 1.5$",0
+1000,"lognormal, $c = 1.5$",0
+10000,"lognormal, $c = 1.5$",0
+6,"gamma, $c = 0.25$",0
+12,"gamma, $c = 0.25$",0
+100,"gamma, $c = 0.25$",0
+1000,"gamma, $c = 0.25$",0
+10000,"gamma, $c = 0.25$",0
+6,"gamma, $c = 0.5$",0
+12,"gamma, $c = 0.5$",0
+100,"gamma, $c = 0.5$",0
+1000,"gamma, $c = 0.5$",0
+10000,"gamma, $c = 0.5$",0
+6,"gamma, $c = 1$",0
+12,"gamma, $c = 1$",0
+100,"gamma, $c = 1$",0
+1000,"gamma, $c = 1$",0
+10000,"gamma, $c = 1$",0
+6,"gamma, $c = 1.5$",0
+12,"gamma, $c = 1.5$",0
+100,"gamma, $c = 1.5$",0
+1000,"gamma, $c = 1.5$",0
+10000,"gamma, $c = 1.5$",0
+6,"inverse Gaussian, $c = 0.25$",0
+12,"inverse Gaussian, $c = 0.25$",0
+100,"inverse Gaussian, $c = 0.25$",0
+1000,"inverse Gaussian, $c = 0.25$",0
+10000,"inverse Gaussian, $c = 0.25$",0
+6,"inverse Gaussian, $c = 0.5$",0
+12,"inverse Gaussian, $c = 0.5$",0
+100,"inverse Gaussian, $c = 0.5$",0
+1000,"inverse Gaussian, $c = 0.5$",0
+10000,"inverse Gaussian, $c = 0.5$",0
+6,"inverse Gaussian, $c = 1$",0
+12,"inverse Gaussian, $c = 1$",0
+100,"inverse Gaussian, $c = 1$",0
+1000,"inverse Gaussian, $c = 1$",0
+10000,"inverse Gaussian, $c = 1$",0
+6,"inverse Gaussian, $c = 1.5$",0
+12,"inverse Gaussian, $c = 1.5$",0
+100,"inverse Gaussian, $c = 1.5$",0
+1000,"inverse Gaussian, $c = 1.5$",0
+10000,"inverse Gaussian, $c = 1.5$",0
+6,bimodal (a),0
+12,bimodal (a),0
+100,bimodal (a),0
+1000,bimodal (a),0
+10000,bimodal (a),0
+6,bimodal (b),0
+12,bimodal (b),0
+100,bimodal (b),0
+1000,bimodal (b),0
+10000,bimodal (b),0
+6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",523
+12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",278
+100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",290
+12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",67
+100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",104
+12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",20
+100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",48
+12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",3
+100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",16
+12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",3
+12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",0
+12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",0
+12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",0
+12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",0
+12,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",0
+100,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",0
+1000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",0
+10000,"intermittent, $p = 1$, $\mathrm E[Z] = 2$",0
+6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",560
+12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",295
+100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",248
+12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",60
+100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",112
+12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",17
+100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",43
+12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",3
+100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",16
+12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",5
+12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",0
+12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",0
+12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",0
+12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",0
+12,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",0
+100,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",0
+1000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",0
+10000,"intermittent, $p = 1$, $\mathrm E[Z] = 5$",0
+6,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",518
+12,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",269
+100,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.1$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",276
+12,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",75
+100,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.2$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",115
+12,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",18
+100,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.3$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",52
+12,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",2
+100,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.4$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",18
+12,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.5$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",4
+12,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.6$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",2
+12,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.7$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",2
+12,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.8$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",0
+12,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 0.9$, $\mathrm E[Z] = 10$",0
+6,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",0
+12,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",0
+100,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",0
+1000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",0
+10000,"intermittent, $p = 1$, $\mathrm E[Z] = 10$",0

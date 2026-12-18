@@ -1,0 +1,7 @@
+figure,measure,setting,"slope of the expected measure at the mean, times the mean"
+slope_at_mean,MAE,"lognormal, $c = 0.75$",26.16
+slope_at_mean,MAPE,"gamma, $c = 0.75$",1.761
+slope_at_mean,sMAPE,"lognormal, $c = 0.75$",0.1074
+slope_at_mean,sMAPE,"normal, $c = 0.6$",-0.04464
+slope_at_mean,MAE,intermittent p=0.70,-3.36
+slope_at_mean,RMSE,"lognormal, $c = 0.75$",0.0

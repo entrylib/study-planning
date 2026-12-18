@@ -1,0 +1,5 @@
+$\delta$,figure,measure,setting,relative bias of the constrained target,distance of the relative bias of the constrained target over the tolerance from the claimed end
+0.1,mae_on_intermittent_actuals,MAE,intermittent p=0.20,-0.1,1.332e-15
+0.1,mae_on_intermittent_actuals,MAE,intermittent p=0.40,-0.1,1.332e-15
+0.1,mae_on_intermittent_actuals,MAE,intermittent p=0.60,0.1,8.882e-16
+0.1,mae_on_intermittent_actuals,MAE,intermittent p=0.80,0.1,8.882e-16

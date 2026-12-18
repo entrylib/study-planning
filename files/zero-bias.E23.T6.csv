@@ -1,0 +1,2 @@
+figure,setting,"L1 penalty: largest distance of the minimiser from the closed form, over the mean",L1 penalty: largest distance of the minimiser's weighted level from the claimed level,squared penalty: largest distance of the weighted level from the claimed level
+mape_penalised_quantile,"lognormal, $c = 0.75$",1.483e-08,8.811e-09,9.473e-08

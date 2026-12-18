@@ -1,0 +1,4 @@
+figure,measure,setting,"largest distance of the relative bias from minus the tolerance, for tolerances up to the bound one minus the median over the mean",the bound one minus the median over the mean
+mae_skewed,MAE,"lognormal, $c = 0.75$",5.551e-17,0.2
+mae_skewed,MAE,"gamma, $c = 0.75$",5.551e-17,0.18
+mae_skewed,MAE,"inverse Gaussian, $c = 0.75$",5.551e-17,0.2145

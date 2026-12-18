@@ -1,0 +1,7 @@
+$\delta$,figure,measure,setting,relative bias of the constrained target over the tolerance
+0.03,slope_at_mean,MAE,"lognormal, $c = 0.75$",-1.0
+0.03,slope_at_mean,MAPE,"gamma, $c = 0.75$",-1.0
+0.03,slope_at_mean,sMAPE,"lognormal, $c = 0.75$",-1.0
+0.03,slope_at_mean,sMAPE,"normal, $c = 0.6$",1.0
+0.03,slope_at_mean,MAE,intermittent p=0.70,1.0
+0.03,slope_at_mean,RMSE,"lognormal, $c = 0.75$",0.0

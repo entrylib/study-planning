@@ -1,0 +1,4 @@
+figure,measure,setting,"largest distance of the relative bias from minus the tolerance, for tolerances up to the distance of the target from the mean",the distance of the target from the mean
+smape_skewed,sMAPE,"lognormal, $c = 0.75$",5.551e-17,0.2
+smape_skewed,sMAPE,"gamma, $c = 0.75$",4.857e-17,0.1414
+smape_skewed,sMAPE,"inverse Gaussian, $c = 0.75$",5.551e-17,0.2183

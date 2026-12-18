@@ -1,0 +1,10 @@
+figure,setting,largest absolute relative bias of the constrained MAE target
+mae_symmetric,"normal, $c = 0.1$",0.0
+mae_symmetric,"normal, $c = 0.3$",0.0
+mae_symmetric,"normal, $c = 0.5$",0.0
+mae_symmetric,"Laplace, $c = 0.1$",5.209e-12
+mae_symmetric,"Laplace, $c = 0.3$",0.0
+mae_symmetric,"Laplace, $c = 0.5$",0.0
+mae_symmetric,"uniform, $c = 0.1$",5.107e-15
+mae_symmetric,"uniform, $c = 0.3$",1.577e-14
+mae_symmetric,"uniform, $c = 0.5$",0.0
