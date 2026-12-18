@@ -222,18 +222,20 @@ def where_selected(settings, tab, ext=None, delta=0.05):
     put("cells with a value", int(np.isfinite(Z).sum()), figure=name, delta=delta)
     put("cells without a value: the measure is not defined on those actuals", int(np.isnan(Z).sum()), figure=name,
         delta=delta)
+    cell = f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}. "
     blank = "Blank: the measure is not defined on those actuals (MAPE with a zero actual, msMAPE with a negative one)."
     if ext is not None:
         put("cells of msMAPE on settings whose actuals can be negative, its formula applied to negative actuals",
             len(extended), figure=name, delta=delta)
-        blank = ("Blank: MAPE where an actual can be zero. Dotted: msMAPE on settings whose actuals can be negative, "
-                 "with its formula applied to the negative actuals as it stands, computed outside the simulation's "
-                 "plan.")
+        cell = (f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}; for MAPE, over the draws with "
+                "no zero actual. ")
+        blank = ("Blank: MAPE where every draw has a zero actual. Dotted: msMAPE on settings whose actuals can be "
+                 "negative, with its formula applied to the negative actuals as it stands, computed outside the "
+                 "simulation's plan.")
     F.headline(fig, "Simulation: RMSE selects near the mean of the draw; sMAPE and msMAPE select the lower end on some "
                "actuals and the upper end on others",
-               f"Each cell is the mean over 1,000 draws at the tolerance δ = {delta}. Blue: the bias-first workflow "
-               "selects forecasts at the lower end of the admissible forecasts; red: at the upper end; grey: near the "
-               "mean of the draw. " + blank)
+               cell + "Blue: the bias-first workflow selects forecasts at the lower end of the admissible forecasts; "
+               "red: at the upper end; grey: near the mean of the draw. " + blank)
     save(fig, name)
 
 
