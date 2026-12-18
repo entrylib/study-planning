@@ -8,7 +8,7 @@ DRAFT is the claimset file, with its files/ folder beside it; RUNS_DIR is the la
 2. Long formulas in claims and definitions are set on lines of their own ($$...$$), with \frac for ratios.
 3. Mathematics the scripts wrote as plain text (table columns, labels, settings, descriptions) is put in $...$.
 4. The figures the runs drew are attached as artefacts and shown under the claims they illustrate; the tables of
-   the figures run (RN42) are trimmed, in each claim's evidence, to the rows of that claim's figure, and the
+   the figures runs (RN42, RN44) are trimmed, in each claim's evidence, to the rows of that claim's figures, and the
    checks of part B (RN25) to that claim's check.
 The draft and the CSV files it names are rewritten in place; running it twice changes nothing more.
 """
@@ -394,11 +394,16 @@ for n in d["study"]["exploration"].get("not_claimed", []):
 
 # 4. figures ---------------------------------------------------------------------------------------------------------
 FIG_RUN = "RN42"  # the run of q1_claim_figures.py that drew a figure for each Q1 claim
-FIG_RUNS = (FIG_RUN,)
+ACT_RUN = "RN44"  # the run of q1_claim_figures.py that drew the intermittent claims on the distribution of the actuals
+FIG_RUNS = (FIG_RUN, ACT_RUN)
 SIM_RUN = "RN40"  # the run of simulation/sim_claim_figures.py: figures drawn from the simulation's recorded files,
 # and the settings of the map counted by the position nearest their mean relative bias
 DRAW_RUN = "RN41"  # the run of simulation/figures.py: the figures of the checks on draws, redrawn (the same seeds)
 Q1 = "Drawn by `q1_claim_figures.py` at commit 15d9114."
+ACT = "Drawn by `q1_claim_figures.py` at commit 83db3df."
+ON_ACT = ("Intermittent actuals $y = BZ$ with $Z = 10 + W$, $W$ Poisson with mean 2, at four probabilities $p$ of a "
+          "nonzero actual, with $\\delta = 0.1$. Bars: the share of the actuals at each value. Grey band: the "
+          "admissible forecasts around the mean (dashed)")
 SIM = ("Drawn from the simulation's recorded predictions and tables by `simulation/sim_claim_figures.py` at commit "
        "15d9114.")
 DRAW = "Drawn by `simulation/figures.py` at commit 15d9114, on draws of the simulation (the same seeds)."
@@ -458,6 +463,17 @@ FIGS = [
      f"{INT}: the end of the admissible forecasts at which the constrained msMAPE target lies, with $\\nu = 1$ and "
      f"$\\nu = 5$, against the probability $p$ of a nonzero actual. The line is the end the sign of the sum gives; the grey "
      f"area holds the admissible forecasts. {Q1}"),
+    (ACT_RUN, "mae_on_intermittent_actuals.png", ["C9"],
+     f"{ON_ACT}. Curve: expected MAE against the forecast. It rises from zero when fewer than half of the actuals "
+     f"are nonzero, and the constrained target (dot) is at the lower end; it falls towards the nonzero actuals "
+     f"when more than half are, and the constrained target is at the upper end. {ACT}"),
+    (ACT_RUN, "smape_on_intermittent_actuals.png", ["C10"],
+     f"{ON_ACT}. Curve: expected sMAPE against positive forecasts. It falls from the mean towards the nonzero "
+     f"actuals at every $p$, and the constrained target (dot) is at the upper end. {ACT}"),
+    (ACT_RUN, "msmape_on_intermittent_actuals.png", ["C11"],
+     f"{ON_ACT}. Curves: expected msMAPE against the forecast, with $\\nu = 1$ and $\\nu = 5$. The constrained "
+     f"target (dot) is at the end downhill from the mean: the lower end at $p = 0.2$, the upper end at $p = 0.6$ "
+     f"and 0.8, and at $p = 0.35$ the upper end with $\\nu = 1$ and the lower end with $\\nu = 5$. {ACT}"),
     (FIG_RUN, "gain_price.png", ["C12"],
      "What the constrained target at the end of the admissible forecasts gains in the expected measure, over "
      "$\\mu|L_M^{\\prime}(\\mu)|$ (left), and pays in expected squared error, over $\\mu^2$ (right), against $\\delta$: "
@@ -550,7 +566,11 @@ FIGS = [
 _seen = [c for _, _, cs, _ in FIGS for c in cs]
 assert all(len(cs) == 1 for _, _, cs, _ in FIGS), "a figure for each claim"
 # the figure of each Q1 claim, by the name the figures run gives it in its tables
-Q1_FIG = {c: f[:-4] for run, f, cs, _ in FIGS if run in FIG_RUNS for c in cs}
+Q1_FIG = {}  # the figures of each Q1 claim, by name
+for run, f, cs, _ in FIGS:
+    if run in FIG_RUNS:
+        for c in cs:
+            Q1_FIG.setdefault(c, set()).add(f[:-4])
 # the check of part B (RN25) each claim rests on, by the row label of its table of checks
 CHECKS = {
     "C1": ["constrained target"], "C2": ["constrained target"], "C10": ["constrained target"],
@@ -570,22 +590,22 @@ def run_of(t):
 for cid, c in claims.items():
     for s in c.get("support", []):
         e = evidence[s["evidence"]]
-        fig = Q1_FIG.get(cid)
+        fig = Q1_FIG.get(cid, set())
         kept, cited = [], []
         for t in e.get("tables", []):
             run = run_of(t)
             if run in FIG_RUNS:
                 cond = (t.get("conditions") or {}).get("figure")
                 if cond is not None:
-                    if cond != fig:
+                    if cond not in fig:
                         continue
                 elif "figure" in t["row_labels"]:
                     i = t["row_labels"].index("figure")
                     if "rows" in t:
-                        t["rows"] = [r for r in t["rows"] if r["label"][i] == fig]
+                        t["rows"] = [r for r in t["rows"] if r["label"][i] in fig]
                         n = len(t["rows"])
                     else:
-                        n = rewrite_csv(t["rows_file"], keep=lambda r: r["figure"] == fig)
+                        n = rewrite_csv(t["rows_file"], keep=lambda r: r["figure"] in fig)
                         t["n_rows"] = n
                     if n == 0:
                         continue
@@ -611,7 +631,7 @@ for cid, c in claims.items():
         results = []
         for r in e.get("results", []):
             f = (r.get("conditions") or {}).get("figure")
-            if f is not None and f != fig:
+            if f is not None and f not in fig:
                 continue
             if fig and r["variable"].startswith("draws skipped"):
                 continue  # a diagnostic of the simulation run, which says nothing of a Q1 claim
