@@ -82,16 +82,25 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 ## cross-validation
 
 - **When:** models are chosen on the training set, or the error is estimated without a test set.
-- **Default:** k-fold cross-validation with k = 5 or 10, on one partition into folds that is fixed before the runs
-  (from a seed in the plan) and shared by every candidate: every model, input set and hyperparameter value. Compare
-  candidates by their differences fold by fold, and repeat over new partitions when the computation allows. With rare
-  classes, stratify the folds by class (within groups, when [grouping](#grouping) applies).
+- **Default:** k-fold cross-validation, with k chosen for the sample size: large enough that models fitted on
+  (k − 1)/k of the training set are nearly as good as one fitted on all of it, and no larger. Check it on the learning
+  curve (the validation error against the size of the training sample, for example at 50%, 70% and 90% of the
+  training set): where it is flat, few folds suffice; where it still falls, more folds, repeated. Use one partition
+  into folds, fixed before the runs (from a seed in the plan) and shared by every candidate: every model, input set
+  and hyperparameter value. Compare candidates by their differences fold by fold, and repeat over new partitions when
+  the computation allows. With rare classes, stratify the folds by class (within groups, when [grouping](#grouping)
+  applies).
   - **Exception:** with large data or costly fits, one validation set, sized as the [test-set](#test-set) is.
+  - **Note:** the literature mostly uses k = 5 or 10 (Breiman and Spector 1992; Kohavi 1995; Hastie, Tibshirani and
+    Friedman 2009, section 7.10.1). These are heuristics, drawn from simulations and experiments on particular data,
+    and fit only where the learning curve is flat at 80–90% of the training set; a plan that uses them shows that it
+    is.
 - **Why:**
-  - Each model is fitted on (k − 1)/k of the training set, so a small k overstates the error while more data would
-    still help; a large k costs more fits, and leave-one-out chooses worse models than 5- or 10-fold
-    cross-validation (Breiman and Spector 1992; Shao 1993; Kohavi 1995). Hence 5 or 10 (Hastie, Tibshirani and
-    Friedman 2009, section 7.10.1; Arlot and Celisse 2010).
+  - Each model is fitted on (k − 1)/k of the training set, so cross-validation overstates the error by as much as the
+    learning curve still falls there (Hastie, Tibshirani and Friedman 2009, section 7.10.1). Beyond about 10 folds, its
+    variance hardly falls (Arlot and Lerasle 2016). For choosing among models, larger validation folds choose more
+    reliably: leave-one-out does not choose the right model even as the sample grows (Shao 1993), and the split
+    needed depends on the models compared (Yang 2007; Arlot and Celisse 2010).
   - Candidates scored on different folds differ by their cases as well as by their models; on the same folds, the
     difference is the models', which the paired tests of [comparisons](#comparisons) rest on. One partition is one
     draw, and repeating it gives stabler choices (Krstajić et al. 2014).
@@ -101,10 +110,11 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   - Random folds drawn anew for each candidate.
   - A confidence interval from fold errors treated as independent (Bengio and Grandvalet 2004; Bates, Hastie and
     Tibshirani 2024).
-- **Record:** k, the number of repetitions, the seed of the partition, and the stratification.
-- **References:** Breiman and Spector 1992; Shao 1993; Kohavi 1995; Hastie, Tibshirani and Friedman 2009; Arlot and
-  Celisse 2010; Krstajić et al. 2014; Moreno-Torres, Sáez and Herrera 2012; Bengio and Grandvalet 2004; Bates, Hastie
-  and Tibshirani 2024.
+- **Record:** k and the learning curve that supports it, the number of repetitions, the seed of the partition, and
+  the stratification.
+- **References:** Hastie, Tibshirani and Friedman 2009; Arlot and Lerasle 2016; Shao 1993; Yang 2007; Arlot and
+  Celisse 2010; Breiman and Spector 1992; Kohavi 1995; Krstajić et al. 2014; Moreno-Torres, Sáez and Herrera 2012;
+  Bengio and Grandvalet 2004; Bates, Hastie and Tibshirani 2024.
 
 ## nested-cv
 
@@ -256,6 +266,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - Ambroise, C., and McLachlan, G. J. (2002). Selection bias in gene extraction on the basis of microarray
   gene-expression data. *Proceedings of the National Academy of Sciences*, 99(10), 6562–6566.
   [doi:10.1073/pnas.102102699](https://doi.org/10.1073/pnas.102102699)
+- Arlot, S., and Lerasle, M. (2016). Choice of V for V-fold cross-validation in least-squares density estimation.
+  *Journal of Machine Learning Research*, 17(208), 1–50. [jmlr.org/papers/v17/14-296](https://jmlr.org/papers/v17/14-296.html)
 - Arlot, S., and Celisse, A. (2010). A survey of cross-validation procedures for model selection. *Statistics
   Surveys*, 4, 40–79. [doi:10.1214/09-SS054](https://doi.org/10.1214/09-SS054)
 - Barz, B., and Denzler, J. (2020). Do we train on test data? Purging CIFAR of near-duplicates. *Journal of Imaging*,
@@ -355,6 +367,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - Whittingham, M. J., Stephens, P. A., Bradbury, R. B., and Freckleton, R. P. (2006). Why do we still use stepwise
   modelling in ecology and behaviour? *Journal of Animal Ecology*, 75(5), 1182–1189.
   [doi:10.1111/j.1365-2656.2006.01141.x](https://doi.org/10.1111/j.1365-2656.2006.01141.x)
+- Yang, Y. (2007). Consistency of cross validation for comparing regression procedures. *The Annals of Statistics*,
+  35(6), 2450–2473. [doi:10.1214/009053607000000514](https://doi.org/10.1214/009053607000000514)
 - Ye, J. (1998). On measuring and correcting the effects of data mining and model selection. *Journal of the American
   Statistical Association*, 93(441), 120–131. [doi:10.1080/01621459.1998.10474094](https://doi.org/10.1080/01621459.1998.10474094)
 - Zhang, C., Bengio, S., Hardt, M., Recht, B., and Vinyals, O. (2021). Understanding deep learning (still) requires
