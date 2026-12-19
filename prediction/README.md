@@ -8,7 +8,7 @@ by entry; no study needs every entry.
 |---|---|---|
 | [design-forecasting.md](design-forecasting.md) | time series: the decision, the split, rolling origin, horizons, benchmarks, data sets, tuning, seeds, reporting | draft, v0.1 |
 | [evaluation.md](evaluation.md) | what each kind of prediction is scored by; aggregation over series; comparing many methods | draft, v0.8 |
-| design-cross-sectional.md | regression and classification: cross-validation, grouping, stratification, leakage | wanted |
+| [design-machine-learning.md](design-machine-learning.md) | regression and classification, by machine learning or not: the split, grouping, cross-validation, leakage, tuning, model and variable selection, baselines, comparisons, reporting | draft, v0.1 |
 
 ## Routes
 
@@ -30,7 +30,13 @@ by entry; no study needs every entry.
 
 ### Regression study
 
-1. Design: design-cross-sectional.md (wanted).
+1. Design, in this order: [task](design-machine-learning.md#task), [time-order](design-machine-learning.md#time-order) when the data have a time
+   order, [test-set](design-machine-learning.md#test-set), [grouping](design-machine-learning.md#grouping),
+   [cross-validation](design-machine-learning.md#cross-validation), [nested-cv](design-machine-learning.md#nested-cv), [leakage](design-machine-learning.md#leakage),
+   [baselines](design-machine-learning.md#baselines), [tuning](design-machine-learning.md#tuning), [validation-overfitting](design-machine-learning.md#validation-overfitting),
+   [information-criteria](design-machine-learning.md#information-criteria), [variable-selection](design-machine-learning.md#variable-selection),
+   [comparisons](design-machine-learning.md#comparisons); for methods that use random numbers, [seeds](design-forecasting.md#seeds); then
+   [reporting](design-machine-learning.md#reporting).
 2. Evaluation, by what the models predict: [mean-forecasts](evaluation.md#mean-forecasts) (a predicted mean),
    [median-forecasts](evaluation.md#median-forecasts), [quantile-forecasts](evaluation.md#quantile-forecasts),
    [prediction-intervals](evaluation.md#prediction-intervals) or [distribution-forecasts](evaluation.md#distribution-forecasts);
@@ -40,7 +46,7 @@ by entry; no study needs every entry.
 
 ### Classification study
 
-1. Design: design-cross-sectional.md (wanted).
+1. Design: as for regression, step 1.
 2. Evaluation: [class-probabilities](evaluation.md#class-probabilities), [same-target](evaluation.md#same-target).
 3. Several data sets: [many-series](evaluation.md#many-series); [precedent](evaluation.md#precedent).
 4. Comparing classifiers: as for forecasting, step 5.
