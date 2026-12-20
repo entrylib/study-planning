@@ -209,7 +209,10 @@ GitHub pages and their documentation. Tools for simulation models of systems are
 | Model or data | R | Python |
 |---|---|---|
 | ARIMA | stats `arima.sim()` (warm-up `n.start`, computed by default; integrates from zeros); forecast `simulate.Arima()`; fable `generate()` | statsmodels `arma_generate_sample()`, `ArmaProcess.generate_sample()` (warm-up `burnin=0` by default), `SARIMAXResults.simulate()` |
-| ETS and other state-space models | smooth `sim.es()`, `sim.ssarima()`, `sim.ces()`, `sim.gum()`, `sim.sma()`, `sim.oes()` (initial states set by `initial`, or generated; no warm-up argument), `simulate()` for fitted `adam` models; forecast `simulate.ets()`; fable `generate()` | smooth `sim_es()`, `sim_ssarima()`, `sim_ces()`, `sim_gum()`, `sim_sma()`, `sim_oes()` (same arguments as in R), `.simulate()` for fitted ADAM models; statsmodels `ETSResults.simulate()`, `HoltWintersResults.simulate()`; statsforecast `simulate()` |
+| ETS | smooth `sim.es()` (any ETS model, such as `"MAdM"`; seasonal with `frequency`; non-normal errors via `randomizer`); forecast `simulate.ets()`; fable `generate()` | smooth `sim_es()`; statsmodels `ETSResults.simulate()`, `HoltWintersResults.simulate()`; statsforecast `simulate()` |
+| Other single-source-of-error state-space models | smooth `sim.ssarima()` (state-space ARIMA with several seasonal lags), `sim.ces()` (complex exponential smoothing: no, simple, partial or full seasonality), `sim.gum()` (generalised univariate model: any measurement, transition and persistence), `sim.sma()` (simple moving average) | smooth `sim_ssarima()`, `sim_ces()`, `sim_gum()`, `sim_sma()` |
+| Intermittent data | smooth: every `sim.*()` function takes `probability`, the probability that a value occurs (constant, or a vector varying in time); `sim.oes()` simulates the occurrence itself (probabilities and 0/1 occurrences) from an ETS model, with `occurrence` `"odds-ratio"`, `"inverse-odds-ratio"`, `"direct"` or `"general"` | smooth `sim_oes()` and the `probability` argument of the `sim_*()` functions |
+| A fitted model as the process | `simulate()` for fitted smooth models: `es()`, `ssarima()`, `ces()`, `gum()`, `sma()` (through the `sim.*()` functions), `adam()` (ETS, ARIMA and regression, with the error distribution it was fitted with), `om()` and `omg()` (occurrence); forecast `simulate.*()`; fable `generate()` | smooth `.simulate()` for fitted `ADAM` (and `ES`, `MSARIMA`, `SMA`), `OM`, `OMG` and `TBATS` models |
 | Diverse series with controlled features | gratis `generate_ts()`, `generate_ts_with_target()` | darts `darts.utils.timeseries_generation`; gluonts `gluonts.dataset.artificial` |
 | GARCH | rugarch `ugarchpath()`, `ugarchsim()` (`n.start = 0`); fGarch `garchSim()` (`n.start = 100`) | arch `arch_model(...).simulate()` (`burn=500`) |
 | Threshold and vector models | tsDyn `setar.sim()`, `VAR.sim()`, `TVAR.sim()` (no warm-up; `starting` values, zero if not given) | statsmodels `VARResults.simulate_var()` |
@@ -222,7 +225,10 @@ The defaults for starting values differ ([starting-values](#starting-values)):
 - fable `generate()` starts from the state just before the period simulated, by default the last fitted state.
 - statsmodels `ETSResults.simulate()` and `SARIMAXResults.simulate()` start from the initial states by default
   (`anchor='start'`); `HoltWintersResults.simulate()` starts from the end (`anchor='end'`).
-- smooth `sim.*()` functions start from the initial states given in `initial`; if none are given, they generate them.
+- smooth `sim.*()` functions start from the initial states given in `initial` (and `initialSeason`); if none are
+  given, they generate them, and they generate the smoothing parameters (`persistence`) within the chosen `bounds` if
+  none are given, so state both, as part of the [data-generating process](#data-generating-process). They have no
+  warm-up argument. `simulate()` for a fitted smooth model starts from the model's estimated initial states.
 
 ### Running and analysing a study
 
