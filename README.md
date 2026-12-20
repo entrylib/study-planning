@@ -21,7 +21,8 @@ entries, not whole guides.
 | Kind of study | Start at |
 |---|---|
 | forecasting, regression, classification: any study that evaluates predictions | [prediction/](prediction/README.md) |
-| comparisons, effects, simulation studies, causal and inferential questions | [inference/](inference/README.md) |
+| comparisons, effects, causal and inferential questions | [inference/](inference/README.md) |
+| simulation: Monte Carlo studies of methods, simulation models of systems | [simulation/](simulation/README.md) |
 | qualitative studies: interviews, documents, observation | [qualitative/](qualitative/README.md) |
 | literature and systematic reviews | reviews/ (wanted) |
 

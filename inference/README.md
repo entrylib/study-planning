@@ -1,12 +1,12 @@
 # Inference: comparisons, effects and tests
 
 Guides for studies that compare conditions, methods or groups, or estimate an effect: designed experiments,
-simulation studies, observational comparisons and causal questions. Read the route for your kind of study, entry by
+observational comparisons and causal questions. Simulation studies are in [simulation/](../simulation/README.md). Read the route for your kind of study, entry by
 entry.
 
 | Guide | What it covers | Status |
 |---|---|---|
-| [design.md](design.md) | before the data: the estimand, preregistration, simulation studies | draft, v0.4 |
+| [design.md](design.md) | before the data: the estimand, preregistration | draft, v0.5 |
 | [analysis.md](analysis.md) | the significance level, effect sizes, claims of no difference, multiple tests, reporting | draft, v0.5 |
 
 ## Routes
@@ -21,10 +21,7 @@ entry.
 
 ### A simulation study of methods
 
-1. [simulation-studies](design.md#simulation-studies), [estimand](design.md#estimand),
-   [preregistration](design.md#preregistration).
-2. [significance-level](analysis.md#significance-level), [effect-sizes](analysis.md#effect-sizes),
-   [multiple-tests](analysis.md#multiple-tests), [reporting](analysis.md#reporting).
+Moved to [simulation/](../simulation/README.md), route *A Monte Carlo study of methods*.
 
 A study that compares prediction methods starts from [prediction](../prediction/README.md) and comes here for the
 comparison.

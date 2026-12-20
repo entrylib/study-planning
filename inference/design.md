@@ -1,9 +1,10 @@
 # Inference: design
 
-Version 0.4 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.5 (draft, to be reviewed by someone who works in the field) · 2026-12-20
 
 Before the data: what is estimated, and what is fixed in advance, for studies that compare conditions, methods or
-groups, or estimate an effect (designed experiments, simulation studies, observational comparisons, causal questions).
+groups, or estimate an effect (designed experiments, observational comparisons, causal questions). Simulation studies
+are in [simulation/](../simulation/README.md).
 The routes are in [README.md](README.md).
 
 ## Principle
@@ -39,12 +40,12 @@ for, not the one that turned out convenient.
 
 ## simulation-studies
 
-- **When:** methods are evaluated on simulated data.
-- **Default:** plan and report by aims, data-generating mechanisms, estimands, methods and performance measures
-  (ADEMP); choose the number of repetitions for the Monte Carlo standard error you can accept, and report that error
-  with each estimated performance measure (Morris, White and Crowther 2019).
-- **Record:** the aims, data-generating mechanisms, estimands, methods and performance measures (ADEMP), and the number of repetitions with the Monte Carlo standard error it gives.
-- **References:** Morris, White and Crowther 2019.
+Moved to [simulation/design#purpose](../simulation/design.md#purpose) on 2026-12-20. Simulation studies now have a
+folder of their own, [simulation/](../simulation/README.md), whose route begins at that entry and covers simulation
+models of systems as well as Monte Carlo studies. This entry's default (plan and report by ADEMP; choose the number of
+repetitions for the Monte Carlo standard error accepted, and report that error) is kept there, in
+[repetitions](../simulation/design.md#repetitions), [monte-carlo-error](../simulation/analysis.md#monte-carlo-error)
+and [reporting](../simulation/analysis.md#reporting).
 
 ## References
 
@@ -69,3 +70,5 @@ for, not the one that turned out convenient.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
+- **0.5** (2026-12-20): simulation-studies moved to [simulation/](../simulation/README.md), which covers simulation
+  models of systems as well as Monte Carlo studies; its anchor is kept and points there. No other default changed.
