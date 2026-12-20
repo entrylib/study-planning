@@ -2,244 +2,314 @@
 
 Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-20
 
-Before the runs: what the simulation is for, where its data come from, which conditions, how many repetitions, and how
-its random numbers and starting values are handled. For both kinds of simulation study; the routes are in
-[README.md](README.md).
+Before the runs: what a simulation is for, how its model is checked, and how its runs are set up: which conditions,
+how long each run is, how many repetitions, and how the random numbers are handled. This is the central guide, from
+the theory of simulation experiments; it applies to a simulation model of a system and, where an entry says so, to a
+Monte Carlo study of methods, whose own entries are in [design-monte-carlo.md](design-monte-carlo.md). The routes are
+in [README.md](README.md).
 
 ## Terms
 
-- **Monte Carlo study:** a study that applies methods (estimators, tests, forecasting methods) to data simulated from a
-  process whose truth is known, to learn how the methods behave.
-- **Simulation model:** a model of a system (a queue, a supply chain, a hospital, an epidemic) that is run to learn how
-  the system behaves under conditions, often conditions that cannot be observed. Its output is the data the study
-  analyses.
-- **Data-generating process:** the process a Monte Carlo study simulates its data from, with its parameter values,
-  distributions and starting values (Morris, White and Crowther 2019 call it the data-generating mechanism).
-- **Condition:** one combination of the values of the factors a study varies (sample size, parameter values, the
-  distribution of the errors, a decision in the system).
-- **Repetition:** one simulated data set (Monte Carlo study) or one run of the model (simulation model) in a condition,
-  each with its own random numbers. Other texts call it a replication.
-- **Performance measure:** a quantity computed over the repetitions that says how a method or the system did (bias,
-  coverage, forecast accuracy, mean waiting time).
-- **Warm-up:** the first part of a simulated series or run, discarded because it still depends on the values the
-  simulation started from rather than on the process. Other texts call it the burn-in.
+- **Simulation model:** a model of a system (a queue, a factory, a hospital, a supply chain, an epidemic) that is run
+  to learn how the system behaves under conditions, often conditions that cannot be observed. Its output is the data
+  the study analyses. A discrete-event model changes state at events; an agent-based model is made of interacting
+  agents; a system-dynamics model is made of stocks and flows.
+- **Monte Carlo study:** a study that applies methods (estimators, tests, forecasting methods) to data simulated from
+  a process whose truth is known, to learn how the methods behave. Its terms are in
+  [design-monte-carlo.md](design-monte-carlo.md#terms).
+- **Stochastic model, deterministic model:** a stochastic model uses random numbers, so two runs give different
+  output; a deterministic model gives the same output each time it is run with the same inputs.
+- **Condition:** one combination of the values of the factors a study varies (an arrival rate, a number of staff, a
+  policy, a sample size). Simulation texts also call it a scenario, a design point or a system configuration.
+- **Repetition:** one run of the model, or one simulated data set, in one condition. Within a condition, the
+  repetitions use random numbers independent of each other. Simulation texts call it a replication.
+- **Run length:** how long one repetition runs, in simulated time or in observations.
+- **Terminating simulation:** a simulation whose runs end at a natural event fixed before the runs (the end of a
+  working day, an order completed), started from stated initial conditions (Law 2015).
+- **Steady-state simulation:** a simulation of a system that has no natural end, run to estimate its long-run
+  behaviour; also called non-terminating (Law 2015).
+- **Warm-up:** the first part of a run, discarded because it still depends on the initial conditions rather than on
+  the long-run behaviour of the system. Other texts call it the burn-in or the initial transient.
+- **Random-number stream:** a sequence of random numbers from a generator, independent of the other streams it makes,
+  that can be assigned to one source of randomness or one repetition (L'Ecuyer et al. 2002).
+- **Performance measure:** a quantity computed over the repetitions that says how the system or a method did (mean
+  waiting time, throughput, bias, coverage).
 
 ## Principle
 
-A simulation is an experiment run on a computer. Its strength is that the truth is known, or that a system can be run
-under conditions that cannot be observed; its limit is that it shows what happens only in the processes and conditions
-it simulates (Morris, White and Crowther 2019; Sargent 2013). So a simulation starts from what it is to show, and its
-data-generating process, conditions and measures are chosen for that, and fixed before the runs. Changed after the
-results are seen, any of them can make any method look best (Pawel, Kook and Reeve 2024).
+A simulation is an experiment run on a computer, and the theory of experiments applies to it: it answers a question
+fixed before it is run, by a design chosen for that question, with a precision that is measured (Kleijnen 2005; Law
+2015). Its strength is that the conditions are controlled and can be ones that cannot be observed; its limit is that
+it shows only what the model and the conditions it ran imply. So a simulation starts from what it is to show, its model
+is checked against that purpose, and its conditions, run length and number of repetitions are chosen to show it, and
+fixed before the runs (Sargent 2013; Monks et al. 2019).
 
 ## purpose
 
 - **When:** any simulation.
-- **Default:** state first what the simulation is to show, and under which conditions. A Monte Carlo study shows a
-  property of a method (an estimator is unbiased or consistent, an interval reaches its stated coverage), compares
-  methods (which is more accurate, which is more robust when its assumptions fail), or finds where a method fails. A
-  simulation model answers a question about its system (how waiting times change with the number of staff). The
-  conditions are listed with the purpose: the factors varied, their values, and why those values.
-- **Why:** the aim determines the data-generating process, the methods and the performance measures; without it, none
-  of them can be chosen for a reason (Morris, White and Crowther 2019). A simulation model is valid only for its
-  purpose and its conditions: one valid for one set of conditions may be invalid for another (Sargent 2013).
+- **Default:** state first what the simulation is to show and under which conditions, and name the performance
+  measures that answer it. A simulation model answers a question about its system (how waiting times change with the
+  number of staff; which of three policies gives the most throughput). A Monte Carlo study shows a property of a
+  method, compares methods, or finds where a method fails ([aims](design-monte-carlo.md#aims)). List the conditions
+  with the purpose: the factors varied, their values, and why those values. A simulation is run because a question
+  needs it, not because it can be run.
+- **Why:** a model is built for a purpose, and its validity is decided for that purpose and over the conditions of
+  its intended use: a model valid for one set of conditions may be invalid for another (Sargent 2013). Reporting
+  starts from the purpose of the study and the model's intended use (Monks et al. 2019). Without a stated aim, the data,
+  methods and measures cannot be chosen for a reason (Morris, White and Crowther 2019).
 - **Avoid:**
-  - Simulating because it can be done, with no claim the runs are to support ("to explore the performance of …").
+  - A simulation with no claim it is to support ("to explore the behaviour of …").
   - Conditions added, dropped or changed after the results are seen (Pawel, Kook and Reeve 2024).
-- **Record:** what the simulation is to show, and the conditions under which it is to be shown (asked of the person
-  who supervises).
-- **References:** Morris, White and Crowther 2019; Sargent 2013; Pawel, Kook and Reeve 2024.
+- **Record:** what the simulation is to show, its performance measures, and the conditions under which it is to be
+  shown (asked of the person who supervises).
+- **References:** Sargent 2013; Monks et al. 2019; Morris, White and Crowther 2019; Pawel, Kook and Reeve 2024.
 
 ## analytical-first
 
 - **When:** before deciding to simulate.
-- **Default:** derive what can be derived, and simulate only what cannot. Where a property can be derived for some
-  conditions, derive it there, and use the simulation for the conditions the derivation does not reach (wrong
-  assumptions, small samples, messy data). Where a method's properties are known, include it, as a check that the
-  simulation reproduces them.
+- **Default:** derive what can be derived, and simulate only what cannot. Where a result can be derived for some
+  conditions (a queue with exponential times, a method under its own assumptions), derive it there, and run the
+  simulation in those conditions too, as a check that it reproduces the known result.
 - **Why:** an analytical result holds for every case it covers; a simulation gives results only for the conditions it
-  ran (Morris, White and Crowther 2019). A method with known properties that does not show them reveals an error in the
-  code (Morris, White and Crowther 2019).
-- **Avoid:** simulating a property that follows from the model's equations.
-- **Record:** what is derived and what is simulated; the method with known properties used as a check.
-- **References:** Morris, White and Crowther 2019.
-
-## data-generating-process
-
-- **When:** a Monte Carlo study.
-- **Default:** choose the data-generating process for the purpose, and say why it suits it. To show a property under a
-  method's assumptions, the process meets them. To show robustness, it breaks one assumption at a time, by stated
-  amounts. To compare methods, it is not the model of one of them unless the purpose is to see how the others do when
-  that one is correct; prefer processes motivated by real data, or several processes. To stay close to real data, a
-  plasmode keeps observed data as they are and simulates only the outcome, with an effect chosen in advance (Franklin
-  et al. 2014). State the whole process: the model, its parameter values, the distribution of the errors, the sample
-  sizes, and its starting values (see [warm-up](#warm-up)).
-- **Why:** results hold only for the processes simulated, and a process can favour one method over another; a reader
-  has to be able to see why this one was chosen (Morris, White and Crowther 2019). A process adapted until the favoured
-  method wins makes any method look best (Pawel, Kook and Reeve 2024).
-- **Avoid:**
-  - Simulating only from the model of the method being proposed.
-  - Parameter values chosen without a reason, or values not found in practice when the claim is about practice.
-  - Changing the process after the results are seen (Pawel, Kook and Reeve 2024).
-- **Record:** the data-generating process in full, with its parameter values and starting values, and why it suits the
-  purpose (asked of the person who supervises).
-- **References:** Morris, White and Crowther 2019; Franklin et al. 2014; Pawel, Kook and Reeve 2024.
+  ran, and comes into its own where the derivation does not reach (Morris, White and Crowther 2019). Comparing simple
+  cases of a simulation model with the known results of analytic models is a standard check of the model (Sargent
+  2013); a simulation that does not reproduce a known answer has an error (White et al. 2024).
+- **Avoid:** simulating a result that follows from the model's equations.
+- **Record:** what is derived, what is simulated, and the known results the simulation is checked against.
+- **References:** Morris, White and Crowther 2019; Sargent 2013; White et al. 2024.
 
 ## model-validation
 
 - **When:** a simulation model of a system.
-- **Default:** verify the model (the program does what the model says) and validate it (its output is accurate enough
-  for its purpose within the conditions it is to be used for), against data from the system where they exist. Fix the
-  accuracy the model needs, and the output variables it is judged by, before the model is built (Sargent 2013).
-- **Why:** a model is built for a purpose, and its validity is decided for that purpose and over the conditions of its
-  intended use, not in general (Sargent 2013).
-- **Avoid:** calling a model valid without saying for what purpose and under which conditions.
-- **Record:** the output variables and the accuracy required of them (asked of the person who supervises), how the
-  model was verified, and the data it was validated against.
-- **References:** Sargent 2013.
+- **Default:** fix, before the model is built, the output variables it is judged by and the accuracy required of them
+  for its purpose (Sargent 2013). Then check the four parts of its validity (Sargent 2013; Sargent 2020):
+  - **Data validity:** the data used to build, evaluate and run the model are correct and sufficient.
+  - **Conceptual model validity:** the theories and assumptions of the model are correct (tested on data from the
+    system where they exist: is the arrival process Poisson?), and its structure and logic are reasonable for its
+    purpose.
+  - **Verification:** the program does what the conceptual model says (traces, structured walk-throughs, tests of
+    each part).
+  - **Operational validity:** the model's output is accurate enough for its purpose over the conditions it is to be
+    used in. Techniques include comparison with historical data from the system, comparison with other models
+    (simple cases against analytic results), extreme-condition tests (output stays plausible at extreme values of the
+    factors), degenerate tests, and face validity (people who know the system judge whether the behaviour is
+    reasonable) (Sargent 2013).
+- **Why:** a model's validity is decided for its purpose, within its domain of intended use, not in general; several
+  versions of a model are usually built before one is valid (Sargent 2013). Comparing the model's output with the
+  system's by confidence intervals or tests is preferred, because it gives an objective decision, when the data allow
+  it (Sargent 2020).
+- **Avoid:** calling a model valid without saying for what purpose, over which conditions, and by which techniques.
+- **Record:** the output variables and the accuracy required of them (asked of the person who supervises), and the
+  techniques used for each part of validity, with the data they used.
+- **References:** Sargent 2013; Sargent 2020.
 
-## methods
+## input-modelling
 
-- **When:** a Monte Carlo study that compares methods.
-- **Default:** compare the proposed method with the established methods for the problem and with simple benchmarks
-  (for forecasting, [benchmarks](../prediction/design-forecasting.md#benchmarks)), and give every method the same care:
-  tune each by the same rule, fixed in advance, or leave each at its defaults.
-- **Why:** comparisons made by the authors of a new method tend to favour it (Boulesteix, Lauer and Eugster 2013);
-  tuning the favoured method until it wins, leaving its competitors at their defaults, or removing a competitor that
-  does well are ways of doing so (Pawel, Kook and Reeve 2024).
+- **When:** a stochastic simulation model whose random inputs (arrival times, service times, failures) stand for a
+  real system.
+- **Default:** model each source of randomness by a probability distribution chosen for it: fitted to data from the
+  system where they exist (a theoretical distribution, or the empirical distribution of the data), and, where no data
+  exist, from expert judgement, for example a triangular distribution from a minimum, a most likely value and a maximum
+  (Law 2016). Say how much data each fit rests on, and,
+  where the data are few, assess how the uncertainty in the fitted inputs changes the results (Corlu, Akcay and Xie
+  2020).
+- **Why:** replacing a distribution by its mean, or using the wrong distribution, are two of the pitfalls that most
+  often undermine a simulation study (Law 2016). Ignoring the uncertainty of inputs fitted to limited data often leads to
+  poor estimates of the system's performance (Corlu, Akcay and Xie 2020).
 - **Avoid:**
-  - Removing a competitor after the results are seen.
-  - Tuning the proposed method more than its competitors.
-- **Record:** the methods compared, and how each is tuned.
-- **References:** Boulesteix, Lauer and Eugster 2013; Pawel, Kook and Reeve 2024.
+  - A constant in place of a random input ("every service takes 5 minutes").
+  - A normal distribution by default for service or repair times, which it rarely fits (Law 2016).
+- **Record:** the distribution of each random input, the data or judgement it rests on, and how input uncertainty is
+  assessed.
+- **References:** Law 2016; Corlu, Akcay and Xie 2020.
+
+## model-type
+
+- **When:** a simulation model of a system.
+- **Default:** say whether the model is stochastic or deterministic. A stochastic model needs the entries on
+  [run-type](#run-type), [repetitions](#repetitions), [common-random-numbers](#common-random-numbers) and
+  [seeds](#seeds). A deterministic model (most system-dynamics models) gives one output per condition: it needs no
+  repetitions, and the uncertainty of its results comes from its inputs and parameters, explored by
+  [sensitivity-analysis](#sensitivity-analysis).
+- **Why:** how a model's output is estimated and reported depends mainly on whether it is deterministic or stochastic
+  (Monks et al. 2019).
+- **Record:** whether the model is stochastic or deterministic.
+- **References:** Monks et al. 2019.
+
+## run-type
+
+- **When:** a stochastic simulation model of a system.
+- **Default:** decide whether the simulation is terminating or steady-state, from the question, before choosing the
+  run length or the analysis (Law 2015).
+  - **Terminating:** each repetition starts from the same initial conditions and ends at the event fixed in advance;
+    the run length follows from that event. The initial conditions are part of the model, chosen to be representative of
+    the real system at the start (a bank that opens empty at 9 am), and there is no warm-up (Law 2015). Where the
+    system is not empty at the start of the period studied (a shop over its lunch hour), take the initial conditions
+    from observation of the system, or from running the model from an earlier time (Currie and Cheng 2016).
+  - **Steady-state:** discard a [warm-up](#warm-up), and either make several repetitions, each much longer than the
+    warm-up (replication/deletion), or make one long run and analyse it in batches (batch means) (Law 2015; Currie and
+    Cheng 2016). Fix the run length: there is no natural one, and a fixed computing budget trades few long repetitions
+    against many short ones (Currie and Cheng 2016).
+- **Why:** the design and analysis of the runs depend on which of the two the simulation is (Law 2015). In a review of
+  114 discrete-event simulation studies, 58% did not say which theirs was (a review by Kurkowski and colleagues,
+  reported by Monks et al. 2019).
+- **Avoid:** a steady-state measure estimated from runs that include the warm-up, or a terminating question answered
+  by a steady-state run.
+- **Record:** terminating or steady-state; the initial conditions; the terminating event or the run length.
+- **References:** Law 2015; Currie and Cheng 2016; Monks et al. 2019.
+
+## warm-up
+
+- **When:** a steady-state simulation of a system. (The starting values of a simulated time series, ARIMA or ETS,
+  are a different question: [starting-values](design-monte-carlo.md#starting-values).)
+- **Default:** find the warm-up length by a stated method, from pilot runs, and discard the warm-up from every
+  repetition: Welch's graphical method (moving averages of the output over several repetitions) or MSER-5 (Law 2015;
+  Currie and Cheng 2016; Hoad, Robinson and Davies 2010a).
+- **Why:** observations near the start of a run depend on the initial conditions, so the mean of a run that keeps them
+  is a biased estimate of the steady-state mean (Law 2015). Leaving out the warm-up in a steady-state analysis is one of
+  the major pitfalls of output analysis (Law 2015). MSER-5 has been found robust in experiments, except for cumulative
+  output (Currie and Cheng 2016; Hoad, Robinson and Davies 2010a).
+- **Avoid:** a warm-up length chosen by habit, without looking at the output.
+- **Record:** the warm-up method and the length it gave (STRESS asks for both; Monks et al. 2019).
+- **References:** Law 2015; Currie and Cheng 2016; Hoad, Robinson and Davies 2010a; Monks et al. 2019.
 
 ## conditions
 
 - **When:** a simulation that varies more than one factor.
-- **Default:** vary the factors together, in a full factorial design (every combination of their values). When there
-  are too many combinations to run, use a fractional factorial design, or, for many factors, a space-filling design
-  such as Latin hypercube sampling (Kleijnen 2005). Include values where the method is expected to fail, as well as
-  values where it should work.
-- **Why:** a design that changes one factor at a time from a base case cannot estimate how factors interact (Kleijnen
-  2005); varying them factorially is more informative (Morris, White and Crowther 2019).
-- **Avoid:** one factor at a time from a base case.
+- **Default:** choose the design of the conditions for its purpose, and vary the factors together, never one at a time
+  from a base case (Sanchez, Sanchez and Wan 2020; Kleijnen 2005).
+  - A few factors: a full factorial design (every combination of their values).
+  - Too many combinations to run: a fractional factorial design, which gives up interactions of high order, usually
+    small, to estimate the main effects and the interactions of two factors (Kleijnen 2005).
+  - Many factors, or a metamodel (a regression or Kriging model of the output as a function of the factors) to be
+    fitted: a space-filling design, such as a Latin hypercube or a nearly orthogonal Latin hypercube (Kleijnen 2005;
+    Sanchez, Sanchez and Wan 2020); for many factors of which few may matter, screening first.
+  - Comparing a few configurations to choose the best: the conditions are the configurations; see
+    [no-tests](analysis.md#no-tests) for how the best is chosen.
+- **Why:** a design that changes one factor at a time cannot estimate the interactions between factors, and will never
+  uncover them (Kleijnen 2005; Sanchez, Sanchez and Wan 2020); varying factors factorially is more informative
+  (Morris, White and Crowther 2019).
+- **Avoid:** one factor at a time from a base case; conditions added after the results are seen.
 - **Record:** the factors, their values, and the design that combines them.
-- **References:** Kleijnen 2005; Morris, White and Crowther 2019.
+- **References:** Kleijnen 2005; Sanchez, Sanchez and Wan 2020; Morris, White and Crowther 2019.
+
+## sensitivity-analysis
+
+- **When:** a model whose results depend on inputs or parameters that are uncertain; always for a deterministic model.
+- **Default:** a global sensitivity analysis, which varies all the uncertain inputs together over their ranges and
+  attributes the variation of the output to them (variance-based methods, or screening methods for many inputs)
+  (Saltelli et al. 2019).
+  - **Exception:** for an agent-based model, start with each factor varied over its whole range, one at a time, to see
+    the shape of its effect, and then run a global method for the interactions (ten Broeke, van Voorn and Ligtenberg
+    2016).
+- **Why:** varying one factor at a time explores almost none of the input space when there are several factors, and
+  is adequate only for a model shown to be linear (Saltelli et al. 2019); it cannot see interactions, so it has to be
+  supplemented by a global method (ten Broeke, van Voorn and Ligtenberg 2016).
+- **Avoid:** one-at-a-time changes around a base case as the whole sensitivity analysis.
+- **Record:** the inputs varied, their ranges, and the method.
+- **References:** Saltelli et al. 2019; ten Broeke, van Voorn and Ligtenberg 2016.
 
 ## repetitions
 
-- **When:** any simulation that uses random numbers.
-- **Default:** choose the number of repetitions for the Monte Carlo standard error you accept on the key performance
-  measure, before the runs (Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009). For coverage, the number
-  is E(coverage) × (1 − E(coverage)) / SE²: for an expected coverage of 95% and an accepted standard error of 0.5
-  percentage points, 1,900 repetitions (Morris, White and Crowther 2019). For a bias or a mean, it is the variance of the
-  estimates, from a small pilot run, divided by SE², because the Monte Carlo standard error of a mean is the standard
-  deviation of the estimates divided by the square root of the number of repetitions. For a simulation model, the number of runs can be chosen the same
-  way, for the precision wanted of the mean of its output (Hoad, Robinson and Davies 2010b).
-- **Why:** too few repetitions give estimates of performance whose error is larger than the differences they are used
-  to show; a number not fixed in advance can be raised or lowered until a result appears (Pawel, Kook and Reeve 2024).
-- **Avoid:** a number of repetitions chosen by habit (500, 1,000) without its standard error; adding repetitions
-  after seeing the results.
-- **Record:** the key performance measure, the Monte Carlo standard error accepted for it (asked of the person who
-  supervises), and the number of repetitions that gives it.
-- **References:** Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009; Hoad, Robinson and Davies 2010b;
-  Pawel, Kook and Reeve 2024.
+- **When:** a stochastic simulation.
+- **Default:** fix in the plan the precision wanted of the key performance measure, as the half-width of its
+  confidence interval, absolute or relative to the mean, and choose the number of repetitions that gives it (Currie and
+  Cheng 2016). Estimate the variance from a pilot of a few repetitions, compute the number needed, and add repetitions by
+  that rule until the precision is reached; the rule can be automated (Hoad, Robinson and Davies 2010b). For a Monte
+  Carlo study, the number follows from the Monte Carlo standard error accepted for its key performance measure
+  ([repetitions](design-monte-carlo.md#repetitions)).
+- **Why:** the confidence interval narrows with the square root of the number of repetitions, so the precision wanted
+  sets the number (Currie and Cheng 2016). Adding repetitions is cheap in a simulation (Morris, White and Crowther
+  2019); a rule that stops on precision, fixed in advance, keeps that from becoming a way to stop when a favoured result
+  appears (Pawel, Kook and Reeve 2024).
+- **Avoid:**
+  - A number of repetitions chosen by habit (10, 100, 1,000) without the precision it gives.
+  - Adding repetitions until a difference appears or a favoured method leads.
+  - Adding repetitions by rerunning with the seed already used: continue from the stored state of the generator, or
+    use new streams (Morris, White and Crowther 2019).
+- **Record:** the key performance measure, the precision wanted of it (asked of the person who supervises), and the
+  rule that sets the number of repetitions.
+- **References:** Currie and Cheng 2016; Hoad, Robinson and Davies 2010b; Morris, White and Crowther 2019; Pawel, Kook
+  and Reeve 2024.
 
 ## common-random-numbers
 
-- **When:** methods or system configurations are compared.
-- **Default:** apply every method to the same simulated data sets: one data set per repetition, analysed by all the
-  methods (Morris, White and Crowther 2019). In a simulation model, run each configuration with the same random numbers
-  (common random numbers), with a separate random-number stream for each source of randomness so that the streams stay
-  matched between configurations.
-- **Why:** methods matched on the same data are affected by the same Monte Carlo error, which makes the comparison
-  between them more precise (Morris, White and Crowther 2019). Common random numbers are a widely used way to reduce the
-  variance of a comparison between simulated systems, though they are proved to help only for some kinds of system
-  (Glasserman and Yao 1992).
-- **Avoid:** simulating separate data for each method.
-- **Record:** that the methods share data sets, or how the streams are assigned to the sources of randomness.
-- **References:** Morris, White and Crowther 2019; Glasserman and Yao 1992.
+- **When:** conditions (system configurations, or methods) are compared.
+- **Default:** run every condition with the same random numbers, used for the same purposes: one
+  [random-number stream](#terms) for each source of randomness (arrivals, service times, failures), so that the same
+  number generates the same variable in every condition (Currie and Cheng 2016; L'Ecuyer et al. 2002). In a Monte Carlo
+  study, apply every method to the same simulated data sets (Morris, White and Crowther 2019). Analyse the comparison
+  by the differences within each repetition ([output-analysis](analysis.md#output-analysis)). Other ways of reducing
+  variance (antithetic variates, control variates) are used only with a reason, and reported (Monks et al. 2019).
+- **Why:** comparing conditions under the same random conditions reduces the variance of their difference, which makes
+  it much more clearly identified (Currie and Cheng 2016); this is what common random numbers are widely used for,
+  though their benefit is proven only for some classes of systems (Glasserman and Yao 1992). Using one stream for
+  everything does not keep the numbers matched once the conditions differ (Currie and Cheng 2016).
+- **Avoid:** one stream shared by all sources of randomness; separate data sets for each method.
+- **Record:** how streams are assigned to the sources of randomness, or that the methods share data sets.
+- **References:** Currie and Cheng 2016; L'Ecuyer et al. 2002; Glasserman and Yao 1992; Morris, White and Crowther
+  2019; Monks et al. 2019.
 
-## seeds-and-failures
+## seeds
 
 - **When:** any simulation that uses random numbers.
-- **Default:** fix the random-number generator and the seed before the runs, as in [seeds](../prediction/design-forecasting.md#seeds),
-  set the seed once, and store the generator's state at the start of each repetition, so that any repetition can be
-  run again alone (Morris, White and Crowther 2019). Decide in advance how a failed repetition is handled (a method that
-  does not converge, an estimate that cannot be computed): record it as missing, with the reason, and report the number
-  of failures of each method in each condition as a performance measure of its own (Morris, White and Crowther 2019).
-- **Why:** a failure usually depends on the data set, so dropping it or replacing it changes the comparison; a rule for
-  failures chosen after the results, or a seed changed until a method wins, can make any method look best (Morris,
-  White and Crowther 2019; Pawel, Kook and Reeve 2024).
-- **Avoid:**
-  - Replacing a failed data set with a new one without counting the failure.
-  - Choosing the seed, or the rule for failures, after seeing results.
-- **Record:** the generator, the seed, and the rule for failed repetitions.
-- **References:** Morris, White and Crowther 2019; Pawel, Kook and Reeve 2024.
+- **Default:** record the generator and the seed, set the seed once, and give each repetition (or each parallel
+  worker) its own stream, made by a generator built for independent streams: in R, `RNGkind("L'Ecuyer-CMRG")` with
+  `parallel::nextRNGStream()`; in Python, `numpy.random.SeedSequence(seed).spawn(n)` (L'Ecuyer et al. 2002). Store the
+  state of the generator at the start of each repetition, so that any repetition can be run again alone (Morris, White
+  and Crowther 2019).
+  - In a simulation the repetitions play the part that several seeds play in an evaluation of a random method
+    ([seeds](../prediction/design-forecasting.md#seeds)): do not also repeat the whole study over several seeds.
+- **Why:** independent streams are what make the repetitions independent and keep common random numbers matched
+  (L'Ecuyer et al. 2002); a stored state lets a failed or puzzling repetition be reproduced (Morris, White and Crowther
+  2019); a seed changed until a method wins can make any method look best (Pawel, Kook and Reeve 2024).
+- **Avoid:** parallel workers seeded with consecutive integers from a generator not built for streams; choosing the
+  seed after seeing results.
+- **Record:** the generator, the seed, and how streams are made.
+- **References:** L'Ecuyer et al. 2002; Morris, White and Crowther 2019; Pawel, Kook and Reeve 2024.
 
-## warm-up
+## Software
 
-- **When:** the data come from a process with memory (ARIMA, ETS, any recursive model), or a simulation model starts
-  from a state that is not typical of the system.
-- **Default:** depends on the process.
-  - **A stationary process (ARMA):** start the series from the process's stationary distribution, so that every value
-    has the right distribution from the first (McLeod, Yu and Krougly 2007; Jónasson 2026); otherwise simulate a
-    warm-up and discard it, long enough for the process's persistence. A process with a root close to the unit circle
-    needs a long warm-up: 200 discarded values can leave the first kept value with too small a variance (Jónasson 2026).
-    R's `arima.sim()` discards a warm-up of length `n.start` (McLeod, Yu and Krougly 2007).
-  - **A process with a unit root (ARIMA with d > 0, ETS with a level or a trend):** the process has no stationary
-    distribution, so its starting values are never forgotten: they are part of the data-generating process, and must
-    be stated (Jónasson 2026). In ETS the initial states (level, trend, seasonal states) are part of the model, as its
-    parameters are (Hyndman et al. 2002; Hyndman and Athanasopoulos 2021); state them, as Hyndman et al. (2002) state
-    the initial states of the series they simulate. Decide whether the series kept starts at those states or after a
-    warm-up: with no warm-up, the first observation starts from the stated states; after a warm-up, the states at the
-    first observation are random, as in a real series observed from some point after it began. A warm-up also brings a damped trend (|φ| < 1), which is
-    stationary, to its own distribution.
-  - **A simulation model:** when the measure is of the system's long-run (steady-state) behaviour, discard a warm-up
-    whose length is found by a stated method, such as MSER-5 (Hoad, Robinson and Davies 2010a). When the measure is of a
-    defined period from a defined start (a day of a clinic that opens empty), there is no warm-up: the starting state is
-    part of the model, and is reported (Monks et al. 2019).
-- **Why:** values that still depend on where the simulation started do not have the distribution of the process, and
-  bias every performance measure computed from them (Jónasson 2026; Hoad, Robinson and Davies 2010a).
-- **Avoid:**
-  - Starting an ARIMA or ETS series from zeros or arbitrary states without saying so, and without a warm-up.
-  - A warm-up of a fixed length chosen by habit, for a process close to a unit root.
-- **Record:** the starting values or initial states, whether a warm-up is used and its length, and, for a simulation
-  model, how the warm-up length was found.
-- **References:** McLeod, Yu and Krougly 2007; Jónasson 2026; Hyndman et al. 2002; Hyndman and Athanasopoulos 2021;
-  Hoad, Robinson and Davies 2010a; Monks et al. 2019.
+Open-source tools for simulation models of systems, checked on 2026-12-20 against their CRAN, PyPI or GitHub pages.
+None of the Python tools below has a warm-up method built in; Welch's method and MSER-5 are a few lines of code. Tools
+for Monte Carlo studies are in [design-monte-carlo.md](design-monte-carlo.md#software).
+
+| Kind | R | Python |
+|---|---|---|
+| Discrete-event | simmer (`trajectory()`, `add_resource()`, `add_generator()`, `run()`) | SimPy (`Environment`, `Resource`, `Store`); salabim (with animation); Ciw (queueing networks: `ciw.create_network()`, `ciw.Simulation`) |
+| Agent-based | nlrx (runs NetLogo experiments, with Latin-hypercube and Sobol designs) | Mesa (`Model`, `Agent`, `DataCollector`, `batch_run()`) |
+| System dynamics | deSolve (`ode()`; system-dynamics models as differential equations) | PySD (runs Vensim and XMILE models); BPTK-Py |
+| Epidemics | EpiModel (compartmental, individual and network models) | |
+| Repetitions and comparisons | parallel (`nextRNGStream()`), future.apply (`future.seed = TRUE`) | sim-tools (`ReplicationsAlgorithm`: repetitions by confidence-interval half-width; streams; ranking and selection) |
+| Designs of conditions | nlrx (`simdesign_lhs()`, `simdesign_ff()`, `simdesign_sobol()`) | ema-workbench (sampled designs × repetitions) |
+
+Standalone programs: NetLogo (agent-based) and JaamSim (discrete-event, drag-and-drop), both open source.
 
 ## References
 
-- Boulesteix, A.-L., Lauer, S., and Eugster, M. J. A. (2013). A plea for neutral comparison studies in computational
-  sciences. *PLoS ONE*, 8(4), e61562. [doi:10.1371/journal.pone.0061562](https://doi.org/10.1371/journal.pone.0061562)
-- Franklin, J. M., Schneeweiss, S., Polinski, J. M., and Rassen, J. A. (2014). Plasmode simulation for the evaluation
-  of pharmacoepidemiologic methods in complex healthcare databases. *Computational Statistics & Data Analysis*, 72,
-  219–226. [doi:10.1016/j.csda.2013.10.018](https://doi.org/10.1016/j.csda.2013.10.018)
+- Corlu, C. G., Akcay, A., and Xie, W. (2020). Stochastic simulation under input uncertainty: a review. *Operations
+  Research Perspectives*, 7, 100162. [doi:10.1016/j.orp.2020.100162](https://doi.org/10.1016/j.orp.2020.100162)
+- Currie, C. S. M., and Cheng, R. C. H. (2016). A practical introduction to analysis of simulation output data. In
+  *Proceedings of the 2016 Winter Simulation Conference*, 118–132. IEEE.
+  [doi:10.1109/WSC.2016.7822084](https://doi.org/10.1109/WSC.2016.7822084)
 - Glasserman, P., and Yao, D. D. (1992). Some guidelines and guarantees for common random numbers. *Management
   Science*, 38(6), 884–908. [doi:10.1287/mnsc.38.6.884](https://doi.org/10.1287/mnsc.38.6.884)
-- Hoad, K., Robinson, S., and Davies, R. (2010a). Automating warm-up length
-  estimation. *Journal of the Operational Research Society*, 61(9), 1389–1403.
-  [doi:10.1057/jors.2009.87](https://doi.org/10.1057/jors.2009.87)
-- Hoad, K., Robinson, S., and Davies, R. (2010b). Automated selection of the number of
-  replications for a discrete-event simulation. *Journal of the Operational Research Society*, 61(11), 1632–1644.
+- Hoad, K., Robinson, S., and Davies, R. (2010a). Automating warm-up length estimation. *Journal of the Operational
+  Research Society*, 61(9), 1389–1403. [doi:10.1057/jors.2009.87](https://doi.org/10.1057/jors.2009.87)
+- Hoad, K., Robinson, S., and Davies, R. (2010b). Automated selection of the number of replications for a
+  discrete-event simulation. *Journal of the Operational Research Society*, 61(11), 1632–1644.
   [doi:10.1057/jors.2009.121](https://doi.org/10.1057/jors.2009.121)
-- Hyndman, R. J., and Athanasopoulos, G. (2021). *Forecasting: Principles and Practice* (3rd ed.), section 8.5,
-  Innovations state space models for exponential smoothing. OTexts.
-  [otexts.com/fpp3/exponential-smoothing.html](https://otexts.com/fpp3/exponential-smoothing.html)
-- Hyndman, R. J., Koehler, A. B., Snyder, R. D., and Grose, S. (2002). A state space framework for automatic
-  forecasting using exponential smoothing methods. *International Journal of Forecasting*, 18(3), 439–454.
-  [doi:10.1016/S0169-2070(01)00110-8](https://doi.org/10.1016/S0169-2070(01)00110-8)
-- Jónasson, K. (2026). Burn-in-free simulation of VARMA time series. *SoftwareX*, 36, 103100.
-  [doi:10.1016/j.softx.2026.103100](https://doi.org/10.1016/j.softx.2026.103100)
 - Kleijnen, J. P. C. (2005). An overview of the design and analysis of simulation experiments for sensitivity
   analysis. *European Journal of Operational Research*, 164(2), 287–300.
   [doi:10.1016/j.ejor.2004.02.005](https://doi.org/10.1016/j.ejor.2004.02.005)
-- Koehler, E., Brown, E., and Haneuse, S. J.-P. A. (2009). On the assessment of Monte Carlo error in simulation-based
-  statistical analyses. *The American Statistician*, 63(2), 155–162.
-  [doi:10.1198/tast.2009.0030](https://doi.org/10.1198/tast.2009.0030)
-- McLeod, A. I., Yu, H., and Krougly, Z. L. (2007). Algorithms for linear time series analysis: with R package.
-  *Journal of Statistical Software*, 23(5), 1–26. [doi:10.18637/jss.v023.i05](https://doi.org/10.18637/jss.v023.i05)
+- L'Ecuyer, P., Simard, R., Chen, E. J., and Kelton, W. D. (2002). An object-oriented random-number package with many
+  long streams and substreams. *Operations Research*, 50(6), 1073–1075.
+  [doi:10.1287/opre.50.6.1073.358](https://doi.org/10.1287/opre.50.6.1073.358)
+- Law, A. M. (2015). Statistical analysis of simulation output data: the practical state of the art. In *Proceedings
+  of the 2015 Winter Simulation Conference*, 1810–1819. IEEE.
+  [doi:10.1109/WSC.2015.7408297](https://doi.org/10.1109/WSC.2015.7408297)
+- Law, A. M. (2016). A tutorial on how to select simulation input probability distributions. In *Proceedings of the
+  2016 Winter Simulation Conference*, 103–117. IEEE. [doi:10.1109/WSC.2016.7822083](https://doi.org/10.1109/WSC.2016.7822083)
 - Monks, T., Currie, C. S. M., Onggo, B. S., Robinson, S., Kunc, M., and Taylor, S. J. E. (2019). Strengthening the
   reporting of empirical simulation studies: introducing the STRESS guidelines. *Journal of Simulation*, 13(1), 55–67.
   [doi:10.1080/17477778.2018.1442155](https://doi.org/10.1080/17477778.2018.1442155)
@@ -248,8 +318,21 @@ results are seen, any of them can make any method look best (Pawel, Kook and Ree
 - Pawel, S., Kook, L., and Reeve, K. (2024). Pitfalls and potentials in simulation studies: questionable research
   practices in comparative simulation studies allow for spurious claims of superiority of any method. *Biometrical
   Journal*, 66(1), 2200091. [doi:10.1002/bimj.202200091](https://doi.org/10.1002/bimj.202200091)
+- Saltelli, A., Aleksankina, K., Becker, W., Fennell, P., Ferretti, F., Holst, N., Li, S., and Wu, Q. (2019). Why so
+  many published sensitivity analyses are false: a systematic review of sensitivity analysis practices.
+  *Environmental Modelling & Software*, 114, 29–39. [doi:10.1016/j.envsoft.2019.01.012](https://doi.org/10.1016/j.envsoft.2019.01.012)
+- Sanchez, S. M., Sanchez, P. J., and Wan, H. (2020). Work smarter, not harder: a tutorial on designing and conducting
+  simulation experiments. In *Proceedings of the 2020 Winter Simulation Conference*, 1128–1142. IEEE.
+  [doi:10.1109/WSC48552.2020.9384057](https://doi.org/10.1109/WSC48552.2020.9384057)
 - Sargent, R. G. (2013). Verification and validation of simulation models. *Journal of Simulation*, 7(1), 12–24.
   [doi:10.1057/jos.2012.20](https://doi.org/10.1057/jos.2012.20)
+- Sargent, R. G. (2020). Verification and validation of simulation models: an advanced tutorial. In *Proceedings of
+  the 2020 Winter Simulation Conference*, 16–29. IEEE. [doi:10.1109/WSC48552.2020.9384052](https://doi.org/10.1109/WSC48552.2020.9384052)
+- ten Broeke, G., van Voorn, G., and Ligtenberg, A. (2016). Which sensitivity analysis method should I use for my
+  agent-based model? *Journal of Artificial Societies and Social Simulation*, 19(1), 5.
+  [doi:10.18564/jasss.2857](https://doi.org/10.18564/jasss.2857)
+- White, I. R., Pham, T. M., Quartagno, M., and Morris, T. P. (2024). How to check a simulation study. *International
+  Journal of Epidemiology*, 53(1), dyad134. [doi:10.1093/ije/dyad134](https://doi.org/10.1093/ije/dyad134)
 
 ## Versions
 

@@ -40,12 +40,12 @@ for, not the one that turned out convenient.
 
 ## simulation-studies
 
-Moved to [simulation/design#purpose](../simulation/design.md#purpose) on 2026-12-20. Simulation studies now have a
-folder of their own, [simulation/](../simulation/README.md), whose route begins at that entry and covers simulation
-models of systems as well as Monte Carlo studies. This entry's default (plan and report by ADEMP; choose the number of
-repetitions for the Monte Carlo standard error accepted, and report that error) is kept there, in
-[repetitions](../simulation/design.md#repetitions), [monte-carlo-error](../simulation/analysis.md#monte-carlo-error)
-and [reporting](../simulation/analysis.md#reporting).
+Moved to [simulation/design-monte-carlo#protocol](../simulation/design-monte-carlo.md#protocol) on 2026-12-20.
+Simulation studies now have a folder of their own, [simulation/](../simulation/README.md), for Monte Carlo studies of
+methods and for simulation models of systems. This entry's default is kept there: plan and report by ADEMP
+([protocol](../simulation/design-monte-carlo.md#protocol)); choose the number of repetitions for the Monte Carlo
+standard error accepted ([repetitions](../simulation/design-monte-carlo.md#repetitions)); report that error with each
+performance measure ([monte-carlo-error](../simulation/analysis-monte-carlo.md#monte-carlo-error)).
 
 ## References
 
@@ -54,8 +54,6 @@ and [reporting](../simulation/analysis.md#reporting).
 - Lundberg, I., Johnson, R., and Stewart, B. M. (2021). What is your estimand? Defining the target quantity connects
   statistical evidence to theory. *American Sociological Review*, 86(3), 532–565.
   [doi:10.1177/00031224211004187](https://doi.org/10.1177/00031224211004187)
-- Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods.
-  *Statistics in Medicine*, 38(11), 2074–2102. [doi:10.1002/sim.8086](https://doi.org/10.1002/sim.8086)
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
   *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606. [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
 

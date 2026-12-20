@@ -17,7 +17,7 @@ Moved to [inference/design#preregistration](inference/design.md#preregistration)
 
 ## simulation-studies
 
-Moved to [simulation/design#purpose](simulation/design.md#purpose).
+Moved to [simulation/design-monte-carlo#protocol](simulation/design-monte-carlo.md#protocol).
 
 ## effect-sizes
 
