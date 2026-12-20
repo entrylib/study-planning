@@ -1,6 +1,6 @@
 # Inference: analysis
 
-Version 0.5 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.6 (draft, to be reviewed by someone who works in the field) · 2026-12-20
 
 How a comparison or an effect is tested and reported, for studies that compare conditions, methods or groups, or
 estimate an effect. The routes are in [README.md](README.md).
@@ -61,9 +61,10 @@ for, not the one that turned out convenient.
 
 - **Default:** follow the reporting guideline for the design: CONSORT 2025 for randomised trials (Hopewell et al. 2025), STROBE for
   observational studies in epidemiology (cohort, case-control and cross-sectional) (von Elm et al. 2007), and others in the
-  EQUATOR Network's library (EQUATOR Network). Simulation studies report by ADEMP (Morris, White and Crowther 2019).
+  EQUATOR Network's library (EQUATOR Network). Simulation studies: [reporting](../simulation/analysis.md#reporting) in
+  simulation/.
 - **Record:** the reporting guideline followed.
-- **References:** Hopewell et al. 2025; von Elm et al. 2007; Morris, White and Crowther 2019.
+- **References:** Hopewell et al. 2025; von Elm et al. 2007.
 
 ## precedent
 
@@ -103,8 +104,6 @@ for, not the one that turned out convenient.
   [doi:10.1177/00031224211004187](https://doi.org/10.1177/00031224211004187)
 - Maier, M., and Lakens, D. (2022). Justify your alpha: a primer on two practical approaches. *Advances in Methods and
   Practices in Psychological Science*, 5(2). [doi:10.1177/25152459221080396](https://doi.org/10.1177/25152459221080396)
-- Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods.
-  *Statistics in Medicine*, 38(11), 2074–2102. [doi:10.1002/sim.8086](https://doi.org/10.1002/sim.8086)
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
   *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606. [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
 - Wasserstein, R. L., and Lazar, N. A. (2016). The ASA's statement on p-values: context, process, and purpose. *The
@@ -125,3 +124,5 @@ for, not the one that turned out convenient.
 - **0.5** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
+- **0.6** (2026-12-20): reporting points simulation studies to [simulation/](../simulation/README.md), where they now
+  have guides of their own. No other default changed.

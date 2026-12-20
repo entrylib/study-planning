@@ -1,9 +1,10 @@
 # Inference: design
 
-Version 0.4 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.5 (draft, to be reviewed by someone who works in the field) · 2026-12-20
 
 Before the data: what is estimated, and what is fixed in advance, for studies that compare conditions, methods or
-groups, or estimate an effect (designed experiments, simulation studies, observational comparisons, causal questions).
+groups, or estimate an effect (designed experiments, observational comparisons, causal questions). Simulation studies
+are in [simulation/](../simulation/README.md).
 The routes are in [README.md](README.md).
 
 ## Principle
@@ -39,12 +40,12 @@ for, not the one that turned out convenient.
 
 ## simulation-studies
 
-- **When:** methods are evaluated on simulated data.
-- **Default:** plan and report by aims, data-generating mechanisms, estimands, methods and performance measures
-  (ADEMP); choose the number of repetitions for the Monte Carlo standard error you can accept, and report that error
-  with each estimated performance measure (Morris, White and Crowther 2019).
-- **Record:** the aims, data-generating mechanisms, estimands, methods and performance measures (ADEMP), and the number of repetitions with the Monte Carlo standard error it gives.
-- **References:** Morris, White and Crowther 2019.
+Moved to [simulation/design-monte-carlo#protocol](../simulation/design-monte-carlo.md#protocol) on 2026-12-20.
+Simulation studies now have a folder of their own, [simulation/](../simulation/README.md), for Monte Carlo studies of
+methods and for simulation models of systems. This entry's default is kept there: plan and report by ADEMP
+([protocol](../simulation/design-monte-carlo.md#protocol)); choose the number of repetitions for the Monte Carlo
+standard error accepted ([repetitions](../simulation/design-monte-carlo.md#repetitions)); report that error with each
+performance measure ([monte-carlo-error](../simulation/analysis-monte-carlo.md#monte-carlo-error)).
 
 ## References
 
@@ -53,8 +54,6 @@ for, not the one that turned out convenient.
 - Lundberg, I., Johnson, R., and Stewart, B. M. (2021). What is your estimand? Defining the target quantity connects
   statistical evidence to theory. *American Sociological Review*, 86(3), 532–565.
   [doi:10.1177/00031224211004187](https://doi.org/10.1177/00031224211004187)
-- Morris, T. P., White, I. R., and Crowther, M. J. (2019). Using simulation studies to evaluate statistical methods.
-  *Statistics in Medicine*, 38(11), 2074–2102. [doi:10.1002/sim.8086](https://doi.org/10.1002/sim.8086)
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
   *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606. [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
 
@@ -69,3 +68,5 @@ for, not the one that turned out convenient.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
+- **0.5** (2026-12-20): simulation-studies moved to [simulation/](../simulation/README.md), which covers simulation
+  models of systems as well as Monte Carlo studies; its anchor is kept and points there. No other default changed.
