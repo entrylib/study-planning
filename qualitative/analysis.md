@@ -16,7 +16,8 @@ codes were developed and checked, and where the researcher stands.
 ## second-coder
 
 - **When:** codes are applied by a frame (codebook or content analysis), or counts decide a claim.
-- **Default:** have a second coder code a share of the material independently (10–25% of units is usual), report
+- **Default:** have a second coder code a share of the material independently (the share asked of the person who
+  supervises), report
   agreement (Krippendorff's alpha, per code where codes can overlap) and how disagreements were resolved
   (O'Connor and Joffe 2020; Hayes and Krippendorff 2007). Fix in advance the agreement required and what is done when
   agreement falls below it (for example, revise the codebook and code a further share twice).
@@ -129,7 +130,8 @@ codes were developed and checked, and where the researcher stands.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.5** (2026-12-21): second-coder fixes in advance the agreement required and what is done below it (Nosek et al.
+- **0.5** (2026-12-21): second-coder leaves the share coded twice to the person, with no usual range, and fixes in
+  advance the agreement required and what is done below it (Nosek et al.
   2018). A new entry, trustworthiness: an audit trail, negative cases, and member checking where it fits the approach
   (Nowell et al. 2017; Mays and Pope 2000; Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has
   an *Avoid* list.
