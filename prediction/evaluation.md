@@ -96,11 +96,7 @@ method predict?** The measures follow from the answer.
     depends only on that value and penalises outcomes the forecast gave low probability so harshly that it is highly
     sensitive to extreme cases. Use it when the question is about the density itself, or when the tails matter most
     and the study says so.
-  - **Across series on different scales:** divide each series' CRPS by the quantity MASE divides by (the mean
-    absolute error of the series' one-step naive forecast on the training set; for data without a time order, see
-    [aggregation](#aggregation)), then average over the series. The log score needs no scaling for comparing methods:
-    rescaling a series' outcomes by a factor c shifts every method's log score on that series by the same log c, so
-    the differences between methods do not depend on the scale.
+  - **Across series on different scales:** scale the scores first, as [aggregation](#aggregation) says.
 - **Why:** proper scoring rules are best in expectation for the true distribution; calibration and sharpness say how
   a forecast fails (Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007). For counts, see how the scoring
   rules behave on count distributions (Kolassa 2016). The CRPS is in the outcome's units and reduces to the absolute
@@ -110,9 +106,10 @@ method predict?** The measures follow from the answer.
   general improper even when the score they are built from is proper (Gneiting and Raftery 2007, section 2.3);
   dividing by a quantity from the training set keeps the rule proper.
 - **Avoid:**
-  - Averaging CRPS over series on different scales unscaled: the series with the largest values dominate.
-- **Record:** the scoring rule (CRPS or the log score) and why, how calibration is checked, and the quantity each
-  series' CRPS is divided by.
+  - Averaging CRPS over series on different scales unscaled, or reading its distribution over them: the series with
+    the largest values dominate (see [aggregation](#aggregation)).
+- **Record:** the scoring rule (CRPS or the log score) and why, how calibration is checked, and, across series, how
+  the scores are scaled ([aggregation](#aggregation)).
 - **References:** Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007; Kolassa 2016.
 
 ## class-probabilities
@@ -149,19 +146,26 @@ method predict?** The measures follow from the answer.
 
 ## aggregation
 
-- **When:** accuracy is summarised over several series or data sets on different scales, for point forecasts,
-  quantiles or intervals (for whole distributions, see [distribution-forecasts](#distribution-forecasts)).
-- **Default:** scale the errors of each series by a quantity of that series taken from its training set, which does
-  not depend on the compared forecasts, and only then average them over the series. Keep the measure that fits what
-  the forecasts target, scaled: RMSSE for means, MASE for medians, the scaled pinball loss for quantiles, a scaled
-  interval score (MSIS) for intervals, as the M4 and M5 competitions scaled them (Makridakis, Spiliotis and
-  Assimakopoulos 2020; Makridakis, Spiliotis and Assimakopoulos 2022a; Makridakis et al. 2022b). The quantity:
+- **When:** the errors or scores of any measure (of points, quantiles, intervals or whole distributions: RMSE, MAE,
+  the pinball loss, the interval score, CRPS) are compared over several series or data sets on different scales:
+  aggregated (a mean, a median), or read as a distribution over the series (quartiles, boxplots, ranks of sizes).
+- **Default:** scale each series' errors before aggregating them or reading their distribution over the series:
+  divide them by a quantity of that series taken from its training set, which does not depend on the compared
+  forecasts. Keep the measure that fits what the forecasts target, scaled: RMSSE for means, MASE for medians, the
+  scaled pinball loss for quantiles, a scaled interval score (MSIS) for intervals, as the M4 and M5 competitions
+  scaled them (Makridakis, Spiliotis and Assimakopoulos 2020; Makridakis, Spiliotis and Assimakopoulos 2022a;
+  Makridakis et al. 2022b); for CRPS, which is in the outcome's units as an absolute error is (Gneiting and Raftery
+  2007), a quantity in the same units. The quantity:
   - for time series, the error of a naive forecast on the training set: of the one-step naive forecast, its RMSE for
     RMSSE and its mean absolute error for MASE and the scaled pinball loss, as the M5 competitors' guide defines them;
     for MSIS, the quantity the M4 competition defined;
   - for data without a time order (a regression compared over several data sets), the error on the training set of
     predicting the training set's mean, for squared errors (its standard deviation, for RMSE), or its median, for
     absolute errors and pinball losses (the mean absolute deviation from the median).
+  - **The log score:** rescaling a series' outcomes by a factor c shifts every method's log score on that series by
+    the same log c: the differences between methods on a series do not depend on its scale, but the scores themselves
+    do, so compare methods by their differences per series, or shift the scores to a common scale before reading
+    them over the series.
   - **Relative to a benchmark:** where errors are instead divided by a benchmark method's error on the same test data,
     one ratio per series, summarise the ratios over the series by several statistics together: their mean, median,
     first and third quartiles. Their geometric mean may be reported beside these, but is not the main summary.
@@ -179,8 +183,9 @@ method predict?** The measures follow from the answer.
   or intermittent series (Hewamalage, Ackermann and Bergmeir 2023); and a score divided by a benchmark's score on the same outcomes is a skill
   score, in general improper (Gneiting and Raftery 2007, section 2.3).
 - **Avoid:**
-  - Summing or averaging RMSE, MAE, pinball losses or interval scores over series as they are: the series with the
-    largest values dominate the result (Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023).
+  - Summing or averaging RMSE, MAE, pinball losses, interval scores or CRPS over series as they are, or reading their
+    distribution over the series unscaled: the series with the largest values dominate the result (Hyndman and
+    Koehler 2006; Athanasopoulos and Kourentzes 2023).
   - One summary of ratios to a benchmark alone, the mean or the geometric mean: report the mean, median and
     quartiles together.
   - A naive forecast's error as the scale for data without a time order.
@@ -325,12 +330,13 @@ method predict?** The measures follow from the answer.
 - **0.8** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.9** (2026-12-21): after a review. Changed defaults: aggregation scales data without a time order by the error of predicting the training mean (or median),
-  not a naive forecast, and summarises ratios to a benchmark by their mean, median and quartiles together, the geometric mean being at most
-  one more summary beside them;
-  distribution-forecasts prefers CRPS unless there is a reason for the log score, and scales CRPS across series by the
-  quantity MASE uses; class-probabilities scores labels by the cost of their errors; many-series reports the size of
-  differences beside rank tests, notes that Nemenyi's verdict on a pair depends on the pool (Benavoli, Corani and
-  Mangili 2016) and that Nemenyi and MCB already correct for multiple comparisons, and gives Diebold–Mariano the
-  long-run variance for h > 1 and the small-sample modification (Harvey, Leybourne and Newbold 1997). Other changes:
-  EntryLib citations name their version and claim; each entry's *References* lists only works its text cites.
+- **0.9** (2026-12-21): after a review. Changed defaults: aggregation scales data without a time order by the error of
+  predicting the training mean (or median), not a naive forecast, and summarises ratios to a benchmark by their mean,
+  median and quartiles together, the geometric mean being at most one more summary beside them; distribution-forecasts
+  prefers CRPS unless there is a reason for the log score, and aggregation applies to every measure, CRPS included:
+  scaled before it is aggregated or its distribution over the series is read; class-probabilities scores labels by the
+  cost of their errors; many-series reports the size of differences beside rank tests, notes that Nemenyi's verdict on a
+  pair depends on the pool (Benavoli, Corani and Mangili 2016) and that Nemenyi and MCB already correct for multiple
+  comparisons, and gives Diebold–Mariano the long-run variance for h > 1 and the small-sample modification (Harvey,
+  Leybourne and Newbold 1997). Other changes: EntryLib citations name their version and claim; each entry's *References*
+  lists only works its text cites.
