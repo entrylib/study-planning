@@ -171,27 +171,32 @@ method predict?** The measures follow from the answer.
   - **Pool before the root:** for squared errors, as [mean-forecasts](#mean-forecasts) says: within a series over all
     its errors, and with few errors per series, over the series before the root.
   - **Relative to a benchmark:** where errors are instead divided by a benchmark method's error on the same test data,
-    one ratio per series, average the ratios over the series by their geometric mean (Davydenko and Fildes 2013).
+    one ratio per series, summarise the ratios over the series by several statistics together: their mean, median,
+    first and third quartiles. Their geometric mean may be reported beside these, but is not the main summary.
 - **Why:** scale-dependent measures should not be compared across data sets on different scales, and scaled errors
   make series comparable (Hyndman and Koehler 2006). A scaled measure "can be effectively used to compare forecasts across series with
   different scales" (M5 guide 2020). Dividing by a quantity that does not depend on the forecasts keeps the measure's
   target. The naive forecast's error measures how much a series changes from one period to the next, which has no
   meaning without a time order; there, the error of predicting the training mean (or median) is the error of the
-  simplest prediction from the training set. Ratios to a benchmark are less safe: their arithmetic mean is asymmetric
-  (a method twice as bad on one series and twice as good on another averages 1.25, not 1, which favours the
-  benchmark), so the geometric mean is recommended, which treats a ratio r and 1/r alike (Davydenko and Fildes 2013); a
-  ratio breaks when the benchmark's error on a series is close to zero, as it can be on short or intermittent series
-  (Hewamalage, Ackermann and Bergmeir 2023); and a score divided by a benchmark's score on the same outcomes is a skill
+  simplest prediction from the training set. Ratios to a benchmark are less safe. No one summary of them is enough:
+  their mean is asymmetric (a method twice as bad on one series and twice as good on another averages 1.25, not 1,
+  which favours the benchmark) and is moved by a few extreme ratios, while the median and the quartiles show where
+  most series lie and how widely they spread, as for any measure over many series (see
+  [many-series](#many-series)); the geometric mean treats a ratio r and 1/r alike, but is one number, and is undefined
+  when a ratio is zero. A ratio breaks when the benchmark's error on a series is close to zero, as it can be on short
+  or intermittent series (Hewamalage, Ackermann and Bergmeir 2023); and a score divided by a benchmark's score on the same outcomes is a skill
   score, in general improper (Gneiting and Raftery 2007, section 2.3).
 - **Avoid:**
   - Summing or averaging RMSE, MAE, pinball losses or interval scores over series as they are: the series with the
     largest values dominate the result (Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023).
-  - The arithmetic mean of ratios to a benchmark.
+  - One summary of ratios to a benchmark alone, the mean or the geometric mean: report the mean, median and
+    quartiles together.
   - A naive forecast's error as the scale for data without a time order.
-- **Record:** the quantity each series' errors are scaled by; for ratios, the benchmark and the geometric mean.
+- **Record:** the quantity each series' errors are scaled by; for ratios, the benchmark and the statistics reported
+  (mean, median, quartiles, and the geometric mean if it is reported too).
 - **References:** Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023; M5 guide 2020; Makridakis, Spiliotis
-  and Assimakopoulos 2022a; Makridakis et al. 2022b; Makridakis, Spiliotis and Assimakopoulos 2020; Davydenko and
-  Fildes 2013; Hewamalage, Ackermann and Bergmeir 2023; Gneiting and Raftery 2007.
+  and Assimakopoulos 2022a; Makridakis et al. 2022b; Makridakis, Spiliotis and Assimakopoulos 2020; Hewamalage,
+  Ackermann and Bergmeir 2023; Gneiting and Raftery 2007.
 
 ## many-series
 
@@ -249,9 +254,6 @@ method predict?** The measures follow from the answer.
   of Machine Learning Research*, 17(5), 1–10. <https://jmlr.org/papers/v17/benavoli16a.html>
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, 78(1),
   1–3. [doi:10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2)
-- Davydenko, A., and Fildes, R. (2013). Measuring forecasting accuracy: the case of judgmental adjustments to SKU-level
-  demand forecasts. *International Journal of Forecasting*, 29(3), 510–522.
-  [doi:10.1016/j.ijforecast.2012.09.002](https://doi.org/10.1016/j.ijforecast.2012.09.002)
 - Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. *Journal of Machine Learning
   Research*, 7, 1–30. <https://jmlr.org/papers/v7/demsar06a.html>
 - Diebold, F. X., and Mariano, R. S. (1995). Comparing predictive accuracy. *Journal of Business and Economic
@@ -334,7 +336,8 @@ method predict?** The measures follow from the answer.
 - **0.9** (2026-12-21): after a review. Changed defaults: mean-forecasts and aggregation pool the squared errors within
   a series before the root, and with few errors per series average the scaled squared errors over series and take the
   root last; aggregation scales data without a time order by the error of predicting the training mean (or median),
-  not a naive forecast, and averages ratios to a benchmark by their geometric mean (Davydenko and Fildes 2013);
+  not a naive forecast, and summarises ratios to a benchmark by their mean, median and quartiles together, the geometric mean being at most
+  one more summary beside them;
   distribution-forecasts prefers CRPS unless there is a reason for the log score, and scales CRPS across series by the
   quantity MASE uses; class-probabilities scores labels by the cost of their errors; many-series reports the size of
   differences beside rank tests, notes that Nemenyi's verdict on a pair depends on the pool (Benavoli, Corani and
