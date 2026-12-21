@@ -25,14 +25,7 @@ method predict?** The measures follow from the answer.
   scaled by the one-step naive RMSE on the training set, as in the M5 competition; M5 guide 2020; Makridakis, Spiliotis and Assimakopoulos 2022a), or the RMSE relative to a
   benchmark method (see [aggregation](#aggregation)). For data without a time order, the scale is not a naive forecast's
   error (see [aggregation](#aggregation)).
-  - **Pool before the root:** within a series, pool the squared errors over all its horizons and origins, then take
-    the root. With few errors per series (one origin and a short horizon, or one prediction per data set), average
-    the scaled squared errors over the series and take the root last: the square root of the mean over series of
-    MSE/scale².
-- **Why:** squared error is consistent for the mean (Gneiting 2011). A root taken over few errors is not: with one
-  error per series, a series' RMSE is its absolute error, and the mean over series of per-series RMSE (or RMSSE)
-  becomes a mean absolute error, consistent for the median (Gneiting 2011). Pooling the squared errors before the root,
-  over series when each has few, keeps the measure a squared error.
+- **Why:** squared error is consistent for the mean (Gneiting 2011).
 - **Avoid:**
   - MAE and MASE as the main measure: they are consistent for the median and reward median forecasts
     (Gneiting 2011).
@@ -45,7 +38,8 @@ method predict?** The measures follow from the answer.
     close to the median (Svetunkov 2026a, entrylib:2026.000009@v7#C5; Svetunkov 2026b, entrylib:2026.000013@v7#C4),
     and it is
     undefined when actual and forecast are both zero.
-- **Record:** what each method predicts (a mean, checked in its implementation), and the measure: RMSE, or RMSSE (or the RMSE relative to a benchmark) across series; over what the squared errors are pooled before the root.
+- **Record:** what each method predicts (a mean, checked in its implementation), and the measure: RMSE, or RMSSE (or the RMSE relative to a benchmark) across series; how the errors are aggregated over horizons, origins and series, and in which order (asked of the person who
+  supervises).
 - **References:** Gneiting 2011; M5 guide 2020; Makridakis, Spiliotis and Assimakopoulos 2022a; Goodwin and Lawton 1999; Hyndman and Koehler 2006; Svetunkov 2026a; Svetunkov 2026b; Hyndman and Khandakar 2008; Hyndman and Athanasopoulos 2018.
 
 ## median-forecasts
@@ -168,8 +162,6 @@ method predict?** The measures follow from the answer.
   - for data without a time order (a regression compared over several data sets), the error on the training set of
     predicting the training set's mean, for squared errors (its standard deviation, for RMSE), or its median, for
     absolute errors and pinball losses (the mean absolute deviation from the median).
-  - **Pool before the root:** for squared errors, as [mean-forecasts](#mean-forecasts) says: within a series over all
-    its errors, and with few errors per series, over the series before the root.
   - **Relative to a benchmark:** where errors are instead divided by a benchmark method's error on the same test data,
     one ratio per series, summarise the ratios over the series by several statistics together: their mean, median,
     first and third quartiles. Their geometric mean may be reported beside these, but is not the main summary.
@@ -333,9 +325,7 @@ method predict?** The measures follow from the answer.
 - **0.8** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.9** (2026-12-21): after a review. Changed defaults: mean-forecasts and aggregation pool the squared errors within
-  a series before the root, and with few errors per series average the scaled squared errors over series and take the
-  root last; aggregation scales data without a time order by the error of predicting the training mean (or median),
+- **0.9** (2026-12-21): after a review. Changed defaults: aggregation scales data without a time order by the error of predicting the training mean (or median),
   not a naive forecast, and summarises ratios to a benchmark by their mean, median and quartiles together, the geometric mean being at most
   one more summary beside them;
   distribution-forecasts prefers CRPS unless there is a reason for the log score, and scales CRPS across series by the
