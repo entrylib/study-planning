@@ -17,9 +17,8 @@ codes were developed and checked, and where the researcher stands.
 
 - **When:** codes are applied by a frame (codebook or content analysis), or counts decide a claim.
 - **Default:** have a second coder code a share of the material independently (the share asked of the person who
-  supervises), report
-  agreement (Krippendorff's alpha, per code where codes can overlap) and how disagreements were resolved
-  (O'Connor and Joffe 2020; Hayes and Krippendorff 2007). Fix in advance the agreement required and what is done when
+  supervises), report agreement (Krippendorff's alpha, per code where codes can overlap) and how disagreements were
+  resolved (O'Connor and Joffe 2020; Hayes and Krippendorff 2007). Fix in advance the agreement required and what is done when
   agreement falls below it (for example, revise the codebook and code a further share twice).
   - **Exception:** in reflexive thematic analysis, where the researcher's reading is the method, agreement measures do
     not fit; report the researcher's reflexive engagement instead ([reflexivity](design.md#reflexivity)) (Braun and
