@@ -24,6 +24,7 @@ entries, not whole guides.
 | comparisons, effects, causal and inferential questions | [inference/](inference/README.md) |
 | simulation: Monte Carlo studies of methods, simulation models of systems | [simulation/](simulation/README.md) |
 | qualitative studies: interviews, documents, observation | [qualitative/](qualitative/README.md) |
+| surveys and questionnaires: marketing research, social surveys, questionnaires to customers, staff, students or patients | [survey/](survey/README.md) |
 | literature and systematic reviews | reviews/ (wanted) |
 
 `prediction.md`, `experiments.md` and `qualitative.md` at the top are the guides' old places, kept so that plans
