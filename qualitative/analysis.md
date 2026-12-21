@@ -16,23 +16,29 @@ codes were developed and checked, and where the researcher stands.
 ## second-coder
 
 - **When:** codes are applied by a frame (codebook or content analysis), or counts decide a claim.
-- **Default:** have a second coder code a share of the material independently (the share asked of the person who
-  supervises), report agreement (Krippendorff's alpha, per code where codes can overlap) and how disagreements were
-  resolved (O'Connor and Joffe 2020; Hayes and Krippendorff 2007). Fix in advance the agreement required and what is done when
-  agreement falls below it (for example, revise the codebook and code a further share twice).
+- **Default:** have a second coder code a share of the material independently, report agreement (Krippendorff's
+  alpha, per code where codes can overlap) and how disagreements were resolved (O'Connor and Joffe 2020; Hayes and
+  Krippendorff 2007). Fix in advance the agreement required and what is done when agreement falls below it (for
+  example, revise or remove the codes below it and code a further share twice; O'Connor and Joffe 2020).
+  - **The share coded twice** (asked of the person who supervises): there is little consensus on it. For example,
+    20% of the data is a common figure, which is not enough for a small data set or a complex coding scheme (Syed and
+    Nelson 2015); 10–25% of data units is typical, depending on the size of the data set (O'Connor and Joffe 2020).
+    The share is drawn at random, or by another stated criterion, so that it represents the whole data set (O'Connor
+    and Joffe 2020).
   - **Exception:** in reflexive thematic analysis, where the researcher's reading is the method, agreement measures do
     not fit; report the researcher's reflexive engagement instead ([reflexivity](design.md#reflexivity)) (Braun and
     Clarke 2021).
-- **Why:** agreement shows that a coding frame can be applied consistently (O'Connor and Joffe 2020). A required
-  agreement chosen after agreement is computed can be chosen to pass: as with any analysis, a decision made after
-  seeing the result it decides is no longer a test of it (Nosek et al. 2018).
+- **Why:** agreement shows that a coding frame can be applied consistently (O'Connor and Joffe 2020). The number of
+  coders, the share coded twice, the measure and the threshold of acceptable agreement are decided before coding begins, and
+  the interpretation is stipulated in advance, not after the results are seen (O'Connor and Joffe 2020; Syed and
+  Nelson 2015): a required agreement chosen after agreement is computed can be chosen to pass.
 - **Avoid:**
   - Agreement measures in reflexive thematic analysis (Braun and Clarke 2021).
   - A required agreement, or the response to low agreement, decided after agreement is computed.
 - **Record:** the share coded twice, the agreement measure, the agreement required (asked of the person who
   supervises) and what is done below it, and how disagreements are resolved; or, in reflexive thematic analysis, that
   no second coder is used and why.
-- **References:** Hayes and Krippendorff 2007; O'Connor and Joffe 2020; Braun and Clarke 2021; Nosek et al. 2018.
+- **References:** Hayes and Krippendorff 2007; O'Connor and Joffe 2020; Syed and Nelson 2015; Braun and Clarke 2021.
 
 ## counts
 
@@ -114,6 +120,8 @@ codes were developed and checked, and where the researcher stands.
   [doi:10.1097/ACM.0000000000000388](https://doi.org/10.1097/ACM.0000000000000388)
 - O'Connor, C., and Joffe, H. (2020). Intercoder reliability in qualitative research: debates and practical
   guidelines. *International Journal of Qualitative Methods*, 19, 1609406919899220. [doi:10.1177/1609406919899220](https://doi.org/10.1177/1609406919899220)
+- Syed, M., and Nelson, S. C. (2015). Guidelines for establishing reliability when coding narrative data. *Emerging
+  Adulthood*, 3(6), 375–387. [doi:10.1177/2167696815587648](https://doi.org/10.1177/2167696815587648)
 - Tong, A., Sainsbury, P., and Craig, J. (2007). Consolidated criteria for reporting qualitative research (COREQ): a
   32-item checklist for interviews and focus groups. *International Journal for Quality in Health Care*, 19(6),
   349–357. [doi:10.1093/intqhc/mzm042](https://doi.org/10.1093/intqhc/mzm042)
@@ -129,8 +137,8 @@ codes were developed and checked, and where the researcher stands.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.5** (2026-12-21): second-coder leaves the share coded twice to the person, with no usual range, and fixes in
-  advance the agreement required and what is done below it (Nosek et al.
-  2018). A new entry, trustworthiness: an audit trail, negative cases, and member checking where it fits the approach
-  (Nowell et al. 2017; Mays and Pope 2000; Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has
-  an *Avoid* list.
+- **0.5** (2026-12-21): second-coder leaves the share coded twice to the person, with the figures reported as typical,
+  and fixes in advance the agreement required and what is done below it (O'Connor and Joffe 2020; Syed and Nelson 2015).
+  A new entry, trustworthiness: an audit trail, negative cases, and member checking where it fits the approach (Nowell
+  et al. 2017; Mays and Pope 2000; Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has an
+  *Avoid* list.
