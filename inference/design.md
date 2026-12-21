@@ -112,7 +112,7 @@ for, not the one that turned out convenient.
 - **Default:** fix the sample size in advance from the smallest difference that matters, by the power to detect it or
   by the precision wanted for the estimate (Lakens 2022). The smallest difference that matters is the smallest value of
   the estimand, in its own units, that would change a decision or a conclusion; the person who supervises sets it.
-  - **Power:** the sample size that gives the power wanted (80% or 90% are common choices) to detect the smallest
+  - **Power:** the sample size that gives the power wanted (asked of the person who supervises) to detect the smallest
     difference that matters at the significance level chosen ([significance-level](analysis.md#significance-level));
     for a claim of no difference, the power of the equivalence test ([no-difference](analysis.md#no-difference)).
   - **Precision:** the sample size that gives a confidence interval for the estimand narrow enough to tell the

@@ -162,18 +162,18 @@ neutral comparison of established methods (Heinze et al. 2024).
 - **When:** any Monte Carlo study (with [repetitions](design.md#repetitions) in the central guide).
 - **Default:** choose the number of repetitions for the Monte Carlo standard error (SE) accepted on the key
   performance measure, before the runs (Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009).
-  - **The SE, when a property is to be shown inside a margin** ([no-tests](analysis.md#no-tests)): choose the SE so that
-    the half-width of the measure's 95% interval, 1.96 × SE, is at most half the distance from the value the property
-    is to have (95% for the coverage of a 95% interval, zero for bias) to each bound of the margin. Then the interval
-    lies inside the margin whenever the estimate lies in the inner half of the margin.
+  - **The SE, when a property is to be shown inside a margin** ([no-tests](analysis.md#no-tests)): the half-width of
+    the measure's 95% interval, 1.96 × SE, has to be smaller than the distance from the value the property is to have
+    (95% for the coverage of a 95% interval, zero for bias) to each bound of the margin, or no estimate can be shown
+    inside it. How much smaller is asked of the person who supervises: the smaller the SE, the closer to a bound an
+    estimate can lie and still be shown inside the margin, and the more repetitions it takes.
   - **Coverage or rejection rate:** n = E(coverage) × (1 − E(coverage)) / SE² (Morris, White and Crowther 2019). For
-    the margin of [no-tests](analysis.md#no-tests), a coverage between 94% and 96% for a nominal 95%: each bound is 1
-    percentage point from 95%, so the half-width is to be at most 0.5 points and the SE at most 0.5 / 1.96 = 0.255
-    points. With SE = 0.25 points, n = 95 × 5 / 0.25² = 475 / 0.0625 = 7,600 repetitions, and the half-width is
-    1.96 × 0.25 = 0.49 points: the interval lies inside 94–96% whenever the estimate is between 94.49% and 95.51%. The
+    example, with the margin of [no-tests](analysis.md#no-tests), a coverage between 94% and 96% for a nominal 95%
+    (each bound 1 percentage point from 95%): with SE = 0.25 points, n = 95 × 5 / 0.25² = 475 / 0.0625 = 7,600
+    repetitions, and the half-width is 1.96 × 0.25 = 0.49 points: the interval lies inside 94–96% whenever the estimate is between 94.49% and 95.51%. The
     1,900 repetitions of Morris, White and Crowther's example (SE 0.5 points: 95 × 5 / 0.5² = 1,900) give a
     half-width of 1.96 × 0.5 = 0.98 points, and an interval inside 94–96% only for an estimate within 0.02 points of
-    95%; too few for that margin.
+    95%.
   - **Bias or a mean:** the variance of the estimates, from a pilot run, divided by SE², because the Monte Carlo
     standard error of a mean is the standard deviation of the estimates over the square root of the number of
     repetitions.
@@ -320,8 +320,9 @@ The defaults for starting values differ ([starting-values](#starting-values)):
 
 - **0.1** (2026-12-20): first draft, for review by someone in the field.
 - **0.2** (2026-12-21): repetitions ties the accepted standard error to the margin of
-  [no-tests](analysis.md#no-tests) (the interval's half-width at most half the margin), and its worked example now
-  gives 7,600 repetitions for a coverage margin of 94–96%; its *Why* covers a stopping rule as well as a number.
+  [no-tests](analysis.md#no-tests) (the interval's half-width smaller than the distance to each bound, how much
+  smaller asked of the person who supervises), and its worked example compares 1,900 and 7,600 repetitions for a
+  coverage margin of 94–96%; its *Why* covers a stopping rule as well as a number.
   starting-values states the convergence to zero of multiplicative-error ETS models with the conditions under which
   Akram, Hyndman and Ord 2009 show it, and the moving level with α > 0. aims records the kind of thing to be shown, its
   phase and neutrality; what is to be shown is recorded once, under [purpose](design.md#purpose). Each *Avoid* is a

@@ -84,9 +84,10 @@ the results are seen.
 - **Default:** use a rolling origin, also called time series cross-validation (Tashman 2000; Hyndman and
   Athanasopoulos 2021, section 5.10): forecast from k origins, moving the origin forward by s observations each time,
   and evaluate over all of them. Use one setting for every method, and say which:
-  - the number of origins k and the step s (asked of the person who supervises). Choose k so that each method has at
-    least about 100 errors at each horizon that is reported, counted over the origins and the series (k × the number
-    of series), and more where the errors are correlated (see *Why*);
+  - the number of origins k and the step s (asked of the person who supervises, as is how many errors are enough).
+    Count the errors k gives at each horizon that is reported, over the origins and the series (k × the number of
+    series), and say that number: the more errors, the more reliably the measure ranks the methods (see *Why*), and
+    the data may allow few origins;
   - a full forecast window at every origin, or a window that shortens as the origin nears the end of the series
     (which gives more errors from a short series);
   - the data up to each origin all used (a growing training window), or only the last part of fixed length (a moving
@@ -101,11 +102,12 @@ the results are seen.
   several origins give many errors per series (Svetunkov 2023, section 2.4). On real series, which are not stationary,
   evaluation that keeps the time order estimates performance better than cross-validation that does not (Cerqueira,
   Torgo and Mozetič 2020). The number of errors decides how reliably a measure picks the forecast it rewards: in a
-  simulation of test sets of independent outcomes (lognormal, s = 0.5), the quantile level of the forecast RMSE ranked
-  first spanned 0.43 to 0.75 (5th to 95th percentiles over test sets) with 18 outcomes, 0.53 to 0.67 with 100 and 0.58
+  simulation of test sets of independent outcomes (lognormal, s = 0.5), for example, the quantile level of the forecast
+  RMSE ranked first spanned 0.43 to 0.75 (5th to 95th percentiles over test sets) with 18 outcomes, 0.53 to 0.67 with 100 and 0.58
   to 0.62 with 1,000, around the level it rewards, 0.60 (Svetunkov 2026, entrylib:2026.000009@v7#C8). Errors from one
   origin at several horizons, or from nearby origins of one series, are correlated and carry less information than
-  as many independent outcomes, so they need more.
+  as many independent outcomes. These figures show how the spread narrows with the number of errors in one setting;
+  they set no minimum.
 - **Avoid:**
   - Classical (k-fold) cross-validation: it shuffles the observations, or fits on data after the period it forecasts,
     and breaks the structure of the time series (Cerqueira, Torgo and Mozetič 2020). For tuning, see the exception in
@@ -338,8 +340,9 @@ the results are seen.
 ## Versions
 
 - **0.1** (2026-12-02): first draft, for review by someone in the field.
-- **0.2** (2026-12-21): after a review. Changed defaults: rolling-origin chooses the number of origins so that each
-  method has at least about 100 errors per horizon over origins and series (entrylib:2026.000009@v7#C8); a
+- **0.2** (2026-12-21): after a review. Changed defaults: rolling-origin records the number of errors per horizon its
+  origins give, the person who supervises deciding how many are enough (entrylib:2026.000009@v7#C8 illustrates how
+  the spread of a measure's choice narrows with their number); a
   competition's split overrides the rolling origin as well (test-set, rolling-origin); a new entry, global-models:
   split all series at the same dates; tuning may use K-fold cross-validation for purely autoregressive models with
   uncorrelated errors (Bergmeir, Hyndman and Koo 2018); seeds: their number is set by the precision wanted of the mean
