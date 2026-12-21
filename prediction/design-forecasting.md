@@ -103,8 +103,8 @@ the results are seen.
   evaluation that keeps the time order estimates performance better than cross-validation that does not (Cerqueira,
   Torgo and Mozetič 2020). The number of errors decides how reliably a measure picks the forecast it rewards: in a
   simulation of test sets of independent outcomes (lognormal, s = 0.5), for example, the quantile level of the forecast
-  RMSE ranked first spanned 0.43 to 0.75 (5th to 95th percentiles over test sets) with 18 outcomes, 0.53 to 0.67 with 100 and 0.58
-  to 0.62 with 1,000, around the level it rewards, 0.60 (Svetunkov 2026, entrylib:2026.000009@v7#C8). Errors from one
+  RMSE ranked first spanned 0.43 to 0.75 (5th to 95th percentiles over test sets) with 18 outcomes, 0.53 to 0.67
+  with 100 and 0.58 to 0.62 with 1,000, around the level it rewards, 0.60 (Svetunkov 2026, entrylib:2026.000009@v7#C8). Errors from one
   origin at several horizons, or from nearby origins of one series, are correlated and carry less information than
   as many independent outcomes. These figures show how the spread narrows with the number of errors in one setting;
   they set no minimum.
