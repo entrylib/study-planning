@@ -1,6 +1,6 @@
 # Working on this repository
 
-- A field is a folder named by the kind of study (`prediction/`, `inference/`, `qualitative/`). Its README routes each
+- A field is a folder named by the kind of study (`prediction/`, `inference/`, `qualitative/`, `simulation/`). Its README routes each
   kind of study to the entries it needs, in order, so that an agent reads those entries and not whole guides. Keep
   the routes current when an entry is added.
 - Each guide is one file for one stage of planning (`design.md`, `evaluation.md`, `analysis.md`): a principle, then

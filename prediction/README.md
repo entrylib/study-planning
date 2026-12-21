@@ -6,15 +6,16 @@ by entry; no study needs every entry.
 
 | Guide | What it covers | Status |
 |---|---|---|
-| [design-forecasting.md](design-forecasting.md) | time series: the decision, the split, rolling origin, horizons, benchmarks, data sets, tuning, seeds, reporting | draft, v0.1 |
-| [evaluation.md](evaluation.md) | what each kind of prediction is scored by; aggregation over series; comparing many methods | draft, v0.8 |
-| [design-machine-learning.md](design-machine-learning.md) | regression and classification, by machine learning or not: the split, grouping, cross-validation, leakage, tuning, model and variable selection, baselines, comparisons, reporting | draft, v0.1 |
+| [design-forecasting.md](design-forecasting.md) | time series: the decision, the split, rolling origin, global models, horizons, benchmarks, data sets, tuning, seeds, reporting | draft, v0.2 |
+| [evaluation.md](evaluation.md) | what each kind of prediction is scored by; aggregation over series; comparing many methods | draft, v0.9 |
+| [design-machine-learning.md](design-machine-learning.md) | regression and classification, by machine learning or not: the split, grouping, cross-validation, leakage, tuning, model and variable selection, benchmarks (anchor `baselines`), comparisons, reporting | draft, v0.2 |
 
 ## Routes
 
 ### Forecasting experiment (time series)
 
-1. Design, in this order: [decision](design-forecasting.md#decision), [test-set](design-forecasting.md#test-set), [rolling-origin](design-forecasting.md#rolling-origin),
+1. Design, in this order: [decision](design-forecasting.md#decision), [test-set](design-forecasting.md#test-set); when one model is trained
+   across series, [global-models](design-forecasting.md#global-models); [rolling-origin](design-forecasting.md#rolling-origin),
    [horizon](design-forecasting.md#horizon), [measures](design-forecasting.md#measures), [benchmarks](design-forecasting.md#benchmarks),
    [datasets](design-forecasting.md#datasets), [tuning](design-forecasting.md#tuning); for methods that use random numbers,
    [seeds](design-forecasting.md#seeds); then [reporting](design-forecasting.md#reporting).
@@ -41,7 +42,8 @@ by entry; no study needs every entry.
    [median-forecasts](evaluation.md#median-forecasts), [quantile-forecasts](evaluation.md#quantile-forecasts),
    [prediction-intervals](evaluation.md#prediction-intervals) or [distribution-forecasts](evaluation.md#distribution-forecasts);
    [same-target](evaluation.md#same-target).
-3. Several data sets: [many-series](evaluation.md#many-series); [precedent](evaluation.md#precedent).
+3. Several data sets: [aggregation](evaluation.md#aggregation) (without a time order, the scale is the person's
+   choice), [many-series](evaluation.md#many-series); [precedent](evaluation.md#precedent).
 4. Comparing models: as for forecasting, step 5.
 
 ### Classification study
@@ -59,4 +61,9 @@ with their code in `claimset-code/`:
 - `prediction-good-practice`: [Evaluating forecasts and classifiers: which measures, scoring rules and tests to use](https://entrylib.org/p/2026.000008)
 - `measure-rankings`: [Which forecast does each error measure reward?](https://entrylib.org/p/2026.000009)
 - `smape-target`: [What does sMAPE reward? An analytical and simulation study](https://entrylib.org/p/2026.000013)
+- `mape-target`: [What does MAPE reward? An analytical and simulation study](https://entrylib.org/p/2026.000023);
+  its code is on the branch `claude/mape-target`, not yet in `claimset-code/`
+- `zero-bias`: [What error measures reward among forecasts that pass a bias check](https://entrylib.org/p/2026.000025);
+  its code is on the branch `claude/zero-bias`, not yet in `claimset-code/`
+- `bias-first`: discontinued on 2026-12-09 and restarted as `zero-bias`; none of its results is reported.
 - `prediction-simulations`: in progress.
