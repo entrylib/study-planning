@@ -42,8 +42,8 @@ by entry; no study needs every entry.
    [median-forecasts](evaluation.md#median-forecasts), [quantile-forecasts](evaluation.md#quantile-forecasts),
    [prediction-intervals](evaluation.md#prediction-intervals) or [distribution-forecasts](evaluation.md#distribution-forecasts);
    [same-target](evaluation.md#same-target).
-3. Several data sets: [aggregation](evaluation.md#aggregation) (without a time order, scaled by the error of predicting
-   the training mean or median), [many-series](evaluation.md#many-series); [precedent](evaluation.md#precedent).
+3. Several data sets: [aggregation](evaluation.md#aggregation) (without a time order, the scale is the person's
+   choice), [many-series](evaluation.md#many-series); [precedent](evaluation.md#precedent).
 4. Comparing models: as for forecasting, step 5.
 
 ### Classification study

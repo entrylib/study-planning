@@ -24,14 +24,15 @@ codes were developed and checked, and where the researcher stands.
     not fit; report the researcher's reflexive engagement instead ([reflexivity](design.md#reflexivity)) (Braun and
     Clarke 2021).
 - **Why:** agreement shows that a coding frame can be applied consistently (O'Connor and Joffe 2020). A required
-  agreement chosen after agreement is computed can be chosen to pass.
+  agreement chosen after agreement is computed can be chosen to pass: as with any analysis, a decision made after
+  seeing the result it decides is no longer a test of it (Nosek et al. 2018).
 - **Avoid:**
   - Agreement measures in reflexive thematic analysis (Braun and Clarke 2021).
   - A required agreement, or the response to low agreement, decided after agreement is computed.
 - **Record:** the share coded twice, the agreement measure, the agreement required (asked of the person who
   supervises) and what is done below it, and how disagreements are resolved; or, in reflexive thematic analysis, that
   no second coder is used and why.
-- **References:** Hayes and Krippendorff 2007; O'Connor and Joffe 2020; Braun and Clarke 2021.
+- **References:** Hayes and Krippendorff 2007; O'Connor and Joffe 2020; Braun and Clarke 2021; Nosek et al. 2018.
 
 ## counts
 
@@ -55,7 +56,8 @@ codes were developed and checked, and where the researcher stands.
     versions of the codebook, kept so that a reader can follow how the material became the findings (Nowell et al.
     2017). In a claimset lab, the lab record holds them.
   - **Negative cases:** look for material that does not fit each theme or pattern claimed, and report it with what it
-    changed: the finding revised, or its limits stated.
+    changed: the finding revised, or its limits stated. Searching for such deviant cases and discussing them refines
+    the analysis until it explains all or most of the cases (Mays and Pope 2000).
   - **Member checking**, returning data or findings to participants: use it where the findings claim to represent the
     participants' own accounts, and say what it is to check. Where the findings are the researcher's interpretation,
     participants' responses are further material that adds to the analysis, not a test of whether it is correct
@@ -71,7 +73,7 @@ codes were developed and checked, and where the researcher stands.
   - Member checking offered as proof that an interpretation is correct.
 - **Record:** what the audit trail holds and where it is kept; how negative cases are sought and reported; whether
   member checking is used, how, and why it fits the approach (asked of the person who supervises).
-- **References:** Nowell et al. 2017; Birt et al. 2016.
+- **References:** Nowell et al. 2017; Birt et al. 2016; Mays and Pope 2000.
 
 ## reporting
 
@@ -99,6 +101,8 @@ codes were developed and checked, and where the researcher stands.
   analysis? *Qualitative Research in Psychology*, 18(3), 328–352. [doi:10.1080/14780887.2020.1769238](https://doi.org/10.1080/14780887.2020.1769238)
 - Hayes, A. F., and Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data.
   *Communication Methods and Measures*, 1(1), 77–89. [doi:10.1080/19312450709336664](https://doi.org/10.1080/19312450709336664)
+- Mays, N., and Pope, C. (2000). Qualitative research in health care: assessing quality in qualitative research.
+  *BMJ*, 320(7226), 50–52. [doi:10.1136/bmj.320.7226.50](https://doi.org/10.1136/bmj.320.7226.50)
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
   *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606.
   [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
@@ -125,6 +129,7 @@ codes were developed and checked, and where the researcher stands.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.5** (2026-12-21): second-coder fixes in advance the agreement required and what is done below it. A new entry,
-  trustworthiness: an audit trail, negative cases, and member checking where it fits the approach (Nowell et al. 2017;
-  Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has an *Avoid* list.
+- **0.5** (2026-12-21): second-coder fixes in advance the agreement required and what is done below it (Nosek et al.
+  2018). A new entry, trustworthiness: an audit trail, negative cases, and member checking where it fits the approach
+  (Nowell et al. 2017; Mays and Pope 2000; Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has
+  an *Avoid* list.

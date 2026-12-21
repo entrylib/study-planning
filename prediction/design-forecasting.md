@@ -123,18 +123,20 @@ the results are seen.
 
 - **When:** a global model (see the terms at the top) is trained, such as a neural network or gradient-boosted trees
   fitted to the lags of all the series, and evaluated on a test set.
-- **Default:** split all the series at the same dates: every series has the same origin dates, so that no
-  observation used for training, of any series, is later than the origin a forecast is evaluated from. Fit, tune and
-  scale the model on the data up to each origin only, across all the series.
+- **Default:** make sure that, within the set of series, no series holds in its training period information about the
+  future of another (Hewamalage, Ackermann and Bergmeir 2023). One way to do it is to give every series the same
+  origin dates, so that no observation used for training, of any series, is later than the origin a forecast is
+  evaluated from. Fit, tune and scale the model on the data up to each origin only, across all the series.
   - **Exception:** a competition's split, used as it is ([test-set](#test-set)), on series that are not aligned in
-    time (as in M3 and M4): it can let the training data hold another series' future. Report this as a limitation.
+    time (as in M3 and M4), where this can happen (Hewamalage, Ackermann and Bergmeir 2023). Say in the plan that the
+    series are not aligned.
 - **Why:** a series can carry information about the future of another: a shock that hits every series at once (a
   recession, a pandemic) is already in the training data if the series are not aligned and one of them runs later
   than the period another is tested on (Hewamalage, Ackermann and Bergmeir 2023).
 - **Avoid:**
   - Splitting each series at its own last observations when the series end at different dates.
-- **Record:** the origin dates shared by all the series; or, with a competition's split of series not aligned in time,
-  the limitation it leaves.
+- **Record:** how the split keeps each series' training period free of the future of the others (for example, the
+  origin dates shared by all the series); or that a competition's split of series not aligned in time is used.
 - **References:** Hewamalage, Ackermann and Bergmeir 2023.
 
 ## horizon
@@ -235,27 +237,31 @@ the results are seen.
 - **When:** a method uses random numbers (neural networks, random forests, bootstrapping, random initial values). For
   simulated data, the repetitions of the simulation take the place of seeds: see
   [seeds](../simulation/design.md#seeds) in the simulation guide.
-- **Default:** fix in the plan, before any run, the precision wanted of the mean over seeds of the key measure, and the
-  number of seeds that gives it, chosen as the number of repetitions of a simulation is
-  ([repetitions](../simulation/design.md#repetitions)): the standard error of the mean falls with the square root of
-  the number of seeds, so estimate the spread over seeds from a pilot of a few, compute the number needed, and add seeds
-  by that rule only. Run every method with every seed, and report over all the seeds: the mean and the spread. Derive
-  the seeds from one master seed with a generator built for independent streams, not consecutive integers
-  ([seeds](../simulation/design.md#seeds)): for example `numpy.random.SeedSequence(master).spawn(n)`; in R,
-  `RNGkind("L'Ecuyer-CMRG")` and `set.seed(master)` with `parallel::nextRNGStream()`. Keep the master seed and the
-  generator with the results. In a claimset lab, the plan is recorded before the runs, so seeds chosen after the
+- **Default:** fix in the plan, before any run, the number of seeds and the reason for it (asked of the person who
+  supervises). Two ways of setting it are in use: the precision wanted of the mean over seeds of the key measure, as
+  the number of repetitions of a simulation is set ([repetitions](../simulation/design.md#repetitions)); or the power to
+  detect a given difference between two methods, from the spread over seeds in a pilot (Colas, Sigaud and Oudeyer
+  2018; Bouthillier et al. 2021). Run every method with every seed, and report over all the seeds: the mean and the
+  spread. Derive the seeds from one master seed, recorded: for example `numpy.random.SeedSequence(master).spawn(n)`; in
+  R, `set.seed(master)`, or for parallel streams `RNGkind("L'Ecuyer-CMRG")` with `parallel::nextRNGStream()`. Keep the
+  master seed and the generator with the results. In a claimset lab, the plan is recorded before the runs, so seeds chosen after the
   results would show.
 - **Why:** results vary with the seed, and an outlying seed that performs much better or much worse than the average is
   easy to find (Picard 2021; Henderson et al. 2018). Variance from initialisation and data sampling calls for multiple
   runs (Bouthillier et al. 2021). How many runs are enough depends on how much the results vary, which a pilot
-  shows.
+  shows; a small pilot underestimates that spread, and with it the number of runs needed (Colas, Sigaud and Oudeyer
+  2018). Seeds derived from one master seed cannot be chosen after the results, and the seeds of different runs do not
+  overlap, as they can when each worker's seed is the run's seed plus its number (NumPy Developers 2026).
 - **Avoid:**
-  - A number of seeds chosen by habit (5, 10, 30) without the precision it gives.
+  - A number of seeds chosen by habit (5, 10, 30) without its reason.
+  - Seeds of parallel workers made by adding the worker's number to the run's seed: the sets of seeds of different
+    runs overlap (NumPy Developers 2026).
   - Reporting the best seed, or a seed chosen after the results.
   - Rerunning with new seeds and dropping the earlier runs; adding seeds until a favoured method leads.
-- **Record:** the precision wanted of the mean over seeds (asked of the person who supervises), the number of seeds and
-  the rule that set it, the master seed, and the generator and function that derive the seeds.
-- **References:** Picard 2021; Henderson et al. 2018; Bouthillier et al. 2021.
+- **Record:** the number of seeds and its reason (a precision or a power, asked of the person who supervises), the
+  master seed, and the generator and function that derive the seeds.
+- **References:** Picard 2021; Henderson et al. 2018; Bouthillier et al. 2021; Colas, Sigaud and Oudeyer 2018; NumPy
+  Developers 2026.
 
 ## reporting
 
@@ -300,6 +306,8 @@ the results are seen.
 - Godahewa, R., Bergmeir, C., Webb, G. I., Hyndman, R. J., and Montero-Manso, P. (2021). Monash time series
   forecasting archive. Neural Information Processing Systems Track on Datasets and Benchmarks. arXiv:2105.06643.
   <https://arxiv.org/abs/2105.06643>
+- Colas, C., Sigaud, O., and Oudeyer, P.-Y. (2018). How many random seeds? Statistical power analysis in deep
+  reinforcement learning experiments. arXiv:1806.08295. <https://arxiv.org/abs/1806.08295>
 - Granger, C. W. J., and Machina, M. J. (2006). Forecasting and decision theory. In *Handbook of Economic
   Forecasting*, vol. 1, 81–98. [doi:10.1016/S1574-0706(05)01002-5](https://doi.org/10.1016/S1574-0706%2805%2901002-5)
 - Granger, C. W. J., and Pesaran, M. H. (2000). Economic and statistical measures of forecast accuracy. *Journal of
@@ -321,6 +329,8 @@ the results are seen.
   sets, horizon per series) and methods. <https://github.com/Mcompetitions/M4-methods>
 - Makridakis, S., Spiliotis, E., and Assimakopoulos, V. (2018). Statistical and machine learning forecasting methods:
   concerns and ways forward. *PLoS ONE*, 13(3), e0194889. [doi:10.1371/journal.pone.0194889](https://doi.org/10.1371/journal.pone.0194889)
+- NumPy Developers (2026). Parallel random number generation. *NumPy documentation*.
+  <https://numpy.org/doc/stable/reference/random/parallel.html>
 - Picard, D. (2021). Torch.manual_seed(3407) is all you need: on the influence of random seeds in deep learning
   architectures for computer vision. arXiv:2109.08203. <https://arxiv.org/abs/2109.08203>
 - Rosenthal, R. (1979). The file drawer problem and tolerance for null results. *Psychological Bulletin*, 86(3),
@@ -341,12 +351,13 @@ the results are seen.
 
 - **0.1** (2026-12-02): first draft, for review by someone in the field.
 - **0.2** (2026-12-21): after a review. Changed defaults: rolling-origin records the number of errors per horizon its
-  origins give, the person who supervises deciding how many are enough (entrylib:2026.000009@v7#C8 illustrates how
-  the spread of a measure's choice narrows with their number); a
-  competition's split overrides the rolling origin as well (test-set, rolling-origin); a new entry, global-models:
-  split all series at the same dates; tuning may use K-fold cross-validation for purely autoregressive models with
-  uncorrelated errors (Bergmeir, Hyndman and Koo 2018); seeds: their number is set by the precision wanted of the mean
-  over seeds and they are derived from one master seed, and simulated data follow the simulation guide's seeds. Other
-  changes: the no-leakage rule is a sub-item of test-set's default; datasets reports Svetunkov 2023's example as an
-  illustration with simulated errors; benchmarks' *Why* is balanced; reporting has a *Why*; "benchmark" and "global
-  model" are defined in the terms.
+  origins give, the person who supervises deciding how many are enough (entrylib:2026.000009@v7#C8 illustrates how the
+  spread of a measure's choice narrows with their number); a competition's split overrides the rolling origin as well
+  (test-set, rolling-origin); a new entry, global-models: no series holds in its training period the future of another
+  (Hewamalage, Ackermann and Bergmeir 2023), shared origin dates being one way; tuning may use K-fold cross-validation
+  for purely autoregressive models with uncorrelated errors (Bergmeir, Hyndman and Koo 2018); seeds: their number and
+  its reason (a precision or a power) are the person's, fixed in the plan, and they are derived from one recorded master
+  seed so that runs' seeds do not overlap (NumPy Developers 2026), and simulated data follow the simulation guide's
+  seeds. Other changes: the no-leakage rule is a sub-item of test-set's default; datasets reports Svetunkov 2023's
+  example as an illustration with simulated errors; benchmarks' *Why* is balanced; reporting has a *Why*; "benchmark"
+  and "global model" are defined in the terms.

@@ -91,18 +91,18 @@ method predict?** The measures follow from the answer.
 - **When:** the methods give whole predictive distributions (or many quantiles of one).
 - **Default:** a proper scoring rule: CRPS, or the log score. Check calibration (the probability integral transform,
   or coverage at several levels) and report sharpness.
-  - **Which rule:** CRPS unless there is a reason for the log score. The log score needs a predictive density (or, for
-    counts, a probability) at the outcome, so it cannot score forecasts given as samples or quantiles without one; it
-    depends only on that value and penalises outcomes the forecast gave low probability so harshly that it is highly
-    sensitive to extreme cases. Use it when the question is about the density itself, or when the tails matter most
-    and the study says so.
+  - **Which rule** (asked of the person who supervises): the literature makes neither the default, and the choice
+    among proper scoring rules is an open question (Machete 2013; Krüger et al. 2021). Their properties decide it,
+    with what the forecasts are used for. The log score needs a predictive density (or, for counts, a probability) at
+    the outcome, so it cannot score forecasts given as samples or quantiles without one, and it penalises outcomes the
+    forecast gave low probability so harshly that it is highly sensitive to extreme cases; the CRPS needs no density,
+    is in the outcome's units, and is less sensitive to extreme cases (Gneiting and Raftery 2007, sections 4.2 and
+    8.2). Where a single badly missed outcome is very costly, the log score may fit better (Bracher et al. 2021).
   - **Across series on different scales:** scale the scores first, as [aggregation](#aggregation) says.
 - **Why:** proper scoring rules are best in expectation for the true distribution; calibration and sharpness say how
   a forecast fails (Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007). For counts, see how the scoring
-  rules behave on count distributions (Kolassa 2016). The CRPS is in the outcome's units and reduces to the absolute
-  error for a point forecast, so it scales as the absolute error does; it is less sensitive than the log score to
-  extreme cases, on which the log score's harsh penalty for outcomes given low probability falls (Gneiting and Raftery
-  2007, sections 4.2 and 8.2). A CRPS divided by a benchmark's CRPS on the same outcomes is a skill score, and skill scores are in
+  rules behave on count distributions (Kolassa 2016). The CRPS reduces to the absolute error for a point forecast, so
+  it scales as the absolute error does (Gneiting and Raftery 2007, section 4.2). A CRPS divided by a benchmark's CRPS on the same outcomes is a skill score, and skill scores are in
   general improper even when the score they are built from is proper (Gneiting and Raftery 2007, section 2.3);
   dividing by a quantity from the training set keeps the rule proper.
 - **Avoid:**
@@ -110,7 +110,8 @@ method predict?** The measures follow from the answer.
     the largest values dominate (see [aggregation](#aggregation)).
 - **Record:** the scoring rule (CRPS or the log score) and why, how calibration is checked, and, across series, how
   the scores are scaled ([aggregation](#aggregation)).
-- **References:** Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007; Kolassa 2016.
+- **References:** Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007; Kolassa 2016; Machete 2013; Krüger
+  et al. 2021; Bracher et al. 2021.
 
 ## class-probabilities
 
@@ -118,10 +119,11 @@ method predict?** The measures follow from the answer.
 - **Default:** a proper scoring rule: log loss, or the Brier score. Report calibration (a reliability diagram).
   - **Exception:** a classifier that returns labels only. A label is a decision, so score it by what its errors cost:
     the mean cost over the cases, from a cost for each kind of error (asked of the person who supervises); with equal
-    costs, the error rate, reported with the error rate of each class (the confusion matrix). Where the method can be
-    made to give probabilities, score those instead.
+    costs, the error rate. Where the method can be
+    made to give probabilities, score those instead (Ferrer 2022).
 - **Why:** proper scoring rules reward the true probabilities (Brier 1950; Gneiting and Raftery 2007). Labels carry no
-  probabilities to score, and the errors of a decision are judged by their consequences.
+  probabilities to score: for decisions, the expected cost is the measure to prefer, its costs set with those who know
+  the application, and the error rate is its case with equal costs (Ferrer 2022).
 - **Avoid:**
   - Accuracy, unless the predictions are labels, the costs of errors are equal and the classes balanced.
   - AUC, which measures how well cases are ranked, not whether the probabilities are right; it also weighs the costs
@@ -129,7 +131,7 @@ method predict?** The measures follow from the answer.
     more than the ROC curve (Saito and Rehmsmeier 2015).
 - **Record:** the scoring rule (log loss or the Brier score) and how calibration is shown; for labels, the cost of
   each kind of error (asked of the person who supervises).
-- **References:** Brier 1950; Gneiting and Raftery 2007; Hand 2009; Saito and Rehmsmeier 2015.
+- **References:** Brier 1950; Gneiting and Raftery 2007; Hand 2009; Saito and Rehmsmeier 2015; Ferrer 2022.
 
 ## same-target
 
@@ -159,9 +161,10 @@ method predict?** The measures follow from the answer.
   - for time series, the error of a naive forecast on the training set: of the one-step naive forecast, its RMSE for
     RMSSE and its mean absolute error for MASE and the scaled pinball loss, as the M5 competitors' guide defines them;
     for MSIS, the quantity the M4 competition defined;
-  - for data without a time order (a regression compared over several data sets), the error on the training set of
-    predicting the training set's mean, for squared errors (its standard deviation, for RMSE), or its median, for
-    absolute errors and pinball losses (the mean absolute deviation from the median).
+  - for data without a time order (a regression compared over several data sets), no scale is established. Scales in
+    use include the error of predicting the mean, from the training set or the test set (as R² does), and ranks of the
+    methods within each data set. The scale is asked of the person who supervises, and must not depend on the
+    compared forecasts.
   - **The log score:** rescaling a series' outcomes by a factor c shifts every method's log score on that series by
     the same log c: the differences between methods on a series do not depend on its scale, but the scores themselves
     do, so compare methods by their differences per series, or shift the scores to a common scale before reading
@@ -173,8 +176,7 @@ method predict?** The measures follow from the answer.
   make series comparable (Hyndman and Koehler 2006). A scaled measure "can be effectively used to compare forecasts across series with
   different scales" (M5 guide 2020). Dividing by a quantity that does not depend on the forecasts keeps the measure's
   target. The naive forecast's error measures how much a series changes from one period to the next, which has no
-  meaning without a time order; there, the error of predicting the training mean (or median) is the error of the
-  simplest prediction from the training set. Ratios to a benchmark are less safe. No one summary of them is enough:
+  meaning without a time order. Ratios to a benchmark are less safe. No one summary of them is enough:
   their mean is asymmetric (a method twice as bad on one series and twice as good on another averages 1.25, not 1,
   which favours the benchmark) and is moved by a few extreme ratios, while the median and the quartiles show where
   most series lie and how widely they spread, as for any measure over many series (see
@@ -249,12 +251,16 @@ method predict?** The measures follow from the answer.
   of Forecasting*, 39(4), 1502–1511. [doi:10.1016/j.ijforecast.2022.08.003](https://doi.org/10.1016/j.ijforecast.2022.08.003)
 - Benavoli, A., Corani, G., and Mangili, F. (2016). Should we really use post-hoc tests based on mean-ranks? *Journal
   of Machine Learning Research*, 17(5), 1–10. <https://jmlr.org/papers/v17/benavoli16a.html>
+- Bracher, J., Ray, E. L., Gneiting, T., and Reich, N. G. (2021). Evaluating epidemic forecasts in an interval format.
+  *PLOS Computational Biology*, 17(2), e1008618. [doi:10.1371/journal.pcbi.1008618](https://doi.org/10.1371/journal.pcbi.1008618)
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, 78(1),
   1–3. [doi:10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2)
 - Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. *Journal of Machine Learning
   Research*, 7, 1–30. <https://jmlr.org/papers/v7/demsar06a.html>
 - Diebold, F. X., and Mariano, R. S. (1995). Comparing predictive accuracy. *Journal of Business and Economic
   Statistics*, 13(3), 253–263. [doi:10.1080/07350015.1995.10524599](https://doi.org/10.1080/07350015.1995.10524599)
+- Ferrer, L. (2022). Analysis and comparison of classification metrics. arXiv:2209.05355.
+  <https://arxiv.org/abs/2209.05355>
 - Gneiting, T., Balabdaoui, F., and Raftery, A. E. (2007). Probabilistic forecasts, calibration and sharpness.
   *Journal of the Royal Statistical Society B*, 69(2), 243–268. [doi:10.1111/j.1467-9868.2007.00587.x](https://doi.org/10.1111/j.1467-9868.2007.00587.x)
 - Gneiting, T., and Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the
@@ -283,8 +289,12 @@ method predict?** The measures follow from the answer.
   of Forecasting*, 36(1), 208–211. [doi:10.1016/j.ijforecast.2019.02.017](https://doi.org/10.1016/j.ijforecast.2019.02.017)
 - Koning, A. J., Franses, P. H., Hibon, M., and Stekler, H. O. (2005). The M3 competition: statistical tests of the
   results. *International Journal of Forecasting*, 21(3), 397–409. [doi:10.1016/j.ijforecast.2004.10.003](https://doi.org/10.1016/j.ijforecast.2004.10.003)
+- Krüger, F., Lerch, S., Thorarinsdottir, T., and Gneiting, T. (2021). Predictive inference based on Markov chain
+  Monte Carlo output. *International Statistical Review*, 89(2), 274–301. [doi:10.1111/insr.12405](https://doi.org/10.1111/insr.12405)
 - M5 guide (2020). M Open Forecasting Center, *The M5 competition: competitors' guide*.
   <https://github.com/Mcompetitions/M5-methods/blob/master/M5-Competitors-Guide.pdf>
+- Machete, R. L. (2013). Contrasting probabilistic scoring rules. *Journal of Statistical Planning and Inference*,
+  143(10), 1781–1790. [doi:10.1016/j.jspi.2013.05.012](https://doi.org/10.1016/j.jspi.2013.05.012)
 - Makridakis, S., Spiliotis, E., and Assimakopoulos, V. (2020). The M4 Competition: 100,000 time series and 61
   forecasting methods. *International Journal of Forecasting*, 36(1), 54–74. [doi:10.1016/j.ijforecast.2019.04.014](https://doi.org/10.1016/j.ijforecast.2019.04.014)
 - Makridakis, S., Spiliotis, E., and Assimakopoulos, V. (2022a). M5 accuracy competition: results, findings, and
@@ -330,13 +340,13 @@ method predict?** The measures follow from the answer.
 - **0.8** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
-- **0.9** (2026-12-21): after a review. Changed defaults: aggregation scales data without a time order by the error of
-  predicting the training mean (or median), not a naive forecast, and summarises ratios to a benchmark by their mean,
-  median and quartiles together, the geometric mean being at most one more summary beside them; distribution-forecasts
-  prefers CRPS unless there is a reason for the log score, and aggregation applies to every measure, CRPS included:
-  scaled before it is aggregated or its distribution over the series is read; class-probabilities scores labels by the
-  cost of their errors; many-series reports the size of differences beside rank tests, notes that Nemenyi's verdict on a
-  pair depends on the pool (Benavoli, Corani and Mangili 2016) and that Nemenyi and MCB already correct for multiple
-  comparisons, and gives Diebold–Mariano the long-run variance for h > 1 and the small-sample modification (Harvey,
-  Leybourne and Newbold 1997). Other changes: EntryLib citations name their version and claim; each entry's *References*
-  lists only works its text cites.
+- **0.9** (2026-12-21): after a review. Changed defaults: aggregation leaves the scale of data without a time order to
+  the person (no scale is established; not a naive forecast's error), and summarises ratios to a benchmark by their
+  mean, median and quartiles together, the geometric mean being at most one more summary beside them;
+  distribution-forecasts leaves the choice between CRPS and the log score to the person, with their properties, and
+  aggregation applies to every measure, CRPS included: scaled before it is aggregated or its distribution over the
+  series is read; class-probabilities scores labels by the cost of their errors; many-series reports the size of
+  differences beside rank tests, notes that Nemenyi's verdict on a pair depends on the pool (Benavoli, Corani and
+  Mangili 2016) and that Nemenyi and MCB already correct for multiple comparisons, and gives Diebold–Mariano the
+  long-run variance for h > 1 and the small-sample modification (Harvey, Leybourne and Newbold 1997). Other changes:
+  EntryLib citations name their version and claim; each entry's *References* lists only works its text cites.

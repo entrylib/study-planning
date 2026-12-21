@@ -65,8 +65,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   - **Exception:** a published data set's own split, from a collection of data sets used to compare methods, is used
     as it is.
   - **Interval:** report the test-set estimate with an interval. The test cases are independent given the fitted
-    model, so an error rate has the binomial interval and a mean loss the interval of a mean over the cases (over
-    groups, when [grouping](#grouping) applies).
+    model, so an error rate has the binomial interval (Langford 2005) and a mean loss the interval of a mean over the
+    cases (Bates, Hastie and Tibshirani 2024).
   - **Training set:** where the model is a clinical prediction model, check that the training set is large enough to
     develop it, by the published calculation (Riley et al. 2020).
 - **Why:** with small samples, the error bars of a held-out estimate are wide: about ±10% for 100 cases (Varoquaux
@@ -81,8 +81,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
     2024).
 - **Record:** the size of the test set and its calculation (the precision needed is asked of the person who
   supervises); the interval reported; how many times the test set was used.
-- **References:** Guyon et al. 1998; Riley et al. 2024; Riley et al. 2020; Varoquaux 2018; Cawley and Talbot 2010;
-  Bates, Hastie and Tibshirani 2024.
+- **References:** Guyon et al. 1998; Riley et al. 2024; Riley et al. 2020; Varoquaux 2018; Langford 2005; Cawley and
+  Talbot 2010; Bates, Hastie and Tibshirani 2024.
 
 ## grouping
 
@@ -110,15 +110,15 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   - **Choosing among candidates** (models, input sets, hyperparameter values): score every candidate on the same
     partition, and compare them by their differences fold by fold.
   - **Exception:** with large data or costly fits, one validation set, sized as the [test-set](#test-set) is.
-  - **Exception:** a k other than 5 or 10 (leave-one-out, 2, 20) is used only with its reason, shown on the learning
-    curve (the validation error against the size of the training sample, for example at 50%, 70% and 90% of the
-    training set): fewer folds where the curve is flat, more where it still falls at 80–90%.
+  - **Exception:** a k other than 5 or 10 (leave-one-out, 2, 20), with its reason (asked of the person who
+    supervises). The learning curve (the validation error against the size of the training sample) shows how much
+    the smaller training sets of the folds bias the estimate: the bias is larger where the curve still falls at the
+    size each fold trains on (Hastie, Tibshirani and Friedman 2009, section 7.10.1; Raschka 2018).
 - **Why:**
   - k = 5 and 10 are what the literature mostly uses (Breiman and Spector 1992; Kohavi 1995; Hastie, Tibshirani and
     Friedman 2009, section 7.10.1). They are heuristics, drawn from simulations and experiments on particular data;
     each model is fitted on (k − 1)/k of the training set, so cross-validation overstates the error by as much as the
-    learning curve still falls there (Hastie, Tibshirani and Friedman 2009, section 7.10.1), which at 80–90% of the
-    training set is usually little. In least-squares density estimation, the variance of the estimate hardly falls
+    learning curve still falls there (Hastie, Tibshirani and Friedman 2009, section 7.10.1). In least-squares density estimation, the variance of the estimate hardly falls
     beyond about 10 folds (Arlot and Lerasle 2016); this is shown for that problem, not for prediction in general.
   - For estimating the error, one partition is one draw, and repeating it gives a stabler estimate (Krstajić et al.
     2014). How the folds are drawn shifts the data between them, and worse schemes need more repetitions
@@ -135,11 +135,11 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
     an interval, use the nested cross-validation scheme that estimates the variance of the cross-validation estimate
     and gave intervals with about the right coverage (Bates, Hastie and Tibshirani 2024); it is not the
     [nested-cv](#nested-cv) of model selection.
-- **Record:** k (and, if not 5 or 10, the learning curve that supports it), the number of repetitions, the seed of the
+- **Record:** k (and, if not 5 or 10, its reason), the number of repetitions, the seed of the
   partition, and the stratification.
 - **References:** Hastie, Tibshirani and Friedman 2009; Arlot and Lerasle 2016; Shao 1993; Yang 2007; Arlot and
   Celisse 2010; Breiman and Spector 1992; Kohavi 1995; Krstajić et al. 2014; Moreno-Torres, Sáez and Herrera 2012;
-  Bengio and Grandvalet 2004; Bates, Hastie and Tibshirani 2024.
+  Bengio and Grandvalet 2004; Bates, Hastie and Tibshirani 2024; Raschka 2018.
 
 ## nested-cv
 
@@ -202,14 +202,18 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   validation error is seen, and estimate how far the best validation error is biased downward: by
   [nested-cv](#nested-cv), or by a correction that uses the fold errors already computed (Tibshirani and Tibshirani
   2009). Where that bias is as large as the differences between the best candidates, the validation data cannot
-  tell them apart: shrink the search (fewer candidates, a coarser grid, fewer input sets), fixed by a rule in the plan,
-  or choose among them by the one-standard-error rule below. The chosen model's error is estimated on data the choice
+  tell them apart. What is done then is asked of the person who supervises and fixed in the plan: the remedies
+  proposed include regularisation, early stopping, averaging over models or hyperparameters, and fewer
+  hyperparameters (Cawley and Talbot 2010), or the one-standard-error rule below. A sparser grid does not by itself
+  give simpler models or less overfitting (Krstajić et al. 2014). The chosen model's error is estimated on data the choice
   did not use: the [test-set](#test-set), or the outer folds of [nested-cv](#nested-cv).
   - **One-standard-error rule:** choose the simplest candidate whose validation error is within one standard error of
     the best (Hastie, Tibshirani and Friedman 2009, section 7.10.1). The simplest is the one with the least
-    complexity by an order fixed in the plan for each kind of model: the strongest penalty, the fewest inputs, the
-    shallowest trees or the fewest leaves, the fewest units, layers, trees or boosting rounds, the largest k of
-    k-nearest neighbours. The rule is a heuristic: its standard error is computed from fold errors that are not
+    complexity by an order fixed in the plan for each kind of model (asked of the person who supervises). For a
+    family with one complexity parameter the order is plain: for k-nearest neighbours, the larger k, the simpler the
+    model (Krstajić et al. 2014). For a model with several, it is a convention: the caret package, for example, orders
+    boosted trees by the number of iterations, then the depth of the trees, and calls that order arguable (Kuhn
+    2026). The rule is a heuristic: its standard error is computed from fold errors that are not
     independent, which [cross-validation](#cross-validation) warns against for intervals, and it is too small
     (Bengio and Grandvalet 2004; Varoquaux 2018).
 - **Why:** the lowest of many validation errors is biased downward, and the bias can be estimated from the
@@ -222,7 +226,7 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - **Record:** the candidates and how the bias of the best validation error is estimated; the selection rule, and for
   the one-standard-error rule the order of complexity.
 - **References:** Hastie, Tibshirani and Friedman 2009; Tibshirani and Tibshirani 2009; Cawley and Talbot 2010; Rao,
-  Fung and Rosales 2008; Bengio and Grandvalet 2004; Varoquaux 2018.
+  Fung and Rosales 2008; Bengio and Grandvalet 2004; Varoquaux 2018; Krstajić et al. 2014; Kuhn 2026.
 
 ## information-criteria
 
@@ -387,6 +391,10 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - Krstajić, D., Buturović, L. J., Leahy, D. E., and Thomas, S. (2014). Cross-validation pitfalls when selecting and
   assessing regression and classification models. *Journal of Cheminformatics*, 6, 10.
   [doi:10.1186/1758-2946-6-10](https://doi.org/10.1186/1758-2946-6-10)
+- Kuhn, M. (2026). *caret: Classification and Regression Training*, R package version 7.1-0, reference manual,
+  `oneSE`. <https://CRAN.R-project.org/package=caret>
+- Langford, J. (2005). Tutorial on practical prediction theory for classification. *Journal of Machine Learning
+  Research*, 6, 273–306. <https://jmlr.org/papers/v6/langford05a.html>
 - Lucic, M., Kurach, K., Michalski, M., Gelly, S., and Bousquet, O. (2018). Are GANs created equal? A large-scale
   study. *Advances in Neural Information Processing Systems 31*.
   [proceedings.neurips.cc](https://proceedings.neurips.cc/paper_files/paper/2018/hash/e46de7e1bcaaced9a54f1e9d0d2f800d-Abstract.html)
@@ -405,6 +413,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - Rao, R. B., Fung, G., and Rosales, R. (2008). On the dangers of cross-validation. An experimental evaluation.
   *Proceedings of the 2008 SIAM International Conference on Data Mining*, 588–596.
   [doi:10.1137/1.9781611972788.54](https://doi.org/10.1137/1.9781611972788.54)
+- Raschka, S. (2018). Model evaluation, model selection, and algorithm selection in machine learning.
+  arXiv:1811.12808. <https://arxiv.org/abs/1811.12808>
 - Riley, R. D., Ensor, J., Snell, K. I. E., Harrell, F. E., Martin, G. P., Reitsma, J. B., Moons, K. G. M., Collins,
   G. S., and van Smeden, M. (2020). Calculating the sample size required for developing a clinical prediction model.
   *BMJ*, 368, m441. [doi:10.1136/bmj.m441](https://doi.org/10.1136/bmj.m441)
@@ -452,14 +462,15 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 ## Versions
 
 - **0.1** (2026-12-18): first draft, for review by someone in the field.
-- **0.2** (2026-12-21): after a review. Changed defaults: cross-validation uses k = 5 or 10, with the learning curve
-  needed only for another k, and its default is split by purpose (estimating the error; choosing among candidates);
-  test-set reports its estimate with an interval, and for a clinical prediction model checks the size of the training
-  set (Riley et al. 2020); nested-cv delivers the whole procedure rerun on all the data; validation-overfitting fixes
-  the candidates in advance, estimates the bias of the best validation error and shrinks the search when the bias is as
-  large as the differences, and calls the one-standard-error rule a heuristic, with "simplest" defined; tuning allows a
-  grid for one or two hyperparameters; baselines adds a tabular foundation model on small tabular data (Hollmann et al.
-  2025); comparisons compares methods on the test cases, paired (McNemar's test, or a paired bootstrap of per-case
-  losses). Other changes: Bates, Hastie and Tibshirani 2024 is cited for what it shows (the estimate describes the
-  procedure; intervals from its own nested scheme), not for nested-cv; "benchmark" replaces "baseline" in the text,
-  with the meaning defined in design-forecasting.md.
+- **0.2** (2026-12-21): after a review. Changed defaults: cross-validation uses k = 5 or 10, another k with its reason
+  (the learning curve shows the bias of smaller training sets; Raschka 2018), and its default is split by purpose
+  (estimating the error; choosing among candidates); test-set reports its estimate with an interval (Langford 2005), and
+  for a clinical prediction model checks the size of the training set (Riley et al. 2020); nested-cv delivers the whole
+  procedure rerun on all the data; validation-overfitting fixes the candidates in advance, estimates the bias of the
+  best validation error, leaves what is done when it is as large as the differences to the person (remedies from Cawley
+  and Talbot 2010), and calls the one-standard-error rule a heuristic, its order of complexity fixed in the plan (Kuhn
+  2026); tuning allows a grid for one or two hyperparameters; baselines adds a tabular foundation model on small tabular
+  data (Hollmann et al. 2025); comparisons compares methods on the test cases, paired (McNemar's test, or a paired
+  bootstrap of per-case losses). Other changes: Bates, Hastie and Tibshirani 2024 is cited for what it shows (the
+  estimate describes the procedure; intervals from its own nested scheme), not for nested-cv; "benchmark" replaces
+  "baseline" in the text, with the meaning defined in design-forecasting.md.
