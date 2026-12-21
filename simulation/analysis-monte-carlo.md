@@ -1,6 +1,6 @@
 # Simulation: analysis of a Monte Carlo study
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-20
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 After the runs, for a Monte Carlo study of methods: which performance measures, and how their Monte Carlo errors are
 computed. The entries shared with simulation models (precision, comparisons, interpretation, reporting) are in the
@@ -38,7 +38,9 @@ error is computed and reported with it (Koehler, Brown and Haneuse 2009).
 - **Why:** the measures follow from the aims (Morris, White and Crowther 2019); changed after the results are seen,
   they can make a favoured method look best (Pawel, Kook and Reeve 2024). With a known truth, each method's performance
   is computed against the truth, not as a contrast with a control method (Morris, White and Crowther 2019).
-- **Avoid:** a measure chosen because a well-known study used it ([precedent](../prediction/evaluation.md#precedent)).
+- **Avoid:**
+  - A measure chosen because a well-known study used it ([precedent](../prediction/evaluation.md#precedent)).
+  - A measure changed after the results are seen (Pawel, Kook and Reeve 2024).
 - **Record:** the performance measures, each tied to the aims.
 - **References:** Morris, White and Crowther 2019; Pawel, Kook and Reeve 2024.
 
@@ -62,7 +64,8 @@ error is computed and reported with it (Koehler, Brown and Haneuse 2009).
 - **Why:** each performance measure is an estimate from n repetitions (Koehler, Brown and Haneuse 2009). Estimates of
   methods applied to the same data sets are highly correlated, so the error of their difference is much smaller than
   the separate errors suggest (Boos and Osborne 2015).
-- **Avoid:** comparing two methods by whether their separate intervals overlap.
+- **Avoid:**
+  - Comparing two methods by whether their separate intervals overlap.
 - **Record:** the Monte Carlo standard error reported with each performance measure, and how it is computed for
   measures without a formula.
 - **References:** Morris, White and Crowther 2019; Boos and Osborne 2015; Koehler, Brown and Haneuse 2009.
@@ -84,3 +87,4 @@ error is computed and reported with it (Koehler, Brown and Haneuse 2009).
 ## Versions
 
 - **0.1** (2026-12-20): first draft, for review by someone in the field.
+- **0.2** (2026-12-21): each *Avoid* is a list. No default changed.

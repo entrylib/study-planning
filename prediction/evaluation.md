@@ -1,6 +1,6 @@
 # Prediction: evaluation
 
-Version 0.8 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.9 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 What each kind of prediction is scored by: point forecasts, quantiles, intervals, whole predictive distributions and
 class probabilities, of time series, of a regression's outcome or of a class. The routes for each kind of study are in
@@ -23,8 +23,16 @@ method predict?** The measures follow from the answer.
   (Hyndman and Athanasopoulos 2018), as in TBATS or ARIMA on a transformed series; models trained on squared error give means.
 - **Default:** squared-error measures: RMSE. Across series on different scales, a scaled version: RMSSE (the RMSE
   scaled by the one-step naive RMSE on the training set, as in the M5 competition; M5 guide 2020; Makridakis, Spiliotis and Assimakopoulos 2022a), or the RMSE relative to a
-  benchmark method (see [aggregation](#aggregation)).
-- **Why:** squared error is consistent for the mean (Gneiting 2011).
+  benchmark method (see [aggregation](#aggregation)). For data without a time order, the scale is not a naive forecast's
+  error (see [aggregation](#aggregation)).
+  - **Pool before the root:** within a series, pool the squared errors over all its horizons and origins, then take
+    the root. With few errors per series (one origin and a short horizon, or one prediction per data set), average
+    the scaled squared errors over the series and take the root last: the square root of the mean over series of
+    MSE/scale².
+- **Why:** squared error is consistent for the mean (Gneiting 2011). A root taken over few errors is not: with one
+  error per series, a series' RMSE is its absolute error, and the mean over series of per-series RMSE (or RMSSE)
+  becomes a mean absolute error, consistent for the median (Gneiting 2011). Pooling the squared errors before the root,
+  over series when each has few, keeps the measure a squared error.
 - **Avoid:**
   - MAE and MASE as the main measure: they are consistent for the median and reward median forecasts
     (Gneiting 2011).
@@ -34,9 +42,10 @@ method predict?** The measures follow from the answer.
     heavily than one too high by the same amount, so for errors of equal size it rewards forecasts that are too high
     (Goodwin and Lawton 1999; Hyndman and Koehler 2006); over the
     outcome's distribution it rewards a weighted median of the outcome, which for positive outcomes with one peak lies
-    close to the median (Svetunkov 2026a; Svetunkov 2026b), and it is
+    close to the median (Svetunkov 2026a, entrylib:2026.000009@v7#C5; Svetunkov 2026b, entrylib:2026.000013@v7#C4),
+    and it is
     undefined when actual and forecast are both zero.
-- **Record:** what each method predicts (a mean, checked in its implementation), and the measure: RMSE, or RMSSE (or the RMSE relative to a benchmark) across series.
+- **Record:** what each method predicts (a mean, checked in its implementation), and the measure: RMSE, or RMSSE (or the RMSE relative to a benchmark) across series; over what the squared errors are pooled before the root.
 - **References:** Gneiting 2011; M5 guide 2020; Makridakis, Spiliotis and Assimakopoulos 2022a; Goodwin and Lawton 1999; Hyndman and Koehler 2006; Svetunkov 2026a; Svetunkov 2026b; Hyndman and Khandakar 2008; Hyndman and Athanasopoulos 2018.
 
 ## median-forecasts
@@ -59,7 +68,12 @@ method predict?** The measures follow from the answer.
   Across series on different scales, the scaled pinball loss: each series' pinball loss divided by the mean
   absolute error of its one-step naive forecast on the training set, as in the M5 uncertainty competition (M5 guide 2020; Makridakis et al. 2022b), then
   averaged over the series (see [aggregation](#aggregation)).
-- **Why:** the pinball loss at level τ is consistent for the τ-quantile (Gneiting 2011).
+- **Why:** the pinball loss at level τ is consistent for the τ-quantile (Gneiting 2011), and its sum over several
+  levels is a proper scoring rule for the quantiles at those levels together (Gneiting and Raftery 2007, section 6.1).
+- **Avoid:**
+  - A measure of point accuracy (MAE, RMSE) for quantiles: it is not consistent for the quantile at any level other than
+    the median.
+  - Quantile losses at different levels added across series on different scales without scaling them.
 - **Record:** the quantile levels, and the measure: the pinball loss, or the scaled pinball loss across series.
 - **References:** Gneiting 2011; Gneiting and Raftery 2007; M5 guide 2020; Makridakis et al. 2022b.
 
@@ -72,6 +86,9 @@ method predict?** The measures follow from the answer.
   as the mean scaled interval score (MSIS) of the M4 competition does (Makridakis, Spiliotis and Assimakopoulos 2020; see [aggregation](#aggregation)).
 - **Why:** coverage alone says nothing about width: intervals that are sharp and intervals that are needlessly wide
   can reach the same coverage. The interval score is a proper scoring rule for central intervals (Gneiting and Raftery 2007).
+- **Avoid:**
+  - Coverage alone: wide intervals reach their nominal level without being useful.
+  - Width alone, or coverage and width reported apart with no rule for weighing them.
 - **Record:** the nominal levels, and the measures: coverage with the interval score, or the scaled interval score (MSIS) across series.
 - **References:** Gneiting and Raftery 2007; Makridakis, Spiliotis and Assimakopoulos 2020.
 
@@ -80,22 +97,47 @@ method predict?** The measures follow from the answer.
 - **When:** the methods give whole predictive distributions (or many quantiles of one).
 - **Default:** a proper scoring rule: CRPS, or the log score. Check calibration (the probability integral transform,
   or coverage at several levels) and report sharpness.
+  - **Which rule:** CRPS unless there is a reason for the log score. The log score needs a predictive density (or, for
+    counts, a probability) at the outcome, so it cannot score forecasts given as samples or quantiles without one; it
+    depends only on that value and penalises outcomes the forecast gave low probability so harshly that it is highly
+    sensitive to extreme cases. Use it when the question is about the density itself, or when the tails matter most
+    and the study says so.
+  - **Across series on different scales:** divide each series' CRPS by the quantity MASE divides by (the mean
+    absolute error of the series' one-step naive forecast on the training set; for data without a time order, see
+    [aggregation](#aggregation)), then average over the series. The log score needs no scaling for comparing methods:
+    rescaling a series' outcomes by a factor c shifts every method's log score on that series by the same log c, so
+    the differences between methods do not depend on the scale.
 - **Why:** proper scoring rules are best in expectation for the true distribution; calibration and sharpness say how
-  a forecast fails (Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007). For counts, see Kolassa 2016.
-- **Record:** the scoring rule (CRPS or the log score) and how calibration is checked.
+  a forecast fails (Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007). For counts, see how the scoring
+  rules behave on count distributions (Kolassa 2016). The CRPS is in the outcome's units and reduces to the absolute
+  error for a point forecast, so it scales as the absolute error does; it is less sensitive than the log score to
+  extreme cases, on which the log score's harsh penalty for outcomes given low probability falls (Gneiting and Raftery
+  2007, sections 4.2 and 8.2). A CRPS divided by a benchmark's CRPS on the same outcomes is a skill score, and skill scores are in
+  general improper even when the score they are built from is proper (Gneiting and Raftery 2007, section 2.3);
+  dividing by a quantity from the training set keeps the rule proper.
+- **Avoid:**
+  - Averaging CRPS over series on different scales unscaled: the series with the largest values dominate.
+- **Record:** the scoring rule (CRPS or the log score) and why, how calibration is checked, and the quantity each
+  series' CRPS is divided by.
 - **References:** Gneiting and Raftery 2007; Gneiting, Balabdaoui and Raftery 2007; Kolassa 2016.
 
 ## class-probabilities
 
-- **When:** classifiers that give probabilities of classes.
+- **When:** classifiers: those that give probabilities of classes, and (by the exception) those that give labels only.
 - **Default:** a proper scoring rule: log loss, or the Brier score. Report calibration (a reliability diagram).
-- **Why:** proper scoring rules reward the true probabilities (Brier 1950; Gneiting and Raftery 2007).
+  - **Exception:** a classifier that returns labels only. A label is a decision, so score it by what its errors cost:
+    the mean cost over the cases, from a cost for each kind of error (asked of the person who supervises); with equal
+    costs, the error rate, reported with the error rate of each class (the confusion matrix). Where the method can be
+    made to give probabilities, score those instead.
+- **Why:** proper scoring rules reward the true probabilities (Brier 1950; Gneiting and Raftery 2007). Labels carry no
+  probabilities to score, and the errors of a decision are judged by their consequences.
 - **Avoid:**
   - Accuracy, unless the predictions are labels, the costs of errors are equal and the classes balanced.
   - AUC, which measures how well cases are ranked, not whether the probabilities are right; it also weighs the costs
     of errors differently for different classifiers (Hand 2009). With rare classes, the precision-recall curve can say
     more than the ROC curve (Saito and Rehmsmeier 2015).
-- **Record:** the scoring rule (log loss or the Brier score) and how calibration is shown.
+- **Record:** the scoring rule (log loss or the Brier score) and how calibration is shown; for labels, the cost of
+  each kind of error (asked of the person who supervises).
 - **References:** Brier 1950; Gneiting and Raftery 2007; Hand 2009; Saito and Rehmsmeier 2015.
 
 ## same-target
@@ -105,25 +147,51 @@ method predict?** The measures follow from the answer.
   Say in the claim which target the comparison is about.
 - **Why:** different error measures are minimised by different summaries of the same predictive distribution, so a
   single measure favours the methods that target what it is consistent for (Kolassa 2020; Gneiting 2011).
+- **Avoid:**
+  - One measure for methods that predict different targets (a mean forecast and a median forecast scored by MAE), with
+    the result read as one method being more accurate.
 - **Record:** the target of each method, and the target the comparison is about.
 - **References:** Gneiting 2011; Kolassa 2020.
 
 ## aggregation
 
 - **When:** accuracy is summarised over several series or data sets on different scales, for point forecasts,
-  quantiles or intervals.
-- **Default:** scale the errors of each series by a quantity of that series that does not depend on the compared
-  forecasts (the error of a naive forecast on the training set, or the error of a benchmark method), and only then average them
-  over the series. Keep the measure that fits what the forecasts target, scaled: RMSSE for means, MASE for medians, the
-  scaled pinball loss for quantiles, a scaled interval score (MSIS) for intervals.
+  quantiles or intervals (for whole distributions, see [distribution-forecasts](#distribution-forecasts)).
+- **Default:** scale the errors of each series by a quantity of that series taken from its training set, which does
+  not depend on the compared forecasts, and only then average them over the series. Keep the measure that fits what
+  the forecasts target, scaled: RMSSE for means, MASE for medians, the scaled pinball loss for quantiles, a scaled
+  interval score (MSIS) for intervals, as the M4 and M5 competitions scaled them (Makridakis, Spiliotis and
+  Assimakopoulos 2020; Makridakis, Spiliotis and Assimakopoulos 2022a; Makridakis et al. 2022b). The quantity:
+  - for time series, the error of a naive forecast on the training set: of the one-step naive forecast, its RMSE for
+    RMSSE and its mean absolute error for MASE and the scaled pinball loss, as the M5 competitors' guide defines them;
+    for MSIS, the quantity the M4 competition defined;
+  - for data without a time order (a regression compared over several data sets), the error on the training set of
+    predicting the training set's mean, for squared errors (its standard deviation, for RMSE), or its median, for
+    absolute errors and pinball losses (the mean absolute deviation from the median).
+  - **Pool before the root:** for squared errors, as [mean-forecasts](#mean-forecasts) says: within a series over all
+    its errors, and with few errors per series, over the series before the root.
+  - **Relative to a benchmark:** where errors are instead divided by a benchmark method's error on the same test data,
+    one ratio per series, average the ratios over the series by their geometric mean (Davydenko and Fildes 2013).
 - **Why:** scale-dependent measures should not be compared across data sets on different scales, and scaled errors
   make series comparable (Hyndman and Koehler 2006). A scaled measure "can be effectively used to compare forecasts across series with
-  different scales" (M5 guide 2020). Dividing by a quantity that does not depend on the forecasts keeps the measure's target.
+  different scales" (M5 guide 2020). Dividing by a quantity that does not depend on the forecasts keeps the measure's
+  target. The naive forecast's error measures how much a series changes from one period to the next, which has no
+  meaning without a time order; there, the error of predicting the training mean (or median) is the error of the
+  simplest prediction from the training set. Ratios to a benchmark are less safe: their arithmetic mean is asymmetric
+  (a method twice as bad on one series and twice as good on another averages 1.25, not 1, which favours the
+  benchmark), so the geometric mean is recommended, which treats a ratio r and 1/r alike (Davydenko and Fildes 2013); a
+  ratio breaks when the benchmark's error on a series is close to zero, as it can be on short or intermittent series
+  (Hewamalage, Ackermann and Bergmeir 2023); and a score divided by a benchmark's score on the same outcomes is a skill
+  score, in general improper (Gneiting and Raftery 2007, section 2.3).
 - **Avoid:**
   - Summing or averaging RMSE, MAE, pinball losses or interval scores over series as they are: the series with the
     largest values dominate the result (Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023).
-- **Record:** the quantity each series' errors are scaled by.
-- **References:** Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023; M5 guide 2020; Makridakis, Spiliotis and Assimakopoulos 2022a; Makridakis et al. 2022b; Makridakis, Spiliotis and Assimakopoulos 2020.
+  - The arithmetic mean of ratios to a benchmark.
+  - A naive forecast's error as the scale for data without a time order.
+- **Record:** the quantity each series' errors are scaled by; for ratios, the benchmark and the geometric mean.
+- **References:** Hyndman and Koehler 2006; Athanasopoulos and Kourentzes 2023; M5 guide 2020; Makridakis, Spiliotis
+  and Assimakopoulos 2022a; Makridakis et al. 2022b; Makridakis, Spiliotis and Assimakopoulos 2020; Davydenko and
+  Fildes 2013; Hewamalage, Ackermann and Bergmeir 2023; Gneiting and Raftery 2007.
 
 ## many-series
 
@@ -134,12 +202,31 @@ method predict?** The measures follow from the answer.
   comparisons (Demšar 2006), or multiple comparisons with the best (MCB), as in the statistical analysis of the M3
   competition (Koning et al. 2005). Implementations: in R, tsutils (`nemenyi()`) and greybox (`rmcb()`); in Python, greybox (`rmcb()`), scikit-posthocs
   (`posthoc_nemenyi_friedman()`; Terpilowski 2019) and autorank (Herbold 2020).
-  - **Exception:** two methods on one long series: the Diebold–Mariano test (Diebold and Mariano 1995).
+  - **Multiple comparisons:** the Nemenyi or MCB comparison already is the correction for comparing many methods at
+    once that [multiple-tests](../inference/analysis.md#multiple-tests) asks for (Demšar 2006; Koning et al. 2005); do
+    not correct its pairs again.
+    Other tests in the study are corrected as that entry says.
+  - **Size of the differences:** report the differences between methods' scaled measures with their intervals, as
+    [effect-sizes](../inference/analysis.md#effect-sizes) says, beside the rank test: the test says whether methods
+    differ, not by how much.
+  - **Exception:** two methods on one long series: the Diebold–Mariano test (Diebold and Mariano 1995). For forecasts
+    more than one step ahead (h > 1), the loss differences are autocorrelated, and the test's variance is the long-run
+    variance, from their autocovariances up to lag h − 1 (Diebold and Mariano 1995); on series of moderate length, use
+    the small-sample modification of the test (Harvey, Leybourne and Newbold 1997).
 - **Why:** a mean over many series is sensitive to a few outlying ones (Demšar 2006), and the median and quartiles show what
   it hides. When methods perform very similarly, their aggregates cannot say whether the difference is more than
-  chance; rank-based tests can, and they do not assume the errors are comparable across series (Demšar 2006).
-- **Record:** the aggregates reported (mean, median, quartiles), the test (Friedman with Nemenyi, MCB or Diebold–Mariano) and its significance level (asked of the person who supervises; see significance-level in inference/analysis.md).
-- **References:** Demšar 2006; Koning et al. 2005; Diebold and Mariano 1995; Terpilowski 2019; Herbold 2020.
+  chance; rank-based tests can, and they do not assume the errors are comparable across series (Demšar 2006). Their
+  limits: they ignore the size of the differences (a method ahead by 0.01 ranks as one ahead by 100), and, like any
+  test, they find a difference between any two methods given enough series (Svetunkov 2023, section 2.5); and
+  Nemenyi's verdict on a pair of methods depends on which other methods are in the comparison, because it compares
+  mean ranks over all of them (Benavoli, Corani and Mangili 2016). Where one pair matters, a test on that pair alone
+  (the Wilcoxon signed-rank test) does not have this dependence (Benavoli, Corani and Mangili 2016).
+- **Avoid:**
+  - A rank test's significance as the finding without the size of the differences.
+  - Reading a Nemenyi verdict on a pair as fixed: it can change when methods are added to or dropped from the pool.
+- **Record:** the aggregates reported (mean, median, quartiles), the test (Friedman with Nemenyi, MCB or Diebold–Mariano) and its significance level (asked of the person who supervises; see significance-level in inference/analysis.md); the methods in the pool; the differences reported with their intervals.
+- **References:** Demšar 2006; Koning et al. 2005; Diebold and Mariano 1995; Harvey, Leybourne and Newbold 1997;
+  Terpilowski 2019; Herbold 2020; Svetunkov 2023; Benavoli, Corani and Mangili 2016.
 
 ## precedent
 
@@ -148,6 +235,9 @@ method predict?** The measures follow from the answer.
   only to compare with its published results, and say so.
 - **Why:** a precedent says what others did, not why it fits this study; the measure has to be consistent for what
   the methods predict (Gneiting 2011; Kolassa 2020).
+- **Avoid:**
+  - A measure chosen only because a competition or a well-known study used it.
+  - A precedent's measure reported as the study's own evaluation when it is not consistent for what the methods predict.
 - **Record:** the precedent's measure only if it is reported to compare with published results, and say so.
 - **References:** Gneiting 2011; Kolassa 2020.
 
@@ -155,8 +245,13 @@ method predict?** The measures follow from the answer.
 
 - Athanasopoulos, G., and Kourentzes, N. (2023). On the evaluation of hierarchical forecasts. *International Journal
   of Forecasting*, 39(4), 1502–1511. [doi:10.1016/j.ijforecast.2022.08.003](https://doi.org/10.1016/j.ijforecast.2022.08.003)
+- Benavoli, A., Corani, G., and Mangili, F. (2016). Should we really use post-hoc tests based on mean-ranks? *Journal
+  of Machine Learning Research*, 17(5), 1–10. <https://jmlr.org/papers/v17/benavoli16a.html>
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, 78(1),
   1–3. [doi:10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2](https://doi.org/10.1175/1520-0493%281950%29078%3C0001:VOFEIT%3E2.0.CO;2)
+- Davydenko, A., and Fildes, R. (2013). Measuring forecasting accuracy: the case of judgmental adjustments to SKU-level
+  demand forecasts. *International Journal of Forecasting*, 29(3), 510–522.
+  [doi:10.1016/j.ijforecast.2012.09.002](https://doi.org/10.1016/j.ijforecast.2012.09.002)
 - Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. *Journal of Machine Learning
   Research*, 7, 1–30. <https://jmlr.org/papers/v7/demsar06a.html>
 - Diebold, F. X., and Mariano, R. S. (1995). Comparing predictive accuracy. *Journal of Business and Economic
@@ -171,8 +266,12 @@ method predict?** The measures follow from the answer.
   Forecasting*, 15(4), 405–408. [doi:10.1016/S0169-2070(99)00007-2](https://doi.org/10.1016/S0169-2070%2899%2900007-2)
 - Hand, D. J. (2009). Measuring classifier performance: a coherent alternative to the area under the ROC curve.
   *Machine Learning*, 77(1), 103–123. [doi:10.1007/s10994-009-5119-5](https://doi.org/10.1007/s10994-009-5119-5)
+- Harvey, D., Leybourne, S., and Newbold, P. (1997). Testing the equality of prediction mean squared errors.
+  *International Journal of Forecasting*, 13(2), 281–291. [doi:10.1016/S0169-2070(96)00719-4](https://doi.org/10.1016/S0169-2070%2896%2900719-4)
 - Herbold, S. (2020). Autorank: a Python package for automated ranking of classifiers. *Journal of Open Source
   Software*, 5(48), 2173. [doi:10.21105/joss.02173](https://doi.org/10.21105/joss.02173)
+- Hewamalage, H., Ackermann, K., and Bergmeir, C. (2023). Forecast evaluation for data scientists: common pitfalls
+  and best practices. *Data Mining and Knowledge Discovery*, 37, 788–832. [doi:10.1007/s10618-022-00894-5](https://doi.org/10.1007/s10618-022-00894-5)
 - Hyndman, R. J., and Koehler, A. B. (2006). Another look at measures of forecast accuracy. *International Journal
   of Forecasting*, 22(4), 679–688. [doi:10.1016/j.ijforecast.2006.03.001](https://doi.org/10.1016/j.ijforecast.2006.03.001)
 - Hyndman, R. J., and Khandakar, Y. (2008). Automatic time series forecasting: the forecast package for R. *Journal of
@@ -197,10 +296,13 @@ method predict?** The measures follow from the answer.
 - Saito, T., and Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when
   evaluating binary classifiers on imbalanced datasets. *PLoS ONE*, 10(3), e0118432.
   [doi:10.1371/journal.pone.0118432](https://doi.org/10.1371/journal.pone.0118432)
+- Svetunkov, I. (2023). *Forecasting and Analytics with the Augmented Dynamic Adaptive Model (ADAM)*, section 2.5,
+  Statistical comparison of forecasts. Chapman and Hall/CRC. [doi:10.1201/9781003452652](https://doi.org/10.1201/9781003452652);
+  online: <https://openforecast.org/adam/statisticalTests.html>
 - Svetunkov, I. (2026a). Which forecast does each error measure reward? A simulation study of the functionals
-  targeted by RMSE, MAE, MAPE and sMAPE. *EntryLib*. [entrylib:2026.000009](https://entrylib.org/p/2026.000009)
-- Svetunkov, I. (2026b). What does sMAPE reward? An analytical and simulation study. *EntryLib*.
-  [entrylib:2026.000013](https://entrylib.org/p/2026.000013)
+  targeted by RMSE, MAE, MAPE and sMAPE, version 7. *EntryLib*. [entrylib:2026.000009@v7](https://entrylib.org/p/2026.000009@v7)
+- Svetunkov, I. (2026b). What does sMAPE reward? An analytical and simulation study, version 7. *EntryLib*.
+  [entrylib:2026.000013@v7](https://entrylib.org/p/2026.000013@v7)
 - Terpilowski, M. A. (2019). scikit-posthocs: pairwise multiple comparison tests in Python. *Journal of Open Source
   Software*, 4(36), 1169. [doi:10.21105/joss.01169](https://doi.org/10.21105/joss.01169)
 
@@ -229,3 +331,13 @@ method predict?** The measures follow from the answer.
 - **0.8** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
+- **0.9** (2026-12-21): after a review. Changed defaults: mean-forecasts and aggregation pool the squared errors within
+  a series before the root, and with few errors per series average the scaled squared errors over series and take the
+  root last; aggregation scales data without a time order by the error of predicting the training mean (or median),
+  not a naive forecast, and averages ratios to a benchmark by their geometric mean (Davydenko and Fildes 2013);
+  distribution-forecasts prefers CRPS unless there is a reason for the log score, and scales CRPS across series by the
+  quantity MASE uses; class-probabilities scores labels by the cost of their errors; many-series reports the size of
+  differences beside rank tests, notes that Nemenyi's verdict on a pair depends on the pool (Benavoli, Corani and
+  Mangili 2016) and that Nemenyi and MCB already correct for multiple comparisons, and gives Diebold–Mariano the
+  long-run variance for h > 1 and the small-sample modification (Harvey, Leybourne and Newbold 1997). Other changes:
+  EntryLib citations name their version and claim; each entry's *References* lists only works its text cites.

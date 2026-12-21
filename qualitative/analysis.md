@@ -1,6 +1,6 @@
 # Qualitative studies: analysis
 
-Version 0.4 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.5 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 For studies of text, talk or observation: interviews, focus groups, documents, online posts, field notes. In a claimset
 lab, coded material is recorded with the qualitative extension (codes, codings and counts). The routes are in
@@ -18,11 +18,19 @@ codes were developed and checked, and where the researcher stands.
 - **When:** codes are applied by a frame (codebook or content analysis), or counts decide a claim.
 - **Default:** have a second coder code a share of the material independently (10–25% of units is usual), report
   agreement (Krippendorff's alpha, per code where codes can overlap) and how disagreements were resolved
-  (O'Connor and Joffe 2020; Hayes and Krippendorff 2007).
+  (O'Connor and Joffe 2020; Hayes and Krippendorff 2007). Fix in advance the agreement required and what is done when
+  agreement falls below it (for example, revise the codebook and code a further share twice).
   - **Exception:** in reflexive thematic analysis, where the researcher's reading is the method, agreement measures do
-    not fit; report the researcher's reflexive engagement instead (Braun and Clarke 2021).
-- **Why:** agreement shows that a coding frame can be applied consistently (O'Connor and Joffe 2020).
-- **Record:** the share coded twice, the agreement measure, and how disagreements are resolved; or, in reflexive thematic analysis, that no second coder is used and why.
+    not fit; report the researcher's reflexive engagement instead ([reflexivity](design.md#reflexivity)) (Braun and
+    Clarke 2021).
+- **Why:** agreement shows that a coding frame can be applied consistently (O'Connor and Joffe 2020). A required
+  agreement chosen after agreement is computed can be chosen to pass.
+- **Avoid:**
+  - Agreement measures in reflexive thematic analysis (Braun and Clarke 2021).
+  - A required agreement, or the response to low agreement, decided after agreement is computed.
+- **Record:** the share coded twice, the agreement measure, the agreement required (asked of the person who
+  supervises) and what is done below it, and how disagreements are resolved; or, in reflexive thematic analysis, that
+  no second coder is used and why.
 - **References:** Hayes and Krippendorff 2007; O'Connor and Joffe 2020; Braun and Clarke 2021.
 
 ## counts
@@ -32,18 +40,61 @@ codes were developed and checked, and where the researcher stands.
   claim (in a claimset lab, the plan's counts); report the denominator.
 - **Why:** counts chosen after reading the material describe what the reading found but cannot test it, because the
   reading chose them; a test is defined before the outcomes are seen (Nosek et al. 2018).
+- **Avoid:**
+  - Counts chosen after reading the material, presented as a test of the claim.
+  - A count without its denominator.
 - **Record:** what is counted (codes, unit, distinct by what), the denominator, and the rule that decides the claim.
 - **References:** Nosek et al. 2018.
 
+## trustworthiness
+
+- **When:** any qualitative analysis.
+- **Default:** keep an audit trail from the start, search for negative cases, and use member checking only where it fits
+  the approach.
+  - **Audit trail:** the decisions made in coding and in developing themes, each with its date and reason, and the
+    versions of the codebook, kept so that a reader can follow how the material became the findings (Nowell et al.
+    2017). In a claimset lab, the lab record holds them.
+  - **Negative cases:** look for material that does not fit each theme or pattern claimed, and report it with what it
+    changed: the finding revised, or its limits stated.
+  - **Member checking**, returning data or findings to participants: use it where the findings claim to represent the
+    participants' own accounts, and say what it is to check. Where the findings are the researcher's interpretation,
+    participants' responses are further material that adds to the analysis, not a test of whether it is correct
+    (Birt et al. 2016).
+- **Why:** a reader can judge whether an analysis is credible only when its methods are recorded, ordered and disclosed
+  in enough detail (Nowell et al. 2017). A theme shown only by the material that fits it shows that such material
+  exists, not how far the pattern holds; the material that does not fit tells where it stops. Member checking is often
+  named in a list of techniques without regard to the interpretative stance of qualitative research (Birt et al. 2016).
+- **Avoid:**
+  - Naming techniques ("member checking was done", "an audit trail was kept") without saying what was done and what it
+    changed.
+  - Presenting only the material that supports a theme.
+  - Member checking offered as proof that an interpretation is correct.
+- **Record:** what the audit trail holds and where it is kept; how negative cases are sought and reported; whether
+  member checking is used, how, and why it fits the approach (asked of the person who supervises).
+- **References:** Nowell et al. 2017; Birt et al. 2016.
+
 ## reporting
 
-- **Default:** follow COREQ for interviews and focus groups (Tong, Sainsbury and Craig 2007), or SRQR for qualitative research in general,
-  including documents and observation (O'Brien et al. 2014). Both ask for the research team's characteristics and reflexivity.
+- **When:** writing up any qualitative study.
+- **Default:** follow COREQ for interviews and focus groups (Tong, Sainsbury and Craig 2007), or SRQR for qualitative
+  research in general, including documents and observation (O'Brien et al. 2014). Both ask for the research team's
+  characteristics and reflexivity.
+- **Why:** a reader can judge a conclusion only by what is reported of how it was reached (see the Principle). COREQ
+  gathers into one checklist the items of earlier checklists, in three domains: the research team and reflexivity,
+  the study design, and the analysis and findings (Tong, Sainsbury and Craig 2007). SRQR sets standards for the whole
+  range of qualitative research, flexible enough for its different paradigms, approaches and methods, to make all
+  aspects of it transparent (O'Brien et al. 2014).
+- **Avoid:**
+  - COREQ for material other than interviews and focus groups, which it was built for; SRQR covers the rest.
+  - Citing a guideline without reporting its items.
 - **Record:** the reporting guideline followed (COREQ or SRQR).
 - **References:** Tong, Sainsbury and Craig 2007; O'Brien et al. 2014.
 
 ## References
 
+- Birt, L., Scott, S., Cavers, D., Campbell, C., and Walter, F. (2016). Member checking: a tool to enhance
+  trustworthiness or merely a nod to validation? *Qualitative Health Research*, 26(13), 1802–1811.
+  [doi:10.1177/1049732316654870](https://doi.org/10.1177/1049732316654870)
 - Braun, V., and Clarke, V. (2021). One size fits all? What counts as quality practice in (reflexive) thematic
   analysis? *Qualitative Research in Psychology*, 18(3), 328–352. [doi:10.1080/14780887.2020.1769238](https://doi.org/10.1080/14780887.2020.1769238)
 - Hayes, A. F., and Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data.
@@ -51,6 +102,9 @@ codes were developed and checked, and where the researcher stands.
 - Nosek, B. A., Ebersole, C. R., DeHaven, A. C., and Mellor, D. T. (2018). The preregistration revolution.
   *Proceedings of the National Academy of Sciences*, 115(11), 2600–2606.
   [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
+- Nowell, L. S., Norris, J. M., White, D. E., and Moules, N. J. (2017). Thematic analysis: striving to meet the
+  trustworthiness criteria. *International Journal of Qualitative Methods*, 16(1), 1609406917733847.
+  [doi:10.1177/1609406917733847](https://doi.org/10.1177/1609406917733847)
 - O'Brien, B. C., Harris, I. B., Beckman, T. J., Reed, D. A., and Cook, D. A. (2014). Standards for reporting
   qualitative research: a synthesis of recommendations. *Academic Medicine*, 89(9), 1245–1251.
   [doi:10.1097/ACM.0000000000000388](https://doi.org/10.1097/ACM.0000000000000388)
@@ -71,3 +125,6 @@ codes were developed and checked, and where the researcher stands.
 - **0.4** (2026-12-02): each entry ends with *Record*, the choices a plan records (those asked of the person who
   supervises marked so); citations in the text are by author and year, the links only under *References*; exceptions to
   a default are a sub-item of it. No default changed.
+- **0.5** (2026-12-21): second-coder fixes in advance the agreement required and what is done below it. A new entry,
+  trustworthiness: an audit trail, negative cases, and member checking where it fits the approach (Nowell et al. 2017;
+  Birt et al. 2016). reporting gains *When*, *Why* and *Avoid*. Each entry has an *Avoid* list.

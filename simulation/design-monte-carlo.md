@@ -1,6 +1,6 @@
 # Simulation: design of a Monte Carlo study
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-20
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 Before the runs, for a Monte Carlo study of methods: its aims, the data-generating process, the true values, the
 starting values of simulated series, the methods compared, the number of repetitions, failures, and the protocol. The
@@ -34,8 +34,9 @@ neutral comparison of established methods (Heinze et al. 2024).
 ## aims
 
 - **When:** any Monte Carlo study (with [purpose](design.md#purpose) in the central guide).
-- **Default:** state what the study is to show, its phase, and whether it is neutral.
-  - **What:** a property of a method (an estimator is unbiased or consistent, an interval reaches its stated
+- **Default:** state the kind of thing the study is to show, its phase, and whether it is neutral. What the study is to
+  show is stated and recorded once, under [purpose](design.md#purpose); this entry adds its kind, phase and neutrality.
+  - **Kind:** a property of a method (an estimator is unbiased or consistent, an interval reaches its stated
     coverage, a test keeps its size), a comparison of methods (which is more accurate, which is more robust when its
     assumptions fail), or the conditions where a method fails (Morris, White and Crowther 2019).
   - **Phase:** a first check of a new method in a narrow setting, its evaluation over a range of practical settings,
@@ -45,8 +46,10 @@ neutral comparison of established methods (Heinze et al. 2024).
   2019); the phase determines how broad the conditions must be (Heinze et al. 2024). New methods perform better in the
   papers that introduce them than in later comparisons by others (Buchka et al. 2021; Nießl et al. 2024), so a reader
   needs to know which kind of study this is.
-- **Avoid:** a claim of general superiority from a study of a narrow setting.
-- **Record:** what the study is to show, its phase, and whether it is neutral.
+- **Avoid:**
+  - A claim of general superiority from a study of a narrow setting.
+- **Record:** the kind of thing the study is to show, its phase, and whether it is neutral (what it is to show is
+  recorded under [purpose](design.md#purpose)).
 - **References:** Morris, White and Crowther 2019; Heinze et al. 2024; Boulesteix, Lauer and Eugster 2013; Buchka et
   al. 2021; Nießl et al. 2024.
 
@@ -92,7 +95,8 @@ neutral comparison of established methods (Heinze et al. 2024).
     Smeden et al. 2019).
 - **Why:** a performance measure is only as good as the true value it is measured against (Morris, White and Crowther
   2019).
-- **Avoid:** taking the value used to generate the data as the true value of an estimand that is not that value.
+- **Avoid:**
+  - Taking the value used to generate the data as the true value of an estimand that is not that value.
 - **Record:** the true value of each estimand, and how it was obtained.
 - **References:** Morris, White and Crowther 2019; van Smeden et al. 2019.
 
@@ -109,23 +113,28 @@ neutral comparison of established methods (Heinze et al. 2024).
     2026).
   - **ARIMA with d > 0:** simulate the stationary ARMA part of the differenced series as above, then integrate it from
     stated starting values. R's `arima.sim()` integrates from zeros (R Core Team 2026).
-  - **ETS:** every ETS model has a level that moves by a share of each error (ℓ_t = ℓ_{t−1} + αε_t in the additive
-    case), so the process has no stationary distribution, damped trend or not, and its starting values never stop
-    mattering: the initial states (level, trend, seasonal states) are part of the data-generating process,
+  - **ETS:** every ETS model with α > 0 has a level that moves by a share of each error (ℓ_t = ℓ_{t−1} + αε_t in the
+    additive case), so the process has no stationary distribution, damped trend or not, and its starting values never
+    stop mattering: the initial states (level, trend, seasonal states) are part of the data-generating process,
     as its parameters are (Hyndman et al. 2002). State them, as Hyndman et al. (2002) state the initial states of the
     series they simulate. A process with no stationary distribution has its starting values supplied, not drawn
     (Jónasson 2026).
 - **Why:** values that still depend on arbitrary starting values do not have the distribution of the process, and bias
   every performance measure computed from them (Jónasson 2026). For a process with a unit root, a warm-up does not
   remove that dependence; it replaces stated starting values with random ones whose spread grows with the warm-up's
-  length, so the length becomes a parameter of the process. Sample paths of multiplicative-error ETS models converge to
-  zero almost surely (Akram, Hyndman and Ord 2009), so a long warm-up of such a model ends near zero.
+  length, so the length becomes a parameter of the process. For multiplicative-error ETS models a long warm-up can
+  also end near zero: Akram, Hyndman and Ord 2009 show, for the multiplicative-error models whose forecast
+  distributions do not have an infinite variance, and under the conditions their results state, that the sample paths
+  converge to zero almost surely. The simplest case shows why: in ETS(M,N,N), ℓ_t = ℓ_{t−1}(1 + αε_t), so log ℓ_t
+  is a random walk with steps log(1 + αε_t), whose mean is negative when ε_t has mean zero and a positive variance
+  and α > 0 (Jensen's inequality), and the level drifts to zero. The result is not shown for every ETS model with a
+  multiplicative error.
 - **Avoid:**
   - Starting a series from zeros or arbitrary states without saying so.
   - Relying on a function's default: the defaults differ (see [Software](#software)).
   - A warm-up chosen by habit for a recursive process whose stationary distribution is not known (GARCH, threshold
     models): check that the length used no longer changes the distribution of the first values kept.
-  - A long warm-up for a multiplicative-error ETS model.
+  - A long warm-up for a multiplicative-error ETS model whose sample paths converge to zero.
 - **Record:** the starting values or initial states, whether a warm-up is used, and its length.
 - **References:** McLeod, Yu and Krougly 2007; Jónasson 2026; R Core Team 2026; Hyndman et al. 2002; Akram, Hyndman
   and Ord 2009.
@@ -151,16 +160,30 @@ neutral comparison of established methods (Heinze et al. 2024).
 ## repetitions
 
 - **When:** any Monte Carlo study (with [repetitions](design.md#repetitions) in the central guide).
-- **Default:** choose the number of repetitions for the Monte Carlo standard error accepted on the key performance
-  measure, before the runs (Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009).
-  - **Coverage or rejection rate:** E(coverage) × (1 − E(coverage)) / SE²; for an expected coverage of 95% and an
-    accepted standard error of 0.5 percentage points, 1,900 repetitions (Morris, White and Crowther 2019).
+- **Default:** choose the number of repetitions for the Monte Carlo standard error (SE) accepted on the key
+  performance measure, before the runs (Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009).
+  - **The SE, when a property is to be shown inside a margin** ([no-tests](analysis.md#no-tests)): choose the SE so that
+    the half-width of the measure's 95% interval, 1.96 × SE, is at most half the distance from the value the property
+    is to have (95% for the coverage of a 95% interval, zero for bias) to each bound of the margin. Then the interval
+    lies inside the margin whenever the estimate lies in the inner half of the margin.
+  - **Coverage or rejection rate:** n = E(coverage) × (1 − E(coverage)) / SE² (Morris, White and Crowther 2019). For
+    the margin of [no-tests](analysis.md#no-tests), a coverage between 94% and 96% for a nominal 95%: each bound is 1
+    percentage point from 95%, so the half-width is to be at most 0.5 points and the SE at most 0.5 / 1.96 = 0.255
+    points. With SE = 0.25 points, n = 95 × 5 / 0.25² = 475 / 0.0625 = 7,600 repetitions, and the half-width is
+    1.96 × 0.25 = 0.49 points: the interval lies inside 94–96% whenever the estimate is between 94.49% and 95.51%. The
+    1,900 repetitions of Morris, White and Crowther's example (SE 0.5 points: 95 × 5 / 0.5² = 1,900) give a
+    half-width of 1.96 × 0.5 = 0.98 points, and an interval inside 94–96% only for an estimate within 0.02 points of
+    95%; too few for that margin.
   - **Bias or a mean:** the variance of the estimates, from a pilot run, divided by SE², because the Monte Carlo
     standard error of a mean is the standard deviation of the estimates over the square root of the number of
     repetitions.
 - **Why:** too few repetitions give estimates of performance whose error is larger than the differences they are used
-  to show; a number not fixed in advance can be changed until a result appears (Pawel, Kook and Reeve 2024).
-- **Avoid:** a number of repetitions chosen by habit (500, 1,000) without its standard error.
+  to show; a number or stopping rule not fixed in advance can be changed until a result appears (Pawel, Kook and Reeve
+  2024).
+- **Avoid:**
+  - A number of repetitions chosen by habit (500, 1,000) without its standard error.
+  - A standard error accepted without checking it against the margin or the smallest difference that matters in
+    [no-tests](analysis.md#no-tests).
 - **Record:** the key performance measure, the Monte Carlo standard error accepted for it (asked of the person who
   supervises), and the number of repetitions it gives.
 - **References:** Morris, White and Crowther 2019; Koehler, Brown and Haneuse 2009; Pawel, Kook and Reeve 2024.
@@ -195,7 +218,8 @@ neutral comparison of established methods (Heinze et al. 2024).
   In a claimset lab, the plan is the protocol, recorded before the runs.
 - **Why:** a protocol fixed before the runs protects against choosing, after the results, the process, methods,
   measures and conditions that favour one method (Pawel, Kook and Reeve 2024; Morris, White and Crowther 2019).
-- **Avoid:** a protocol written after the results.
+- **Avoid:**
+  - A protocol written after the results.
 - **Record:** the protocol, with its date.
 - **References:** Morris, White and Crowther 2019; Siepe et al. 2024; Pawel, Kook and Reeve 2024.
 
@@ -295,3 +319,10 @@ The defaults for starting values differ ([starting-values](#starting-values)):
 ## Versions
 
 - **0.1** (2026-12-20): first draft, for review by someone in the field.
+- **0.2** (2026-12-21): repetitions ties the accepted standard error to the margin of
+  [no-tests](analysis.md#no-tests) (the interval's half-width at most half the margin), and its worked example now
+  gives 7,600 repetitions for a coverage margin of 94–96%; its *Why* covers a stopping rule as well as a number.
+  starting-values states the convergence to zero of multiplicative-error ETS models with the conditions under which
+  Akram, Hyndman and Ord 2009 show it, and the moving level with α > 0. aims records the kind of thing to be shown, its
+  phase and neutrality; what is to be shown is recorded once, under [purpose](design.md#purpose). Each *Avoid* is a
+  list.

@@ -1,6 +1,6 @@
 # Simulation: analysis
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-20
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 After the runs: how the output is turned into estimates, how precise they are, how conditions are compared, what
 the results can be said to show, and what is reported. This is the central guide, from the theory of simulation output
@@ -13,7 +13,8 @@ are in [README.md](README.md).
 A simulation's output is data, and the precision of what it estimates is set by the experimenter: more repetitions,
 or longer runs, make any estimate as precise as one is willing to compute (Law 2015; Morris, White and Crowther 2019).
 So the analysis estimates each performance measure with its precision, measured from independent repetitions; it
-judges differences against a size that matters, fixed in advance, not by whether they are statistically significant,
+judges differences against the smallest difference that matters, fixed in advance, not by whether they are
+statistically significant,
 which only says how many repetitions were run (White et al. 2014); and it claims no more than the conditions run and
 the model's domain of validity support (Sargent 2013).
 
@@ -35,7 +36,9 @@ the model's domain of validity support (Sargent 2013).
 - **Why:** observations within one run are autocorrelated (Currie and Cheng 2016); computing a variance from them as if
   they were independent can underestimate it grossly, which is the first of the major pitfalls of output analysis (Law
   2015). Repetitions are independent, so the usual formulas apply to them (Law 2015).
-- **Avoid:** a standard error from the observations within one run; a steady-state mean that includes the warm-up.
+- **Avoid:**
+  - A standard error from the observations within one run.
+  - A steady-state mean that includes the warm-up.
 - **Record:** the method of output analysis (repetitions, replication/deletion, batch means) and the batch size where
   batch means are used.
 - **References:** Law 2015; Currie and Cheng 2016.
@@ -50,7 +53,9 @@ the model's domain of validity support (Sargent 2013).
 - **Why:** an estimate from a finite number of repetitions is itself uncertain; without its precision a reader cannot
   tell a difference from noise (Koehler, Brown and Haneuse 2009; Pawel, Kook and Reeve 2024). Failing to give the
   precision of simulation output is one of the major pitfalls of output analysis (Law 2015).
-- **Avoid:** performance measures without their precision.
+- **Avoid:**
+  - Performance measures without their precision.
+  - More digits than the precision supports.
 - **Record:** that each performance measure is reported with its Monte Carlo standard error or confidence interval.
 - **References:** Law 2015; Koehler, Brown and Haneuse 2009; Morris, White and Crowther 2019; Pawel, Kook and Reeve
   2024.
@@ -59,18 +64,25 @@ the model's domain of validity support (Sargent 2013).
 
 - **When:** conditions (system configurations, or methods) are compared by simulation, or a property of a method is
   to be shown.
-- **Default:** do not decide whether conditions differ by a hypothesis test, or by whether a confidence interval for
-  their difference excludes zero. Fix in advance, for each key performance measure, the smallest difference that
-  matters in practice, and judge each estimated difference against it. The Monte Carlo interval shows whether the
-  repetitions were enough to place the difference against that size: wholly above it, wholly below it, or across it,
-  in which case more repetitions are run by the rule in [repetitions](design.md#repetitions).
+- **Default:** do not decide whether conditions differ by a test of no difference, or by whether a confidence interval
+  for their difference excludes zero. Fix in advance, for each key performance measure, the smallest difference that
+  matters, and judge each estimated difference against it. The Monte Carlo interval shows whether the repetitions were
+  enough to place the difference against the smallest difference that matters: wholly beyond it, wholly within it, or
+  across it, in which case more repetitions are run by the rule in [repetitions](design.md#repetitions).
   - **Choosing the best of several system configurations:** a ranking-and-selection procedure, in which the smallest
-    difference worth detecting is fixed in advance and the procedure chooses the number of repetitions to select the
-    best with a stated probability (fixed precision), or spends a fixed number of repetitions as well as it can (fixed
-    budget) (Hong, Fan and Luo 2021).
+    difference that matters (the indifference zone) is fixed in advance and the procedure chooses the number of
+    repetitions to select the best with a stated probability (fixed precision), or spends a fixed number of repetitions
+    as well as it can (fixed budget) (Hong, Fan and Luo 2021).
   - **A property of a method** (an interval keeps its coverage, an estimator is unbiased): fix a margin in advance (a
     coverage between 94% and 96% for a nominal 95%; a bias within a stated amount), and show that the estimate and its
-    Monte Carlo interval lie inside it, not that a test fails to reject.
+    Monte Carlo interval lie inside it, not that a test of no difference fails to reject. With the 7,600 repetitions
+    of the worked example in [repetitions](design-monte-carlo.md#repetitions) (standard error 0.25 points, half-width
+    1.96 × 0.25 = 0.49 points), the interval lies inside 94–96% whenever the estimate is between 94.49% and 95.51%.
+  - **An interval wholly inside the margin, or wholly within the smallest difference that matters,** is the interval
+    form of the equivalence test of [no-difference](../inference/analysis.md#no-difference): the two one-sided tests
+    (Lakens 2017), each at level α, both reject exactly when the 1 − 2α interval lies inside the margin, so a 95%
+    interval inside it is the two one-sided tests at α = 0.025 each. The two guides agree: what this entry rules out is
+    the test of no difference, not the equivalence test.
   - **Simulated series:** the tests in [many-series](../prediction/evaluation.md#many-series) (Friedman with Nemenyi,
     multiple comparisons with the best, Diebold–Mariano) are for real series and data sets, not for series a study
     generated.
@@ -81,13 +93,16 @@ the model's domain of validity support (Sargent 2013).
   the null hypothesis is false before the test is run (White et al. 2014). The many runs a simulation allows increase
   the sensitivity of tests "possibly to the point of absurdity" (Lee et al. 2015). Simulation texts often compare
   configurations by a confidence interval for their difference (Currie and Cheng 2016); this guide uses that interval
-  for the precision of the difference, and decides against a size that matters.
+  for the precision of the difference, and decides against the smallest difference that matters. Failing to reject a
+  test of no difference is not evidence of no difference; an equivalence test, against bounds set by the smallest
+  difference that matters, can reject the presence of a difference that large (Lakens 2017).
 - **Avoid:**
   - "Significantly better" as a finding of a simulation.
   - Adding repetitions until a difference becomes significant.
 - **Record:** the smallest difference that matters, for each key performance measure, and the margin for each property
   to be shown (asked of the person who supervises).
-- **References:** Hong, Fan and Luo 2021; Sargent 2020; White et al. 2014; Lee et al. 2015; Currie and Cheng 2016.
+- **References:** Hong, Fan and Luo 2021; Lakens 2017; Sargent 2020; White et al. 2014; Lee et al. 2015; Currie and
+  Cheng 2016.
 
 ## interpretation
 
@@ -100,8 +115,9 @@ the model's domain of validity support (Sargent 2013).
   be valid in one set of conditions and invalid in another (Sargent 2013). A study of established methods is most
   useful when it finds the settings where each is preferred and where it breaks down (Heinze et al. 2024); asking which
   single method is best over all data sets rests on assumptions that are not warranted (Strobl and Leisch 2024).
-- **Avoid:** conclusions about conditions that were not run; averaging over conditions chosen by the study to name one
-  best method.
+- **Avoid:**
+  - Conclusions about conditions that were not run.
+  - Averaging over conditions chosen by the study to name one best method.
 - **Record:** the conditions each conclusion is stated for.
 - **References:** Heinze et al. 2024; Strobl and Leisch 2024; Sargent 2013; Morris, White and Crowther 2019.
 
@@ -121,7 +137,8 @@ the model's domain of validity support (Sargent 2013).
   (Pawel, Kook and Reeve 2024). Published simulation studies were often impossible to replicate for lack of
   information, and available code made replication much easier (Luijken et al. 2024); a simulation model cannot be
   reproduced unless its model, data and random numbers are described (Monks et al. 2019).
-- **Avoid:** reporting a subset of the conditions or methods without saying which were left out and why.
+- **Avoid:**
+  - Reporting a subset of the conditions or methods without saying which were left out and why.
 - **Record:** the reporting standard followed (STRESS, ODD, ADEMP), and where the code and seeds are kept.
 - **References:** Pawel, Kook and Reeve 2024; Luijken et al. 2024; Monks et al. 2019; Grimm et al. 2020; Morris, White
   and Crowther 2019.
@@ -144,6 +161,8 @@ the model's domain of validity support (Sargent 2013).
 - Koehler, E., Brown, E., and Haneuse, S. J.-P. A. (2009). On the assessment of Monte Carlo error in simulation-based
   statistical analyses. *The American Statistician*, 63(2), 155–162.
   [doi:10.1198/tast.2009.0030](https://doi.org/10.1198/tast.2009.0030)
+- Lakens, D. (2017). Equivalence tests: a practical primer for t tests, correlations, and meta-analyses. *Social
+  Psychological and Personality Science*, 8(4), 355–362. [doi:10.1177/1948550617697177](https://doi.org/10.1177/1948550617697177)
 - Law, A. M. (2015). Statistical analysis of simulation output data: the practical state of the art. In *Proceedings
   of the 2015 Winter Simulation Conference*, 1810–1819. IEEE.
   [doi:10.1109/WSC.2015.7408297](https://doi.org/10.1109/WSC.2015.7408297)
@@ -175,3 +194,8 @@ the model's domain of validity support (Sargent 2013).
 ## Versions
 
 - **0.1** (2026-12-20): first draft, for review by someone in the field.
+- **0.2** (2026-12-21): no-tests uses one term, the smallest difference that matters; says that an interval wholly
+  inside the margin is the interval form of the equivalence test of
+  [no-difference](../inference/analysis.md#no-difference) (Lakens 2017), and that what it rules out is the test of no
+  difference; its coverage example agrees with the 7,600 repetitions of
+  [repetitions](design-monte-carlo.md#repetitions). Each *Avoid* is a list.

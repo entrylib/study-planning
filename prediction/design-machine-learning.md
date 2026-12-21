@@ -1,6 +1,6 @@
 # Prediction: designing a machine-learning study
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-18
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 The choices made before any model is scored, in a study that fits machine-learning models (neural networks, trees and
 their ensembles, k-nearest neighbours, kernel methods, regularised regressions) and judges how well they predict. What
@@ -31,6 +31,9 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   massively overestimated accuracy where the model would be used on new subjects (Saeb et al. 2017). Performance on
   new cases from the same population need not carry over to other places or periods (Justice, Covinsky and Berlin
   1999).
+- **Avoid:**
+  - A random split when the model will be used on new units, new sites or later times.
+  - A claim of performance in other places or periods from a test set of the same population.
 - **Record:** the units, and how the cases the model will be used on arrive (asked of the person who supervises).
 - **References:** Saeb et al. 2017; Justice, Covinsky and Berlin 1999.
 
@@ -43,6 +46,9 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   each validation set comes after the data its model is fitted on.
 - **Why:** a model's performance is often limited to the period it was developed in (Justice, Covinsky and Berlin
   1999).
+- **Avoid:**
+  - A random split of records collected over time when the model will predict later cases.
+  - A validation set that comes before the data its model is fitted on.
 - **Record:** the time variable, and the periods of the training, validation and test sets.
 - **References:** Justice, Covinsky and Berlin 1999.
 
@@ -56,17 +62,27 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   continuous, binary and time-to-event outcomes (Riley et al. 2024).
   - **Exception:** with too few cases for a test set of that size, there is no test set, and [nested-cv](#nested-cv)
     estimates the error of the whole procedure.
-  - **Exception:** a benchmark's published split is used as it is.
-- **Why:** with small samples, the error bars of a held-out estimate are wide (Varoquaux 2018). A test set used to
-  choose a model no longer estimates that model's error (Cawley and Talbot 2010).
+  - **Exception:** a published data set's own split, from a collection of data sets used to compare methods, is used
+    as it is.
+  - **Interval:** report the test-set estimate with an interval. The test cases are independent given the fitted
+    model, so an error rate has the binomial interval and a mean loss the interval of a mean over the cases (over
+    groups, when [grouping](#grouping) applies).
+  - **Training set:** where the model is a clinical prediction model, check that the training set is large enough to
+    develop it, by the published calculation (Riley et al. 2020).
+- **Why:** with small samples, the error bars of a held-out estimate are wide: about ±10% for 100 cases (Varoquaux
+  2018). A test set used to choose a model no longer estimates that model's error (Cawley and Talbot 2010). Too few
+  cases for developing a model give inaccurate predictions, and the sample size needed can be calculated (Riley et al.
+  2020).
 - **Avoid:**
   - Testing, changing the model and testing again. If it happened, say how often.
-  - Refitting on all the data and reporting the test-set estimate, with its interval, as the refitted model's (Bates,
-    Hastie and Tibshirani 2024).
+  - Refitting on all the data and reporting the test-set estimate as exactly the refitted model's: the estimate
+    describes the procedure, not exactly the refitted model, as cross-validation and data splitting estimate the
+    average error of models fitted on other training sets from the same population (Bates, Hastie and Tibshirani
+    2024).
 - **Record:** the size of the test set and its calculation (the precision needed is asked of the person who
-  supervises); how many times the test set was used.
-- **References:** Guyon et al. 1998; Riley et al. 2024; Varoquaux 2018; Cawley and Talbot 2010; Bates, Hastie and
-  Tibshirani 2024.
+  supervises); the interval reported; how many times the test set was used.
+- **References:** Guyon et al. 1998; Riley et al. 2024; Riley et al. 2020; Varoquaux 2018; Cawley and Talbot 2010;
+  Bates, Hastie and Tibshirani 2024.
 
 ## grouping
 
@@ -76,42 +92,51 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - **Why:** record-wise cross-validation massively overestimated accuracy (Saeb et al. 2017); ignoring spatial,
   temporal or hierarchical structure seriously underestimates the error, and blocking corrects it (Roberts et al.
   2017).
+- **Avoid:**
+  - Records of one unit in both the training and the test set, or in different folds.
+  - A random split of spatial or nested data.
 - **Record:** the grouping variable or the blocks.
 - **References:** Saeb et al. 2017; Roberts et al. 2017.
 
 ## cross-validation
 
 - **When:** models are chosen on the training set, or the error is estimated without a test set.
-- **Default:** k-fold cross-validation, with k chosen for the sample size: large enough that models fitted on
-  (k − 1)/k of the training set are nearly as good as one fitted on all of it, and no larger. Check it on the learning
-  curve (the validation error against the size of the training sample, for example at 50%, 70% and 90% of the
-  training set): where it is flat, few folds suffice; where it still falls, more folds, repeated. Use one partition
-  into folds, fixed before the runs (from a seed in the plan) and shared by every candidate: every model, input set
-  and hyperparameter value. Compare candidates by their differences fold by fold, and repeat over new partitions when
-  the computation allows. With rare classes, stratify the folds by class (within groups, when [grouping](#grouping)
-  applies).
+- **Default:** k-fold cross-validation with k = 5 or 10, on one partition into folds fixed before the runs (from a seed
+  in the plan), stratified by class when classes are rare (within groups, when [grouping](#grouping) applies). Then, by
+  purpose:
+  - **Estimating the error** (there is no test set): average the validation errors over the folds, and repeat over new
+    partitions when the computation allows, to reduce the part of the estimate that comes from the partition. When the
+    procedure also chooses a model, use [nested-cv](#nested-cv).
+  - **Choosing among candidates** (models, input sets, hyperparameter values): score every candidate on the same
+    partition, and compare them by their differences fold by fold.
   - **Exception:** with large data or costly fits, one validation set, sized as the [test-set](#test-set) is.
-  - **Note:** the literature mostly uses k = 5 or 10 (Breiman and Spector 1992; Kohavi 1995; Hastie, Tibshirani and
-    Friedman 2009, section 7.10.1). These are heuristics, drawn from simulations and experiments on particular data,
-    and fit only where the learning curve is flat at 80–90% of the training set; a plan that uses them shows that it
-    is.
+  - **Exception:** a k other than 5 or 10 (leave-one-out, 2, 20) is used only with its reason, shown on the learning
+    curve (the validation error against the size of the training sample, for example at 50%, 70% and 90% of the
+    training set): fewer folds where the curve is flat, more where it still falls at 80–90%.
 - **Why:**
-  - Each model is fitted on (k − 1)/k of the training set, so cross-validation overstates the error by as much as the
-    learning curve still falls there (Hastie, Tibshirani and Friedman 2009, section 7.10.1). Beyond about 10 folds, its
-    variance hardly falls (Arlot and Lerasle 2016). For choosing among models, larger validation folds choose more
-    reliably: leave-one-out does not choose the right model even as the sample grows (Shao 1993), and the split
-    needed depends on the models compared (Yang 2007; Arlot and Celisse 2010).
-  - Candidates scored on different folds differ by their cases as well as by their models; on the same folds, the
-    difference is the models', which the paired tests of [comparisons](#comparisons) rest on. One partition is one
-    draw, and repeating it gives stabler choices (Krstajić et al. 2014).
-  - How the folds are drawn shifts the data between them, and worse schemes need more repetitions (Moreno-Torres,
-    Sáez and Herrera 2012); stratified ten-fold cross-validation chose models best in Kohavi 1995.
+  - k = 5 and 10 are what the literature mostly uses (Breiman and Spector 1992; Kohavi 1995; Hastie, Tibshirani and
+    Friedman 2009, section 7.10.1). They are heuristics, drawn from simulations and experiments on particular data;
+    each model is fitted on (k − 1)/k of the training set, so cross-validation overstates the error by as much as the
+    learning curve still falls there (Hastie, Tibshirani and Friedman 2009, section 7.10.1), which at 80–90% of the
+    training set is usually little. In least-squares density estimation, the variance of the estimate hardly falls
+    beyond about 10 folds (Arlot and Lerasle 2016); this is shown for that problem, not for prediction in general.
+  - For estimating the error, one partition is one draw, and repeating it gives a stabler estimate (Krstajić et al.
+    2014). How the folds are drawn shifts the data between them, and worse schemes need more repetitions
+    (Moreno-Torres, Sáez and Herrera 2012).
+  - For choosing, candidates scored on different folds differ by their cases as well as by their models; on the same
+    folds, the difference is the models', which the paired tests of [comparisons](#comparisons) rest on. Larger
+    validation folds choose more reliably: leave-one-out does not choose the right model even as the sample grows
+    (Shao 1993), and the split needed depends on the models compared (Yang 2007; Arlot and Celisse 2010); stratified
+    ten-fold cross-validation chose models best (Kohavi 1995). Repeating the partition gives stabler choices
+    (Krstajić et al. 2014).
 - **Avoid:**
   - Random folds drawn anew for each candidate.
-  - A confidence interval from fold errors treated as independent (Bengio and Grandvalet 2004; Bates, Hastie and
-    Tibshirani 2024).
-- **Record:** k and the learning curve that supports it, the number of repetitions, the seed of the partition, and
-  the stratification.
+  - A confidence interval from fold errors treated as independent: it is too narrow (Bengio and Grandvalet 2004). For
+    an interval, use the nested cross-validation scheme that estimates the variance of the cross-validation estimate
+    and gave intervals with about the right coverage (Bates, Hastie and Tibshirani 2024); it is not the
+    [nested-cv](#nested-cv) of model selection.
+- **Record:** k (and, if not 5 or 10, the learning curve that supports it), the number of repetitions, the seed of the
+  partition, and the stratification.
 - **References:** Hastie, Tibshirani and Friedman 2009; Arlot and Lerasle 2016; Shao 1993; Yang 2007; Arlot and
   Celisse 2010; Breiman and Spector 1992; Kohavi 1995; Krstajić et al. 2014; Moreno-Torres, Sáez and Herrera 2012;
   Bengio and Grandvalet 2004; Bates, Hastie and Tibshirani 2024.
@@ -121,19 +146,26 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - **When:** there is no test set, and the learning procedure includes model selection.
 - **Default:** nested cross-validation: an inner cross-validation within each outer training fold makes every choice,
   and the outer folds, which took no part in it, estimate the error of the whole procedure.
+  - **The model delivered:** the whole procedure, inner cross-validation and every choice included, run once more on
+    all the data. The models of the outer folds, which may differ in their choices, are discarded; the nested estimate
+    is reported as the error of that procedure (see [test-set](#test-set), *Avoid*).
 - **Why:** the cross-validation error of the model it chose is substantially biased, even on data with no signal,
-  while the nested estimate is nearly unbiased (Varma and Simon 2006) and its intervals cover about as they should
-  (Bates, Hastie and Tibshirani 2024).
-- **Record:** k and the repetitions of the inner and the outer cross-validation.
-- **References:** Varma and Simon 2006; Bates, Hastie and Tibshirani 2024.
+  while the nested estimate is nearly unbiased; it estimates the error of a well-defined procedure only when every
+  step of it, tuning included, is repeated within each outer fold (Varma and Simon 2006).
+- **Avoid:**
+  - The cross-validation error of the model the same cross-validation chose, reported as its error.
+  - Choices (features, hyperparameters, preprocessing) made on all the data before the outer folds.
+- **Record:** k and the repetitions of the inner and the outer cross-validation; that the delivered model is the
+  procedure rerun on all the data.
+- **References:** Varma and Simon 2006.
 
 ## leakage
 
 - **When:** any study.
-- **Default:** apply the leakage rule of [test-set](design-forecasting.md#test-set) within each fold: every step
-  that learns from data (imputation, scaling, encoding, resampling of rare classes, feature selection, dimension
-  reduction) is fitted on the training folds, as one pipeline, and applied unchanged to the validation fold. Remove
-  exact and near duplicates across the training, validation and test sets.
+- **Default:** apply the *No leakage* rule of [test-set](design-forecasting.md#test-set) (a sub-item of its default)
+  within each fold: every step that learns from data (imputation, scaling, encoding, resampling of rare classes,
+  feature selection, dimension reduction) is fitted on the training folds, as one pipeline, and applied unchanged to
+  the validation fold. Remove exact and near duplicates across the training, validation and test sets.
 - **Why:** selecting genes on all the data before cross-validation made prediction rules look nearly error-free
   (Ambroise and McLachlan 2002); leakage was found in 294 papers across 17 fields (Kapoor and Narayanan 2023); 3.3% of
   the CIFAR-10 and 10% of the CIFAR-100 test images had duplicates in the training sets (Barz and Denzler 2020).
@@ -145,14 +177,19 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 ## tuning
 
 - **When:** hyperparameters, the structure, or when training stops are chosen from the data.
-- **Default:** as in [tuning](design-forecasting.md#tuning) (the same budget for every method, baselines included;
+- **Default:** as in [tuning](design-forecasting.md#tuning) (the same budget for every method, benchmarks included;
   never on the test set), with [cross-validation](#cross-validation) in place of the rolling origin, and by the
   measure the study evaluates with ([measures](design-forecasting.md#measures)). Fix the search space and the budget
   in the plan, search at random rather than on a grid, and stop training early on a validation set.
+  - **Exception:** with one or two hyperparameters, a grid is fine.
 - **Why:** tuned equally, older models matched or beat newer ones: LSTMs in language modelling (Melis, Dyer and
   Blunsom 2018), generative adversarial networks (Lucic et al. 2018), metric learning (Musgrave, Belongie and Lim
-  2020). Random search finds settings as good in fewer trials when few hyperparameters matter (Bergstra and Bengio
-  2012).
+  2020). Random search finds settings as good in fewer trials when few hyperparameters matter, while a grid is reliable
+  in spaces of low dimension, such as one or two (Bergstra and Bengio 2012).
+- **Avoid:**
+  - Tuning the proposed method more than the benchmarks.
+  - A search space or budget set after seeing results.
+  - Tuning, or stopping training, on the test set.
 - **Record:** for each method, the search space, the search method and the budget.
 - **References:** Melis, Dyer and Blunsom 2018; Lucic et al. 2018; Musgrave, Belongie and Lim 2020; Bergstra and
   Bengio 2012.
@@ -161,19 +198,31 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 
 - **When:** many candidates are compared on the same validation sets: a large search over hyperparameters,
   structures or input sets.
-- **Default:** keep the search within what the validation data can bear, and prefer the simplest candidate whose
-  validation error is within one standard error of the best (Hastie, Tibshirani and Friedman 2009, section 7.10.1).
-  The chosen model's error is estimated on data the choice did not use: the [test-set](#test-set), or the outer folds
-  of [nested-cv](#nested-cv).
-- **Why:** the lowest of many validation errors is biased downward (Tibshirani and Tibshirani 2009); model selection
-  can overfit the validation data as fitting overfits the training data (Cawley and Talbot 2010), and with thousands
-  of candidates, cross-validation no longer estimated the error on new data (Rao, Fung and Rosales 2008).
+- **Default:** fix the candidates in the plan (the search space and the budget of [tuning](#tuning)) before any
+  validation error is seen, and estimate how far the best validation error is biased downward: by
+  [nested-cv](#nested-cv), or by a correction that uses the fold errors already computed (Tibshirani and Tibshirani
+  2009). Where that bias is as large as the differences between the best candidates, the validation data cannot
+  tell them apart: shrink the search (fewer candidates, a coarser grid, fewer input sets), fixed by a rule in the plan,
+  or choose among them by the one-standard-error rule below. The chosen model's error is estimated on data the choice
+  did not use: the [test-set](#test-set), or the outer folds of [nested-cv](#nested-cv).
+  - **One-standard-error rule:** choose the simplest candidate whose validation error is within one standard error of
+    the best (Hastie, Tibshirani and Friedman 2009, section 7.10.1). The simplest is the one with the least
+    complexity by an order fixed in the plan for each kind of model: the strongest penalty, the fewest inputs, the
+    shallowest trees or the fewest leaves, the fewest units, layers, trees or boosting rounds, the largest k of
+    k-nearest neighbours. The rule is a heuristic: its standard error is computed from fold errors that are not
+    independent, which [cross-validation](#cross-validation) warns against for intervals, and it is too small
+    (Bengio and Grandvalet 2004; Varoquaux 2018).
+- **Why:** the lowest of many validation errors is biased downward, and the bias can be estimated from the
+  cross-validation itself (Tibshirani and Tibshirani 2009); model selection can overfit the validation data as
+  fitting overfits the training data (Cawley and Talbot 2010), and with thousands of candidates, cross-validation no
+  longer estimated the error on new data (Rao, Fung and Rosales 2008).
 - **Avoid:**
   - Reporting the best validation error as the chosen model's error.
   - Widening the search after seeing the validation errors.
-- **Record:** the selection rule.
+- **Record:** the candidates and how the bias of the best validation error is estimated; the selection rule, and for
+  the one-standard-error rule the order of complexity.
 - **References:** Hastie, Tibshirani and Friedman 2009; Tibshirani and Tibshirani 2009; Cawley and Talbot 2010; Rao,
-  Fung and Rosales 2008.
+  Fung and Rosales 2008; Bengio and Grandvalet 2004; Varoquaux 2018.
 
 ## information-criteria
 
@@ -226,27 +275,43 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 ## baselines
 
 - **When:** any comparison of methods.
-- **Default:** as in [benchmarks](design-forecasting.md#benchmarks), with these baselines, tuned as the proposed method
-  is: a constant (the mean, the most frequent class), a regularised linear or logistic regression, and for tabular
-  data gradient-boosted trees.
+- **Default:** compare every proposed method with benchmarks, tuned as it is: a constant (the mean, the most frequent
+  class), a regularised linear or logistic regression, and for tabular data gradient-boosted trees and, on data sets
+  of up to about 10,000 cases, a tabular foundation model (TabPFN). A **benchmark** is what the terms of
+  [design-forecasting.md](design-forecasting.md) define, and [benchmarks](design-forecasting.md#benchmarks) there
+  applies; this entry's anchor keeps its older name, "baselines".
 - **Why:** on medium-sized tabular data, tree-based models remained the best (Grinsztajn, Oyallon and Varoquaux 2022),
   and deep models proposed for tabular data did worse than XGBoost on data sets other than their own (Shwartz-Ziv and
-  Armon 2022).
-- **Record:** each baseline, its tuning, and the package, function and version that produce it.
-- **References:** Grinsztajn, Oyallon and Varoquaux 2022; Shwartz-Ziv and Armon 2022.
+  Armon 2022). On data sets of up to 10,000 cases, a tabular foundation model outperformed the previous methods,
+  gradient-boosted trees included, by a wide margin (Hollmann et al. 2025).
+- **Avoid:**
+  - Only other new methods as comparators, without a constant, a regularised linear model or, for tabular data,
+    gradient-boosted trees.
+  - Benchmarks left at their defaults while the proposed method is tuned.
+- **Record:** each benchmark, its tuning, and the package, function and version that produce it.
+- **References:** Grinsztajn, Oyallon and Varoquaux 2022; Shwartz-Ziv and Armon 2022; Hollmann et al. 2025.
 
 ## comparisons
 
 - **When:** methods are compared.
-- **Default:** over several data sets, [many-series](evaluation.md#many-series). On one data set, a paired test on the
-  same folds that allows for their overlapping training sets: the corrected resampled t-test (Nadeau and Bengio 2003)
-  or the 5×2 cross-validation test (Dietterich 1998). Seeds: [seeds](design-forecasting.md#seeds); significance
-  levels, effect sizes and multiple tests: [inference/analysis.md](../inference/analysis.md).
-- **Why:** the training sets of different folds overlap, so a t-test that treats the folds as independent finds
+- **Default:** compare methods paired, on the same cases. Over several data sets, [many-series](evaluation.md#many-series).
+  On one data set:
+  - with a [test-set](#test-set) (this guide's default), on the test cases: McNemar's test for labels (Dietterich
+    1998), or for other losses a paired bootstrap of the per-case differences in loss (resampling cases, or groups
+    when [grouping](#grouping) applies), which gives an interval for the difference;
+  - without a test set, on the same folds, by a test that allows for their overlapping training sets: the corrected
+    resampled t-test (Nadeau and Bengio 2003) or the 5×2 cross-validation test (Dietterich 1998).
+
+  Seeds: [seeds](design-forecasting.md#seeds); significance levels, effect sizes and multiple tests:
+  [inference/analysis.md](../inference/analysis.md).
+- **Why:** on one test set, the methods' errors on each case are paired, and a paired comparison removes what the
+  cases share; McNemar's test has a low type I error and is the test for methods that can be run only once (Dietterich
+  1998). The training sets of different folds overlap, so a t-test that treats the folds as independent finds
   differences that are not there (Dietterich 1998; Nadeau and Bengio 2003).
 - **Avoid:**
   - A t-test over folds or random splits as if they were independent.
-- **Record:** the test and the resampling it runs on.
+  - Two error rates on the same test set compared as independent proportions (Dietterich 1998).
+- **Record:** the test and the cases or resampling it runs on.
 - **References:** Nadeau and Bengio 2003; Dietterich 1998.
 
 ## reporting
@@ -256,6 +321,8 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   et al. 2024).
 - **Why:** REFORMS sets out, by consensus across fields, what a study that uses machine learning reports so that its
   validity can be judged and it can be reproduced (Kapoor et al. 2024).
+- **Avoid:**
+  - A checklist cited but not followed: report each of its items, or say why one does not apply.
 - **Record:** the checklist followed.
 - **References:** Kapoor et al. 2024; Collins et al. 2024.
 
@@ -305,6 +372,9 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
   (section 4.3, Variable selection). Springer. [doi:10.1007/978-3-319-19425-7](https://doi.org/10.1007/978-3-319-19425-7)
 - Hastie, T., Tibshirani, R., and Friedman, J. (2009). *The Elements of Statistical Learning* (2nd ed.), chapter 7,
   Model assessment and selection (section 7.10.1). Springer. [doi:10.1007/978-0-387-84858-7](https://doi.org/10.1007/978-0-387-84858-7)
+- Hollmann, N., Müller, S., Purucker, L., Krishnakumar, A., Körfer, M., Hoo, S. B., Schirrmeister, R. T., and Hutter,
+  F. (2025). Accurate predictions on small data with a tabular foundation model. *Nature*, 637(8045), 319–326.
+  [doi:10.1038/s41586-024-08328-6](https://doi.org/10.1038/s41586-024-08328-6)
 - Justice, A. C., Covinsky, K. E., and Berlin, J. A. (1999). Assessing the generalizability of prognostic information.
   *Annals of Internal Medicine*, 130(6), 515–524. [doi:10.7326/0003-4819-130-6-199903160-00016](https://doi.org/10.7326/0003-4819-130-6-199903160-00016)
 - Kapoor, S., and Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science.
@@ -335,6 +405,9 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 - Rao, R. B., Fung, G., and Rosales, R. (2008). On the dangers of cross-validation. An experimental evaluation.
   *Proceedings of the 2008 SIAM International Conference on Data Mining*, 588–596.
   [doi:10.1137/1.9781611972788.54](https://doi.org/10.1137/1.9781611972788.54)
+- Riley, R. D., Ensor, J., Snell, K. I. E., Harrell, F. E., Martin, G. P., Reitsma, J. B., Moons, K. G. M., Collins,
+  G. S., and van Smeden, M. (2020). Calculating the sample size required for developing a clinical prediction model.
+  *BMJ*, 368, m441. [doi:10.1136/bmj.m441](https://doi.org/10.1136/bmj.m441)
 - Riley, R. D., Snell, K. I. E., Archer, L., et al. (2024). Evaluation of clinical prediction models (part 3):
   calculating the sample size required for an external validation study. *BMJ*, 384, e074821.
   [doi:10.1136/bmj-2023-074821](https://doi.org/10.1136/bmj-2023-074821)
@@ -379,3 +452,14 @@ Friedman 2009, chapter 7; Kapoor and Narayanan 2023).
 ## Versions
 
 - **0.1** (2026-12-18): first draft, for review by someone in the field.
+- **0.2** (2026-12-21): after a review. Changed defaults: cross-validation uses k = 5 or 10, with the learning curve
+  needed only for another k, and its default is split by purpose (estimating the error; choosing among candidates);
+  test-set reports its estimate with an interval, and for a clinical prediction model checks the size of the training
+  set (Riley et al. 2020); nested-cv delivers the whole procedure rerun on all the data; validation-overfitting fixes
+  the candidates in advance, estimates the bias of the best validation error and shrinks the search when the bias is as
+  large as the differences, and calls the one-standard-error rule a heuristic, with "simplest" defined; tuning allows a
+  grid for one or two hyperparameters; baselines adds a tabular foundation model on small tabular data (Hollmann et al.
+  2025); comparisons compares methods on the test cases, paired (McNemar's test, or a paired bootstrap of per-case
+  losses). Other changes: Bates, Hastie and Tibshirani 2024 is cited for what it shows (the estimate describes the
+  procedure; intervals from its own nested scheme), not for nested-cv; "benchmark" replaces "baseline" in the text,
+  with the meaning defined in design-forecasting.md.

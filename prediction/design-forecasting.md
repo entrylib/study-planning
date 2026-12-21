@@ -1,6 +1,6 @@
 # Prediction: designing a forecasting experiment
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-02
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 The choices made before any forecast is scored, in a study that produces and compares forecasts of time series: what
 is forecast and for which decision, how the data are split, from which origins and over which horizons the forecasts
@@ -9,7 +9,11 @@ by is in [evaluation.md](evaluation.md); the routes for each kind of study are i
 
 Terms, used with one meaning each: the **test set** is the data held back for the final evaluation; the **training
 set** is everything before it. An **origin** is the last observation a forecast may use; the **forecast window** is
-the h observations after it, for a horizon h. A **rolling origin** moves the origin forward through the test set.
+the h observations after it, for a horizon h. A **rolling origin** moves the origin forward through the test set. A
+**benchmark** is a simple or standard method that every proposed method is compared with, because a new method is
+worth its cost only if it beats it (the guide for other predictions, [design-machine-learning.md](design-machine-learning.md),
+uses the term with this meaning). A **global model** is one model trained on many series together; a **local model** is
+fitted to each series on its own.
 
 ## Principle
 
@@ -35,11 +39,14 @@ the results are seen.
   Machina 2006). A method that is more accurate by a standard measure need not give better stock control, so a
   forecast that feeds an inventory system is evaluated by its consequences for it as well (Syntetos, Nikolopoulos and
   Boylan 2010). A point forecast can be judged only by a scoring function specified in advance (Gneiting 2011).
+- **Avoid:**
+  - A measure chosen before saying what the forecasts are for.
+  - Reading a gain in accuracy as a gain for the decision, when the decision's own outcome could be computed and is not.
 - **Record:** the decision (or that the study is a pure forecasting experiment), the variable, its level and
   frequency, the kind of forecast the decision needs, and any decision outcome reported (all asked of the person who
   supervises).
-- **References:** Svetunkov 2023; Granger and Pesaran 2000; Granger and Machina 2006; Syntetos, Nikolopoulos and Boylan
-  2010; Gneiting 2011.
+- **References:** Granger and Pesaran 2000; Granger and Machina 2006; Syntetos, Nikolopoulos and Boylan 2010; Gneiting
+  2011.
 
 ## test-set
 
@@ -49,12 +56,15 @@ the results are seen.
   observations apart (see [horizon](#horizon), [rolling-origin](#rolling-origin)); the agent sizes the test set from
   them: h + (k − 1) × s observations, at least h. For example, monthly data with h = 18 and 12 origins one month
   apart: 18 + 11 × 1 = 29 observations in the test set.
+  - **No leakage:** nothing from the test set reaches a model. Scaling, transformations, outlier treatment,
+    imputation, feature selection and the choice of model use the training set only, and at each origin only the data
+    up to it. Explanatory variables enter with the values known at the origin (their forecasts), unless they are truly
+    known in advance (calendar effects), and the study says which. A model trained across series is split by date:
+    see [global-models](#global-models).
   - **Exception:** data sets of established competitions come with the split done and their test sets kept apart; use
-    that split as it is (M4 repository 2018).
-- **No leakage:** nothing from the test set reaches a model. Scaling, transformations, outlier treatment, imputation,
-  feature selection and the choice of model use the training set only, and at each origin only the data up to it.
-  Explanatory variables enter with the values known at the origin (their forecasts), unless they are truly known in
-  advance (calendar effects), and the study says which.
+    that split as it is (M4 repository 2018). The competition's split also overrides [rolling-origin](#rolling-origin):
+    where its test set is h observations long, as in M4, each series has one origin, and the number of series supplies
+    the errors.
 - **Why:** how well a method forecasts can be known only from data that were not used to fit it (Hyndman and
   Athanasopoulos 2021, section 5.8). Leakage, information about the target that would not be available when
   forecasting, makes a method look better than it is (Kaufman et al. 2012); flawed evaluation practices lead to
@@ -74,7 +84,9 @@ the results are seen.
 - **Default:** use a rolling origin, also called time series cross-validation (Tashman 2000; Hyndman and
   Athanasopoulos 2021, section 5.10): forecast from k origins, moving the origin forward by s observations each time,
   and evaluate over all of them. Use one setting for every method, and say which:
-  - the number of origins k and the step s (asked of the person who supervises);
+  - the number of origins k and the step s (asked of the person who supervises). Choose k so that each method has at
+    least about 100 errors at each horizon that is reported, counted over the origins and the series (k × the number
+    of series), and more where the errors are correlated (see *Why*);
   - a full forecast window at every origin, or a window that shortens as the origin nears the end of the series
     (which gives more errors from a short series);
   - the data up to each origin all used (a growing training window), or only the last part of fixed length (a moving
@@ -83,17 +95,45 @@ the results are seen.
 
   Without a reason to do otherwise: a full forecast window, a growing training window and re-estimation at each
   origin, which is what is done in practice when new data arrive (Svetunkov 2023, section 2.4).
+  - **Exception:** a competition's split, used as it is ([test-set](#test-set)): one origin per series where its test
+    set is h observations long. Say so in the plan.
 - **Why:** one origin can mislead: an outlier or a level shift can make a poor method look better by chance, and
   several origins give many errors per series (Svetunkov 2023, section 2.4). On real series, which are not stationary,
   evaluation that keeps the time order estimates performance better than cross-validation that does not (Cerqueira,
-  Torgo and Mozetič 2020).
+  Torgo and Mozetič 2020). The number of errors decides how reliably a measure picks the forecast it rewards: in a
+  simulation of test sets of independent outcomes (lognormal, s = 0.5), the quantile level of the forecast RMSE ranked
+  first spanned 0.43 to 0.75 (5th to 95th percentiles over test sets) with 18 outcomes, 0.53 to 0.67 with 100 and 0.58
+  to 0.62 with 1,000, around the level it rewards, 0.60 (Svetunkov 2026, entrylib:2026.000009@v7#C8). Errors from one
+  origin at several horizons, or from nearby origins of one series, are correlated and carry less information than
+  as many independent outcomes, so they need more.
 - **Avoid:**
   - Classical (k-fold) cross-validation: it shuffles the observations, or fits on data after the period it forecasts,
-    and breaks the structure of the time series (Cerqueira, Torgo and Mozetič 2020).
-  - A single origin.
-- **Record:** k and s; full or shortening forecast window; growing or moving training window (and its length);
-  re-estimated or updated at each origin.
-- **References:** Tashman 2000; Svetunkov 2023; Hyndman and Athanasopoulos 2021; Cerqueira, Torgo and Mozetič 2020.
+    and breaks the structure of the time series (Cerqueira, Torgo and Mozetič 2020). For tuning, see the exception in
+    [tuning](#tuning).
+  - A single origin, except with a competition's split (the exception above).
+  - A number of origins chosen by habit, without the number of errors per horizon it gives.
+- **Record:** k and s, and the number of errors per horizon they give (k × the number of series); full or shortening
+  forecast window; growing or moving training window (and its length); re-estimated or updated at each origin.
+- **References:** Tashman 2000; Svetunkov 2023; Hyndman and Athanasopoulos 2021; Cerqueira, Torgo and Mozetič 2020;
+  Svetunkov 2026.
+
+## global-models
+
+- **When:** a global model (see the terms at the top) is trained, such as a neural network or gradient-boosted trees
+  fitted to the lags of all the series, and evaluated on a test set.
+- **Default:** split all the series at the same dates: every series has the same origin dates, so that no
+  observation used for training, of any series, is later than the origin a forecast is evaluated from. Fit, tune and
+  scale the model on the data up to each origin only, across all the series.
+  - **Exception:** a competition's split, used as it is ([test-set](#test-set)), on series that are not aligned in
+    time (as in M3 and M4): it can let the training data hold another series' future. Report this as a limitation.
+- **Why:** a series can carry information about the future of another: a shock that hits every series at once (a
+  recession, a pandemic) is already in the training data if the series are not aligned and one of them runs later
+  than the period another is tested on (Hewamalage, Ackermann and Bergmeir 2023).
+- **Avoid:**
+  - Splitting each series at its own last observations when the series end at different dates.
+- **Record:** the origin dates shared by all the series; or, with a competition's split of series not aligned in time,
+  the limitation it leaves.
+- **References:** Hewamalage, Ackermann and Bergmeir 2023.
 
 ## horizon
 
@@ -105,6 +145,9 @@ the results are seen.
     series (M4 repository 2018).
 - **Why:** a measure averaged over the horizon hides how a method does at each step; dropping the averaging gives the
   error per horizon, and a rolling origin gives it from every origin (Svetunkov 2023, sections 2.1 and 2.4).
+- **Avoid:**
+  - Only the error averaged over the horizons: it hides at which steps a method does well or badly.
+  - A horizon chosen for convenience, shorter or longer than the decision needs, without saying so.
 - **Record:** h (asked of the person who supervises), and the horizons reported separately.
 - **References:** Svetunkov 2023; M4 repository 2018.
 
@@ -116,6 +159,9 @@ the results are seen.
   [README.md](README.md). Do not change it after the results are seen.
 - **Why:** comparing point forecasts by a measure not matched to the forecasting task can lead to grossly misguided
   conclusions, and the scoring function has to be specified in advance (Gneiting 2011).
+- **Avoid:**
+  - A measure chosen, or changed, after the results are seen.
+  - One measure for every method, whatever each produces.
 - **Record:** what each method produces, and the measure, as the evaluation entry for it says.
 - **References:** Gneiting 2011.
 
@@ -132,14 +178,17 @@ the results are seen.
     (`NaiveSeasonal`, `AutoETS`, `AutoARIMA`).
   - **Also:** a method built on features (CART, random forests, gradient boosting, a neural network on lags and
     explanatory variables) is compared with a regression model on the same features as well.
-- **Why:** in a comparison on the M3 series, machine-learning methods were dominated by statistical ones for every
-  measure and horizon, and the studies that had proposed them used no benchmarks (Makridakis, Spiliotis and
-  Assimakopoulos 2018). A new method is worth its cost only if it beats what is cheap to obtain.
+- **Why:** which kind of method wins depends on the data, so neither kind can be left out. On the M3 series, fitted
+  one series at a time, machine-learning methods were dominated by statistical ones for every measure and horizon,
+  and the studies that had proposed them used no benchmarks (Makridakis, Spiliotis and Assimakopoulos 2018); with
+  many series available, machine-learning methods trained across them have become competitive, when the pitfalls of
+  evaluation are avoided (Hewamalage, Ackermann and Bergmeir 2023). A new method is worth its cost only if it beats
+  what is cheap to obtain.
 - **Avoid:**
   - Comparing a method only with other complex methods.
 - **Record:** each benchmark, and the package, function and version that produce it.
 - **References:** Hyndman and Athanasopoulos 2021; Hyndman et al. 2002; Hyndman and Khandakar 2008; Makridakis,
-  Spiliotis and Assimakopoulos 2018.
+  Spiliotis and Assimakopoulos 2018; Hewamalage, Ackermann and Bergmeir 2023.
 
 ## datasets
 
@@ -148,9 +197,10 @@ the results are seen.
   Monash archive (Godahewa et al. 2021) or the M4 data (M4 repository 2018), as well as the study's own, and where the
   question allows from more than one domain. Report the results on every series and data set used, those where the
   proposed method loses included: negative results are results.
-- **Why:** with few series, a difference between methods can be chance; with many, the conclusion can change: a
-  method best on 100 series was significantly worse on 100,000 (Svetunkov 2023, section 2.5). Results that are not
-  reported leave a biased record (Rosenthal 1979).
+- **Why:** with few series, a difference between methods can be chance; with many, the conclusion can change: in an
+  illustration with simulated values of the error measure, the method ranked first on 100 series was significantly
+  worse on 100,000 (Svetunkov 2023, section 2.5). Results that are not reported leave a biased record (Rosenthal
+  1979).
 - **Avoid:**
   - Choosing, adding or dropping series or data sets after seeing results.
   - Reporting a subset of the series.
@@ -163,30 +213,46 @@ the results are seen.
 - **When:** a method has hyperparameters, or its model form, lags or features are chosen from the data.
 - **Default:** tune by a rolling origin within the training set only, with origins in its last part and never in the
   test set (see [rolling-origin](#rolling-origin)), and give every method the same tuning budget.
-- **Why:** choosing a model on the data used to evaluate it biases the evaluation (Cawley and Talbot 2010).
+  - **Exception:** a purely autoregressive model (its forecast a function of the series' own lags only: no
+    explanatory variables, and no state carried along the series, as ETS or a recurrent network carry) on a stationary
+    series may be tuned by K-fold cross-validation within the training set, provided its errors are uncorrelated:
+    check the autocorrelation of its residuals, and use the rolling origin if some is left.
+- **Why:** choosing a model on the data used to evaluate it biases the evaluation (Cawley and Talbot 2010). For a
+  purely autoregressive model with uncorrelated errors, standard K-fold cross-validation is valid (Bergmeir, Hyndman
+  and Koo 2018); the result is for stationary series, and it helps with short series, where the first origins of a
+  rolling origin leave little data to fit on (Hewamalage, Ackermann and Bergmeir 2023).
 - **Avoid:**
   - Tuning on the test set.
-  - Tuning by classical cross-validation (see [rolling-origin](#rolling-origin)).
-- **Record:** for each method, the search space, the budget, and the origins used for tuning.
-- **References:** Cawley and Talbot 2010.
+  - Tuning by classical cross-validation outside the exception (see [rolling-origin](#rolling-origin)).
+- **Record:** for each method, the search space, the budget, and the origins (or, under the exception, the folds and
+  the residual check) used for tuning.
+- **References:** Cawley and Talbot 2010; Bergmeir, Hyndman and Koo 2018; Hewamalage, Ackermann and Bergmeir 2023.
 
 ## seeds
 
-- **When:** a method uses random numbers (neural networks, random forests, bootstrapping, random initial values), or
-  the data are simulated.
-- **Default:** fix in the plan, before any run, how many seeds there are and how they are made, run every method with
-  every seed, and report over all the seeds: the mean and the spread. The seeds are a list (1 to 30), or one master
-  seed with the generator and the function that derives the others (for example
-  `numpy.random.SeedSequence(master).spawn(30)`; in R, `set.seed()` with `RNGkind()` recorded). Keep the seeds and the
+- **When:** a method uses random numbers (neural networks, random forests, bootstrapping, random initial values). For
+  simulated data, the repetitions of the simulation take the place of seeds: see
+  [seeds](../simulation/design.md#seeds) in the simulation guide.
+- **Default:** fix in the plan, before any run, the precision wanted of the mean over seeds of the key measure, and the
+  number of seeds that gives it, chosen as the number of repetitions of a simulation is
+  ([repetitions](../simulation/design.md#repetitions)): the standard error of the mean falls with the square root of
+  the number of seeds, so estimate the spread over seeds from a pilot of a few, compute the number needed, and add seeds
+  by that rule only. Run every method with every seed, and report over all the seeds: the mean and the spread. Derive
+  the seeds from one master seed with a generator built for independent streams, not consecutive integers
+  ([seeds](../simulation/design.md#seeds)): for example `numpy.random.SeedSequence(master).spawn(n)`; in R,
+  `RNGkind("L'Ecuyer-CMRG")` and `set.seed(master)` with `parallel::nextRNGStream()`. Keep the master seed and the
   generator with the results. In a claimset lab, the plan is recorded before the runs, so seeds chosen after the
   results would show.
 - **Why:** results vary with the seed, and an outlying seed that performs much better or much worse than the average is
   easy to find (Picard 2021; Henderson et al. 2018). Variance from initialisation and data sampling calls for multiple
-  runs (Bouthillier et al. 2021).
+  runs (Bouthillier et al. 2021). How many runs are enough depends on how much the results vary, which a pilot
+  shows.
 - **Avoid:**
+  - A number of seeds chosen by habit (5, 10, 30) without the precision it gives.
   - Reporting the best seed, or a seed chosen after the results.
-  - Rerunning with new seeds and dropping the earlier runs.
-- **Record:** the number of seeds, the seeds or the master seed, and the generator and function that make them.
+  - Rerunning with new seeds and dropping the earlier runs; adding seeds until a favoured method leads.
+- **Record:** the precision wanted of the mean over seeds (asked of the person who supervises), the number of seeds and
+  the rule that set it, the master seed, and the generator and function that derive the seeds.
 - **References:** Picard 2021; Henderson et al. 2018; Bouthillier et al. 2021.
 
 ## reporting
@@ -202,12 +268,25 @@ the results are seen.
     (Svetunkov 2023, section 2.4);
   - the setting: the series and their sources, the split, the rolling origin, the tuning, the seeds, and the versions
     of the software.
+- **Why:** an average hides where a method fails: the error per horizon shows at which steps it does, and the spread
+  over origins whether it performs consistently (Svetunkov 2023, sections 2.1 and 2.4); the errors' distribution over
+  series is typically skewed, so a mean alone misleads, and methods whose summaries are close may differ by no more
+  than chance, which a test over the series tells (Svetunkov 2023, section 2.5). A reader can check or repeat a
+  comparison only with the setting that produced it.
+- **Avoid:**
+  - The mean error over series alone: the errors' distribution over series is typically skewed.
+  - A ranking of methods without a test of whether they differ by more than chance.
+  - Results without the setting that produced them: the series, the split, the origins, the tuning, the seeds and the
+    software.
 - **Record:** the summaries and the test that will be reported, and the significance level (asked of the person who
   supervises).
 - **References:** Svetunkov 2023.
 
 ## References
 
+- Bergmeir, C., Hyndman, R. J., and Koo, B. (2018). A note on the validity of cross-validation for evaluating
+  autoregressive time series prediction. *Computational Statistics and Data Analysis*, 120, 70–83.
+  [doi:10.1016/j.csda.2017.11.003](https://doi.org/10.1016/j.csda.2017.11.003)
 - Bouthillier, X., Delaunay, P., Bronzi, M., et al. (2021). Accounting for variance in machine learning benchmarks. arXiv:2103.03098.
   <https://arxiv.org/abs/2103.03098>
 - Cawley, G. C., and Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in
@@ -247,6 +326,9 @@ the results are seen.
 - Svetunkov, I. (2023). *Forecasting and Analytics with the Augmented Dynamic Adaptive Model (ADAM)*, chapter 2,
   Forecasts evaluation (sections 2.1, 2.4, 2.5). Chapman and Hall/CRC. [doi:10.1201/9781003452652](https://doi.org/10.1201/9781003452652); online:
   <https://openforecast.org/adam/forecastsEvaluation.html>
+- Svetunkov, I. (2026). Which forecast does each error measure reward? A simulation study of the functionals targeted
+  by RMSE, MAE, MAPE and sMAPE, version 7. *EntryLib*. [entrylib:2026.000009@v7](https://entrylib.org/p/2026.000009@v7);
+  claim C8: <https://entrylib.org/p/2026.000009/C8>
 - Syntetos, A. A., Nikolopoulos, K., and Boylan, J. E. (2010). Judging the judges through accuracy-implication
   metrics: the case of inventory forecasting. *International Journal of Forecasting*, 26(1), 134–143.
   [doi:10.1016/j.ijforecast.2009.05.016](https://doi.org/10.1016/j.ijforecast.2009.05.016)
@@ -256,3 +338,12 @@ the results are seen.
 ## Versions
 
 - **0.1** (2026-12-02): first draft, for review by someone in the field.
+- **0.2** (2026-12-21): after a review. Changed defaults: rolling-origin chooses the number of origins so that each
+  method has at least about 100 errors per horizon over origins and series (entrylib:2026.000009@v7#C8); a
+  competition's split overrides the rolling origin as well (test-set, rolling-origin); a new entry, global-models:
+  split all series at the same dates; tuning may use K-fold cross-validation for purely autoregressive models with
+  uncorrelated errors (Bergmeir, Hyndman and Koo 2018); seeds: their number is set by the precision wanted of the mean
+  over seeds and they are derived from one master seed, and simulated data follow the simulation guide's seeds. Other
+  changes: the no-leakage rule is a sub-item of test-set's default; datasets reports Svetunkov 2023's example as an
+  illustration with simulated errors; benchmarks' *Why* is balanced; reporting has a *Why*; "benchmark" and "global
+  model" are defined in the terms.

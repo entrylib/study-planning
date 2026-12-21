@@ -1,6 +1,6 @@
 # Simulation: design
 
-Version 0.1 (draft, to be reviewed by someone who works in the field) · 2026-12-20
+Version 0.2 (draft, to be reviewed by someone who works in the field) · 2026-12-21
 
 Before the runs: what a simulation is for, how its model is checked, and how its runs are set up: which conditions,
 how long each run is, how many repetitions, and how the random numbers are handled. This is the central guide, from
@@ -50,7 +50,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
 - **Default:** state first what the simulation is to show and under which conditions, and name the performance
   measures that answer it. A simulation model answers a question about its system (how waiting times change with the
   number of staff; which of three policies gives the most throughput). A Monte Carlo study shows a property of a
-  method, compares methods, or finds where a method fails ([aims](design-monte-carlo.md#aims)). List the conditions
+  method, compares methods, or finds where a method fails; its kind, phase and neutrality are added in
+  [aims](design-monte-carlo.md#aims), and what it is to show is recorded here. List the conditions
   with the purpose: the factors varied, their values, and why those values. A simulation is run because a question
   needs it, not because it can be run.
 - **Why:** a model is built for a purpose, and its validity is decided for that purpose and over the conditions of
@@ -74,7 +75,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   ran, and comes into its own where the derivation does not reach (Morris, White and Crowther 2019). Comparing simple
   cases of a simulation model with the known results of analytic models is a standard check of the model (Sargent
   2013); a simulation that does not reproduce a known answer has an error (White et al. 2024).
-- **Avoid:** simulating a result that follows from the model's equations.
+- **Avoid:**
+  - Simulating a result that follows from the model's equations.
 - **Record:** what is derived, what is simulated, and the known results the simulation is checked against.
 - **References:** Morris, White and Crowther 2019; Sargent 2013; White et al. 2024.
 
@@ -90,7 +92,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   - **Verification:** the program does what the conceptual model says (traces, structured walk-throughs, tests of
     each part).
   - **Operational validity:** the model's output is accurate enough for its purpose over the conditions it is to be
-    used in. Techniques include comparison with historical data from the system, comparison with other models
+    used in. Techniques include comparison with historical data from the system (data not used in
+    [calibration](#calibration)), comparison with other models
     (simple cases against analytic results), extreme-condition tests (output stays plausible at extreme values of the
     factors), degenerate tests, and face validity (people who know the system judge whether the behaviour is
     reasonable) (Sargent 2013).
@@ -98,7 +101,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   versions of a model are usually built before one is valid (Sargent 2013). Comparing the model's output with the
   system's by confidence intervals or tests is preferred, because it gives an objective decision, when the data allow
   it (Sargent 2020).
-- **Avoid:** calling a model valid without saying for what purpose, over which conditions, and by which techniques.
+- **Avoid:**
+  - Calling a model valid without saying for what purpose, over which conditions, and by which techniques.
 - **Record:** the output variables and the accuracy required of them (asked of the person who supervises), and the
   techniques used for each part of validity, with the data they used.
 - **References:** Sargent 2013; Sargent 2020.
@@ -110,18 +114,58 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
 - **Default:** model each source of randomness by a probability distribution chosen for it: fitted to data from the
   system where they exist (a theoretical distribution, or the empirical distribution of the data), and, where no data
   exist, from expert judgement, for example a triangular distribution from a minimum, a most likely value and a maximum
-  (Law 2016). Say how much data each fit rests on, and,
-  where the data are few, assess how the uncertainty in the fitted inputs changes the results (Corlu, Akcay and Xie
-  2020).
+  (Law 2016). Say how much data each fit rests on, and, where the data are few, assess how the uncertainty in the
+  fitted inputs changes the results (Corlu, Akcay and Xie 2020).
+  - **Dependent inputs:** where inputs depend on each other, in time (successive weekly demands, successive
+    interarrival times) or across inputs (the demands for different products), model the dependence with a time-series
+    or multivariate input model, not independent draws from each distribution (Biller and Gunes 2010).
+  - **Inputs that change over time:** where an arrival rate changes over the period simulated (customers at
+    lunchtime, calls to a call centre through the day, seasonal demand), model the arrivals as a nonhomogeneous
+    Poisson process, whose rate is a function of time, not as a Poisson process with one constant rate (Biller and
+    Gunes 2010).
 - **Why:** replacing a distribution by its mean, or using the wrong distribution, are two of the pitfalls that most
   often undermine a simulation study (Law 2016). Ignoring the uncertainty of inputs fitted to limited data often leads to
-  poor estimates of the system's performance (Corlu, Akcay and Xie 2020).
+  poor estimates of the system's performance (Corlu, Akcay and Xie 2020). The standard input models assume
+  independent values from one distribution, and fail to represent inputs that are dependent or that change over time
+  (Biller and Gunes 2010).
 - **Avoid:**
   - A constant in place of a random input ("every service takes 5 minutes").
   - A normal distribution by default for service or repair times, which it rarely fits (Law 2016).
-- **Record:** the distribution of each random input, the data or judgement it rests on, and how input uncertainty is
-  assessed.
-- **References:** Law 2016; Corlu, Akcay and Xie 2020.
+  - Independent draws for inputs that are dependent, or one constant arrival rate for arrivals whose rate changes over
+    time.
+- **Record:** the distribution of each random input, the data or judgement it rests on, how dependence between inputs
+  and changes over time are modelled, and how input uncertainty is assessed.
+- **References:** Law 2016; Corlu, Akcay and Xie 2020; Biller and Gunes 2010.
+
+## calibration
+
+- **When:** a simulation model of a system with parameters that cannot be estimated directly from data and are fitted
+  instead, by running the model and comparing its output with data from the system; common for agent-based and
+  epidemic models.
+- **Default:** fix before calibrating, and record, the calibration targets (the summary statistics of the system's
+  data that the output is to match, such as prevalence over time), the parameters calibrated and their ranges, the
+  goodness-of-fit measure, the parameter-search strategy, the criterion for accepting a parameter set and the rule for
+  stopping (Hazelbag et al. 2020); and keep apart, before calibrating, the data that will validate the model, which the
+  calibration does not use ([model-validation](#model-validation)).
+  - **Search:** use an algorithm, not adjustment by hand; a sampling algorithm where the uncertainty of the
+    parameters is to be carried into the results (Hazelbag et al. 2020).
+- **Why:** formal calibration needs targets, a search strategy, a goodness-of-fit measure, an acceptance criterion and
+  a stopping rule; in a review of 84 articles of 2013–2018 that calibrated individual-based models of HIV,
+  tuberculosis and malaria, more than half used a search that could not be identified or was informal and not
+  reproducible, 17% gave a reason for their calibration method, and 37% reported a validation (Hazelbag et al. 2020). Calibration by hand rests on subjective judgement and
+  usually keeps one parameter set, which hides how uncertain the parameters are, and hides that many sets may fit
+  equally well when the data cannot identify the parameters (Hazelbag et al. 2020). Validation tests the model on data
+  not included in calibration, and when data should be reserved for it is debated (Hazelbag et al. 2020); this guide
+  reserves them, because a model checked against the data it was fitted to has been shown only to fit them. Targets or
+  a fit measure chosen after the output is seen can be chosen to make the fit look good.
+- **Avoid:**
+  - Parameters "adjusted until the output looked right", in a model whose results are to inform a decision.
+  - Validating the model on its calibration targets.
+  - One parameter set reported where many fit equally well.
+- **Record:** the calibration targets and the data they come from, and the data kept for validation (asked of the
+  person who supervises); the parameters calibrated and their ranges; the goodness-of-fit measure, the search
+  strategy, the acceptance criterion and the stopping rule.
+- **References:** Hazelbag et al. 2020.
 
 ## model-type
 
@@ -133,6 +177,9 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   [sensitivity-analysis](#sensitivity-analysis).
 - **Why:** how a model's output is estimated and reported depends mainly on whether it is deterministic or stochastic
   (Monks et al. 2019).
+- **Avoid:**
+  - Repetitions of a deterministic model: each gives the same output, and their spread is zero.
+  - The output of one run of a stochastic model, reported as the model's result.
 - **Record:** whether the model is stochastic or deterministic.
 - **References:** Monks et al. 2019.
 
@@ -151,10 +198,12 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
     Cheng 2016). Fix the run length: there is no natural one, and a fixed computing budget trades few long repetitions
     against many short ones (Currie and Cheng 2016).
 - **Why:** the design and analysis of the runs depend on which of the two the simulation is (Law 2015). In a review of
-  114 discrete-event simulation studies, 58% did not say which theirs was (a review by Kurkowski and colleagues,
-  reported by Monks et al. 2019).
-- **Avoid:** a steady-state measure estimated from runs that include the warm-up, or a terminating question answered
-  by a steady-state run.
+  114 discrete-event simulation studies of mobile ad hoc networks (MANET), from the proceedings of the MobiHoc
+  symposium of 2000–2005, 58% did not say which theirs was (a review by Kurkowski and colleagues, reported by Monks et
+  al. 2019).
+- **Avoid:**
+  - A steady-state measure estimated from runs that include the warm-up.
+  - A terminating question answered by a steady-state run.
 - **Record:** terminating or steady-state; the initial conditions; the terminating event or the run length.
 - **References:** Law 2015; Currie and Cheng 2016; Monks et al. 2019.
 
@@ -169,7 +218,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   is a biased estimate of the steady-state mean (Law 2015). Leaving out the warm-up in a steady-state analysis is one of
   the major pitfalls of output analysis (Law 2015). MSER-5 has been found robust in experiments, except for cumulative
   output (Currie and Cheng 2016; Hoad, Robinson and Davies 2010a).
-- **Avoid:** a warm-up length chosen by habit, without looking at the output.
+- **Avoid:**
+  - A warm-up length chosen by habit, without looking at the output.
 - **Record:** the warm-up method and the length it gave (STRESS asks for both; Monks et al. 2019).
 - **References:** Law 2015; Currie and Cheng 2016; Hoad, Robinson and Davies 2010a; Monks et al. 2019.
 
@@ -189,7 +239,9 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
 - **Why:** a design that changes one factor at a time cannot estimate the interactions between factors, and will never
   uncover them (Kleijnen 2005; Sanchez, Sanchez and Wan 2020); varying factors factorially is more informative
   (Morris, White and Crowther 2019).
-- **Avoid:** one factor at a time from a base case; conditions added after the results are seen.
+- **Avoid:**
+  - One factor at a time from a base case.
+  - Conditions added after the results are seen.
 - **Record:** the factors, their values, and the design that combines them.
 - **References:** Kleijnen 2005; Sanchez, Sanchez and Wan 2020; Morris, White and Crowther 2019.
 
@@ -205,7 +257,8 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
 - **Why:** varying one factor at a time explores almost none of the input space when there are several factors, and
   is adequate only for a model shown to be linear (Saltelli et al. 2019); it cannot see interactions, so it has to be
   supplemented by a global method (ten Broeke, van Voorn and Ligtenberg 2016).
-- **Avoid:** one-at-a-time changes around a base case as the whole sensitivity analysis.
+- **Avoid:**
+  - One-at-a-time changes around a base case as the whole sensitivity analysis.
 - **Record:** the inputs varied, their ranges, and the method.
 - **References:** Saltelli et al. 2019; ten Broeke, van Voorn and Ligtenberg 2016.
 
@@ -245,7 +298,9 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
   it much more clearly identified (Currie and Cheng 2016); this is what common random numbers are widely used for,
   though their benefit is proven only for some classes of systems (Glasserman and Yao 1992). Using one stream for
   everything does not keep the numbers matched once the conditions differ (Currie and Cheng 2016).
-- **Avoid:** one stream shared by all sources of randomness; separate data sets for each method.
+- **Avoid:**
+  - One stream shared by all sources of randomness.
+  - Separate data sets for each method in a Monte Carlo study.
 - **Record:** how streams are assigned to the sources of randomness, or that the methods share data sets.
 - **References:** Currie and Cheng 2016; L'Ecuyer et al. 2002; Glasserman and Yao 1992; Morris, White and Crowther
   2019; Monks et al. 2019.
@@ -263,8 +318,9 @@ fixed before the runs (Sargent 2013; Monks et al. 2019).
 - **Why:** independent streams are what make the repetitions independent and keep common random numbers matched
   (L'Ecuyer et al. 2002); a stored state lets a failed or puzzling repetition be reproduced (Morris, White and Crowther
   2019); a seed changed until a method wins can make any method look best (Pawel, Kook and Reeve 2024).
-- **Avoid:** parallel workers seeded with consecutive integers from a generator not built for streams; choosing the
-  seed after seeing results.
+- **Avoid:**
+  - Parallel workers seeded with consecutive integers from a generator not built for streams.
+  - Choosing the seed after seeing results.
 - **Record:** the generator, the seed, and how streams are made.
 - **References:** L'Ecuyer et al. 2002; Morris, White and Crowther 2019; Pawel, Kook and Reeve 2024.
 
@@ -287,6 +343,8 @@ Standalone programs: NetLogo (agent-based) and JaamSim (discrete-event, drag-and
 
 ## References
 
+- Biller, B., and Gunes, C. (2010). Introduction to simulation input modeling. In *Proceedings of the 2010 Winter
+  Simulation Conference*, 49–58. IEEE. [doi:10.1109/WSC.2010.5679176](https://doi.org/10.1109/WSC.2010.5679176)
 - Corlu, C. G., Akcay, A., and Xie, W. (2020). Stochastic simulation under input uncertainty: a review. *Operations
   Research Perspectives*, 7, 100162. [doi:10.1016/j.orp.2020.100162](https://doi.org/10.1016/j.orp.2020.100162)
 - Currie, C. S. M., and Cheng, R. C. H. (2016). A practical introduction to analysis of simulation output data. In
@@ -294,6 +352,9 @@ Standalone programs: NetLogo (agent-based) and JaamSim (discrete-event, drag-and
   [doi:10.1109/WSC.2016.7822084](https://doi.org/10.1109/WSC.2016.7822084)
 - Glasserman, P., and Yao, D. D. (1992). Some guidelines and guarantees for common random numbers. *Management
   Science*, 38(6), 884–908. [doi:10.1287/mnsc.38.6.884](https://doi.org/10.1287/mnsc.38.6.884)
+- Hazelbag, C. M., Dushoff, J., Dominic, E. M., Mthombothi, Z. E., and Delva, W. (2020). Calibration of
+  individual-based models to epidemiological data: a systematic review. *PLoS Computational Biology*, 16(5), e1007893.
+  [doi:10.1371/journal.pcbi.1007893](https://doi.org/10.1371/journal.pcbi.1007893)
 - Hoad, K., Robinson, S., and Davies, R. (2010a). Automating warm-up length estimation. *Journal of the Operational
   Research Society*, 61(9), 1389–1403. [doi:10.1057/jors.2009.87](https://doi.org/10.1057/jors.2009.87)
 - Hoad, K., Robinson, S., and Davies, R. (2010b). Automated selection of the number of replications for a
@@ -339,3 +400,9 @@ Standalone programs: NetLogo (agent-based) and JaamSim (discrete-event, drag-and
 - **0.1** (2026-12-20): first draft, for review by someone in the field. Replaces the single entry
   [simulation-studies](../inference/design.md#simulation-studies) in inference/design.md, and covers simulation models
   of systems as well as Monte Carlo studies.
+- **0.2** (2026-12-21): a new entry, calibration: the targets, fit measure, search, acceptance criterion and stopping
+  rule fixed before calibrating, and the validation data kept apart (Hazelbag et al. 2020). input-modelling covers
+  dependent inputs and arrival rates that change over time (Biller and Gunes 2010). model-validation compares the
+  model with system data not used in calibration. purpose is the one entry that records what a Monte Carlo study is
+  to show (aims adds its kind, phase and neutrality). run-type says that the review of 114 studies was of MANET
+  simulations. Each *Avoid* is a list.
